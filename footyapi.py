@@ -1339,19 +1339,28 @@ def fetch_upcoming_predictions_map(api_key: str) -> dict[int, dict[str, Any]]:
 
 
 BSD_H2H_CACHE_FILE = "h2h_cache.json"
+MIN_LOCAL_PAIR_H2H = 4
 
 
-def build_local_home_h2h_pairs(
+def build_local_h2h_counts(
     base_dir: Path,
     hist_by_league: dict[str, list[list[Any]]],
     resolver: CanonicalTeamResolver,
-) -> set[tuple[str, str]]:
-    """Return all (home, away) pairs with >=1 meeting in 19/20-25/26 CSVs or 26/27 BSD cache."""
-    pairs: set[tuple[str, str]] = set()
+) -> tuple[dict[tuple[str, str], int], dict[tuple[str, str], int]]:
+    """Count local H2H meetings by exact (home, away) venue and undirected pair across 19/20-26/27."""
+    venue_counts: dict[tuple[str, str], int] = {}
+    pair_counts: dict[tuple[str, str], int] = {}
+
+    def _record(h: str, a: str) -> None:
+        vk = (h, a)
+        pk = (h, a) if h < a else (a, h)
+        venue_counts[vk] = venue_counts.get(vk, 0) + 1
+        pair_counts[pk] = pair_counts.get(pk, 0) + 1
+
     for matches in hist_by_league.values():
         for m in matches:
             if len(m) >= 3 and m[1] and m[2]:
-                pairs.add((str(m[1]), str(m[2])))
+                _record(str(m[1]), str(m[2]))
 
     results_cache = base_dir / BSD_CACHE_DIR / BSD_RESULTS_CACHE_FILE
     if results_cache.exists():
@@ -1365,10 +1374,10 @@ def build_local_home_h2h_pairs(
                 h = resolver.resolve(ev.get("home_team") or "", bl, ev.get("home_short") or "")
                 a = resolver.resolve(ev.get("away_team") or "", bl, ev.get("away_short") or "")
                 if h and a:
-                    pairs.add((h, a))
+                    _record(h, a)
         except Exception:
             pass
-    return pairs
+    return venue_counts, pair_counts
 
 
 def extract_compact_api_h2h(ev_detail: dict[str, Any]) -> dict[str, Any] | None:
@@ -1434,9 +1443,11 @@ def backfill_missing_api_h2h(
     api_key: str,
     base_dir: Path,
     fixtures: list[dict[str, Any]],
-    local_pairs: set[tuple[str, str]],
+    local_venue_counts: dict[tuple[str, str], int],
+    local_pair_counts: dict[tuple[str, str], int],
+    min_pair_meetings: int = MIN_LOCAL_PAIR_H2H,
 ) -> tuple[int, int, int]:
-    """Fetch & cache BSD /api/events/<id>/ head_to_head ONLY for fixtures with 0 local H2H."""
+    """Fetch & cache BSD /api/events/<id>/ head_to_head for fixtures missing venue H2H or <min local pair meetings."""
     cache_dir = base_dir / BSD_CACHE_DIR
     cache_dir.mkdir(exist_ok=True)
     cache_path = cache_dir / BSD_H2H_CACHE_FILE
@@ -1450,10 +1461,18 @@ def backfill_missing_api_h2h(
         except Exception:
             cached_events = {}
 
-    missing_targets = [
-        f for f in fixtures
-        if f.get("event_id") is not None and (f["home"], f["away"]) not in local_pairs
-    ]
+    def _needs_api_h2h(f: dict[str, Any]) -> bool:
+        if f.get("event_id") is None:
+            return False
+        h = f["home"]
+        a = f["away"]
+        pk = (h, a) if h < a else (a, h)
+        return (
+            local_venue_counts.get((h, a), 0) == 0
+            or local_pair_counts.get(pk, 0) < min_pair_meetings
+        )
+
+    missing_targets = [f for f in fixtures if _needs_api_h2h(f)]
     fetched = 0
     populated = 0
     dirty = False
@@ -1494,7 +1513,9 @@ def run_export_fixtures(
 ) -> int:
     hist_by_league, country_pools, global_pool = load_historical_csv_data(base_dir)
     resolver = CanonicalTeamResolver(country_pools, global_pool)
-    local_h2h_pairs = build_local_home_h2h_pairs(base_dir, hist_by_league, resolver)
+    local_venue_counts, local_pair_counts = build_local_h2h_counts(
+        base_dir, hist_by_league, resolver
+    )
 
     today = dt.date.today()
     date_from = today.isoformat()
@@ -1616,7 +1637,7 @@ def run_export_fixtures(
         f.pop("_sort", None)
 
     n_h2h_miss, n_h2h_api, n_h2h_fetched = backfill_missing_api_h2h(
-        api_key, base_dir, fixtures, local_h2h_pairs
+        api_key, base_dir, fixtures, local_venue_counts, local_pair_counts
     )
 
     leagues_with_fixtures = sorted({f["league"] for f in fixtures})

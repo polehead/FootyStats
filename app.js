@@ -493,11 +493,12 @@ const FootyDialogs = (function () {
     return (Math.exp(-lambda) * Math.pow(lambda, k)) / fact(k);
   }
 
-  // ── Chronological xG + Underlying Stats + Elo Rating Engine ───
+  // ── Chronological xG + Underlying Stats + Elo + 1H Tempo Rating Engine ──
   const MODEL_RATINGS = {
     teams: {},
     leagues: {},
     preMatch2627: {},
+    h2hByPair: {},
   };
 
   function parseDateKeyInt(dateStr) {
@@ -507,10 +508,24 @@ const FootyDialogs = (function () {
     return parseInt(p[2], 10) * 10000 + parseInt(p[1], 10) * 100 + parseInt(p[0], 10);
   }
 
+  function h2hPairKey(teamA, teamB) {
+    return teamA < teamB ? teamA + "|" + teamB : teamB + "|" + teamA;
+  }
+
+  function negBinOver15Prob(lam, r) {
+    const L = Math.max(0.15, Math.min(4.5, lam));
+    const k = r || 12;
+    const p = k / (k + L);
+    const p0 = Math.pow(p, k);
+    const p1 = k * p0 * (1 - p);
+    return Math.max(0.02, Math.min(0.95, 1 - p0 - p1));
+  }
+
   function computeModelRatings() {
     MODEL_RATINGS.teams = {};
     MODEL_RATINGS.leagues = {};
     MODEL_RATINGS.preMatch2627 = {};
+    MODEL_RATINGS.h2hByPair = {};
     if (!D || !D.m || !D.m.length) return;
 
     const bsdMeta = D.bsd2627 || {};
@@ -523,14 +538,52 @@ const FootyDialogs = (function () {
 
     const teams = MODEL_RATINGS.teams;
     const leagues = MODEL_RATINGS.leagues;
+    const h2hByPair = MODEL_RATINGS.h2hByPair;
+    const h2hVenueAcc = {};
+    const h2hPairAcc = {};
+
     const ensureT = (name) =>
       teams[name] ||
-      (teams[name] = { att: 1.0, def: 1.0, elo: 1500, n: 0, lastSeason: "" });
+      (teams[name] = {
+        att: 1.0,
+        def: 1.0,
+        elo: 1500,
+        n: 0,
+        lastSeason: "",
+        // 1st-half opponent-adjusted ratings & team 1H goal share
+        att1H: 1.0,
+        def1H: 1.0,
+        g1: 0,
+        gft: 0,
+        // Current-season 1H tempo (resets on new season)
+        curSeason: "",
+        curN: 0,
+        curGf1: 0,
+        curGa1: 0,
+        curHN: 0,
+        curHGf1: 0,
+        curHGa1: 0,
+        curAN: 0,
+        curAGf1: 0,
+        curAGa1: 0,
+      });
     const ensureL = (bl) =>
-      leagues[bl] || (leagues[bl] = { w: 0, hg: 0, ag: 0 });
+      leagues[bl] ||
+      (leagues[bl] = {
+        w: 0,
+        hg: 0,
+        ag: 0,
+        w1: 0,
+        hg1: 0,
+        ag1: 0,
+        curW1: 0,
+        curG1: 0,
+      });
 
     const SEASON_REG = 0.30;
+    const SEASON_REG_1H = 0.35;
     const LR = 0.05;
+    const LR_1H = 0.045;
     const ELO_K = 20;
     const HOME_ELO = 55;
     const ELO_XG_W = 0.45;
@@ -545,6 +598,9 @@ const FootyDialogs = (function () {
       const a = teamName(m[M.AWAY]);
       const fthg = m[M.FTHG] || 0;
       const ftag = m[M.FTAG] || 0;
+      const hthg = m[M.HTHG] || 0;
+      const htag = m[M.HTAG] || 0;
+      const htTot = hthg + htag;
       const ftr = m[M.FTR];
 
       const ht = ensureT(h);
@@ -556,23 +612,84 @@ const FootyDialogs = (function () {
         ht.att = 1.0 + (ht.att - 1.0) * (1 - SEASON_REG);
         ht.def = 1.0 + (ht.def - 1.0) * (1 - SEASON_REG);
         ht.elo = 1500 + (ht.elo - 1500) * (1 - SEASON_REG);
+        ht.att1H = 1.0 + (ht.att1H - 1.0) * (1 - SEASON_REG_1H);
+        ht.def1H = 1.0 + (ht.def1H - 1.0) * (1 - SEASON_REG_1H);
       }
       ht.lastSeason = season;
+      if (ht.curSeason !== season) {
+        ht.curSeason = season;
+        ht.curN = 0;
+        ht.curGf1 = 0;
+        ht.curGa1 = 0;
+        ht.curHN = 0;
+        ht.curHGf1 = 0;
+        ht.curHGa1 = 0;
+        ht.curAN = 0;
+        ht.curAGf1 = 0;
+        ht.curAGa1 = 0;
+      }
 
       if (at.lastSeason && at.lastSeason !== season) {
         at.att = 1.0 + (at.att - 1.0) * (1 - SEASON_REG);
         at.def = 1.0 + (at.def - 1.0) * (1 - SEASON_REG);
         at.elo = 1500 + (at.elo - 1500) * (1 - SEASON_REG);
+        at.att1H = 1.0 + (at.att1H - 1.0) * (1 - SEASON_REG_1H);
+        at.def1H = 1.0 + (at.def1H - 1.0) * (1 - SEASON_REG_1H);
       }
       at.lastSeason = season;
+      if (at.curSeason !== season) {
+        at.curSeason = season;
+        at.curN = 0;
+        at.curGf1 = 0;
+        at.curGa1 = 0;
+        at.curHN = 0;
+        at.curHGf1 = 0;
+        at.curHGa1 = 0;
+        at.curAN = 0;
+        at.curAGf1 = 0;
+        at.curAGa1 = 0;
+      }
 
       const baseH = lt.w >= 30 ? lt.hg / lt.w : 1.48;
       const baseA = lt.w >= 30 ? lt.ag / lt.w : 1.18;
+      const base1H = lt.w1 >= 30 ? lt.hg1 / lt.w1 : 0.65;
+      const base1A = lt.w1 >= 30 ? lt.ag1 / lt.w1 : 0.51;
+      const baseLg1Hist = base1H + base1A;
+      const baseLg1Tot =
+        is2627 && lt.curW1 > 0
+          ? (lt.curG1 + 40 * baseLg1Hist) / (lt.curW1 + 40)
+          : baseLg1Hist;
+      const htShare =
+        lt.w1 >= 30 && lt.w >= 30
+          ? (lt.hg1 + lt.ag1) / Math.max(1, lt.hg + lt.ag)
+          : 0.438;
+
       const matchKey = is2627 ? lgName + "|" + m[M.DATE] + "|" + h + "|" + a : "";
       const meta = matchKey ? bsdMeta[matchKey] : null;
+      const venueKey = h + "|" + a;
+      const pairKey = h2hPairKey(h, a);
 
-      // Snapshot strict pre-match ratings for zero-lookahead Results backtesting
+      // Snapshot strict pre-match ratings & 1H inputs for zero-lookahead Results backtesting
       if (is2627) {
+        const hvPre = h2hVenueAcc[venueKey];
+        const hpPre = h2hPairAcc[pairKey];
+        const nV = hvPre ? hvPre.n : 0;
+        const gV = hvPre ? hvPre.g1Sum : 0;
+        const nAll = hpPre ? hpPre.n : 0;
+        const gAll = hpPre ? hpPre.g1Sum : 0;
+        const nRev = Math.max(0, nAll - nV);
+        const gRev = Math.max(0, gAll - gV);
+        const preH2hEffN = nV * 1.2 + nRev * 0.6;
+        const preH2hLam =
+          preH2hEffN > 0
+            ? (gV * 1.2 + gRev * 0.6 + 8 * baseLg1Tot) / (preH2hEffN + 8)
+            : baseLg1Tot;
+
+        const hEffG1 = ht.curGf1 + ht.curGa1 + 0.5 * (ht.curHGf1 + ht.curHGa1);
+        const hEffN1 = ht.curN + 0.5 * ht.curHN;
+        const aEffG1 = at.curGf1 + at.curGa1 + 0.5 * (at.curAGf1 + at.curAGa1);
+        const aEffN1 = at.curN + 0.5 * at.curAN;
+
         MODEL_RATINGS.preMatch2627[matchKey] = {
           hAtt: ht.att,
           hDef: ht.def,
@@ -583,6 +700,23 @@ const FootyDialogs = (function () {
           baseH: baseH,
           baseA: baseA,
           derby: Boolean(meta && meta.derby),
+          hAtt1H: ht.att1H,
+          hDef1H: ht.def1H,
+          aAtt1H: at.att1H,
+          aDef1H: at.def1H,
+          base1H: base1H,
+          base1A: base1A,
+          baseLg1Tot: baseLg1Tot,
+          htShare: htShare,
+          hShare: (ht.g1 + 25 * htShare) / (ht.gft + 25),
+          aShare: (at.g1 + 25 * htShare) / (at.gft + 25),
+          hCur1H: (hEffG1 + 10 * baseLg1Tot) / (hEffN1 + 10),
+          aCur1H: (aEffG1 + 10 * baseLg1Tot) / (aEffN1 + 10),
+          hCurN: ht.curN,
+          aCurN: at.curN,
+          h2hEffN: preH2hEffN,
+          h2hLam: preH2hLam,
+          h2hLocalN: nAll,
         };
       }
 
@@ -624,6 +758,19 @@ const FootyDialogs = (function () {
       at.att = Math.max(0.45, Math.min(2.1, at.att * Math.exp((LR * errA) / Math.max(0.8, expA))));
       ht.def = Math.max(0.45, Math.min(2.1, ht.def * Math.exp((LR * errA) / Math.max(0.8, expA))));
 
+      // Opponent-adjusted 1st-half attack/defense update (blended with xG * htShare on 26/27)
+      const obs1H = hasXg ? 0.60 * hthg + 0.40 * (meta.hxg * htShare) : hthg;
+      const obs1A = hasXg ? 0.60 * htag + 0.40 * (meta.axg * htShare) : htag;
+      const exp1H = Math.max(0.15, base1H * ht.att1H * at.def1H);
+      const exp1A = Math.max(0.15, base1A * at.att1H * ht.def1H);
+      const err1H = Math.max(-1.8, Math.min(1.8, obs1H - exp1H));
+      const err1A = Math.max(-1.8, Math.min(1.8, obs1A - exp1A));
+
+      ht.att1H = Math.max(0.5, Math.min(1.9, ht.att1H * Math.exp((LR_1H * err1H) / Math.max(0.6, exp1H))));
+      at.def1H = Math.max(0.5, Math.min(1.9, at.def1H * Math.exp((LR_1H * err1H) / Math.max(0.6, exp1H))));
+      at.att1H = Math.max(0.5, Math.min(1.9, at.att1H * Math.exp((LR_1H * err1A) / Math.max(0.6, exp1A))));
+      ht.def1H = Math.max(0.5, Math.min(1.9, ht.def1H * Math.exp((LR_1H * err1A) / Math.max(0.6, exp1A))));
+
       // xG-enhanced Elo update
       const dElo = ht.elo + (meta && meta.derby ? 35 : HOME_ELO) - at.elo;
       const eScore = 1 / (1 + Math.pow(10, -dElo / 400));
@@ -638,11 +785,49 @@ const FootyDialogs = (function () {
       ht.elo += delta;
       at.elo -= delta;
 
+      // Update 1H goal share & current-season 1H tempo accumulators
+      ht.g1 += htTot;
+      ht.gft += fthg + ftag;
+      at.g1 += htTot;
+      at.gft += fthg + ftag;
+
+      ht.curN += 1;
+      ht.curGf1 += hthg;
+      ht.curGa1 += htag;
+      ht.curHN += 1;
+      ht.curHGf1 += hthg;
+      ht.curHGa1 += htag;
+
+      at.curN += 1;
+      at.curGf1 += htag;
+      at.curGa1 += hthg;
+      at.curAN += 1;
+      at.curAGf1 += htag;
+      at.curAGa1 += hthg;
+
       ht.n++;
       at.n++;
       lt.w += 1;
       lt.hg += fthg;
       lt.ag += ftag;
+      lt.w1 += 1;
+      lt.hg1 += hthg;
+      lt.ag1 += htag;
+      if (is2627) {
+        lt.curW1 += 1;
+        lt.curG1 += htTot;
+      }
+
+      // Chronological local H2H index (same-venue & pair totals + compact records for upcoming fixtures)
+      const hv = h2hVenueAcc[venueKey] || (h2hVenueAcc[venueKey] = { n: 0, g1Sum: 0 });
+      hv.n += 1;
+      hv.g1Sum += htTot;
+      const hp = h2hPairAcc[pairKey] || (h2hPairAcc[pairKey] = { n: 0, g1Sum: 0 });
+      hp.n += 1;
+      hp.g1Sum += htTot;
+
+      const list = h2hByPair[pairKey] || (h2hByPair[pairKey] = []);
+      list.push({ date: m[M.DATE] || "", home: h, hthg: hthg, htag: htag });
     }
   }
 
@@ -784,11 +969,53 @@ const FootyDialogs = (function () {
 
     var snap = ctx.preMatch || null;
     var ht = snap
-      ? { att: snap.hAtt, def: snap.hDef, elo: snap.hElo }
-      : MODEL_RATINGS.teams[homeTeam] || { att: 1.0, def: 1.0, elo: 1500 };
+      ? {
+          att: snap.hAtt,
+          def: snap.hDef,
+          elo: snap.hElo,
+          att1H: snap.hAtt1H != null ? snap.hAtt1H : 1.0,
+          def1H: snap.hDef1H != null ? snap.hDef1H : 1.0,
+        }
+      : MODEL_RATINGS.teams[homeTeam] || {
+          att: 1.0,
+          def: 1.0,
+          elo: 1500,
+          att1H: 1.0,
+          def1H: 1.0,
+          g1: 0,
+          gft: 0,
+          curSeason: "",
+          curN: 0,
+          curGf1: 0,
+          curGa1: 0,
+          curHN: 0,
+          curHGf1: 0,
+          curHGa1: 0,
+        };
     var at = snap
-      ? { att: snap.aAtt, def: snap.aDef, elo: snap.aElo }
-      : MODEL_RATINGS.teams[awayTeam] || { att: 1.0, def: 1.0, elo: 1500 };
+      ? {
+          att: snap.aAtt,
+          def: snap.aDef,
+          elo: snap.aElo,
+          att1H: snap.aAtt1H != null ? snap.aAtt1H : 1.0,
+          def1H: snap.aDef1H != null ? snap.aDef1H : 1.0,
+        }
+      : MODEL_RATINGS.teams[awayTeam] || {
+          att: 1.0,
+          def: 1.0,
+          elo: 1500,
+          att1H: 1.0,
+          def1H: 1.0,
+          g1: 0,
+          gft: 0,
+          curSeason: "",
+          curN: 0,
+          curGf1: 0,
+          curGa1: 0,
+          curAN: 0,
+          curAGf1: 0,
+          curAGa1: 0,
+        };
 
     var lgInfo = ctx.league
       ? MODEL_RATINGS.leagues[baseLeague(ctx.league)]
@@ -909,6 +1136,131 @@ const FootyDialogs = (function () {
       }
     }
 
+    // ── Hybrid Over 1.5 First-Half Goals Model (xG-Share + 1H OppAdj + Current Season + Local & API H2H) ──
+    var base1H = snap && snap.base1H != null
+      ? snap.base1H
+      : lgInfo && lgInfo.w1 >= 30
+        ? lgInfo.hg1 / lgInfo.w1
+        : 0.65;
+    var base1A = snap && snap.base1A != null
+      ? snap.base1A
+      : lgInfo && lgInfo.w1 >= 30
+        ? lgInfo.ag1 / lgInfo.w1
+        : 0.51;
+    var baseLg1Hist = base1H + base1A;
+    var baseLg1Tot = snap && snap.baseLg1Tot != null
+      ? snap.baseLg1Tot
+      : lgInfo && lgInfo.curW1 > 0
+        ? (lgInfo.curG1 + 40 * baseLg1Hist) / (lgInfo.curW1 + 40)
+        : baseLg1Hist;
+    var lgHtShare = snap && snap.htShare != null
+      ? snap.htShare
+      : lgInfo && lgInfo.w1 >= 30 && lgInfo.w >= 30
+        ? (lgInfo.hg1 + lgInfo.ag1) / Math.max(1, lgInfo.hg + lgInfo.ag)
+        : 0.438;
+
+    var hShare = snap && snap.hShare != null
+      ? snap.hShare
+      : ((ht.g1 || 0) + 25 * lgHtShare) / ((ht.gft || 0) + 25);
+    var aShare = snap && snap.aShare != null
+      ? snap.aShare
+      : ((at.g1 || 0) + 25 * lgHtShare) / ((at.gft || 0) + 25);
+    var matchShare = 0.5 * (hShare + aShare);
+
+    var lgDrift = Math.max(0.88, Math.min(1.15, baseLg1Tot / Math.max(0.5, baseLg1Hist)));
+    var lamFTShare = (lambda + mu) * matchShare * lgDrift;
+    var lam1HOpp =
+      (base1H * (ht.att1H || 1.0) * (at.def1H || 1.0) * injAttMultH +
+        base1A * (at.att1H || 1.0) * (ht.def1H || 1.0) * injAttMultA) *
+      lgDrift;
+
+    var hCurN = 0,
+      aCurN = 0,
+      curLamH = baseLg1Tot,
+      curLamA = baseLg1Tot;
+    if (snap && snap.hCur1H != null && snap.aCur1H != null) {
+      curLamH = snap.hCur1H;
+      curLamA = snap.aCur1H;
+      hCurN = snap.hCurN || 0;
+      aCurN = snap.aCurN || 0;
+    } else {
+      if (ht.curSeason === "26/27" && ht.curN > 0) {
+        hCurN = ht.curN;
+        var hEffG1 = (ht.curGf1 || 0) + (ht.curGa1 || 0) + 0.5 * ((ht.curHGf1 || 0) + (ht.curHGa1 || 0));
+        var hEffN1 = ht.curN + 0.5 * (ht.curHN || 0);
+        curLamH = (hEffG1 + 10 * baseLg1Tot) / (hEffN1 + 10);
+      }
+      if (at.curSeason === "26/27" && at.curN > 0) {
+        aCurN = at.curN;
+        var aEffG1 = (at.curGf1 || 0) + (at.curGa1 || 0) + 0.5 * ((at.curAGf1 || 0) + (at.curAGa1 || 0));
+        var aEffN1 = at.curN + 0.5 * (at.curAN || 0);
+        curLamA = (aEffG1 + 10 * baseLg1Tot) / (aEffN1 + 10);
+      }
+    }
+    var curLam1H = 0.5 * (curLamH + curLamA);
+
+    // Dual-source H2H fusion: local DB (same-venue 1.2x + reversed 0.6x exact HT goals) + deduplicated BSD API H2H
+    var h2hEffN = 0;
+    var h2hLam = baseLg1Tot;
+    var h2hLocalN = 0;
+    var h2hApiN = 0;
+    if (snap && snap.h2hLam != null) {
+      h2hEffN = snap.h2hEffN || 0;
+      h2hLam = snap.h2hLam;
+      h2hLocalN = snap.h2hLocalN || 0;
+    } else {
+      var h2hWeightedG1 = 0;
+      var seenDates = {};
+      var localMeetings = MODEL_RATINGS.h2hByPair[h2hPairKey(homeTeam, awayTeam)] || [];
+      for (var lmIdx = 0; lmIdx < localMeetings.length; lmIdx++) {
+        var lm = localMeetings[lmIdx];
+        var wLoc = lm.home === homeTeam ? 1.2 : 0.6;
+        h2hWeightedG1 += wLoc * ((lm.hthg || 0) + (lm.htag || 0));
+        h2hEffN += wLoc;
+        h2hLocalN++;
+        if (lm.date) seenDates[lm.date] = true;
+      }
+
+      var apiH2H = ctx.apiH2H || null;
+      if (apiH2H) {
+        var apiRows = Array.isArray(apiH2H.m) ? apiH2H.m : [];
+        var apiAddedRecent = 0;
+        for (var aiIdx = 0; aiIdx < apiRows.length; aiIdx++) {
+          var ar = apiRows[aiIdx];
+          var aDate = ar && ar[0] ? String(ar[0]) : "";
+          if (aDate && seenDates[aDate]) continue;
+          var aAtHome = ar[1] === 1;
+          var aFtGoals = (Number(ar[2]) || 0) + (Number(ar[3]) || 0);
+          var wApi = aAtHome ? 0.75 : 0.45;
+          h2hWeightedG1 += wApi * aFtGoals * matchShare;
+          h2hEffN += wApi;
+          h2hApiN++;
+          apiAddedRecent++;
+          if (aDate) seenDates[aDate] = true;
+        }
+        var apiTotalN = Number(apiH2H.n) || 0;
+        var observedUnique = Math.max(h2hLocalN + apiAddedRecent, apiRows.length);
+        if (apiTotalN > observedUnique && apiH2H.ag != null) {
+          var remApi = Math.min(6, apiTotalN - observedUnique);
+          var wRemApi = remApi * 0.35;
+          h2hWeightedG1 += wRemApi * Number(apiH2H.ag) * matchShare;
+          h2hEffN += wRemApi;
+          h2hApiN += remApi;
+        }
+      }
+
+      if (h2hEffN > 0) {
+        h2hLam = (h2hWeightedG1 + 8 * baseLg1Tot) / (h2hEffN + 8);
+      }
+    }
+
+    var wH2H1H = Math.min(0.08, (h2hEffN / 6) * 0.08);
+    var wRem1H = 1 - wH2H1H;
+    var lambda1H =
+      wRem1H * (0.65 * lamFTShare + 0.20 * lam1HOpp + 0.15 * curLam1H) +
+      wH2H1H * h2hLam;
+    var pHtO15 = negBinOver15Prob(lambda1H, 12);
+
     // Fair decimal odds under the hood (displayed via decimalToFractional)
     var fairH = pH > 0 ? (1 / pH).toFixed(2) : "—";
     var fairD = pD > 0 ? (1 / pD).toFixed(2) : "—";
@@ -944,6 +1296,14 @@ const FootyDialogs = (function () {
       edgeA: edgeA,
       lambda: Math.round(lambda * 100) / 100,
       mu: Math.round(mu * 100) / 100,
+      lambda1H: Math.round(lambda1H * 100) / 100,
+      probHtO15: Math.round(pHtO15 * 1000) / 10,
+      htO15Meta: {
+        localH2H: h2hLocalN,
+        apiH2H: h2hApiN,
+        curSeasonH: hCurN,
+        curSeasonA: aCurN,
+      },
       h2hLen: h2hLen,
       homeMatches: hStats ? hStats.homeMatches : 0,
       awayMatches: aStats ? aStats.awayMatches : 0,
@@ -2766,12 +3126,14 @@ const FootyDialogs = (function () {
       var pred = predictMatchOutright(home, away, h2h, fix.odds, {
         league: fix.league,
         aiPred: fix.ai_pred,
+        apiH2H: fix.api_h2h,
         derby: fix.derby,
         inj: fix.inj,
       });
       var cur = getCouponLeg(matchId);
 
       var htGoalPct = calcFirstHalfGoalPct(home, away, h2h);
+      var htO15Pct = pred.probHtO15 != null ? Math.round(pred.probHtO15) : null;
       var c10Pct = calcCorners10PlusPct(home, away, h2h);
 
       var homeSub = "H: " + pred.homeMatches + " matches";
@@ -2892,7 +3254,7 @@ const FootyDialogs = (function () {
         '<span class="sub-metric-dot' +
         (htGoalPct !== null && htGoalPct >= 70 ? " high" : "") +
         '"></span>' +
-        '<span class="sub-metric-label">1st Half Goal:</span>' +
+        '<span class="sub-metric-label">1H Goal:</span>' +
         '<strong class="sub-metric-val' +
         (htGoalPct !== null && htGoalPct >= 70 ? " high" : "") +
         '">' +
@@ -2900,11 +3262,25 @@ const FootyDialogs = (function () {
         "</strong>" +
         "</div>" +
         '<span class="sub-metric-divider">·</span>' +
+        '<div class="coupon-sub-metric" title="Model probability of Over 1.5 First-Half Goals (2+ HT goals) · Exp 1H: ' +
+        (pred.lambda1H != null ? pred.lambda1H.toFixed(2) : "—") +
+        'g">' +
+        '<span class="sub-metric-dot' +
+        (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
+        '"></span>' +
+        '<span class="sub-metric-label">1H O1.5:</span>' +
+        '<strong class="sub-metric-val' +
+        (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
+        '">' +
+        (htO15Pct !== null ? htO15Pct + "%" : "—") +
+        "</strong>" +
+        "</div>" +
+        '<span class="sub-metric-divider">·</span>' +
         '<div class="coupon-sub-metric" title="Historical probability of 10 or more total match corners">' +
         '<span class="sub-metric-dot' +
         (c10Pct !== null && c10Pct >= 55 ? " high-alt" : "") +
         '"></span>' +
-        '<span class="sub-metric-label">10+ Corners:</span>' +
+        '<span class="sub-metric-label">10+ Crn:</span>' +
         '<strong class="sub-metric-val' +
         (c10Pct !== null && c10Pct >= 55 ? " high-alt" : "") +
         '">' +
@@ -3024,6 +3400,7 @@ const FootyDialogs = (function () {
         var pred = predictMatchOutright(home, away, h2h, fix.odds, {
           league: fix.league,
           aiPred: fix.ai_pred,
+          apiH2H: fix.api_h2h,
           derby: fix.derby,
           inj: fix.inj,
         });
@@ -3080,6 +3457,8 @@ const FootyDialogs = (function () {
             edge: top.edge,
             score: score,
             h2h: h2h,
+            probHtO15: pred.probHtO15,
+            lambda1H: pred.lambda1H,
           });
         }
       });
@@ -3115,6 +3494,7 @@ const FootyDialogs = (function () {
                     "% Edge</span>"
                   : "";
               var htGoalPct = calcFirstHalfGoalPct(hp.home, hp.away, hp.h2h);
+              var htO15Pct = hp.probHtO15 != null ? Math.round(hp.probHtO15) : null;
               var c10Pct = calcCorners10PlusPct(hp.home, hp.away, hp.h2h);
 
               return (
@@ -3156,11 +3536,23 @@ const FootyDialogs = (function () {
                 '<span class="sub-metric-dot' +
                 (htGoalPct !== null && htGoalPct >= 70 ? " high" : "") +
                 '"></span>' +
-                '<span class="sub-metric-label">1st Half:</span> ' +
+                '<span class="sub-metric-label">1H:</span> ' +
                 '<strong class="sub-metric-val' +
                 (htGoalPct !== null && htGoalPct >= 70 ? " high" : "") +
                 '">' +
                 (htGoalPct !== null ? htGoalPct + "%" : "—") +
+                "</strong>" +
+                "</div>" +
+                '<span class="sub-metric-divider">·</span>' +
+                '<div class="coupon-sub-metric" title="Over 1.5 First-Half Goals probability">' +
+                '<span class="sub-metric-dot' +
+                (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
+                '"></span>' +
+                '<span class="sub-metric-label">O1.5:</span> ' +
+                '<strong class="sub-metric-val' +
+                (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
+                '">' +
+                (htO15Pct !== null ? htO15Pct + "%" : "—") +
                 "</strong>" +
                 "</div>" +
                 '<span class="sub-metric-divider">·</span>' +
@@ -3564,6 +3956,9 @@ const FootyDialogs = (function () {
           : 0;
       const htGoalPick = expHtG >= 0.65;
       const actualHtGoal = (m[M.HTHG] || 0) + (m[M.HTAG] || 0) > 0;
+      const htO15Prob = pred.probHtO15 != null ? pred.probHtO15 : 0;
+      const htO15Pick = htO15Prob >= 45;
+      const actualHtO15 = (m[M.HTHG] || 0) + (m[M.HTAG] || 0) >= 2;
 
       const expC10 =
         hStats && aStats
@@ -3602,6 +3997,9 @@ const FootyDialogs = (function () {
         isHighConf,
         htGoalPick,
         actualHtGoal,
+        htO15Prob,
+        htO15Pick,
+        actualHtO15,
         c10Pick,
         actualC10,
       });
@@ -3634,6 +4032,12 @@ const FootyDialogs = (function () {
     const htHits = htPicks.filter((x) => x.actualHtGoal).length;
     const htPct = htPicks.length
       ? ((htHits / htPicks.length) * 100).toFixed(1)
+      : "0.0";
+
+    const htO15Picks = evaluatedAll.filter((x) => x.htO15Pick);
+    const htO15Hits = htO15Picks.filter((x) => x.actualHtO15).length;
+    const htO15Pct = htO15Picks.length
+      ? ((htO15Hits / htO15Picks.length) * 100).toFixed(1)
       : "0.0";
 
     const c10Picks = evaluatedAll.filter((x) => x.c10Pick);
@@ -3669,11 +4073,12 @@ const FootyDialogs = (function () {
       `<div class="results-kpi-meta"><span class="kpi-count">${hcHits} ${hcHits === 1 ? "Hit" : "Hits"}</span> / ${hcMatches.length} Qualified</div>` +
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill cyan" style="width:${Math.min(100, Math.max(5, hcPct))}%"></div></div>` +
       `</div>` +
-      // KPI 3: 1st Half Goal Hit Rate
+      // KPI 3: 1st Half Goal Hit Rate (+ 1H O1.5 summary)
       `<div class="results-kpi-card accent-purple">` +
       `<div class="results-kpi-label">1st Half Goal Hit Rate</div>` +
       `<div class="results-kpi-val">${htPct}%</div>` +
       `<div class="results-kpi-meta"><span class="kpi-count">${htHits} ${htHits === 1 ? "Hit" : "Hits"}</span> / ${htPicks.length} Qualified (≥65%)</div>` +
+      `<div class="results-kpi-submeta" title="Zero-lookahead Over 1.5 First-Half Goals hit rate on ≥45% model picks">1H O1.5 (≥45%): <strong>${htO15Picks.length ? htO15Pct + "%" : "—"}</strong> (${htO15Hits}/${htO15Picks.length})</div>` +
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill purple" style="width:${Math.min(100, Math.max(5, htPct))}%"></div></div>` +
       `</div>` +
       // KPI 4: 10+ Corners Hit Rate
@@ -3864,6 +4269,16 @@ const FootyDialogs = (function () {
         : `<span class="res-sub-badge miss" title="1st Half Goal pick miss">✕</span>`
       : "";
 
+    const htTotGoals = (res.hthg || 0) + (res.htag || 0);
+    const htO15Disp = Math.round(res.htO15Prob != null ? res.htO15Prob : 0);
+    const htO15PickBadge = res.htO15Pick
+      ? res.actualHtO15
+        ? `<span class="res-sub-badge hit" title="Over 1.5 1st Half Goals pick hit (${res.htO15Prob}% model, ${htTotGoals} HT goals)">✓</span>`
+        : `<span class="res-sub-badge miss" title="Over 1.5 1st Half Goals pick miss (${res.htO15Prob}% model, ${htTotGoals} HT goals)">✕</span>`
+      : res.actualHtO15
+        ? `<span class="res-sub-badge info" title="2+ HT goals occurred (${res.htO15Prob}% model)">2+</span>`
+        : "";
+
     const actualC10Text = `${res.totalCorners} (${res.hc}-${res.ac})`;
     const c10PickBadge = res.c10Pick
       ? res.actualC10
@@ -3925,16 +4340,19 @@ const FootyDialogs = (function () {
       `<span class="result-prob-cell seg-a${res.pick === "A" ? " selected" : ""}${actualFtr === "A" ? " is-actual" : ""}">2 <strong>${pA}%</strong></span>` +
       `</div>` +
       `</div>` +
-      // Sub-markets detail strip
+      // Sub-markets detail strip (2x2 balanced grid)
       `<div class="result-submarkets-strip">` +
       `<div class="result-sub-item">` +
-      `<span class="sub-dim">xG</span><strong>${res.pred.lambda.toFixed(2)}–${res.pred.mu.toFixed(2)}</strong>` +
+      `<span class="sub-dim">xG</span><span class="result-sub-val"><strong>${res.pred.lambda.toFixed(2)}–${res.pred.mu.toFixed(2)}</strong></span>` +
       `</div>` +
       `<div class="result-sub-item">` +
-      `<span class="sub-dim">1H</span><strong>${actualHtText}</strong>${htPickBadge}` +
+      `<span class="sub-dim">1H</span><span class="result-sub-val"><strong>${actualHtText}</strong>${htPickBadge}</span>` +
+      `</div>` +
+      `<div class="result-sub-item" title="Over 1.5 First-Half Goals: Model ${res.htO15Prob}% · Actual ${htTotGoals} HT goal${htTotGoals === 1 ? "" : "s"}">` +
+      `<span class="sub-dim">1H O1.5</span><span class="result-sub-val"><strong>${htO15Disp}%</strong>${htO15PickBadge}</span>` +
       `</div>` +
       `<div class="result-sub-item">` +
-      `<span class="sub-dim">Crn</span><strong>${actualC10Text}</strong>${c10PickBadge}` +
+      `<span class="sub-dim">Crn</span><span class="result-sub-val"><strong>${actualC10Text}</strong>${c10PickBadge}</span>` +
       `</div>` +
       `</div>` +
       `</div>` +
@@ -4277,6 +4695,7 @@ const FootyDialogs = (function () {
     var outrightPred = predictMatchOutright(home, away, h2h, fix.odds, {
       league: fix.league,
       aiPred: fix.ai_pred,
+      apiH2H: fix.api_h2h,
       derby: fix.derby,
       inj: fix.inj,
     });
@@ -4402,7 +4821,7 @@ const FootyDialogs = (function () {
       "</div>" +
       "</div>";
 
-    // Compact Dual Probability Meters (1H Goal + 10+ Corners) & Secondary Markets (BTTS / O2.5)
+    // Compact Triple Probability Meters (1H Goal + 1H O1.5 + 10+ Corners) & Secondary Markets (BTTS / O2.5)
     var meterCellsHtml = "";
     if (htGoalPct !== null) {
       var htColor =
@@ -4433,6 +4852,49 @@ const FootyDialogs = (function () {
         htGoalPct +
         "%;background:" +
         htColor +
+        '"></div></div>' +
+        "</div>";
+    }
+
+    if (outrightPred.probHtO15 != null) {
+      var htO15Val = outrightPred.probHtO15;
+      var htO15Pct = Math.round(htO15Val);
+      var htO15Color =
+        htO15Val >= 45
+          ? "var(--neon-green)"
+          : htO15Val >= 35
+            ? "var(--neon-yellow)"
+            : "var(--neon-red)";
+      var o15Meta = outrightPred.htO15Meta || {};
+      var o15Parts = [
+        "Over 1.5 1st-Half Goals: " + htO15Val.toFixed(1) + "%",
+        "Exp 1H: " + (outrightPred.lambda1H != null ? outrightPred.lambda1H.toFixed(2) : "—") + "g",
+      ];
+      if (o15Meta.curSeasonH || o15Meta.curSeasonA) {
+        o15Parts.push("26/27 Form: " + (o15Meta.curSeasonH || 0) + "H / " + (o15Meta.curSeasonA || 0) + "A");
+      }
+      var h2hBreakdown = [];
+      if (o15Meta.localH2H) h2hBreakdown.push(o15Meta.localH2H + " DB");
+      if (o15Meta.apiH2H) h2hBreakdown.push(o15Meta.apiH2H + " API");
+      if (h2hBreakdown.length) {
+        o15Parts.push("H2H: " + h2hBreakdown.join(" + "));
+      }
+      meterCellsHtml +=
+        '<div class="fixture-meter-cell" title="' +
+        esc(o15Parts.join(" \u00b7 ")) +
+        '">' +
+        '<div class="fixture-meter-top">' +
+        '<span class="fixture-meter-label">1H O1.5</span>' +
+        '<span class="fixture-meter-pct" style="color:' +
+        htO15Color +
+        '">' +
+        htO15Pct +
+        "%</span>" +
+        "</div>" +
+        '<div class="fixture-meter-track"><div class="fixture-meter-fill" style="width:' +
+        htO15Pct +
+        "%;background:" +
+        htO15Color +
         '"></div></div>' +
         "</div>";
     }
