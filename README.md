@@ -1333,3 +1333,294 @@ Filter for 5+ seasons of consistency: console.table(window.comboMatchups.filter(
   console.table(picks);
 })();
 ```
+
+## Show the hit rate for first-half goals breakdown
+
+```js
+(() => {
+  const TODAY_ONLY = false; // set true for ONLY today's results, false for last 7 days including today
+  const DAYS = 7; // lookback window ending today inclusive (ignored when TODAY_ONLY = true)
+  const LEAGUE_FILTER = ""; // optional: e.g. "Premier League", or "" for all leagues
+
+  if (typeof FOOTYDATA === "undefined" || !FOOTYDATA.m) {
+    console.error("FOOTYDATA not found — run this on the FootyStats page.");
+    return;
+  }
+
+  const D = FOOTYDATA;
+  const teams = D.t;
+  const leagues = D.l;
+
+  const parseDate = (s) => {
+    const p = (s || "").split("/");
+    if (p.length !== 3) return { dk: 0, ts: 0 };
+    return {
+      dk: +p[2] * 10000 + +p[1] * 100 + +p[0],
+      ts: Date.UTC(+p[2], +p[1] - 1, +p[0]),
+    };
+  };
+
+  const now = new Date();
+  const todayTs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const cutoffTs = TODAY_ONLY ? todayTs : todayTs - (DAYS - 1) * 86400 * 1000;
+
+  const fmt = (ts) => {
+    const d = new Date(ts);
+    return (
+      String(d.getUTCDate()).padStart(2, "0") +
+      "/" +
+      String(d.getUTCMonth() + 1).padStart(2, "0") +
+      "/" +
+      d.getUTCFullYear()
+    );
+  };
+
+  let maxTs = 0;
+  let todayMatchesInData = 0;
+  const rows = D.m.map((m, idx) => {
+    const { dk, ts } = parseDate(m[0]);
+    const lgName = leagues[m[14]] || "";
+    if (lgName.includes("26/27")) {
+      if (ts > maxTs) maxTs = ts;
+      if (ts === todayTs) todayMatchesInData++;
+    }
+    return { m, dk, ts, idx, lgName };
+  });
+  rows.sort((a, b) => a.dk - b.dk || a.idx - b.idx);
+
+  if (todayMatchesInData === 0) {
+    console.warn(
+      `0 matches for today (${fmt(todayTs)}) found in loaded data.js ` +
+        `(feed updated: ${D.updated || "unknown"}, latest match: ${fmt(maxTs)}). ` +
+        `Reload the page to clear SW cache, or run: python footyapi.py --export-results`,
+    );
+  }
+
+  const homeStats = {};
+  const awayStats = {};
+  const h2hStats = {};
+
+  const buckets = Array.from({ length: 10 }, (_, i) => ({
+    band: `${i * 10}%–${(i + 1) * 10}%`,
+    matches: 0,
+    hits: 0,
+    predSum: 0,
+  }));
+
+  let totalEval = 0;
+  let totalHits = 0;
+
+  for (const { m, ts, lgName } of rows) {
+    const h = teams[m[1]];
+    const a = teams[m[2]];
+    const actualHt = (m[6] || 0) + (m[7] || 0) > 0 ? 1 : 0;
+
+    // 1. Evaluate matches in [cutoffTs .. todayTs] BEFORE updating stats (zero lookahead)
+    if (
+      lgName.includes("26/27") &&
+      ts >= cutoffTs &&
+      ts <= todayTs &&
+      (!LEAGUE_FILTER || lgName.toLowerCase().includes(LEAGUE_FILTER.toLowerCase()))
+    ) {
+      const hs = homeStats[h];
+      const as = awayStats[a];
+      const h2h = h2hStats[`${h}|${a}`];
+
+      let wSum = 0;
+      let valSum = 0;
+      if (hs && hs.n >= 3) {
+        valSum += (hs.ht / hs.n) * 0.4;
+        wSum += 0.4;
+      }
+      if (as && as.n >= 3) {
+        valSum += (as.ht / as.n) * 0.4;
+        wSum += 0.4;
+      }
+      if (h2h && h2h.n >= 2) {
+        valSum += (h2h.ht / h2h.n) * 0.2;
+        wSum += 0.2;
+      }
+
+      if (wSum > 0) {
+        const pct = (valSum / wSum) * 100;
+        const bIdx = Math.min(9, Math.max(0, Math.floor(pct / 10)));
+        buckets[bIdx].matches++;
+        buckets[bIdx].hits += actualHt;
+        buckets[bIdx].predSum += pct;
+        totalEval++;
+        totalHits += actualHt;
+      }
+    }
+
+    // 2. Update running historical stats after evaluating
+    (homeStats[h] ||= { n: 0, ht: 0 }).n++;
+    homeStats[h].ht += actualHt;
+
+    (awayStats[a] ||= { n: 0, ht: 0 }).n++;
+    awayStats[a].ht += actualHt;
+
+    const k = `${h}|${a}`;
+    (h2hStats[k] ||= { n: 0, ht: 0 }).n++;
+    h2hStats[k].ht += actualHt;
+  }
+
+  const table = buckets.map((b) => {
+    const actualPct = b.matches ? (b.hits / b.matches) * 100 : null;
+    const avgPred = b.matches ? b.predSum / b.matches : null;
+    const diff = actualPct !== null ? actualPct - avgPred : null;
+    return {
+      "Predicted Band": b.band,
+      Matches: b.matches,
+      "Hits (1H Goal)": b.hits,
+      Misses: b.matches - b.hits,
+      "Actual Hit %": actualPct !== null ? `${actualPct.toFixed(1)}%` : "—",
+      "Avg Predicted %": avgPred !== null ? `${avgPred.toFixed(1)}%` : "—",
+      "Diff (Act - Pred)":
+        diff !== null ? `${diff >= 0 ? "+" : ""}${diff.toFixed(1)}%` : "—",
+    };
+  });
+
+  console.log(
+    `1st Half Goal Calibration (${fmt(cutoffTs)} → ${fmt(todayTs)} | Today: ${todayMatchesInData} matches | ${LEAGUE_FILTER || "All Leagues"}): ` +
+      `${totalHits}/${totalEval} hits (${((totalHits / (totalEval || 1)) * 100).toFixed(1)}%)`,
+  );
+  console.table(table);
+})();
+```
+
+## Show the hit rate for 10+ corners
+
+```js
+(() => {
+  const DAYS = 7; // matches Results page "Latest Gameweek" window from latest completed match date
+  const LEAGUE_FILTER = ""; // optional: e.g. "Premier League", or "" for all leagues
+
+  if (typeof FOOTYDATA === "undefined" || !FOOTYDATA.m) {
+    console.error("FOOTYDATA not found — run this on the FootyStats page.");
+    return;
+  }
+
+  const D = FOOTYDATA;
+  const teams = D.t;
+  const leagues = D.l;
+
+  const parseDate = (s) => {
+    const p = (s || "").split("/");
+    if (p.length !== 3) return { dk: 0, ts: 0 };
+    return {
+      dk: +p[2] * 10000 + +p[1] * 100 + +p[0],
+      ts: new Date(+p[2], +p[1] - 1, +p[0]).getTime(),
+    };
+  };
+
+  let maxTs = 0;
+  const rows = D.m.map((m, idx) => {
+    const { dk, ts } = parseDate(m[0]);
+    const lgName = leagues[m[14]] || "";
+    if (lgName.includes("26/27") && ts > maxTs) maxTs = ts;
+    return { m, dk, ts, idx, lgName };
+  });
+  rows.sort((a, b) => a.dk - b.dk || a.idx - b.idx);
+
+  const cutoffTs = maxTs - DAYS * 86400 * 1000;
+  const fmt = (ts) => {
+    const d = new Date(ts);
+    return (
+      String(d.getDate()).padStart(2, "0") +
+      "/" +
+      String(d.getMonth() + 1).padStart(2, "0") +
+      "/" +
+      d.getFullYear()
+    );
+  };
+
+  const homeStats = {};
+  const awayStats = {};
+  const h2hStats = {};
+
+  const buckets = Array.from({ length: 10 }, (_, i) => ({
+    band: `${i * 10}%–${(i + 1) * 10}%`,
+    matches: 0,
+    hits: 0,
+    predSum: 0,
+  }));
+
+  let totalEval = 0;
+  let totalHits = 0;
+
+  for (const { m, ts, lgName } of rows) {
+    const h = teams[m[1]];
+    const a = teams[m[2]];
+    const actualC10 = m[13] === 1 || (m[8] || 0) + (m[9] || 0) >= 10 ? 1 : 0;
+
+    // 1. Evaluate ONLY matches in this week's range BEFORE updating stats (zero lookahead)
+    if (
+      lgName.includes("26/27") &&
+      ts >= cutoffTs &&
+      (!LEAGUE_FILTER || lgName.toLowerCase().includes(LEAGUE_FILTER.toLowerCase()))
+    ) {
+      const hs = homeStats[h];
+      const as = awayStats[a];
+      const h2h = h2hStats[`${h}|${a}`];
+
+      let wSum = 0;
+      let valSum = 0;
+      if (hs && hs.n >= 3) {
+        valSum += (hs.c10 / hs.n) * 0.4;
+        wSum += 0.4;
+      }
+      if (as && as.n >= 3) {
+        valSum += (as.c10 / as.n) * 0.4;
+        wSum += 0.4;
+      }
+      if (h2h && h2h.n >= 2) {
+        valSum += (h2h.c10 / h2h.n) * 0.2;
+        wSum += 0.2;
+      }
+
+      if (wSum > 0) {
+        const pct = (valSum / wSum) * 100;
+        const bIdx = Math.min(9, Math.max(0, Math.floor(pct / 10)));
+        buckets[bIdx].matches++;
+        buckets[bIdx].hits += actualC10;
+        buckets[bIdx].predSum += pct;
+        totalEval++;
+        totalHits += actualC10;
+      }
+    }
+
+    // 2. Update running historical stats after evaluating
+    (homeStats[h] ||= { n: 0, c10: 0 }).n++;
+    homeStats[h].c10 += actualC10;
+
+    (awayStats[a] ||= { n: 0, c10: 0 }).n++;
+    awayStats[a].c10 += actualC10;
+
+    const k = `${h}|${a}`;
+    (h2hStats[k] ||= { n: 0, c10: 0 }).n++;
+    h2hStats[k].c10 += actualC10;
+  }
+
+  const table = buckets.map((b) => {
+    const actualPct = b.matches ? (b.hits / b.matches) * 100 : null;
+    const avgPred = b.matches ? b.predSum / b.matches : null;
+    const diff = actualPct !== null ? actualPct - avgPred : null;
+    return {
+      "Predicted Band": b.band,
+      Matches: b.matches,
+      "Hits (10+ Crn)": b.hits,
+      Misses: b.matches - b.hits,
+      "Actual Hit %": actualPct !== null ? `${actualPct.toFixed(1)}%` : "—",
+      "Avg Predicted %": avgPred !== null ? `${avgPred.toFixed(1)}%` : "—",
+      "Diff (Act - Pred)":
+        diff !== null ? `${diff >= 0 ? "+" : ""}${diff.toFixed(1)}%` : "—",
+    };
+  });
+
+  console.log(
+    `10+ Corners Calibration (${fmt(cutoffTs)} → ${fmt(maxTs)} | ${LEAGUE_FILTER || "All Leagues"}): ` +
+      `${totalHits}/${totalEval} hits (${((totalHits / (totalEval || 1)) * 100).toFixed(1)}%)`,
+  );
+  console.table(table);
+})();
+```
