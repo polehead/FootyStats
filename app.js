@@ -4781,8 +4781,8 @@ const FootyDialogs = (function () {
             `<span class="mls-status-pill ${mk.promoted ? "promoted" : "kept"}">${mk.promoted ? "PROMOTED" : "CHAMPION"}</span>` +
             `</div>` +
             `<div class="mls-metrics-row">` +
-            `<span>LL <strong>${cLL != null ? cLL.toFixed(4) : "—"}</strong> <em class="mls-delta ${deltaLL != null && deltaLL <= 0 ? "good" : ""}">(${deltaStr})</em></span>` +
-            `<span>Brier <strong>${cBr != null ? cBr.toFixed(4) : "—"}</strong></span>` +
+            `<span title="Log-Loss on unseen 26/27 test matches (lower is better; delta vs static baseline)">LL <strong>${cLL != null ? cLL.toFixed(4) : "—"}</strong> <em class="mls-delta ${deltaLL != null && deltaLL <= 0 ? "good" : ""}">(${deltaStr})</em></span>` +
+            `<span title="Brier Score calibration error on unseen 26/27 test matches (lower is better)">Brier <strong>${cBr != null ? cBr.toFixed(4) : "—"}</strong></span>` +
             `</div>` +
             `<div class="mls-blend-row">` +
             `<span>Blend: <strong>${paramPct}%</strong> Physics / <strong>${mlPct}%</strong> ML</span>` +
@@ -4869,7 +4869,7 @@ const FootyDialogs = (function () {
         `<div class="mls-markets-grid">${cardsHtmlMls}</div>` +
         leagueHighlightsHtml +
         `<div class="mls-footer-bar">` +
-        `<span>Walk-Forward Eval: <strong>${(ML.nEval2627 || 0).toLocaleString()}</strong> 26/27 OOF matches · <strong>${ML.nUpcoming || 0}</strong> upcoming scored</span>` +
+        `<span title="Out-of-Fold (OOF) walk-forward validation: every 26/27 match is scored strictly using data prior to kickoff with zero hindsight">Walk-Forward Eval: <strong>${(ML.nEval2627 || 0).toLocaleString()}</strong> 26/27 unseen test matches · <strong>${ML.nUpcoming || 0}</strong> upcoming scored</span>` +
         `<span>${esc(ledgerStr)}</span>` +
         `</div>` +
         histHtml +
