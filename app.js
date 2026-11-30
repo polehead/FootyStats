@@ -234,6 +234,22 @@ const FootyDialogs = (function () {
   }
   const getTeamCrestHtml = getTeamBadgeHtml;
 
+  function getLeagueInitials(leagueName) {
+    const base = String(leagueName || "")
+      .replace(/\s+\d{2}\/\d{2}$/, "")
+      .trim();
+    if (!base) return "LG";
+    const words = base.split(/\s+/);
+    if (words.length >= 2) {
+      const last = words[words.length - 1];
+      if (/^[0-9A-Z]{1,2}$/i.test(last)) {
+        return (words[0][0] + last).toUpperCase().slice(0, 2);
+      }
+      return (words[0][0] + words[1][0]).toUpperCase();
+    }
+    return base.substring(0, 2).toUpperCase();
+  }
+
   function getLeagueCrestHtml(leagueName, className) {
     className = className || "league-logo";
     const base = String(leagueName || "")
@@ -243,14 +259,22 @@ const FootyDialogs = (function () {
       typeof LEAGUE_LOGOS !== "undefined" && LEAGUE_LOGOS
         ? LEAGUE_LOGOS[base]
         : null;
+    const isHeader = className.includes("league-header-logo");
+    const dim = isHeader ? 26 : 17;
+    const fallbackClass =
+      className === "league-logo"
+        ? "league-logo-fallback"
+        : "league-logo-fallback " + className + "-fallback";
     if (logoUrl) {
-      const fullClass = "league-logo " + className;
+      const fullClass =
+        className === "league-logo" ? "league-logo" : "league-logo " + className;
       return (
-        `<img class="${esc(fullClass)}" src="${esc(logoUrl)}" alt="${esc(base)}" loading="lazy" ` +
-        `onerror="this.style.display='none';">`
+        `<img class="${esc(fullClass)}" src="${esc(logoUrl)}" alt="${esc(base)}" width="${dim}" height="${dim}" decoding="async" ` +
+        `onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.src.split('?')[0]+'?r=1';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';">` +
+        `<span class="${esc(fallbackClass)}" style="display:none;" aria-hidden="true">${esc(getLeagueInitials(base))}</span>`
       );
     }
-    return "";
+    return `<span class="${esc(fallbackClass)}" aria-hidden="true">${esc(getLeagueInitials(base))}</span>`;
   }
   let activeTab = "fixtures";
   let fTeam = "",
@@ -3505,8 +3529,10 @@ const FootyDialogs = (function () {
                 '">' +
                 '<div class="hot-pick-card-top">' +
                 '<span class="hot-pick-league">' +
+                getLeagueCrestHtml(hp.league, "hot-pick-league-logo") +
+                "<span>" +
                 esc(hp.league) +
-                "</span>" +
+                "</span></span>" +
                 '<span class="hot-pick-date">' +
                 esc(hp.date) +
                 " · " +

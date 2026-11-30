@@ -3052,6 +3052,9 @@ dialog::backdrop {
 }
 
 .hot-pick-league {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-metrics);
   font-size: 0.64rem;
   font-weight: 600;
@@ -4744,11 +4747,33 @@ dialog::backdrop {
   font-family: var(--font-metrics);
 }
 
-/* 5. League Competition Logos */
+/* 5. League Competition Logos (high-contrast frost plate so dark/black crests stay visible on obsidian UI) */
 .league-logo {
   display: inline-block;
   object-fit: contain;
   flex-shrink: 0;
+  vertical-align: middle;
+  box-sizing: border-box;
+  background: rgba(242, 246, 252, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.league-logo-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  user-select: none;
   vertical-align: middle;
 }
 
@@ -4760,15 +4785,35 @@ dialog::backdrop {
 }
 
 .league-header-logo {
-  width: 24px;
-  height: 24px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+  width: 26px;
+  height: 26px;
+  padding: 2.5px;
+  border-radius: 6px;
+}
+
+.league-header-logo-fallback {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 0.62rem;
 }
 
 .coupon-league-logo,
-.result-league-logo {
-  width: 14px;
-  height: 14px;
+.result-league-logo,
+.hot-pick-league-logo {
+  width: 17px;
+  height: 17px;
+  padding: 1.5px;
+  border-radius: 4px;
+}
+
+.coupon-league-logo-fallback,
+.result-league-logo-fallback,
+.hot-pick-league-logo-fallback {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  font-size: 0.5rem;
 }
 
 @media (max-width: 560px) {
@@ -4792,9 +4837,15 @@ dialog::backdrop {
     height: 20px;
   }
 
+  .league-header-logo,
+  .league-header-logo-fallback {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+  }
+
   .league-header-logo {
-    width: 20px;
-    height: 20px;
+    padding: 2px;
   }
 }
 
