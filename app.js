@@ -291,6 +291,10 @@ const FootyDialogs = (function () {
   let fTodayOnly = false; // filter fixtures to today only
   let currentViewData = null;
 
+  // ── Analytics Card View State (Wins 2+, Corners 10+, Custom) ───
+  let analyticsSort = "pct"; // "pct" (default highest %) | "home" | "away" | "az"
+  let analyticsQualOnly = false; // default drawer filter: qualifying matches only
+
   // ── Results View State ─────────────────────────────────────────
   let rLeague = ""; // "" = all 26/27 leagues
   let rTimeframe = "gameweek"; // "gameweek" (latest 7 days), "month" (last 30 days), "season" (all 26/27)
@@ -2297,10 +2301,17 @@ const FootyDialogs = (function () {
 
     var slipChip = document.getElementById("coupon-stats-in-slip");
     if (slipChip) {
-      slipChip.innerHTML =
-        '<strong style="color: var(--neon-blue);">' +
-        COUPON_SLIP.length +
-        "</strong> in slip";
+      var valEl = slipChip.querySelector(".stat-kpi-val");
+      var metaEl = slipChip.querySelector(".stat-kpi-meta");
+      if (valEl) {
+        valEl.textContent = String(COUPON_SLIP.length);
+      }
+      if (metaEl) {
+        metaEl.textContent =
+          COUPON_SLIP.length === 1
+            ? "1 active leg"
+            : COUPON_SLIP.length + " active legs";
+      }
     }
 
     updateCouponBadge();
@@ -2620,6 +2631,8 @@ const FootyDialogs = (function () {
       fFtHome = null;
       fFtAway = null;
       fTodayOnly = false;
+      analyticsSort = "pct";
+      analyticsQualOnly = false;
       $ht00.checked = false;
       $htHomeIn.value = "";
       $htAwayIn.value = "";
@@ -2847,6 +2860,46 @@ const FootyDialogs = (function () {
         return;
       }
 
+      // Analytics sort pill click (in-place DOM reorder preserving focus & expanded cards)
+      const sortBtn = e.target.closest("[data-asort]");
+      if (sortBtn) {
+        reorderAnalyticsCardsInPlace(sortBtn.dataset.asort || "pct");
+        return;
+      }
+
+      // Global qualifying-only toggle (syncs all hydrated drawers & Custom zero-hit cards)
+      const globalQualBtn = e.target.closest('[data-action="toggle-global-qual"]');
+      if (globalQualBtn) {
+        analyticsQualOnly = !analyticsQualOnly;
+        syncGlobalQualToggle();
+        return;
+      }
+
+      // Per-drawer venue filter pill (All / Home / Away)
+      const drawerVenueBtn = e.target.closest("[data-drawer-venue]");
+      if (drawerVenueBtn) {
+        const drawer = drawerVenueBtn.closest(".team-fixtures-drawer");
+        const controls = drawer && drawer.querySelector(".team-drawer-controls");
+        if (controls) {
+          controls.dataset.venueFilter = drawerVenueBtn.dataset.drawerVenue || "all";
+          applyDrawerFilter(drawer);
+        }
+        return;
+      }
+
+      // Per-drawer qualifying-only toggle pill
+      const drawerQualBtn = e.target.closest('[data-drawer-qual="toggle"]');
+      if (drawerQualBtn) {
+        const drawer = drawerQualBtn.closest(".team-fixtures-drawer");
+        const controls = drawer && drawer.querySelector(".team-drawer-controls");
+        if (controls) {
+          controls.dataset.qualFilter =
+            controls.dataset.qualFilter === "1" ? "0" : "1";
+          applyDrawerFilter(drawer);
+        }
+        return;
+      }
+
       // League collapse / expand
       const h = e.target.closest(".league-header");
       if (h) {
@@ -2854,11 +2907,15 @@ const FootyDialogs = (function () {
         return;
       }
 
-      // Bento team card expand / collapse
+      // Bento team card expand / collapse (with lazy match-cards hydration)
       const th = e.target.closest(".team-bento-card .team-name-header");
       if (th) {
         const card = th.closest(".team-bento-card");
         if (card) {
+          const willExpand = !card.classList.contains("expanded");
+          if (willExpand) {
+            ensureDrawerHydrated(card);
+          }
           const isExpanded = card.classList.toggle("expanded");
           th.setAttribute("aria-expanded", isExpanded ? "true" : "false");
           if (isExpanded) {
@@ -2891,15 +2948,18 @@ const FootyDialogs = (function () {
         if (!activePanel) return;
         const cards = activePanel.querySelectorAll(".team-bento-card");
         const anyCollapsed = Array.from(cards).some(
-          (c) => !c.classList.contains("expanded"),
+          (c) => !c.hidden && !c.classList.contains("expanded"),
         );
         cards.forEach((c) => {
-          c.classList.toggle("expanded", anyCollapsed);
+          if (anyCollapsed && !c.hidden) {
+            ensureDrawerHydrated(c);
+          }
+          c.classList.toggle("expanded", anyCollapsed && !c.hidden);
           const header = c.querySelector(".team-name-header");
           if (header)
             header.setAttribute(
               "aria-expanded",
-              anyCollapsed ? "true" : "false",
+              anyCollapsed && !c.hidden ? "true" : "false",
             );
         });
         const textSpan = toggleAllBtn.querySelector(".toggle-text");
@@ -2919,15 +2979,18 @@ const FootyDialogs = (function () {
         const panel = section.querySelector(
           `.season-panel[data-season-idx="${idx}"]`,
         );
+        const isWins = activeTab === "wins";
+        const isCustom = activeTab === "custom";
+        const modeCfg = getAnalyticsModeConfig(isWins, isCustom);
         if (panel && panel.dataset.rendered !== "true") {
           const lg = panel.dataset.league;
           if (currentViewData && currentViewData[lg]) {
             const teams = currentViewData[lg];
-            const tn = Object.keys(teams).sort();
-            const isWins = activeTab === "wins";
-            const isCustom = activeTab === "custom";
-            panel.innerHTML = tn
-              .map((t) => renderTeam(t, teams[t], isWins, isCustom, lg))
+            const sorted = sortTeamNames(teams, isWins, isCustom, lg);
+            panel.innerHTML = sorted.names
+              .map((t) =>
+                renderTeam(t, teams[t], isWins, isCustom, lg, sorted.metricsMap[t]),
+              )
               .join("");
             panel.dataset.rendered = "true";
           }
@@ -2945,7 +3008,8 @@ const FootyDialogs = (function () {
             st.dataset.teams +
             " teams \u00b7 " +
             st.dataset.qual +
-            " qualifying";
+            " " +
+            modeCfg.badgeNoun;
         }
         // Reset the expand/collapse button for this league section
         const toggleAllBtn = section.querySelector(
@@ -2963,9 +3027,15 @@ const FootyDialogs = (function () {
     $main.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         const th = e.target.closest(".team-bento-card .team-name-header");
-        if (th) {
+        if (th && th.tagName !== "BUTTON") {
           e.preventDefault();
           th.click();
+          return;
+        }
+        const lh = e.target.closest(".league-header");
+        if (lh && lh.tagName !== "BUTTON") {
+          e.preventDefault();
+          lh.click();
         }
       }
     });
@@ -3138,6 +3208,394 @@ const FootyDialogs = (function () {
     return { data: out, leagues: outLg };
   }
 
+  // ── Shared KPI Stats Strip Renderers (matches Results KPI Cards) ──
+  function renderStatKpiCard(opts) {
+    const accent = (opts && opts.accent) || "cyan";
+    const idAttr = opts && opts.id ? ` id="${esc(opts.id)}"` : "";
+    const extraCls = opts && opts.extraClass ? ` ${opts.extraClass}` : "";
+    const titleAttr = opts && opts.title ? ` title="${esc(opts.title)}"` : "";
+    const valCls =
+      opts && opts.compactValue ? "stat-kpi-val is-compact" : "stat-kpi-val";
+    const metaHtml =
+      opts && opts.meta ? `<div class="stat-kpi-meta">${opts.meta}</div>` : "";
+    const hasPct =
+      opts && typeof opts.pct === "number" && Number.isFinite(opts.pct);
+    const barWidth = hasPct
+      ? Math.min(100, Math.max(opts.pct > 0 ? 4 : 0, Math.round(opts.pct)))
+      : 0;
+    const barHtml = hasPct
+      ? `<div class="stat-kpi-bar"><div class="stat-kpi-bar-fill" style="width:${barWidth}%"></div></div>`
+      : "";
+    return (
+      `<div class="stat-kpi-card accent-${esc(accent)}${extraCls}"${idAttr}${titleAttr}>` +
+      `<div class="stat-kpi-label">${esc(opts.label)}</div>` +
+      `<div class="${valCls}">${esc(String(opts.value))}</div>` +
+      metaHtml +
+      barHtml +
+      `</div>`
+    );
+  }
+
+  function renderTodayToggleKpiCard(opts) {
+    const isCoupon = Boolean(opts && opts.isCoupon);
+    const checked = Boolean(opts && opts.checked);
+    const todayCount =
+      opts && typeof opts.todayCount === "number" ? opts.todayCount : null;
+    const accent = isCoupon ? "blue" : "purple";
+    const extraCls = isCoupon ? " coupon-toggle" : "";
+    const statusTxt = checked ? "Active \u00b7 Today" : "All Upcoming";
+    const countMeta =
+      todayCount !== null
+        ? `<span class="kpi-count">${todayCount}</span> ${todayCount === 1 ? "match" : "matches"} today`
+        : "Filter by today\u2019s slate";
+    return (
+      `<label class="stat-kpi-card stat-kpi-toggle accent-${accent}${extraCls}" for="filter-today-only" title="Show only today&#39;s matches">` +
+      `<input type="checkbox" role="switch" id="filter-today-only"${checked ? " checked" : ""}>` +
+      `<span class="stat-kpi-label">Match Filter</span>` +
+      `<span class="stat-kpi-toggle-row">` +
+      `<span class="today-toggle-track" aria-hidden="true"></span>` +
+      `<span class="stat-kpi-toggle-title">Today Only</span>` +
+      `</span>` +
+      `<span class="stat-kpi-meta"><span class="stat-kpi-toggle-state">${esc(statusTxt)}</span> &middot; ${countMeta}</span>` +
+      `</label>`
+    );
+  }
+
+  // ── Analytics Card Helpers (Wins 2+, Corners 10+, Custom) ─────
+  function hasCustomScorelineCriteria() {
+    return (
+      fHtHome !== null ||
+      fHtAway !== null ||
+      fFtHome !== null ||
+      fFtAway !== null
+    );
+  }
+
+  function getAnalyticsModeConfig(isWins, isCustom) {
+    if (isWins) {
+      return {
+        mode: "wins",
+        primarySortLabel: "Highest 2+ Win %",
+        qualToggleLabel: "2+ Wins Only",
+        qualChipText: "2+ WIN",
+        homeMeterLabel: "HOME 2+ W",
+        awayMeterLabel: "AWAY 2+ W",
+        badgeNoun: "2+ wins",
+        primaryTipPrefix: "Selected season wins scoring 2+ goals",
+      };
+    }
+    if (isCustom) {
+      return {
+        mode: "custom",
+        primarySortLabel: "Highest Match %",
+        qualToggleLabel: "Hits Only",
+        qualChipText: "MATCH",
+        homeMeterLabel: "HOME HITS",
+        awayMeterLabel: "AWAY HITS",
+        badgeNoun: "matches highlighted",
+        primaryTipPrefix: "Selected season matches matching custom HT/FT criteria",
+      };
+    }
+    return {
+      mode: "corners",
+      primarySortLabel: "Highest 10+ Crn %",
+      qualToggleLabel: "10+ Crn Only",
+      qualChipText: "10+ CRN",
+      homeMeterLabel: "HOME 10+ CRN",
+      awayMeterLabel: "AWAY 10+ CRN",
+      badgeNoun: "10+ corner games",
+      primaryTipPrefix: "Selected season matches with 10+ total corners",
+    };
+  }
+
+  function getAnalyticsTierClass(pct, played, isWins, isCustom) {
+    if (!played) return "tier-empty";
+    if (isWins) {
+      return pct >= 55 ? "tier-elite" : pct >= 35 ? "tier-mid" : "tier-low";
+    }
+    if (isCustom) {
+      return pct >= 30 ? "tier-elite" : pct > 0 ? "tier-mid" : "tier-low";
+    }
+    return pct >= 65 ? "tier-elite" : pct >= 45 ? "tier-mid" : "tier-low";
+  }
+
+  function computeTeamCardMetrics(name, rec, isWins, isCustom, lg) {
+    const homeList = (rec && rec.home) || [];
+    const awayList = (rec && rec.away) || [];
+    const allEntries = [];
+    let homeHits = 0;
+    let awayHits = 0;
+
+    for (let i = 0; i < homeList.length; i++) {
+      const e = homeList[i];
+      const hit = isCustom ? Boolean(e.cx) : Boolean(e.q);
+      if (hit) homeHits++;
+      allEntries.push({
+        m: e.m,
+        isHome: true,
+        hit,
+        dk: parseDateKeyInt(e.m[M.DATE]),
+        idx: i,
+      });
+    }
+    for (let i = 0; i < awayList.length; i++) {
+      const e = awayList[i];
+      const hit = isCustom ? Boolean(e.cx) : Boolean(e.q);
+      if (hit) awayHits++;
+      allEntries.push({
+        m: e.m,
+        isHome: false,
+        hit,
+        dk: parseDateKeyInt(e.m[M.DATE]),
+        idx: homeList.length + i,
+      });
+    }
+
+    // Newest match first for drawer cards; slice & reverse for chronological Last-5 pips
+    allEntries.sort((a, b) => b.dk - a.dk || b.idx - a.idx);
+    const last5 = allEntries.slice(0, 5).reverse();
+
+    const homePlayed = homeList.length;
+    const awayPlayed = awayList.length;
+    const totalPlayed = homePlayed + awayPlayed;
+    const totalHits = homeHits + awayHits;
+
+    const homeRate = homePlayed > 0 ? homeHits / homePlayed : -1;
+    const awayRate = awayPlayed > 0 ? awayHits / awayPlayed : -1;
+    const totalRate = totalPlayed > 0 ? totalHits / totalPlayed : -1;
+
+    const homePct = homePlayed > 0 ? Math.round(homeRate * 100) : 0;
+    const awayPct = awayPlayed > 0 ? Math.round(awayRate * 100) : 0;
+    const totalPct = totalPlayed > 0 ? Math.round(totalRate * 100) : 0;
+
+    let allTime = null;
+    if (isWins && WINS_2PLUS_STATS[name]) {
+      const st = WINS_2PLUS_STATS[name];
+      allTime = {
+        homePlayed: st.homeMatches || 0,
+        homeHits: st.w2h || 0,
+        homePct: st.homeMatches ? Math.round((st.w2h / st.homeMatches) * 100) : null,
+        awayPlayed: st.awayMatches || 0,
+        awayHits: st.w2a || 0,
+        awayPct: st.awayMatches ? Math.round((st.w2a / st.awayMatches) * 100) : null,
+      };
+    } else if (!isWins && !isCustom && CORNERS_10PLUS_STATS[name]) {
+      const st = CORNERS_10PLUS_STATS[name];
+      allTime = {
+        homePlayed: st.homeMatches || 0,
+        homeHits: st.c10h || 0,
+        homePct: st.homeMatches ? Math.round((st.c10h / st.homeMatches) * 100) : null,
+        awayPlayed: st.awayMatches || 0,
+        awayHits: st.c10a || 0,
+        awayPct: st.awayMatches ? Math.round((st.c10a / st.awayMatches) * 100) : null,
+      };
+    }
+
+    return {
+      name,
+      lg,
+      homePlayed,
+      homeHits,
+      homeRate,
+      homePct,
+      awayPlayed,
+      awayHits,
+      awayRate,
+      awayPct,
+      totalPlayed,
+      totalHits,
+      totalRate,
+      totalPct,
+      allTime,
+      allEntries,
+      last5,
+    };
+  }
+
+  function compareAnalyticsSortRows(a, b, sortMode) {
+    if (sortMode === "az") {
+      return a.name.localeCompare(b.name);
+    }
+    if (sortMode === "home") {
+      if (b.homeRate !== a.homeRate) return b.homeRate - a.homeRate;
+      if (b.homeHits !== a.homeHits) return b.homeHits - a.homeHits;
+      if (b.totalRate !== a.totalRate) return b.totalRate - a.totalRate;
+      return a.name.localeCompare(b.name);
+    }
+    if (sortMode === "away") {
+      if (b.awayRate !== a.awayRate) return b.awayRate - a.awayRate;
+      if (b.awayHits !== a.awayHits) return b.awayHits - a.awayHits;
+      if (b.totalRate !== a.totalRate) return b.totalRate - a.totalRate;
+      return a.name.localeCompare(b.name);
+    }
+    if (b.totalRate !== a.totalRate) return b.totalRate - a.totalRate;
+    if (b.totalHits !== a.totalHits) return b.totalHits - a.totalHits;
+    if (b.totalPlayed !== a.totalPlayed) return b.totalPlayed - a.totalPlayed;
+    return a.name.localeCompare(b.name);
+  }
+
+  function sortTeamNames(teamsObj, isWins, isCustom, lg) {
+    const names = Object.keys(teamsObj || {});
+    const metricsMap = {};
+    names.forEach((n) => {
+      metricsMap[n] = computeTeamCardMetrics(n, teamsObj[n], isWins, isCustom, lg);
+    });
+    names.sort((a, b) =>
+      compareAnalyticsSortRows(metricsMap[a], metricsMap[b], analyticsSort),
+    );
+    return { names, metricsMap };
+  }
+
+  function reorderChildrenInPlace(container, orderedNodes) {
+    const canMoveBefore =
+      typeof Element !== "undefined" &&
+      Object.hasOwn(Element.prototype, "moveBefore") &&
+      typeof container.moveBefore === "function";
+    if (canMoveBefore) {
+      for (let i = 0; i < orderedNodes.length; i++) {
+        container.moveBefore(orderedNodes[i], null);
+      }
+    } else {
+      for (let i = 0; i < orderedNodes.length; i++) {
+        container.append(orderedNodes[i]);
+      }
+    }
+  }
+
+  function getSortOptionLabel(sortMode, isWins, isCustom) {
+    const cfg = getAnalyticsModeConfig(isWins, isCustom);
+    if (sortMode === "home") return "Home %";
+    if (sortMode === "away") return "Away %";
+    if (sortMode === "az") return "A to Z";
+    return cfg.primarySortLabel;
+  }
+
+  function reorderAnalyticsCardsInPlace(sortMode) {
+    analyticsSort = sortMode;
+    const isWins = activeTab === "wins";
+    const isCustom = activeTab === "custom";
+    let totalMoved = 0;
+
+    $main.querySelectorAll(".analytics-sort-pill").forEach((btn) => {
+      const isActive = btn.dataset.asort === sortMode;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+
+    $main
+      .querySelectorAll('.season-panel[data-rendered="true"]')
+      .forEach((panel) => {
+        const cards = Array.from(panel.querySelectorAll(".analytics-team-card"));
+        if (!cards.length) return;
+        const rows = cards.map((el) => ({
+          el,
+          name: el.dataset.team || "",
+          totalRate: parseFloat(el.dataset.rate || "-1"),
+          totalHits: parseInt(el.dataset.hits || "0", 10),
+          totalPlayed: parseInt(el.dataset.played || "0", 10),
+          homeRate: parseFloat(el.dataset.hrate || "-1"),
+          homeHits: parseInt(el.dataset.hhits || "0", 10),
+          awayRate: parseFloat(el.dataset.arate || "-1"),
+          awayHits: parseInt(el.dataset.ahits || "0", 10),
+        }));
+        rows.sort((a, b) => compareAnalyticsSortRows(a, b, sortMode));
+        reorderChildrenInPlace(
+          panel,
+          rows.map((r) => r.el),
+        );
+        totalMoved += rows.length;
+      });
+
+    const statusEl = $("analytics-sort-status");
+    if (statusEl) {
+      const label = getSortOptionLabel(sortMode, isWins, isCustom);
+      statusEl.textContent = `Sorted by ${label}, ${totalMoved} teams`;
+    }
+  }
+
+  function applyDrawerFilter(drawer) {
+    if (!drawer) return;
+    const controls = drawer.querySelector(".team-drawer-controls");
+    if (!controls) return;
+    const venue = controls.dataset.venueFilter || "all";
+    const qualOnly = controls.dataset.qualFilter === "1";
+
+    let visibleCount = 0;
+    drawer.querySelectorAll(".am-card").forEach((card) => {
+      const venueMatch = venue === "all" || card.dataset.venue === venue;
+      const qualMatch = !qualOnly || card.dataset.qual === "1";
+      const show = venueMatch && qualMatch;
+      card.hidden = !show;
+      if (show) visibleCount++;
+    });
+
+    controls.querySelectorAll("[data-drawer-venue]").forEach((btn) => {
+      const active = btn.dataset.drawerVenue === venue;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const qBtn = controls.querySelector('[data-drawer-qual="toggle"]');
+    if (qBtn) {
+      qBtn.classList.toggle("active", qualOnly);
+      qBtn.setAttribute("aria-pressed", qualOnly ? "true" : "false");
+    }
+
+    const cntEl = controls.querySelector(".tdc-visible-count");
+    if (cntEl) cntEl.textContent = String(visibleCount);
+
+    const emptyEl = drawer.querySelector(".tdc-empty-msg");
+    if (emptyEl) emptyEl.hidden = visibleCount > 0;
+  }
+
+  function syncGlobalQualToggle() {
+    const isCustom = activeTab === "custom";
+    const hasCriteria = isCustom && hasCustomScorelineCriteria();
+
+    $main
+      .querySelectorAll('[data-action="toggle-global-qual"]')
+      .forEach((btn) => {
+        btn.classList.toggle("active", analyticsQualOnly);
+        btn.setAttribute("aria-pressed", analyticsQualOnly ? "true" : "false");
+      });
+
+    $main
+      .querySelectorAll('.team-fixtures-drawer[data-loaded="true"]')
+      .forEach((drawer) => {
+        const controls = drawer.querySelector(".team-drawer-controls");
+        if (controls) {
+          controls.dataset.qualFilter = analyticsQualOnly ? "1" : "0";
+          applyDrawerFilter(drawer);
+        }
+      });
+
+    if (isCustom) {
+      $main.querySelectorAll(".analytics-team-card").forEach((card) => {
+        const hits = parseInt(card.dataset.hits || "0", 10);
+        card.hidden = Boolean(analyticsQualOnly && hasCriteria && hits === 0);
+      });
+    }
+  }
+
+  function ensureDrawerHydrated(card) {
+    if (!card) return null;
+    const drawer = card.querySelector(".team-fixtures-drawer");
+    if (!drawer) return null;
+    if (drawer.dataset.loaded === "true") return drawer;
+
+    const lg = card.dataset.league || "";
+    const name = card.dataset.team || "";
+    const rec = currentViewData && currentViewData[lg] && currentViewData[lg][name];
+    if (!rec) return drawer;
+
+    const isWins = activeTab === "wins";
+    const isCustom = activeTab === "custom";
+    drawer.innerHTML = renderTeamDrawerHtml(name, rec, isWins, isCustom, lg);
+    drawer.dataset.loaded = "true";
+    applyDrawerFilter(drawer);
+    return drawer;
+  }
+
   // ── Render ────────────────────────────────────────────────────
   function render() {
     const isResults = activeTab === "results";
@@ -3166,6 +3624,7 @@ const FootyDialogs = (function () {
     currentViewData = data;
     const isWins = activeTab === "wins";
     const isCustom = activeTab === "custom";
+    const modeCfg = getAnalyticsModeConfig(isWins, isCustom);
 
     // Group season-specific league names by their base league name
     const baseGroups = {}; // baseName -> [lgName, ...]
@@ -3183,12 +3642,14 @@ const FootyDialogs = (function () {
     let nTeams = 0,
       nQual = 0,
       nCustom = 0,
-      nTotal = 0;
+      nTotal = 0,
+      nHomeEntries = 0;
     leagues.forEach((lg) => {
       const tn = Object.keys(data[lg]);
       nTeams += tn.length;
       tn.forEach((t) => {
         const r = data[lg][t];
+        nHomeEntries += r.home.length;
         nTotal += r.home.length + r.away.length;
         if (isWins) {
           nQual +=
@@ -3202,31 +3663,70 @@ const FootyDialogs = (function () {
 
     // Update custom badge
     $customBadge.textContent = nCustom;
+    const hasCriteria = isCustom && hasCustomScorelineCriteria();
     if (isCustom) {
-      const hasCriteria =
-        fHtHome !== null ||
-        fHtAway !== null ||
-        fFtHome !== null ||
-        fFtAway !== null;
       $customBanner.classList.toggle("visible", hasCriteria);
       $customCount.textContent = nCustom.toLocaleString();
     } else {
       $customBanner.classList.remove("visible");
     }
 
-    let ql;
+    let qualLabel, qualAccent, qualMeta, qualPct;
     if (isCustom) {
-      ql = "fixtures highlighted";
       nQual = nCustom;
+      qualLabel = "Fixtures Highlighted";
+      qualAccent = "orange";
+      if (hasCriteria) {
+        qualPct = nHomeEntries ? Math.round((nQual / nHomeEntries) * 100) : 0;
+        qualMeta = `<span class="kpi-count">${qualPct}%</span> of ${nHomeEntries.toLocaleString()} matches`;
+      } else {
+        qualMeta = "Set HT / FT filter above";
+      }
+    } else if (isWins) {
+      qualLabel = "Qualifying Wins (2+)";
+      qualAccent = "green";
+      qualPct = nTotal ? Math.round((nQual / nTotal) * 100) : 0;
+      qualMeta = `<span class="kpi-count">${qualPct}%</span> of ${nTotal.toLocaleString()} team games`;
     } else {
-      ql = isWins ? "Qualifying wins" : "10+ corner matches";
+      qualLabel = "10+ Corner Matches";
+      qualAccent = "amber";
+      qualPct = nHomeEntries ? Math.round((nQual / nHomeEntries) * 100) : 0;
+      qualMeta = `<span class="kpi-count">${qualPct}%</span> of ${nHomeEntries.toLocaleString()} matches`;
     }
 
     $stats.innerHTML =
-      `<div class="stat-chip"><strong>${baseOrder.length}</strong> leagues</div>` +
-      `<div class="stat-chip"><strong>${nTeams}</strong> teams</div>` +
-      `<div class="stat-chip"><strong>${nQual.toLocaleString()}</strong> ${ql}</div>` +
-      `<div class="stat-chip"><strong>${nTotal.toLocaleString()}</strong> fixtures shown</div>`;
+      renderStatKpiCard({
+        label: "Leagues",
+        value: baseOrder.length.toLocaleString(),
+        meta:
+          leagues.length === baseOrder.length
+            ? "Active competitions"
+            : `${leagues.length} season tables`,
+        accent: "cyan",
+      }) +
+      renderStatKpiCard({
+        label: "Teams",
+        value: nTeams.toLocaleString(),
+        meta: isWins
+          ? "With 2+ goal wins"
+          : isCustom
+            ? "Across filtered seasons"
+            : "With 10+ corner games",
+        accent: "purple",
+      }) +
+      renderStatKpiCard({
+        label: qualLabel,
+        value: nQual.toLocaleString(),
+        meta: qualMeta,
+        accent: qualAccent,
+        pct: qualPct,
+      }) +
+      renderStatKpiCard({
+        label: "Fixtures Shown",
+        value: nTotal.toLocaleString(),
+        meta: `${nHomeEntries.toLocaleString()} completed matches`,
+        accent: "blue",
+      });
 
     if (!leagues.length) {
       $main.innerHTML =
@@ -3234,7 +3734,40 @@ const FootyDialogs = (function () {
       return;
     }
 
-    const parts = [];
+    const sortOptions = [
+      { id: "pct", label: modeCfg.primarySortLabel },
+      { id: "home", label: "Home %" },
+      { id: "away", label: "Away %" },
+      { id: "az", label: "A\u2013Z" },
+    ];
+
+    const controlsBarHtml =
+      `<div class="analytics-controls-bar mode-${modeCfg.mode}">` +
+      `<div class="analytics-sort-group" role="group" aria-label="Sort team cards">` +
+      `<span class="analytics-controls-label">SORT BY</span>` +
+      `<div class="analytics-pill-row">` +
+      sortOptions
+        .map((opt) => {
+          const active = analyticsSort === opt.id;
+          return (
+            `<button type="button" class="analytics-sort-pill${active ? " active" : ""}" ` +
+            `data-asort="${opt.id}" aria-pressed="${active ? "true" : "false"}">${esc(opt.label)}</button>`
+          );
+        })
+        .join("") +
+      `</div></div>` +
+      `<div class="analytics-filter-group">` +
+      `<button type="button" class="analytics-qual-toggle${analyticsQualOnly ? " active" : ""}" ` +
+      `data-action="toggle-global-qual" aria-pressed="${analyticsQualOnly ? "true" : "false"}" ` +
+      `title="Filter match drawers to qualifying matches only">` +
+      `<span class="aqt-dot" aria-hidden="true"></span>` +
+      `<span class="aqt-label">${esc(modeCfg.qualToggleLabel)}</span>` +
+      `</button>` +
+      `</div>` +
+      `<p id="analytics-sort-status" role="status" class="visually-hidden"></p>` +
+      `</div>`;
+
+    const parts = [controlsBarHtml];
 
     baseOrder.forEach((bl, bli) => {
       const seasons = baseGroups[bl];
@@ -3270,7 +3803,6 @@ const FootyDialogs = (function () {
             .map((lg, si) => {
               const season = lg.slice(bl.length).trim() || lg;
               const active = si === defaultIdx ? " active" : "";
-              // Per-season badge data stored on the button for live updates
               const sTeams = Object.keys(data[lg]);
               let sQual = 0;
               sTeams.forEach((t) => {
@@ -3294,11 +3826,13 @@ const FootyDialogs = (function () {
           const hidden = si !== defaultIdx ? " hidden" : "";
           if (si === defaultIdx) {
             const teams = data[lg];
-            const tn = Object.keys(teams).sort();
+            const sorted = sortTeamNames(teams, isWins, isCustom, lg);
             return (
               `<div class="season-panel${hidden}" data-season-idx="${si}" data-league="${esc(lg)}" data-rendered="true">` +
-              tn
-                .map((t) => renderTeam(t, teams[t], isWins, isCustom, lg))
+              sorted.names
+                .map((t) =>
+                  renderTeam(t, teams[t], isWins, isCustom, lg, sorted.metricsMap[t]),
+                )
                 .join("") +
               "</div>"
             );
@@ -3315,14 +3849,15 @@ const FootyDialogs = (function () {
         `</button>` +
         `</div>`;
 
+      const deferredCls = bli >= 2 ? " analytics-league-deferred" : "";
       parts.push(
-        `<section class="league-section" style="animation-delay:${bli * 30}ms">` +
-          `<div class="league-header" role="button" tabindex="0" aria-label="Toggle ${esc(bl)}">` +
+        `<section class="league-section analytics-league-section mode-${modeCfg.mode}${deferredCls}" style="animation-delay:${Math.min(bli, 8) * 25}ms">` +
+          `<div class="league-header analytics-league-header" role="button" tabindex="0" aria-label="Toggle ${esc(bl)}">` +
           `<div class="league-title-group">` +
           getLeagueCrestHtml(bl, "league-header-logo") +
           `<h2 class="league-name">${esc(bl)}</h2>` +
           `</div>` +
-          `<span class="league-badge">${activeTeams.length} teams &middot; ${activeQual} qualifying</span>` +
+          `<span class="league-badge">${activeTeams.length} teams &middot; ${activeQual} ${esc(modeCfg.badgeNoun)}</span>` +
           `<span class="league-toggle">&#9660;</span></div>` +
           `<div class="league-body">${toolbarHtml}${panelsHtml}</div>` +
           `</section>`,
@@ -3332,278 +3867,252 @@ const FootyDialogs = (function () {
     $main.innerHTML = parts.join("");
   }
 
-  function formatWin2VenuePill(wStats, isHome, seasonLabel, fullLeagueName) {
-    if (!wStats) return "";
-    const played = isHome ? wStats.homeMatches : wStats.awayMatches;
-    if (!played) return "";
-    const hits = isHome ? wStats.w2h : wStats.w2a;
-    const pct = Math.round((hits / played) * 100);
-    const venue = isHome ? "Home" : "Away";
-    const label = seasonLabel
-      ? `${seasonLabel} ${venue} 2+ W`
-      : `${venue} 2+ W`;
-    const scope = fullLeagueName
-      ? `in ${fullLeagueName}`
-      : "across all seasons";
-    const tip = `${seasonLabel ? "Selected season" : "Overall historical"} ${venue} wins scoring 2+ goals ${scope}`;
-    return `<span class="team-win2-pill" title="${esc(tip)}">${esc(label)}: <strong>${pct}%</strong> <span class="team-win2-frac">(${hits}/${played})</span></span>`;
-  }
+  function renderTeam(name, rec, isWins, isCustom, lg, precomputedMet) {
+    const met =
+      precomputedMet || computeTeamCardMetrics(name, rec, isWins, isCustom, lg);
+    const modeCfg = getAnalyticsModeConfig(isWins, isCustom);
+    const crestHtml = getTeamBadgeHtml(name, "atc-crest");
+    const rankPillHtml =
+      lg && lg.includes("26/27") ? renderLeagueRankPill(lg, name) : "";
 
-  function formatCorner10VenuePill(
-    cStats,
-    isHome,
-    seasonLabel,
-    fullLeagueName,
-  ) {
-    if (!cStats) return "";
-    const played = isHome ? cStats.homeMatches : cStats.awayMatches;
-    if (!played) return "";
-    const hits = isHome ? cStats.c10h : cStats.c10a;
-    const pct = Math.round((hits / played) * 100);
-    const venue = isHome ? "Home" : "Away";
-    const label = seasonLabel
-      ? `${seasonLabel} ${venue} 10+ C`
-      : `${venue} 10+ C`;
-    const scope = fullLeagueName
-      ? `in ${fullLeagueName}`
-      : "across all seasons";
-    const tip = `${seasonLabel ? "Selected season" : "Overall historical"} ${venue} 10+ corner matches ${scope}`;
-    return `<span class="team-win2-pill" title="${esc(tip)}">${esc(label)}: <strong>${pct}%</strong> <span class="team-win2-frac">(${hits}/${played})</span></span>`;
-  }
+    const primaryTier = getAnalyticsTierClass(
+      met.totalPct,
+      met.totalPlayed,
+      isWins,
+      isCustom,
+    );
+    const homeTier = getAnalyticsTierClass(
+      met.homePct,
+      met.homePlayed,
+      isWins,
+      isCustom,
+    );
+    const awayTier = getAnalyticsTierClass(
+      met.awayPct,
+      met.awayPlayed,
+      isWins,
+      isCustom,
+    );
 
-  function renderTeam(name, rec, isWins, isCustom, lg) {
-    let badgesHtml = "";
-    if (isWins && WINS_2PLUS_STATS[name]) {
-      const overallStats = WINS_2PLUS_STATS[name];
-      const seasonStats =
-        lg && overallStats.byLeague ? overallStats.byLeague[lg] : null;
-      const seasonLabel = lg
-        ? lg.slice(baseLeague(lg).length).trim() || "Season"
-        : "";
-      const pills = [true, false]
-        .map((isHome) => formatWin2VenuePill(overallStats, isHome, "", ""))
-        .concat(
-          seasonStats
-            ? [true, false].map((isHome) =>
-                formatWin2VenuePill(seasonStats, isHome, seasonLabel, lg),
-              )
-            : [],
-        )
-        .filter(Boolean);
-      if (pills.length) {
-        badgesHtml = `<div class="team-win2-badges">${pills.join("")}</div>`;
-      }
-    } else if (!isWins && !isCustom) {
-      // Corners tab
-      const overallStats = CORNERS_10PLUS_STATS[name];
-      if (overallStats) {
-        const seasonStats =
-          lg && overallStats.byLeague ? overallStats.byLeague[lg] : null;
-        const seasonLabel = lg
-          ? lg.slice(baseLeague(lg).length).trim() || "Season"
-          : "";
-        const pills = [true, false]
-          .map((isHome) =>
-            formatCorner10VenuePill(overallStats, isHome, "", ""),
-          )
-          .concat(
-            seasonStats
-              ? [true, false].map((isHome) =>
-                  formatCorner10VenuePill(seasonStats, isHome, seasonLabel, lg),
-                )
-              : [],
-          )
-          .filter(Boolean);
-        if (pills.length) {
-          badgesHtml = `<div class="team-win2-badges">${pills.join("")}</div>`;
-        }
-      } else {
-        const hQ = rec.home.filter((e) => e.q).length;
-        const hTot = rec.home.length;
-        const aQ = rec.away.filter((e) => e.q).length;
-        const aTot = rec.away.length;
-        const pills = [];
-        if (hTot > 0) {
-          const pct = Math.round((hQ / hTot) * 100);
-          pills.push(
-            `<span class="team-win2-pill">Home 10+ C: <strong>${pct}%</strong> <span class="team-win2-frac">(${hQ}/${hTot})</span></span>`,
-          );
-        }
-        if (aTot > 0) {
-          const pct = Math.round((aQ / aTot) * 100);
-          pills.push(
-            `<span class="team-win2-pill">Away 10+ C: <strong>${pct}%</strong> <span class="team-win2-frac">(${aQ}/${aTot})</span></span>`,
-          );
-        }
-        if (pills.length) {
-          badgesHtml = `<div class="team-win2-badges">${pills.join("")}</div>`;
-        }
-      }
+    const primaryTip = `${modeCfg.primaryTipPrefix} in ${lg}: ${met.totalHits}/${met.totalPlayed} (${met.totalPct}%)`;
+
+    let baselineHtml = "";
+    if (met.allTime) {
+      const hAll = met.allTime.homePct !== null ? `${met.allTime.homePct}%` : "\u2014";
+      const aAll = met.allTime.awayPct !== null ? `${met.allTime.awayPct}%` : "\u2014";
+      baselineHtml =
+        `<span class="ab-label">All-Time</span>` +
+        `<span class="ab-val">H <strong>${hAll}</strong> &middot; A <strong>${aAll}</strong></span>`;
     } else if (isCustom) {
-      // Custom tab
-      const hQ = rec.home.filter((e) => e.cx).length;
-      const hTot = rec.home.length;
-      const aQ = rec.away.filter((e) => e.cx).length;
-      const aTot = rec.away.length;
-      const pills = [];
-      if (hTot > 0) {
-        const pct = Math.round((hQ / hTot) * 100);
-        pills.push(
-          `<span class="team-win2-pill">Home Hits: <strong>${pct}%</strong> <span class="team-win2-frac">(${hQ}/${hTot})</span></span>`,
-        );
+      if (hasCustomScorelineCriteria()) {
+        baselineHtml =
+          `<span class="ab-label">Matched</span>` +
+          `<span class="ab-val"><strong>${met.totalHits}</strong> of ${met.totalPlayed} games</span>`;
+      } else {
+        baselineHtml = `<span class="ab-label">Set HT / FT scoreline above</span>`;
       }
-      if (aTot > 0) {
-        const pct = Math.round((aQ / aTot) * 100);
-        pills.push(
-          `<span class="team-win2-pill">Away Hits: <strong>${pct}%</strong> <span class="team-win2-frac">(${aQ}/${aTot})</span></span>`,
-        );
-      }
-      if (pills.length) {
-        badgesHtml = `<div class="team-win2-badges">${pills.join("")}</div>`;
-      }
+    } else {
+      baselineHtml =
+        `<span class="ab-label">Season</span>` +
+        `<span class="ab-val"><strong>${met.totalHits}</strong> / ${met.totalPlayed}</span>`;
     }
 
-    const crestHtml = getTeamBadgeHtml(name, "team-header-badge");
-    let drawerHtml = "";
-    if (rec.home.length)
-      drawerHtml +=
-        '<div class="venue-label">Home Fixtures</div>' +
-        renderTable(rec.home, isWins, true, isCustom);
-    if (rec.away.length)
-      drawerHtml +=
-        '<div class="venue-label">Away Fixtures</div>' +
-        renderTable(rec.away, isWins, false, isCustom);
+    const last5Html = met.last5
+      .map((item) => {
+        const m = item.m;
+        const opp = item.isHome ? teamName(m[M.AWAY]) : teamName(m[M.HOME]);
+        const venueTxt = item.isHome ? "H vs" : "A @";
+        const scoreTxt = `${m[M.FTHG]}-${m[M.FTAG]}`;
+        const extraTxt =
+          !isWins && !isCustom
+            ? ` \u00b7 Crn ${m[M.TC]} (${m[M.HC]}-${m[M.AC]})`
+            : ` (HT ${m[M.HTHG]}-${m[M.HTAG]})`;
+        const hitTxt = item.hit ? ` \u00b7 \u2713 ${modeCfg.qualChipText}` : "";
+        const tip = `${m[M.DATE]} \u00b7 ${venueTxt} ${opp} \u00b7 ${scoreTxt}${extraTxt}${hitTxt}`;
+        return `<span class="af-pip ${item.hit ? "hit" : "miss"}" title="${esc(tip)}"></span>`;
+      })
+      .join("");
+
+    const hideZeroHitCustom =
+      isCustom && hasCustomScorelineCriteria() && analyticsQualOnly && met.totalHits === 0;
 
     return (
-      `<div class="team-block team-bento-card" data-team="${esc(name)}">` +
-      `<div class="team-name-header" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle ${esc(name)} match results">` +
-      `<div class="team-header-identity">` +
+      `<article class="team-block team-bento-card analytics-team-card mode-${modeCfg.mode}"` +
+      ` data-team="${esc(name)}"` +
+      ` data-league="${esc(lg || "")}"` +
+      ` data-rate="${met.totalRate.toFixed(6)}"` +
+      ` data-hits="${met.totalHits}"` +
+      ` data-played="${met.totalPlayed}"` +
+      ` data-hrate="${met.homeRate.toFixed(6)}"` +
+      ` data-hhits="${met.homeHits}"` +
+      ` data-hplayed="${met.homePlayed}"` +
+      ` data-arate="${met.awayRate.toFixed(6)}"` +
+      ` data-ahits="${met.awayHits}"` +
+      ` data-aplayed="${met.awayPlayed}"` +
+      `${hideZeroHitCustom ? " hidden" : ""}>` +
+      `<button type="button" class="team-name-header analytics-card-trigger" aria-expanded="false" aria-label="Toggle ${esc(name)} match cards">` +
+      `<span class="atc-top-row">` +
+      `<span class="atc-identity">` +
       crestHtml +
-      `<span class="team-name-title">${esc(name)}</span>` +
-      `</div>` +
-      `<div class="team-header-meta">` +
-      badgesHtml +
+      `<span class="atc-name-stack">` +
+      `<span class="team-name-title atc-team-name" title="${esc(name)}">${esc(name)}</span>` +
+      rankPillHtml +
+      `</span>` +
+      `</span>` +
+      `<span class="atc-top-right">` +
+      `<span class="atc-primary-pill ${primaryTier}" title="${esc(primaryTip)}">` +
+      `<strong class="atc-primary-pct">${met.totalPlayed ? met.totalPct + "%" : "\u2014"}</strong>` +
+      `<span class="atc-primary-frac">${met.totalHits}/${met.totalPlayed}</span>` +
+      `</span>` +
       `<span class="team-expand-toggle" aria-hidden="true">&#9660;</span>` +
-      `</div>` +
-      `</div>` +
-      `<div class="team-fixtures-drawer">` +
-      drawerHtml +
-      `</div>` +
-      `</div>`
+      `</span>` +
+      `</span>` +
+      `<span class="analytics-meters-grid">` +
+      `<span class="analytics-meter-cell ${homeTier}">` +
+      `<span class="analytics-meter-top">` +
+      `<span class="analytics-meter-label">${esc(modeCfg.homeMeterLabel)}</span>` +
+      `<span class="analytics-meter-val">` +
+      `<strong class="analytics-meter-pct">${met.homePlayed ? met.homePct + "%" : "\u2014"}</strong>` +
+      `<span class="analytics-meter-frac">${met.homeHits}/${met.homePlayed}</span>` +
+      `</span>` +
+      `</span>` +
+      `<span class="analytics-meter-track">` +
+      `<span class="analytics-meter-fill" style="width:${met.homePlayed ? met.homePct : 0}%"></span>` +
+      `</span>` +
+      `</span>` +
+      `<span class="analytics-meter-cell ${awayTier}">` +
+      `<span class="analytics-meter-top">` +
+      `<span class="analytics-meter-label">${esc(modeCfg.awayMeterLabel)}</span>` +
+      `<span class="analytics-meter-val">` +
+      `<strong class="analytics-meter-pct">${met.awayPlayed ? met.awayPct + "%" : "\u2014"}</strong>` +
+      `<span class="analytics-meter-frac">${met.awayHits}/${met.awayPlayed}</span>` +
+      `</span>` +
+      `</span>` +
+      `<span class="analytics-meter-track">` +
+      `<span class="analytics-meter-fill" style="width:${met.awayPlayed ? met.awayPct : 0}%"></span>` +
+      `</span>` +
+      `</span>` +
+      `</span>` +
+      `<span class="analytics-card-footer">` +
+      `<span class="analytics-baseline">${baselineHtml}</span>` +
+      `<span class="analytics-footer-right">` +
+      `<span class="analytics-form-pips" aria-label="Last ${met.last5.length} matches">${last5Html}</span>` +
+      `<span class="analytics-expand-hint">${met.totalPlayed}g</span>` +
+      `</span>` +
+      `</span>` +
+      `</button>` +
+      `<div class="team-fixtures-drawer" data-loaded="false"></div>` +
+      `</article>`
     );
   }
 
-  function renderTable(entries, isWins, isHome, isCustom) {
-    const hdrExtra =
-      isWins || isCustom
-        ? '<th class="c">HT</th>'
-        : '<th class="c">HC</th><th class="c">AC</th><th class="c">Tot</th>';
+  function renderTeamDrawerHtml(name, rec, isWins, isCustom, lg) {
+    const met = computeTeamCardMetrics(name, rec, isWins, isCustom, lg);
+    const modeCfg = getAnalyticsModeConfig(isWins, isCustom);
+    const qualActive = analyticsQualOnly;
+    const initialVisible = qualActive ? met.totalHits : met.totalPlayed;
 
-    // Colgroup for fixed column widths — keeps all tables aligned
-    const colgroup =
-      isWins || isCustom
-        ? "<colgroup>" +
-          '<col class="col-num"><col class="col-date">' +
-          '<col class="col-team"><col class="col-score"><col class="col-team">' +
-          '<col class="col-res"><col class="col-ht"><col class="col-dot">' +
-          "</colgroup>"
-        : "<colgroup>" +
-          '<col class="col-num"><col class="col-date">' +
-          '<col class="col-team"><col class="col-score"><col class="col-team">' +
-          '<col class="col-res">' +
-          '<col class="col-corner"><col class="col-corner"><col class="col-corner">' +
-          '<col class="col-dot">' +
-          "</colgroup>";
+    const controlsHtml =
+      `<div class="team-drawer-controls mode-${modeCfg.mode}" data-venue-filter="all" data-qual-filter="${qualActive ? "1" : "0"}">` +
+      `<div class="tdc-venue-group" role="group" aria-label="Filter ${esc(name)} matches by venue">` +
+      `<button type="button" class="tdc-pill active" data-drawer-venue="all" aria-pressed="true">All <span class="tdc-cnt">${met.totalPlayed}</span></button>` +
+      `<button type="button" class="tdc-pill" data-drawer-venue="H" aria-pressed="false">Home <span class="tdc-cnt">${met.homePlayed}</span></button>` +
+      `<button type="button" class="tdc-pill" data-drawer-venue="A" aria-pressed="false">Away <span class="tdc-cnt">${met.awayPlayed}</span></button>` +
+      `</div>` +
+      `<div class="tdc-right-group">` +
+      `<button type="button" class="tdc-qual-btn${qualActive ? " active" : ""}" data-drawer-qual="toggle" aria-pressed="${qualActive ? "true" : "false"}">` +
+      `<span class="aqt-dot" aria-hidden="true"></span> ${esc(modeCfg.qualToggleLabel)}` +
+      `</button>` +
+      `<span class="tdc-showing">Showing <strong class="tdc-visible-count">${initialVisible}</strong> of ${met.totalPlayed}</span>` +
+      `</div>` +
+      `</div>`;
 
-    let h =
-      '<div class="match-table-wrap"><table class="match-table">' +
-      colgroup +
-      "<thead><tr>" +
-      '<th>#</th><th>Date</th><th class="team-cell">Home</th><th class="c">FT</th><th class="team-cell">Away</th>' +
-      '<th class="c col-res">Win</th>' +
-      hdrExtra +
-      '<th class="c"></th></tr></thead><tbody>';
+    const cardsHtml = met.allEntries
+      .map((entry) => renderAnalyticsMatchCard(entry, name, isWins, isCustom, modeCfg))
+      .join("");
 
-    for (let i = 0; i < entries.length; i++) {
-      const e = entries[i],
-        m = e.m,
-        q = e.q,
-        cx = e.cx;
+    return (
+      controlsHtml +
+      `<div class="analytics-matches-grid">${cardsHtml}</div>` +
+      `<div class="tdc-empty-msg" hidden>No matches match the active venue or qualifying filter.</div>`
+    );
+  }
 
-      let rc;
-      if (isCustom) {
-        rc = cx ? " qcustom" : "";
-      } else {
-        rc = q ? (isWins ? " qw" : " qc") : "";
-      }
+  function renderAnalyticsMatchCard(entry, focusTeam, isWins, isCustom, modeCfg) {
+    const m = entry.m;
+    const hTeam = teamName(m[M.HOME]);
+    const aTeam = teamName(m[M.AWAY]);
+    const fthg = m[M.FTHG] != null ? m[M.FTHG] : "\u2013";
+    const ftag = m[M.FTAG] != null ? m[M.FTAG] : "\u2013";
+    const hthg = m[M.HTHG] != null ? m[M.HTHG] : "\u2013";
+    const htag = m[M.HTAG] != null ? m[M.HTAG] : "\u2013";
 
-      let res, cls;
-      if (isHome) {
-        res = m[M.FTR] === "H" ? "W" : m[M.FTR] === "A" ? "L" : "D";
-      } else {
-        res = m[M.FTR] === "A" ? "W" : m[M.FTR] === "H" ? "L" : "D";
-      }
-      cls = res === "W" ? "bw" : res === "L" ? "bl" : "bd";
+    const res = entry.isHome
+      ? m[M.FTR] === "H"
+        ? "W"
+        : m[M.FTR] === "A"
+          ? "L"
+          : "D"
+      : m[M.FTR] === "A"
+        ? "W"
+        : m[M.FTR] === "H"
+          ? "L"
+          : "D";
+    const resCls = res === "W" ? "bw" : res === "L" ? "bl" : "bd";
 
-      let mk;
-      if (isCustom) {
-        mk = cx ? '<span class="qm qm-o"></span>' : "";
-      } else {
-        const mc = isWins ? "qm-g" : "qm-y";
-        mk = q ? '<span class="qm ' + mc + '"></span>' : "";
-      }
+    const qualChipHtml = entry.hit
+      ? `<span class="am-qual-chip mode-${modeCfg.mode}">\u2713 ${esc(modeCfg.qualChipText)}</span>`
+      : "";
 
-      const ex =
-        isWins || isCustom
-          ? '<td class="c">' + m[M.HTHG] + "-" + m[M.HTAG] + "</td>"
-          : '<td class="c">' +
-            m[M.HC] +
-            '</td><td class="c">' +
-            m[M.AC] +
-            '</td><td class="c"><strong>' +
-            m[M.TC] +
-            "</strong></td>";
-
-      const hTeam = teamName(m[M.HOME]);
-      const aTeam = teamName(m[M.AWAY]);
-
-      h +=
-        '<tr class="' +
-        rc +
-        '">' +
-        "<td>" +
-        (i + 1) +
-        "</td>" +
-        "<td>" +
-        esc(m[M.DATE]) +
-        "</td>" +
-        '<td class="team-cell" title="' +
-        esc(hTeam) +
-        '">' +
-        esc(hTeam) +
-        "</td>" +
-        '<td class="c">' +
-        m[M.FTHG] +
-        " - " +
-        m[M.FTAG] +
-        "</td>" +
-        '<td class="team-cell" title="' +
-        esc(aTeam) +
-        '">' +
-        esc(aTeam) +
-        "</td>" +
-        '<td class="c col-res"><span class="b ' +
-        cls +
-        '">' +
-        res +
-        "</span></td>" +
-        ex +
-        '<td class="c">' +
-        mk +
-        "</td></tr>";
+    let cornersFooterHtml = "";
+    if (!isWins && !isCustom) {
+      const hc = m[M.HC] != null ? m[M.HC] : "\u2013";
+      const ac = m[M.AC] != null ? m[M.AC] : "\u2013";
+      const tc = m[M.TC] != null ? m[M.TC] : "\u2013";
+      cornersFooterHtml =
+        `<div class="am-corners-bar">` +
+        `<span class="am-crn-label">CORNERS</span>` +
+        `<span class="am-crn-split">${hc}H &ndash; ${ac}A</span>` +
+        `<strong class="am-crn-tot${entry.hit ? " hit" : ""}">${tc} tot</strong>` +
+        `</div>`;
     }
 
-    return h + "</tbody></table></div>";
+    return (
+      `<article class="am-card${entry.hit ? " am-qual mode-" + modeCfg.mode : " am-nonqual"}" ` +
+      `data-venue="${entry.isHome ? "H" : "A"}" data-qual="${entry.hit ? "1" : "0"}">` +
+      `<div class="am-top">` +
+      `<span class="am-date" title="${esc(m[M.DATE])}">${esc(formatFixtureDateShort(m[M.DATE]))}</span>` +
+      `<span class="am-top-badges">` +
+      `<span class="am-venue-pill ${entry.isHome ? "venue-h" : "venue-a"}">${entry.isHome ? "HOME" : "AWAY"}</span>` +
+      `<span class="am-res-badge b ${resCls}">${res}</span>` +
+      qualChipHtml +
+      `</span>` +
+      `</div>` +
+      `<div class="am-scoreboard">` +
+      `<div class="am-team-row${entry.isHome ? " is-focus-team" : ""}">` +
+      `<span class="am-team-id">` +
+      getTeamBadgeHtml(hTeam, "am-team-logo") +
+      `<span class="am-team-name" title="${esc(hTeam)}">${esc(hTeam)}</span>` +
+      `</span>` +
+      `<span class="am-scores">` +
+      `<strong class="am-ft-num">${fthg}</strong>` +
+      `<span class="am-ht-num" title="Half-Time">(${hthg})</span>` +
+      `</span>` +
+      `</div>` +
+      `<div class="am-team-row${!entry.isHome ? " is-focus-team" : ""}">` +
+      `<span class="am-team-id">` +
+      getTeamBadgeHtml(aTeam, "am-team-logo") +
+      `<span class="am-team-name" title="${esc(aTeam)}">${esc(aTeam)}</span>` +
+      `</span>` +
+      `<span class="am-scores">` +
+      `<strong class="am-ft-num">${ftag}</strong>` +
+      `<span class="am-ht-num" title="Half-Time">(${htag})</span>` +
+      `</span>` +
+      `</div>` +
+      `</div>` +
+      cornersFooterHtml +
+      `</article>`
+    );
   }
 
   // ── Coupon / Bet Builder View ────────────────────────────────
@@ -3612,8 +4121,12 @@ const FootyDialogs = (function () {
     $customBanner.classList.remove("visible");
 
     if (!F || !F.fixtures || !F.fixtures.length) {
-      $stats.innerHTML =
-        '<div class="stat-chip"><strong>0</strong> upcoming fixtures for coupon</div>';
+      $stats.innerHTML = renderStatKpiCard({
+        label: "Coupon Fixtures",
+        value: "0",
+        meta: "No fixtures loaded",
+        accent: "blue",
+      });
       $main.innerHTML =
         '<div class="empty-state"><h2>NO FIXTURES LOADED</h2><p>Could not find fixtures in fixtures.js. Run <code>python footyapi.py --export-fixtures</code> to download upcoming matches.</p></div>';
       return;
@@ -3627,8 +4140,7 @@ const FootyDialogs = (function () {
       "/" +
       now.getFullYear();
 
-    var filtered = F.fixtures.filter(function (fix) {
-      if (fTodayOnly && fix.date !== todayStr) return false;
+    var baseFiltered = F.fixtures.filter(function (fix) {
       if (fLeague && fix.league !== fLeague) return false;
       var h = fix.home.toLowerCase();
       var a = fix.away.toLowerCase();
@@ -3646,22 +4158,37 @@ const FootyDialogs = (function () {
       return true;
     });
 
-    // Stats strip
+    var couponTodayCount = baseFiltered.filter(function (fix) {
+      return fix.date === todayStr;
+    }).length;
+
+    var filtered = fTodayOnly
+      ? baseFiltered.filter(function (fix) {
+          return fix.date === todayStr;
+        })
+      : baseFiltered;
+
+    // Stats strip (KPI cards matching Results page)
     var legsCount = COUPON_SLIP.length;
     $stats.innerHTML =
-      '<div class="stat-chip"><strong>' +
-      filtered.length +
-      "</strong> fixtures</div>" +
-      '<div class="stat-chip" id="coupon-stats-in-slip" style="border-color: rgba(0, 180, 255, 0.4);"><strong style="color: var(--neon-blue);">' +
-      legsCount +
-      "</strong> in slip</div>" +
-      '<label class="stat-chip stat-chip-toggle coupon-toggle" for="filter-today-only" title="Show only today\'s matches">' +
-      '<input type="checkbox" id="filter-today-only" ' +
-      (fTodayOnly ? "checked" : "") +
-      " />" +
-      '<span class="today-toggle-track"></span>' +
-      '<span class="today-toggle-label">Today Only</span>' +
-      "</label>";
+      renderStatKpiCard({
+        label: "Available Fixtures",
+        value: filtered.length.toLocaleString(),
+        meta: fTodayOnly ? "Filtered to today" : "Ready for bet builder",
+        accent: "cyan",
+      }) +
+      renderStatKpiCard({
+        id: "coupon-stats-in-slip",
+        label: "In Slip",
+        value: legsCount,
+        meta: legsCount === 1 ? "1 active leg" : legsCount + " active legs",
+        accent: "blue",
+      }) +
+      renderTodayToggleKpiCard({
+        isCoupon: true,
+        checked: fTodayOnly,
+        todayCount: couponTodayCount,
+      });
 
     var cb = document.getElementById("filter-today-only");
     if (cb) {
@@ -4274,8 +4801,12 @@ const FootyDialogs = (function () {
     $customBanner.classList.remove("visible");
 
     if (!F || !F.fixtures || !F.fixtures.length) {
-      $stats.innerHTML =
-        '<div class="stat-chip"><strong>0</strong> upcoming fixtures</div>';
+      $stats.innerHTML = renderStatKpiCard({
+        label: "Upcoming Fixtures",
+        value: "0",
+        meta: "No fixtures loaded",
+        accent: "cyan",
+      });
       $main.innerHTML =
         '<div class="empty-state"><h2>NO FIXTURES LOADED</h2><p>Could not find fixtures in fixtures.js. Run <code>python footyapi.py --export-fixtures</code> to download upcoming matches.</p></div>';
       return;
@@ -4290,8 +4821,7 @@ const FootyDialogs = (function () {
       "/" +
       _now.getFullYear();
 
-    const filtered = F.fixtures.filter((fix) => {
-      if (fTodayOnly && fix.date !== _todayStr) return false;
+    const baseFiltered = F.fixtures.filter((fix) => {
       if (fLeague && fix.league !== fLeague) return false;
       const h = fix.home.toLowerCase();
       const a = fix.away.toLowerCase();
@@ -4311,6 +4841,14 @@ const FootyDialogs = (function () {
       return true;
     });
 
+    const todayMatchCount = baseFiltered.filter(
+      (fix) => fix.date === _todayStr,
+    ).length;
+
+    const filtered = fTodayOnly
+      ? baseFiltered.filter((fix) => fix.date === _todayStr)
+      : baseFiltered;
+
     // Group by league preserving order of occurrence
     const groups = {};
     const leaguesOrder = [];
@@ -4322,7 +4860,7 @@ const FootyDialogs = (function () {
       groups[fix.league].push(fix);
     });
 
-    // Stats strip — includes Today Only toggle
+    // Stats strip — KPI cards matching Results page + Today Only toggle card
     const updatedDate = F.updated
       ? new Date(F.updated).toLocaleDateString(undefined, {
           month: "short",
@@ -4333,16 +4871,34 @@ const FootyDialogs = (function () {
       : "";
 
     $stats.innerHTML =
-      `<div class="stat-chip"><strong>${leaguesOrder.length}</strong> leagues</div>` +
-      `<div class="stat-chip"><strong>${filtered.length}</strong> upcoming fixtures</div>` +
+      renderStatKpiCard({
+        label: "Leagues",
+        value: leaguesOrder.length.toLocaleString(),
+        meta: "Active schedules",
+        accent: "cyan",
+      }) +
+      renderStatKpiCard({
+        label: "Upcoming Fixtures",
+        value: filtered.length.toLocaleString(),
+        meta: fTodayOnly
+          ? "Filtered to today"
+          : `${baseFiltered.length.toLocaleString()} total in feed`,
+        accent: "green",
+      }) +
       (updatedDate
-        ? `<div class="stat-chip">Feed: <strong>${esc(updatedDate)}</strong></div>`
+        ? renderStatKpiCard({
+            label: "Feed Synced",
+            value: updatedDate,
+            meta: "Latest fixtures snapshot",
+            accent: "amber",
+            compactValue: true,
+          })
         : "") +
-      `<label class="stat-chip stat-chip-toggle" for="filter-today-only" title="Show only today&#39;s matches">` +
-      `<input type="checkbox" id="filter-today-only"${fTodayOnly ? " checked" : ""}>` +
-      `<span class="today-toggle-track"></span>` +
-      `<span class="today-toggle-label">Today Only</span>` +
-      `</label>`;
+      renderTodayToggleKpiCard({
+        isCoupon: false,
+        checked: fTodayOnly,
+        todayCount: todayMatchCount,
+      });
 
     // Re-bind the Today Only checkbox after each render (element is recreated)
     const $todayCb = document.getElementById("filter-today-only");
