@@ -46,6 +46,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements-ml.txt"
+
+      - name: Install ML dependencies
+        run: pip install -r requirements-ml.txt
 
       - name: Verify API key secret is configured
         env:
@@ -68,15 +73,18 @@ jobs:
           if [ "$FULL_REFRESH" = "true" ] && [ "$MODE" != "fixtures" ]; then args="$args --full-refresh"; fi
           python footyapi.py $args
 
+      - name: Run self-learning walk-forward model trainer
+        run: python train_model.py
+
       - name: Commit and push if updated
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.js fixtures.js bsd_cache/
+          git add data.js fixtures.js model_weights.js bsd_cache/
           if git diff --staged --quiet; then
             echo "No data changes detected."
           else
-            git commit -m "Auto-update 26/27 BSD results & fixtures [skip ci]"
+            git commit -m "Auto-update 26/27 BSD data & self-learning model [skip ci]"
             git pull --rebase
             git push
           fi

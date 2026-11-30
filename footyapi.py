@@ -1151,6 +1151,8 @@ def run_export_results(
             hist_seasons_by_base.setdefault(bl, []).append(lg_full)
 
     bsd_match_total = 0
+    finished_by_id: dict[str, dict[str, Any]] = {}
+    finished_by_key: dict[str, dict[str, Any]] = {}
     for bl in base_order_all:
         # 1) 26/27 from BSD API (excludes Scottish League One per user choice)
         if bl in bsd_by_league:
@@ -1184,6 +1186,20 @@ def run_export_results(
                     [date_ddmmyyyy, home, away, fthg, ftag, ftr, hthg, htag, hc, ac, tc, w2h, w2a, c10, lg_idx]
                 )
                 bsd_match_total += 1
+                actual_rec = {
+                    "fthg": fthg,
+                    "ftag": ftag,
+                    "ftr": ftr,
+                    "hthg": hthg,
+                    "htag": htag,
+                    "hc": hc,
+                    "ac": ac,
+                    "tc": tc,
+                }
+                m_key_2627 = f"{lg_2627}|{date_ddmmyyyy}|{home}|{away}"
+                finished_by_key[m_key_2627] = actual_rec
+                if ev.get("id") is not None:
+                    finished_by_id[str(ev["id"])] = actual_rec
 
                 # Store rich 26/27 BSD fields under the hood for the xG/chance model & future UI upgrades
                 meta_entry: dict[str, Any] = {"id": ev.get("id")}
@@ -1239,10 +1255,12 @@ def run_export_results(
     json_str = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     out_path.write_text(f"var FOOTYDATA = {json_str};\n", encoding="utf-8")
 
+    ledger_stats = reconcile_prediction_ledger_results(base_dir, finished_by_id, finished_by_key)
     sz = out_path.stat().st_size / 1024
     print(
         f"\nExported data.js: {len(all_matches):,} total matches ({bsd_match_total:,} from BSD 26/27) | "
-        f"{len(leagues_order)} leagues | {len(all_teams)} teams | {sz:.0f} KB -> {out_path.name}"
+        f"{len(leagues_order)} leagues | {len(all_teams)} teams | {sz:.0f} KB -> {out_path.name} "
+        f"(ledger: {ledger_stats['graded']}/{ledger_stats['total']} graded)"
     )
 
     if resolver.unmatched:
@@ -1339,7 +1357,121 @@ def fetch_upcoming_predictions_map(api_key: str) -> dict[int, dict[str, Any]]:
 
 
 BSD_H2H_CACHE_FILE = "h2h_cache.json"
+BSD_LEDGER_FILE = "prediction_ledger.json"
 MIN_LOCAL_PAIR_H2H = 4
+
+
+def _load_prediction_ledger(base_dir: Path) -> dict[str, Any]:
+    cache_path = base_dir / BSD_CACHE_DIR / BSD_LEDGER_FILE
+    if cache_path.exists():
+        try:
+            raw = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("events"), dict):
+                return raw
+        except Exception:
+            pass
+    return {"version": 1, "updated": "", "events": {}, "stats": {}}
+
+
+def _save_prediction_ledger(base_dir: Path, ledger: dict[str, Any]) -> dict[str, int]:
+    events = ledger.get("events") or {}
+    total = len(events)
+    graded = sum(1 for e in events.values() if isinstance(e, dict) and e.get("actual"))
+    with_ai = sum(1 for e in events.values() if isinstance(e, dict) and e.get("ai_pred"))
+    with_inj = sum(1 for e in events.values() if isinstance(e, dict) and e.get("inj"))
+    with_odds = sum(
+        1 for e in events.values() if isinstance(e, dict) and (e.get("closing_odds") or e.get("opening_odds"))
+    )
+    stats = {
+        "total": total,
+        "graded": graded,
+        "pending": total - graded,
+        "with_ai_pred": with_ai,
+        "with_inj": with_inj,
+        "with_odds": with_odds,
+    }
+    ledger["stats"] = stats
+    ledger["updated"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    cache_dir = base_dir / BSD_CACHE_DIR
+    cache_dir.mkdir(exist_ok=True)
+    cache_path = cache_dir / BSD_LEDGER_FILE
+    cache_path.write_text(json.dumps(ledger, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return stats
+
+
+def update_prediction_ledger_upcoming(base_dir: Path, fixtures: list[dict[str, Any]]) -> dict[str, int]:
+    """Snapshot pre-match AI predictions, injuries, H2H, and opening/closing odds before kickoff."""
+    ledger = _load_prediction_ledger(base_dir)
+    events = ledger["events"]
+    now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    for f in fixtures:
+        ev_id = f.get("event_id")
+        if ev_id is None:
+            continue
+        key = str(ev_id)
+        entry = events.get(key)
+        if not isinstance(entry, dict):
+            entry = {"id": ev_id, "first_seen": now_iso}
+        entry["last_seen"] = now_iso
+        entry["league"] = f.get("league")
+        entry["date"] = f.get("date")
+        entry["time"] = f.get("time")
+        entry["home"] = f.get("home")
+        entry["away"] = f.get("away")
+        entry["match_key"] = f"{f.get('league')} {SEASON_LABEL}|{f.get('date')}|{f.get('home')}|{f.get('away')}"
+        if f.get("round") is not None:
+            entry["round"] = f.get("round")
+        if f.get("derby"):
+            entry["derby"] = 1
+        if f.get("ai_pred"):
+            entry["ai_pred"] = f["ai_pred"]
+        if f.get("inj"):
+            entry["inj"] = f["inj"]
+        if f.get("api_h2h"):
+            entry["api_h2h"] = f["api_h2h"]
+        # Archive odds strictly for CLV / Value Edge post-match auditing (never model inputs)
+        odds_snap: dict[str, Any] = {}
+        if isinstance(f.get("odds"), dict):
+            for ok in ("h", "d", "a"):
+                if f["odds"].get(ok) is not None:
+                    odds_snap[ok] = f["odds"][ok]
+        if isinstance(f.get("ou"), dict):
+            for ok in ("o25", "u25"):
+                if f["ou"].get(ok) is not None:
+                    odds_snap[ok] = f["ou"][ok]
+        if odds_snap:
+            if not entry.get("opening_odds"):
+                entry["opening_odds"] = odds_snap
+            if not entry.get("actual"):
+                entry["closing_odds"] = odds_snap
+        events[key] = entry
+
+    return _save_prediction_ledger(base_dir, ledger)
+
+
+def reconcile_prediction_ledger_results(
+    base_dir: Path,
+    finished_by_id: dict[str, dict[str, Any]],
+    finished_by_key: dict[str, dict[str, Any]],
+) -> dict[str, int]:
+    """Grade archived pre-match fixtures once official 26/27 full-time/HT/corner outcomes arrive."""
+    ledger = _load_prediction_ledger(base_dir)
+    events = ledger["events"]
+    if not events:
+        return _save_prediction_ledger(base_dir, ledger)
+    now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    for eid, entry in events.items():
+        if not isinstance(entry, dict):
+            continue
+        actual = finished_by_id.get(eid) or finished_by_key.get(str(entry.get("match_key") or ""))
+        if actual:
+            entry["actual"] = actual
+            if not entry.get("graded_at"):
+                entry["graded_at"] = now_iso
+
+    return _save_prediction_ledger(base_dir, ledger)
 
 
 def build_local_h2h_counts(
@@ -1652,11 +1784,13 @@ def run_export_fixtures(
     json_str = json.dumps(payload, ensure_ascii=False, indent=2)
     out_path.write_text(f"var FOOTYFIXTURES = {json_str};\n", encoding="utf-8")
 
+    ledger_stats = update_prediction_ledger_upcoming(base_dir, fixtures)
     print(
         f"Exported fixtures.js: {len(fixtures)} upcoming fixtures across "
         f"{len(leagues_with_fixtures)} leagues "
         f"(ai_pred: {n_ai_pred}, ai_preview: {n_ai_prev}, funfacts: {n_ff}, "
-        f"api_h2h: {n_h2h_api}/{n_h2h_miss} [fetched {n_h2h_fetched}]) -> {out_path.name}"
+        f"api_h2h: {n_h2h_api}/{n_h2h_miss} [fetched {n_h2h_fetched}], "
+        f"ledger: {ledger_stats['total']} tracked / {ledger_stats['graded']} graded) -> {out_path.name}"
     )
     if resolver.unmatched:
         print(f"New / unmapped BSD fixture team names ({len(resolver.unmatched)}):")

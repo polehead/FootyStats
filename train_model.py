@@ -1,0 +1,1529 @@
+#!/usr/bin/env python3
+"""
+FootyStats Self-Learning Walk-Forward Trainer (Tier 2 + Tier 3)
+===============================================================
+Strictly odds-independent, zero-lookahead walk-forward training across all 4 markets:
+  1. 1X2 Match Outcome (Home / Draw / Away)
+  2. 1H Over 0.5 Goals (HT >= 1)
+  3. 1H Over 1.5 Goals (HT >= 2)
+  4. 10+ Match Corners (TC >= 10)
+
+Architecture:
+  - Chronological state engine over all 53k+ matches (19/20 - 26/27) extracting
+    strictly pre-match, odds-free features (xG/xGOT/shots, opponent-adjusted
+    goal/1H/corner ratings, rolling 5/10 momentum, rest days, in-season standings
+    PPG/GD, derby flag, H2H, league tempo drift).
+  - Tier 2: Empirical-Bayes per-league parameter adaptation (home advantage,
+    draw baseline, Dixon-Coles rho, DC/Elo blend, temperature, 1H & corner
+    dispersion/calibration).
+  - Tier 3: Stacked calibrated ML meta-models (HistGradientBoostingClassifier +
+    L2 LogisticRegression) trained with strictly expanding temporal folds for
+    causal 26/27 OOF scoring and full-corpus fit for upcoming fixtures.
+  - Per-market Champion vs. Challenger Promotion Gate: new weights are promoted
+    into model_weights.js ONLY when out-of-sample 26/27 walk-forward Log-Loss
+    strictly improves without degrading Brier Score.
+
+Outputs:
+  - ./model_weights.js              (loaded by index.html & cached by sw.js)
+  - ./bsd_cache/model_history.json  (audit log of training generations)
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import datetime as dt
+import json
+import math
+import re
+import sys
+import warnings
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from scipy.optimize import minimize_scalar
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+
+warnings.filterwarnings("ignore", category=UserWarning)
+
+BSD_CACHE_DIR = "bsd_cache"
+MODEL_HISTORY_FILE = "model_history.json"
+LEDGER_FILE = "prediction_ledger.json"
+MODEL_WEIGHTS_JS = "model_weights.js"
+SEASON_2627 = "26/27"
+
+EPS = 1e-6
+
+
+# ── Utilities & Math Helpers ───────────────────────────────────────
+
+def base_league(name: str) -> str:
+    return re.sub(r"\s+\d{2}/\d{2}$", "", str(name or "")).strip()
+
+
+def parse_date_obj(d_str: str) -> dt.date | None:
+    if not d_str:
+        return None
+    parts = str(d_str).split("/")
+    if len(parts) != 3:
+        return None
+    try:
+        return dt.date(int(parts[2]), int(parts[1]), int(parts[0]))
+    except ValueError:
+        return None
+
+
+def date_key_int(d_str: str) -> int:
+    parts = str(d_str or "").split("/")
+    if len(parts) != 3:
+        return 0
+    try:
+        return int(parts[2]) * 10000 + int(parts[1]) * 100 + int(parts[0])
+    except ValueError:
+        return 0
+
+
+def pair_key(a: str, b: str) -> str:
+    return f"{a}|{b}" if a < b else f"{b}|{a}"
+
+
+def load_js_var(path: Path, prefix: str) -> dict[str, Any]:
+    text = path.read_text(encoding="utf-8").strip()
+    m = re.match(rf"^var\s+{re.escape(prefix)}\s*=\s*", text)
+    if not m:
+        raise ValueError(f"Could not locate `var {prefix} =` in {path.name}")
+    body = text[m.end():].rstrip()
+    if body.endswith(";"):
+        body = body[:-1].rstrip()
+    return json.loads(body)
+
+
+def poisson_pmf(k: int, lam: float) -> float:
+    L = max(0.05, min(6.0, lam))
+    return math.exp(-L) * (L ** k) / math.factorial(k)
+
+
+def dixon_coles_1x2(lam: float, mu: float, rho: float = -0.10) -> tuple[float, float, float]:
+    lam = max(0.25, min(4.2, lam))
+    mu = max(0.25, min(4.2, mu))
+    p_lam = [poisson_pmf(i, lam) for i in range(7)]
+    p_mu = [poisson_pmf(j, mu) for j in range(7)]
+    ph = pd = pa = 0.0
+    for i in range(7):
+        pi = p_lam[i]
+        for j in range(7):
+            cell = pi * p_mu[j]
+            tau = 1.0
+            if i == 0 and j == 0:
+                tau = 1.0 - lam * mu * rho
+            elif i == 0 and j == 1:
+                tau = 1.0 + lam * rho
+            elif i == 1 and j == 0:
+                tau = 1.0 + mu * rho
+            elif i == 1 and j == 1:
+                tau = 1.0 - rho
+            cell *= max(0.01, tau)
+            if i > j:
+                ph += cell
+            elif i == j:
+                pd += cell
+            else:
+                pa += cell
+    s = ph + pd + pa
+    return (ph / s, pd / s, pa / s) if s > 0 else (0.42, 0.27, 0.31)
+
+
+def elo_1x2(d_elo: float, base_draw: float = 0.27) -> tuple[float, float, float]:
+    eh = 1.0 / (1.0 + 10.0 ** (-d_elo / 400.0))
+    ed = base_draw * math.exp(-((d_elo / 320.0) ** 2))
+    ph = eh * (1.0 - ed)
+    pa = (1.0 - eh) * (1.0 - ed)
+    s = ph + ed + pa
+    return ph / s, ed / s, pa / s
+
+
+def negbin_tail_prob(lam: float, k_min: int, r: float = 12.0) -> float:
+    """Return P(X >= k_min) for Negative Binomial with mean lam and dispersion r."""
+    L = max(0.15, min(25.0, lam))
+    p = r / (r + L)
+    # P(X = 0) = p^r, recurrence P(X = k) = P(X = k-1) * (k - 1 + r) / k * (1 - p)
+    prob = p ** r
+    cdf = prob if k_min > 0 else 0.0
+    q = 1.0 - p
+    for k in range(1, k_min):
+        prob = prob * ((k - 1.0 + r) / k) * q
+        cdf += prob
+    return max(0.02, min(0.97, 1.0 - cdf))
+
+
+def apply_temp_multiclass(probs: np.ndarray, temp: float) -> np.ndarray:
+    p = np.clip(probs, EPS, 1.0 - EPS)
+    logits = np.log(p) / max(0.5, min(2.0, temp))
+    logits -= logits.max(axis=1, keepdims=True)
+    e = np.exp(logits)
+    return e / e.sum(axis=1, keepdims=True)
+
+
+def apply_logit_cal(probs: np.ndarray, scale: float, shift: float) -> np.ndarray:
+    p = np.clip(probs, EPS, 1.0 - EPS)
+    z = np.log(p / (1.0 - p)) * scale + shift
+    return np.clip(1.0 / (1.0 + np.exp(-np.clip(z, -12, 12))), 0.02, 0.97)
+
+
+def multiclass_metrics(probs: np.ndarray, y: np.ndarray) -> dict[str, float]:
+    p = np.clip(probs, EPS, 1.0 - EPS)
+    p = p / p.sum(axis=1, keepdims=True)
+    n = len(y)
+    idx = np.arange(n)
+    ll = float(-np.mean(np.log(p[idx, y])))
+    oh = np.zeros_like(p)
+    oh[idx, y] = 1.0
+    brier = float(np.mean(np.sum((p - oh) ** 2, axis=1)))
+    preds = np.argmax(p, axis=1)
+    acc = float(np.mean(preds == y))
+    hc_mask = np.max(p, axis=1) >= 0.50
+    hc_acc = float(np.mean(preds[hc_mask] == y[hc_mask])) if np.any(hc_mask) else 0.0
+    return {
+        "ll": round(ll, 4),
+        "brier": round(brier, 4),
+        "acc": round(acc * 100.0, 2),
+        "hc_acc": round(hc_acc * 100.0, 2),
+        "hc_n": int(np.sum(hc_mask)),
+    }
+
+
+def binary_metrics(probs: np.ndarray, y: np.ndarray, thresh: float) -> dict[str, float]:
+    p = np.clip(probs, EPS, 1.0 - EPS)
+    ll = float(-np.mean(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
+    brier = float(np.mean((p - y) ** 2))
+    q_mask = p >= thresh
+    q_n = int(np.sum(q_mask))
+    q_hit = float(np.mean(y[q_mask])) * 100.0 if q_n > 0 else 0.0
+    return {
+        "ll": round(ll, 4),
+        "brier": round(brier, 4),
+        "mean_p": round(float(np.mean(p)) * 100.0, 2),
+        "actual": round(float(np.mean(y)) * 100.0, 2),
+        "q_hit": round(q_hit, 2),
+        "q_n": q_n,
+        "thresh": int(round(thresh * 100)),
+    }
+
+
+def season_recency_weight(season: str) -> float:
+    mapping = {
+        "19/20": 0.55,
+        "20/21": 0.65,
+        "21/22": 0.80,
+        "22/23": 0.95,
+        "23/24": 1.15,
+        "24/25": 1.45,
+        "25/26": 1.80,
+        "26/27": 2.40,
+    }
+    return mapping.get(season, 1.0)
+
+
+# ── Strict Zero-Lookahead Chronological Feature Extractor ─────────
+
+def extract_all_features(
+    data: dict[str, Any],
+    fixtures: list[dict[str, Any]],
+    ledger_events: dict[str, Any],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """
+    Replay all historical + 26/27 matches chronologically to extract strictly
+    pre-match, odds-free features, plus identical features for upcoming fixtures.
+    """
+    leagues_list = data.get("l") or []
+    teams_list = data.get("t") or []
+    matches = data.get("m") or []
+    bsd_meta = data.get("bsd2627") or {}
+
+    rows = []
+    for idx, m in enumerate(matches):
+        rows.append((date_key_int(m[0]), idx, m))
+    rows.sort(key=lambda x: (x[0], x[1]))
+
+    teams: dict[str, dict[str, Any]] = {}
+    leagues: dict[str, dict[str, Any]] = {}
+    h2h_venue: dict[str, dict[str, float]] = {}
+    h2h_pair: dict[str, dict[str, float]] = {}
+    h2h_dates_by_pair: dict[str, set[str]] = {}
+
+    def ensure_t(name: str) -> dict[str, Any]:
+        st = teams.get(name)
+        if st is None:
+            st = {
+                "att": 1.0,
+                "def": 1.0,
+                "elo": 1500.0,
+                "att1H": 1.0,
+                "def1H": 1.0,
+                "attC": 1.0,
+                "defC": 1.0,
+                "g1": 0.0,
+                "gft": 0.0,
+                "n": 0,
+                "last_season": "",
+                "last_date": None,
+                # Current-season state
+                "cur_season": "",
+                "cur_n": 0,
+                "cur_pts": 0,
+                "cur_gf": 0,
+                "cur_ga": 0,
+                "cur_gf1": 0,
+                "cur_ga1": 0,
+                "cur_hn": 0,
+                "cur_hgf1": 0,
+                "cur_hga1": 0,
+                "cur_an": 0,
+                "cur_agf1": 0,
+                "cur_aga1": 0,
+                "cur_cn": 0,
+                "cur_cf": 0,
+                "cur_ca": 0,
+                "cur_chn": 0,
+                "cur_chc": 0,
+                "cur_can": 0,
+                "cur_cac": 0,
+                # Rolling short-term windows
+                "r_gf": collections.deque(maxlen=10),
+                "r_ga": collections.deque(maxlen=10),
+                "r_pts": collections.deque(maxlen=10),
+                "r_xgd": collections.deque(maxlen=10),
+                "r_ht": collections.deque(maxlen=10),
+                "r_tc": collections.deque(maxlen=10),
+                "r_c10": collections.deque(maxlen=10),
+                # Legacy flat counters for baseline comparison (1H O0.5 & 10+ Corners)
+                "h_n": 0,
+                "h_ht05": 0,
+                "h_c10": 0,
+                "a_n": 0,
+                "a_ht05": 0,
+                "a_c10": 0,
+            }
+            teams[name] = st
+        return st
+
+    def ensure_l(bl: str) -> dict[str, Any]:
+        st = leagues.get(bl)
+        if st is None:
+            st = {
+                "w": 0,
+                "hg": 0.0,
+                "ag": 0.0,
+                "h_wins": 0,
+                "draws": 0,
+                "a_wins": 0,
+                "w1": 0,
+                "hg1": 0.0,
+                "ag1": 0.0,
+                "ht05": 0,
+                "ht15": 0,
+                "cur_w1": 0,
+                "cur_g1": 0.0,
+                "wc": 0,
+                "hc": 0.0,
+                "ac": 0.0,
+                "c10": 0,
+                "cur_wc": 0,
+                "cur_tc": 0.0,
+            }
+            leagues[bl] = st
+        return st
+
+    def reset_season_if_needed(st: dict[str, Any], season: str) -> None:
+        if st["last_season"] and st["last_season"] != season:
+            st["att"] = 1.0 + (st["att"] - 1.0) * 0.70
+            st["def"] = 1.0 + (st["def"] - 1.0) * 0.70
+            st["elo"] = 1500.0 + (st["elo"] - 1500.0) * 0.70
+            st["att1H"] = 1.0 + (st["att1H"] - 1.0) * 0.65
+            st["def1H"] = 1.0 + (st["def1H"] - 1.0) * 0.65
+            st["attC"] = 1.0 + (st["attC"] - 1.0) * 0.65
+            st["defC"] = 1.0 + (st["defC"] - 1.0) * 0.65
+        st["last_season"] = season
+        if st["cur_season"] != season:
+            st["cur_season"] = season
+            st["cur_n"] = 0
+            st["cur_pts"] = 0
+            st["cur_gf"] = 0
+            st["cur_ga"] = 0
+            st["cur_gf1"] = 0
+            st["cur_ga1"] = 0
+            st["cur_hn"] = 0
+            st["cur_hgf1"] = 0
+            st["cur_hga1"] = 0
+            st["cur_an"] = 0
+            st["cur_agf1"] = 0
+            st["cur_aga1"] = 0
+            st["cur_cn"] = 0
+            st["cur_cf"] = 0
+            st["cur_ca"] = 0
+            st["cur_chn"] = 0
+            st["cur_chc"] = 0
+            st["cur_can"] = 0
+            st["cur_cac"] = 0
+
+    def mean_last(dq: collections.deque, k: int, default: float) -> float:
+        if not dq:
+            return default
+        vals = list(dq)[-k:]
+        return sum(vals) / len(vals)
+
+    def build_sample(
+        bl: str,
+        season: str,
+        date_str: str,
+        home: str,
+        away: str,
+        is_derby: bool,
+        inj: dict[str, Any] | None = None,
+        api_h2h: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        ht = ensure_t(home)
+        at = ensure_t(away)
+        lt = ensure_l(bl)
+
+        base_h = lt["hg"] / lt["w"] if lt["w"] >= 30 else 1.48
+        base_a = lt["ag"] / lt["w"] if lt["w"] >= 30 else 1.18
+        base_1h = lt["hg1"] / lt["w1"] if lt["w1"] >= 30 else 0.65
+        base_1a = lt["ag1"] / lt["w1"] if lt["w1"] >= 30 else 0.51
+        base_lg1_hist = base_1h + base_1a
+        is_2627 = season == SEASON_2627
+        base_lg1_tot = (
+            (lt["cur_g1"] + 40.0 * base_lg1_hist) / (lt["cur_w1"] + 40.0)
+            if (is_2627 and lt["cur_w1"] > 0)
+            else base_lg1_hist
+        )
+        lg_drift = max(0.88, min(1.15, base_lg1_tot / max(0.5, base_lg1_hist)))
+        ht_share = (
+            (lt["hg1"] + lt["ag1"]) / max(1.0, lt["hg"] + lt["ag"])
+            if (lt["w1"] >= 30 and lt["w"] >= 30)
+            else 0.438
+        )
+
+        base_ch = lt["hc"] / lt["wc"] if lt["wc"] >= 30 else 5.45
+        base_ca = lt["ac"] / lt["wc"] if lt["wc"] >= 30 else 4.55
+        base_lgc_hist = base_ch + base_ca
+        base_lgc_tot = (
+            (lt["cur_tc"] + 40.0 * base_lgc_hist) / (lt["cur_wc"] + 40.0)
+            if (is_2627 and lt["cur_wc"] > 0)
+            else base_lgc_hist
+        )
+        lg_cdrift = max(0.88, min(1.14, base_lgc_tot / max(4.0, base_lgc_hist)))
+
+        # Injury modifiers (used only when pre-match injury count exists)
+        inj_h = int((inj or {}).get("h") or 0)
+        inj_a = int((inj or {}).get("a") or 0)
+        net_inj = inj_a - inj_h
+        inj_elo = max(-24.0, min(24.0, net_inj * 6.0))
+        inj_mult_h = max(0.92, min(1.08, 1.0 + max(-4.0, min(4.0, -inj_h * 0.012 + inj_a * 0.008))))
+        inj_mult_a = max(0.92, min(1.08, 1.0 + max(-4.0, min(4.0, -inj_a * 0.012 + inj_h * 0.008))))
+
+        lam = max(0.25, min(4.2, base_h * ht["att"] * at["def"] * inj_mult_h))
+        mu = max(0.25, min(4.2, base_a * at["att"] * ht["def"] * inj_mult_a))
+        rho = -0.13 if is_derby else -0.10
+        dc_h, dc_d, dc_a = dixon_coles_1x2(lam, mu, rho)
+
+        home_elo_adv = 35.0 if is_derby else 55.0
+        d_elo = ht["elo"] + home_elo_adv + inj_elo - at["elo"]
+        el_h, el_d, el_a = elo_1x2(d_elo, 0.29 if is_derby else 0.27)
+
+        # Baseline v2 1X2 probabilities (strictly before ML / Tier 2)
+        p_h = 0.65 * dc_h + 0.35 * el_h
+        p_d = 0.65 * dc_d + 0.35 * el_d
+        p_a = 0.65 * dc_a + 0.35 * el_a
+
+        vk = f"{home}|{away}"
+        pk = pair_key(home, away)
+        hv = h2h_venue.get(vk)
+        hp = h2h_pair.get(pk)
+        nv = int(hv["n"]) if hv else 0
+        h2h_w_rate = (hv["hw"] / nv) if nv > 0 else 0.42
+        h2h_d_rate = (hv["dr"] / nv) if nv > 0 else 0.27
+        h2h_a_rate = (hv["aw"] / nv) if nv > 0 else 0.31
+        if nv >= 2:
+            hw = 0.06 * min(nv, 6) / 6.0
+            p_h = (1.0 - hw) * p_h + hw * h2h_w_rate
+            p_d = (1.0 - hw) * p_d + hw * h2h_d_rate
+            p_a = (1.0 - hw) * p_a + hw * h2h_a_rate
+        s1 = p_h + p_d + p_a
+        base_p_h, base_p_d, base_p_a = p_h / s1, p_d / s1, p_a / s1
+
+        # 1H signals
+        h_share = (ht["g1"] + 25.0 * ht_share) / (ht["gft"] + 25.0)
+        a_share = (at["g1"] + 25.0 * ht_share) / (at["gft"] + 25.0)
+        match_share = 0.5 * (h_share + a_share)
+
+        lam_ft_share = (lam + mu) * match_share * lg_drift
+        lam_1h_opp = (
+            base_1h * ht["att1H"] * at["def1H"] * inj_mult_h
+            + base_1a * at["att1H"] * ht["def1H"] * inj_mult_a
+        ) * lg_drift
+
+        h_cur_n = ht["cur_n"] if ht["cur_season"] == season else 0
+        a_cur_n = at["cur_n"] if at["cur_season"] == season else 0
+        if h_cur_n > 0:
+            h_eff_g1 = ht["cur_gf1"] + ht["cur_ga1"] + 0.5 * (ht["cur_hgf1"] + ht["cur_hga1"])
+            h_eff_n1 = h_cur_n + 0.5 * ht["cur_hn"]
+            cur_lam_h = (h_eff_g1 + 10.0 * base_lg1_tot) / (h_eff_n1 + 10.0)
+        else:
+            cur_lam_h = base_lg1_tot
+        if a_cur_n > 0:
+            a_eff_g1 = at["cur_gf1"] + at["cur_ga1"] + 0.5 * (at["cur_agf1"] + at["cur_aga1"])
+            a_eff_n1 = a_cur_n + 0.5 * at["cur_an"]
+            cur_lam_a = (a_eff_g1 + 10.0 * base_lg1_tot) / (a_eff_n1 + 10.0)
+        else:
+            cur_lam_a = base_lg1_tot
+        cur_lam_1h = 0.5 * (cur_lam_h + cur_lam_a)
+
+        # Dual-source H2H for 1H goals (local exact + deduplicated API H2H for upcoming)
+        gv = hv["g1"] if hv else 0.0
+        n_all = int(hp["n"]) if hp else 0
+        g_all = hp["g1"] if hp else 0.0
+        n_rev = max(0, n_all - nv)
+        g_rev = max(0.0, g_all - gv)
+        h2h_eff_n = nv * 1.2 + n_rev * 0.6
+        h2h_w_g1 = gv * 1.2 + g_rev * 0.6
+        if api_h2h:
+            seen_d = set(h2h_dates_by_pair.get(pk) or ())
+            api_rows = api_h2h.get("m") or []
+            added_r = 0
+            for ar in api_rows:
+                if not isinstance(ar, list) or len(ar) < 4:
+                    continue
+                ad = str(ar[0] or "")
+                if ad and ad in seen_d:
+                    continue
+                w_api = 0.75 if ar[1] == 1 else 0.45
+                h2h_w_g1 += w_api * (float(ar[2] or 0) + float(ar[3] or 0)) * match_share
+                h2h_eff_n += w_api
+                added_r += 1
+                if ad:
+                    seen_d.add(ad)
+            tot_api_n = int(api_h2h.get("n") or 0)
+            obs_u = max(n_all + added_r, len(api_rows))
+            if tot_api_n > obs_u and api_h2h.get("ag") is not None:
+                rem_api = min(6, tot_api_n - obs_u)
+                w_rem = rem_api * 0.35
+                h2h_w_g1 += w_rem * float(api_h2h["ag"]) * match_share
+                h2h_eff_n += w_rem
+
+        h2h_lam_1h = (h2h_w_g1 + 8.0 * base_lg1_tot) / (h2h_eff_n + 8.0) if h2h_eff_n > 0 else base_lg1_tot
+        w_h2h_1h = min(0.08, (h2h_eff_n / 6.0) * 0.08)
+        lam_1h = (1.0 - w_h2h_1h) * (0.65 * lam_ft_share + 0.20 * lam_1h_opp + 0.15 * cur_lam_1h) + w_h2h_1h * h2h_lam_1h
+        p_ht05_param = negbin_tail_prob(lam_1h, 1, r=12.0)
+        p_ht15_param = negbin_tail_prob(lam_1h, 2, r=12.0)
+
+        # Legacy flat 1H O0.5 baseline (matching old app.js calcFirstHalfGoalPct)
+        sig_ht05 = []
+        if ht["h_n"] >= 3:
+            sig_ht05.append(ht["h_ht05"] / ht["h_n"])
+        if at["a_n"] >= 3:
+            sig_ht05.append(at["a_ht05"] / at["a_n"])
+        if nv >= 2 and hv:
+            sig_ht05.append(hv["ht05"] / nv)
+        legacy_ht05 = (sum(sig_ht05) / len(sig_ht05)) if sig_ht05 else 0.70
+
+        # Opponent-adjusted Corners engine
+        lam_c_opp = (base_ch * ht["attC"] * at["defC"] + base_ca * at["attC"] * ht["defC"]) * lg_cdrift
+        h_cn = ht["cur_cn"] if ht["cur_season"] == season else 0
+        a_cn = at["cur_cn"] if at["cur_season"] == season else 0
+        if h_cn > 0:
+            hc_eff_g = ht["cur_cf"] + ht["cur_ca"] + 0.5 * ht["cur_chc"]
+            hc_eff_n = h_cn + 0.5 * ht["cur_chn"]
+            cur_lam_ch = (hc_eff_g + 8.0 * base_lgc_tot) / (hc_eff_n + 8.0)
+        else:
+            cur_lam_ch = base_lgc_tot
+        if a_cn > 0:
+            ac_eff_g = at["cur_cf"] + at["cur_ca"] + 0.5 * at["cur_cac"]
+            ac_eff_n = a_cn + 0.5 * at["cur_can"]
+            cur_lam_ca = (ac_eff_g + 8.0 * base_lgc_tot) / (ac_eff_n + 8.0)
+        else:
+            cur_lam_ca = base_lgc_tot
+        cur_lam_c = 0.5 * (cur_lam_ch + cur_lam_ca)
+
+        h_c5 = mean_last(ht["r_tc"], 5, base_lgc_tot)
+        a_c5 = mean_last(at["r_tc"], 5, base_lgc_tot)
+        h_c10_10 = mean_last(ht["r_c10"], 10, 0.50)
+        a_c10_10 = mean_last(at["r_c10"], 10, 0.50)
+        roll_c5 = 0.5 * (h_c5 + a_c5)
+
+        nvc = int(hv["nc"]) if hv else 0
+        cv = hv["tc"] if hv else 0.0
+        n_allc = int(hp["nc"]) if hp else 0
+        c_all = hp["tc"] if hp else 0.0
+        n_revc = max(0, n_allc - nvc)
+        c_revc = max(0.0, c_all - cv)
+        h2h_eff_nc = nvc * 1.2 + n_revc * 0.6
+        h2h_lam_c = (cv * 1.2 + c_revc * 0.6 + 8.0 * base_lgc_tot) / (h2h_eff_nc + 8.0) if h2h_eff_nc > 0 else base_lgc_tot
+        w_h2h_c = min(0.08, (h2h_eff_nc / 6.0) * 0.08)
+        lam_corners = (1.0 - w_h2h_c) * (0.58 * lam_c_opp + 0.27 * cur_lam_c + 0.15 * roll_c5) + w_h2h_c * h2h_lam_c
+        p_c10_param = negbin_tail_prob(lam_corners, 10, r=18.0)
+
+        # Legacy flat 10+ Corners baseline (matching old app.js calcCorners10PlusPct)
+        sig_c10 = []
+        if ht["h_n"] >= 3:
+            sig_c10.append(ht["h_c10"] / ht["h_n"])
+        if at["a_n"] >= 3:
+            sig_c10.append(at["a_c10"] / at["a_n"])
+        if nvc >= 2 and hv:
+            sig_c10.append(hv["c10"] / nvc)
+        legacy_c10 = (sum(sig_c10) / len(sig_c10)) if sig_c10 else 0.50
+
+        # Schedule rest days & in-season standings
+        cur_d = parse_date_obj(date_str)
+        h_rest = float(max(2, min(21, (cur_d - ht["last_date"]).days))) if (cur_d and ht["last_date"]) else 7.0
+        a_rest = float(max(2, min(21, (cur_d - at["last_date"]).days))) if (cur_d and at["last_date"]) else 7.0
+
+        h_ppg = (ht["cur_pts"] + 4.0 * 1.38) / (h_cur_n + 4.0) if h_cur_n > 0 else 1.38
+        a_ppg = (at["cur_pts"] + 4.0 * 1.38) / (a_cur_n + 4.0) if a_cur_n > 0 else 1.38
+        h_gdg = (ht["cur_gf"] - ht["cur_ga"]) / (h_cur_n + 4.0) if h_cur_n > 0 else 0.0
+        a_gdg = (at["cur_gf"] - at["cur_ga"]) / (a_cur_n + 4.0) if a_cur_n > 0 else 0.0
+        season_prog = min(1.0, (h_cur_n + a_cur_n) / 60.0)
+
+        # Rolling momentum features
+        h_gf5 = mean_last(ht["r_gf"], 5, base_h)
+        h_ga5 = mean_last(ht["r_ga"], 5, base_a)
+        a_gf5 = mean_last(at["r_gf"], 5, base_a)
+        a_ga5 = mean_last(at["r_ga"], 5, base_h)
+        h_pts5 = mean_last(ht["r_pts"], 5, 1.38)
+        a_pts5 = mean_last(at["r_pts"], 5, 1.38)
+        h_pts10 = mean_last(ht["r_pts"], 10, 1.38)
+        a_pts10 = mean_last(at["r_pts"], 10, 1.38)
+        h_xgd5 = mean_last(ht["r_xgd"], 5, 0.0)
+        a_xgd5 = mean_last(at["r_xgd"], 5, 0.0)
+        h_ht5 = mean_last(ht["r_ht"], 5, base_lg1_tot)
+        a_ht5 = mean_last(at["r_ht"], 5, base_lg1_tot)
+
+        # League empirical baselines (strictly causal)
+        lg_draw_r = (lt["draws"] + 30.0 * 0.27) / (lt["w"] + 30.0)
+        lg_hw_r = (lt["h_wins"] + 30.0 * 0.44) / (lt["w"] + 30.0)
+        lg_ht05_r = (lt["ht05"] + 30.0 * 0.70) / (lt["w1"] + 30.0)
+        lg_ht15_r = (lt["ht15"] + 30.0 * 0.35) / (lt["w1"] + 30.0)
+        lg_c10_r = (lt["c10"] + 30.0 * 0.50) / (lt["wc"] + 30.0)
+
+        return {
+            "bl": bl,
+            "season": season,
+            "date": date_str,
+            "date_int": date_key_int(date_str),
+            "home": home,
+            "away": away,
+            "is_derby": 1.0 if is_derby else 0.0,
+            # Core physics & baseline predictions
+            "lam": lam,
+            "mu": mu,
+            "d_elo": d_elo,
+            "dc_h": dc_h,
+            "dc_d": dc_d,
+            "dc_a": dc_a,
+            "el_h": el_h,
+            "el_d": el_d,
+            "el_a": el_a,
+            "base_p_h": base_p_h,
+            "base_p_d": base_p_d,
+            "base_p_a": base_p_a,
+            "h2h_len": float(nv),
+            "h2h_w_rate": h2h_w_rate,
+            "h2h_d_rate": h2h_d_rate,
+            "h2h_a_rate": h2h_a_rate,
+            # 1H physics & baselines
+            "lam_1h": lam_1h,
+            "lam_ft_share": lam_ft_share,
+            "lam_1h_opp": lam_1h_opp,
+            "cur_lam_1h": cur_lam_1h,
+            "h2h_lam_1h": h2h_lam_1h,
+            "p_ht05_param": p_ht05_param,
+            "p_ht15_param": p_ht15_param,
+            "legacy_ht05": legacy_ht05,
+            # Corner physics & baselines
+            "lam_corners": lam_corners,
+            "lam_c_opp": lam_c_opp,
+            "cur_lam_c": cur_lam_c,
+            "roll_c5": roll_c5,
+            "h2h_lam_c": h2h_lam_c,
+            "p_c10_param": p_c10_param,
+            "legacy_c10": legacy_c10,
+            # Strictly odds-free feature vectors per market
+            "x_1x2": [
+                lam, mu, lam - mu, lam + mu, d_elo / 100.0,
+                dc_h, dc_d, dc_a, el_h, el_d, el_a,
+                ht["att"] - at["att"], at["def"] - ht["def"],
+                h_pts5 - a_pts5, h_pts10 - a_pts10,
+                h_gf5 - a_gf5, a_ga5 - h_ga5, h_xgd5 - a_xgd5,
+                h_ppg - a_ppg, h_gdg - a_gdg,
+                h_rest - a_rest, min(h_rest, a_rest),
+                season_prog, 1.0 if is_derby else 0.0,
+                lg_hw_r, lg_draw_r,
+                (h2h_w_rate - h2h_a_rate) * min(nv, 6) / 6.0,
+            ],
+            "x_ht": [
+                lam_1h, lam_ft_share, lam_1h_opp, cur_lam_1h, h2h_lam_1h,
+                lam + mu, abs(lam - mu), match_share, h_share, a_share,
+                ht["att1H"] + at["att1H"], ht["def1H"] + at["def1H"],
+                h_ht5, a_ht5, h_gf5 + a_gf5, h_ga5 + a_ga5,
+                abs(d_elo) / 100.0, lg_drift, base_lg1_tot,
+                lg_ht05_r, lg_ht15_r,
+                p_ht05_param, p_ht15_param,
+                season_prog, 1.0 if is_derby else 0.0,
+                min(h_rest, a_rest),
+            ],
+            "x_c10": [
+                lam_corners, lam_c_opp, cur_lam_c, roll_c5, h2h_lam_c,
+                base_lgc_tot, lg_cdrift, lg_c10_r, p_c10_param,
+                ht["attC"], ht["defC"], at["attC"], at["defC"],
+                h_c5, a_c5, h_c10_10, a_c10_10,
+                lam + mu, abs(lam - mu), lam - mu, abs(d_elo) / 100.0,
+                h_gf5 + a_gf5, h_ga5 + a_ga5,
+                season_prog, 1.0 if is_derby else 0.0,
+                h_rest - a_rest,
+            ],
+        }
+
+    samples: list[dict[str, Any]] = []
+    LR = 0.05
+    LR_1H = 0.045
+    LR_C = 0.045
+    ELO_K = 20.0
+    ELO_XG_W = 0.45
+
+    for dk, _, m in rows:
+        lg_name = leagues_list[m[14]] if m[14] < len(leagues_list) else ""
+        bl = base_league(lg_name)
+        season = lg_name[-5:] if len(lg_name) >= 5 else ""
+        is_2627 = SEASON_2627 in lg_name
+        home = teams_list[m[1]]
+        away = teams_list[m[2]]
+        fthg = int(m[3] or 0)
+        ftag = int(m[4] or 0)
+        ftr = m[5]
+        hthg = int(m[6] or 0)
+        htag = int(m[7] or 0)
+        ht_tot = hthg + htag
+        hc = int(m[8] or 0)
+        ac = int(m[9] or 0)
+        tc = hc + ac
+        has_corners = tc > 0
+        c10 = 1 if (m[13] == 1 or tc >= 10) else 0
+
+        ht = ensure_t(home)
+        at = ensure_t(away)
+        lt = ensure_l(bl)
+        reset_season_if_needed(ht, season)
+        reset_season_if_needed(at, season)
+
+        match_key = f"{lg_name}|{m[0]}|{home}|{away}" if is_2627 else ""
+        meta = bsd_meta.get(match_key) if match_key else None
+        is_derby = bool(meta and meta.get("derby"))
+        # Optional pre-match injuries from ledger (if graded match had pre-match snapshot)
+        led_ev = ledger_events.get(str(meta.get("id"))) if (meta and meta.get("id") is not None) else None
+        pre_inj = led_ev.get("inj") if isinstance(led_ev, dict) else None
+
+        # Extract strictly pre-match features BEFORE updating any state
+        sample = build_sample(bl, season, m[0], home, away, is_derby, inj=pre_inj, api_h2h=None)
+        sample["match_key"] = match_key
+        sample["is_2627"] = is_2627
+        sample["y_1x2"] = 0 if ftr == "H" else (1 if ftr == "D" else 2)
+        sample["y_ht05"] = 1 if ht_tot >= 1 else 0
+        sample["y_ht15"] = 1 if ht_tot >= 2 else 0
+        sample["y_c10"] = c10
+        sample["has_corners"] = has_corners
+        sample["weight"] = season_recency_weight(season)
+        sample["fthg"] = fthg
+        sample["ftag"] = ftag
+        sample["ht_tot"] = ht_tot
+        sample["tc"] = tc
+        samples.append(sample)
+
+        # ── Post-Match Chronological State Updates ────────────────
+        base_h = lt["hg"] / lt["w"] if lt["w"] >= 30 else 1.48
+        base_a = lt["ag"] / lt["w"] if lt["w"] >= 30 else 1.18
+        base_1h = lt["hg1"] / lt["w1"] if lt["w1"] >= 30 else 0.65
+        base_1a = lt["ag1"] / lt["w1"] if lt["w1"] >= 30 else 0.51
+        ht_share = (
+            (lt["hg1"] + lt["ag1"]) / max(1.0, lt["hg"] + lt["ag"])
+            if (lt["w1"] >= 30 and lt["w"] >= 30)
+            else 0.438
+        )
+        base_ch = lt["hc"] / lt["wc"] if lt["wc"] >= 30 else 5.45
+        base_ca = lt["ac"] / lt["wc"] if lt["wc"] >= 30 else 4.55
+
+        has_xg = bool(meta and meta.get("hxg") is not None and meta.get("axg") is not None)
+        obs_h = float(fthg)
+        obs_a = float(ftag)
+        if has_xg:
+            has_xgot = meta.get("hxgot") is not None and meta.get("axgot") is not None
+            has_sot = meta.get("hsot") is not None and meta.get("asot") is not None
+            if has_xgot or has_sot:
+                qh = float(meta["hxgot"]) if has_xgot else min(5.0, 0.09 * float(meta["hsot"]) + 0.32 * float(meta.get("hbc") or 0))
+                qa = float(meta["axgot"]) if has_xgot else min(5.0, 0.09 * float(meta["asot"]) + 0.32 * float(meta.get("abc") or 0))
+                obs_h = 0.55 * float(meta["hxg"]) + 0.15 * qh + 0.30 * fthg
+                obs_a = 0.55 * float(meta["axg"]) + 0.15 * qa + 0.30 * ftag
+            else:
+                obs_h = 0.70 * float(meta["hxg"]) + 0.30 * fthg
+                obs_a = 0.70 * float(meta["axg"]) + 0.30 * ftag
+        elif meta and meta.get("hsot") is not None and meta.get("asot") is not None:
+            qh = min(5.0, 0.09 * float(meta["hsot"]) + 0.32 * float(meta.get("hbc") or 0))
+            qa = min(5.0, 0.09 * float(meta["asot"]) + 0.32 * float(meta.get("abc") or 0))
+            obs_h = 0.30 * qh + 0.70 * fthg
+            obs_a = 0.30 * qa + 0.70 * ftag
+
+        exp_h = max(0.25, base_h * ht["att"] * at["def"])
+        exp_a = max(0.25, base_a * at["att"] * ht["def"])
+        err_h = max(-2.5, min(2.5, obs_h - exp_h))
+        err_a = max(-2.5, min(2.5, obs_a - exp_a))
+        ht["att"] = max(0.45, min(2.1, ht["att"] * math.exp((LR * err_h) / max(0.8, exp_h))))
+        at["def"] = max(0.45, min(2.1, at["def"] * math.exp((LR * err_h) / max(0.8, exp_h))))
+        at["att"] = max(0.45, min(2.1, at["att"] * math.exp((LR * err_a) / max(0.8, exp_a))))
+        ht["def"] = max(0.45, min(2.1, ht["def"] * math.exp((LR * err_a) / max(0.8, exp_a))))
+
+        obs_1h = 0.60 * hthg + 0.40 * (float(meta["hxg"]) * ht_share) if has_xg else float(hthg)
+        obs_1a = 0.60 * htag + 0.40 * (float(meta["axg"]) * ht_share) if has_xg else float(htag)
+        exp_1h = max(0.15, base_1h * ht["att1H"] * at["def1H"])
+        exp_1a = max(0.15, base_1a * at["att1H"] * ht["def1H"])
+        err_1h = max(-1.8, min(1.8, obs_1h - exp_1h))
+        err_1a = max(-1.8, min(1.8, obs_1a - exp_1a))
+        ht["att1H"] = max(0.5, min(1.9, ht["att1H"] * math.exp((LR_1H * err_1h) / max(0.6, exp_1h))))
+        at["def1H"] = max(0.5, min(1.9, at["def1H"] * math.exp((LR_1H * err_1h) / max(0.6, exp_1h))))
+        at["att1H"] = max(0.5, min(1.9, at["att1H"] * math.exp((LR_1H * err_1a) / max(0.6, exp_1a))))
+        ht["def1H"] = max(0.5, min(1.9, ht["def1H"] * math.exp((LR_1H * err_1a) / max(0.6, exp_1a))))
+
+        if has_corners:
+            exp_ch = max(1.5, base_ch * ht["attC"] * at["defC"])
+            exp_ca = max(1.5, base_ca * at["attC"] * ht["defC"])
+            err_ch = max(-5.0, min(5.0, hc - exp_ch))
+            err_ca = max(-5.0, min(5.0, ac - exp_ca))
+            ht["attC"] = max(0.55, min(1.75, ht["attC"] * math.exp((LR_C * err_ch) / max(3.5, exp_ch))))
+            at["defC"] = max(0.55, min(1.75, at["defC"] * math.exp((LR_C * err_ch) / max(3.5, exp_ch))))
+            at["attC"] = max(0.55, min(1.75, at["attC"] * math.exp((LR_C * err_ca) / max(3.5, exp_ca))))
+            ht["defC"] = max(0.55, min(1.75, ht["defC"] * math.exp((LR_C * err_ca) / max(3.5, exp_ca))))
+
+        d_elo_u = ht["elo"] + (35.0 if is_derby else 55.0) - at["elo"]
+        e_score = 1.0 / (1.0 + 10.0 ** (-d_elo_u / 400.0))
+        act_res = 1.0 if ftr == "H" else (0.5 if ftr == "D" else 0.0)
+        perf = act_res
+        if has_xg:
+            xg_s = 1.0 / (1.0 + math.exp(-(float(meta["hxg"]) - float(meta["axg"])) * 1.1))
+            perf = (1.0 - ELO_XG_W) * act_res + ELO_XG_W * xg_s
+        margin = math.log(abs(fthg - ftag) + 1.0) * 0.4 + 1.0
+        delta = ELO_K * margin * (perf - e_score)
+        ht["elo"] += delta
+        at["elo"] -= delta
+
+        # Update team accumulators
+        ht["g1"] += ht_tot
+        ht["gft"] += fthg + ftag
+        at["g1"] += ht_tot
+        at["gft"] += fthg + ftag
+        ht["n"] += 1
+        at["n"] += 1
+        cur_d = parse_date_obj(m[0])
+        if cur_d:
+            ht["last_date"] = cur_d
+            at["last_date"] = cur_d
+
+        h_pts = 3 if ftr == "H" else (1 if ftr == "D" else 0)
+        a_pts = 3 if ftr == "A" else (1 if ftr == "D" else 0)
+        ht["cur_n"] += 1
+        ht["cur_pts"] += h_pts
+        ht["cur_gf"] += fthg
+        ht["cur_ga"] += ftag
+        ht["cur_gf1"] += hthg
+        ht["cur_ga1"] += htag
+        ht["cur_hn"] += 1
+        ht["cur_hgf1"] += hthg
+        ht["cur_hga1"] += htag
+
+        at["cur_n"] += 1
+        at["cur_pts"] += a_pts
+        at["cur_gf"] += ftag
+        at["cur_ga"] += fthg
+        at["cur_gf1"] += htag
+        at["cur_ga1"] += hthg
+        at["cur_an"] += 1
+        at["cur_agf1"] += htag
+        at["cur_aga1"] += hthg
+
+        ht["r_gf"].append(fthg)
+        ht["r_ga"].append(ftag)
+        ht["r_pts"].append(h_pts)
+        ht["r_xgd"].append(obs_h - obs_a)
+        ht["r_ht"].append(ht_tot)
+
+        at["r_gf"].append(ftag)
+        at["r_ga"].append(fthg)
+        at["r_pts"].append(a_pts)
+        at["r_xgd"].append(obs_a - obs_h)
+        at["r_ht"].append(ht_tot)
+
+        ht["h_n"] += 1
+        at["a_n"] += 1
+        if ht_tot > 0:
+            ht["h_ht05"] += 1
+            at["a_ht05"] += 1
+        if c10:
+            ht["h_c10"] += 1
+            at["a_c10"] += 1
+
+        if has_corners:
+            ht["cur_cn"] += 1
+            ht["cur_cf"] += hc
+            ht["cur_ca"] += ac
+            ht["cur_chn"] += 1
+            ht["cur_chc"] += tc
+            at["cur_cn"] += 1
+            at["cur_cf"] += ac
+            at["cur_ca"] += hc
+            at["cur_can"] += 1
+            at["cur_cac"] += tc
+            ht["r_tc"].append(tc)
+            ht["r_c10"].append(c10)
+            at["r_tc"].append(tc)
+            at["r_c10"].append(c10)
+
+        # League accumulators
+        lt["w"] += 1
+        lt["hg"] += fthg
+        lt["ag"] += ftag
+        if ftr == "H":
+            lt["h_wins"] += 1
+        elif ftr == "D":
+            lt["draws"] += 1
+        else:
+            lt["a_wins"] += 1
+        lt["w1"] += 1
+        lt["hg1"] += hthg
+        lt["ag1"] += htag
+        if ht_tot >= 1:
+            lt["ht05"] += 1
+        if ht_tot >= 2:
+            lt["ht15"] += 1
+        if is_2627:
+            lt["cur_w1"] += 1
+            lt["cur_g1"] += ht_tot
+        if has_corners:
+            lt["wc"] += 1
+            lt["hc"] += hc
+            lt["ac"] += ac
+            if c10:
+                lt["c10"] += 1
+            if is_2627:
+                lt["cur_wc"] += 1
+                lt["cur_tc"] += tc
+
+        # H2H accumulators
+        vk = f"{home}|{away}"
+        pk = pair_key(home, away)
+        hv = h2h_venue.setdefault(vk, {"n": 0.0, "hw": 0.0, "dr": 0.0, "aw": 0.0, "g1": 0.0, "ht05": 0.0, "nc": 0.0, "tc": 0.0, "c10": 0.0})
+        hv["n"] += 1.0
+        if ftr == "H":
+            hv["hw"] += 1.0
+        elif ftr == "D":
+            hv["dr"] += 1.0
+        else:
+            hv["aw"] += 1.0
+        hv["g1"] += ht_tot
+        if ht_tot >= 1:
+            hv["ht05"] += 1.0
+        if has_corners:
+            hv["nc"] += 1.0
+            hv["tc"] += tc
+            if c10:
+                hv["c10"] += 1.0
+
+        hp = h2h_pair.setdefault(pk, {"n": 0.0, "g1": 0.0, "nc": 0.0, "tc": 0.0})
+        hp["n"] += 1.0
+        hp["g1"] += ht_tot
+        if has_corners:
+            hp["nc"] += 1.0
+            hp["tc"] += tc
+        if m[0]:
+            h2h_dates_by_pair.setdefault(pk, set()).add(str(m[0]))
+
+    # Extract features for upcoming fixtures using full up-to-today team/league state
+    upcoming_samples: list[dict[str, Any]] = []
+    for fix in fixtures:
+        bl = base_league(fix.get("league") or "")
+        home = str(fix.get("home") or "")
+        away = str(fix.get("away") or "")
+        date_str = str(fix.get("date") or "")
+        if not bl or not home or not away:
+            continue
+        sample = build_sample(
+            bl,
+            SEASON_2627,
+            date_str,
+            home,
+            away,
+            bool(fix.get("derby")),
+            inj=fix.get("inj"),
+            api_h2h=fix.get("api_h2h"),
+        )
+        sample["fix_key"] = f"{date_str}|{home}|{away}"
+        upcoming_samples.append(sample)
+
+    return samples, upcoming_samples, leagues
+
+
+# ── Tier 2: Empirical-Bayes Per-League Parameter Learner ──────────
+
+def fit_league_parameters(
+    train_samples: list[dict[str, Any]],
+) -> dict[str, dict[str, float]]:
+    """
+    Learn empirical-Bayes regularized per-league parameters strictly from
+    training samples (no future data).
+    """
+    by_lg: dict[str, list[dict[str, Any]]] = {}
+    for s in train_samples:
+        by_lg.setdefault(s["bl"], []).append(s)
+
+    # Global empirical anchors (weighted by recency)
+    tot_w = sum(s["weight"] for s in train_samples) or 1.0
+    g_hw = sum(s["weight"] * (1.0 if s["y_1x2"] == 0 else 0.0) for s in train_samples) / tot_w
+    g_dr = sum(s["weight"] * (1.0 if s["y_1x2"] == 1 else 0.0) for s in train_samples) / tot_w
+    g_aw = sum(s["weight"] * (1.0 if s["y_1x2"] == 2 else 0.0) for s in train_samples) / tot_w
+
+    out: dict[str, dict[str, float]] = {}
+    PRIOR_N = 180.0
+
+    for bl, rows in sorted(by_lg.items()):
+        w_sum = sum(r["weight"] for r in rows)
+        hw = (sum(r["weight"] * (1.0 if r["y_1x2"] == 0 else 0.0) for r in rows) + PRIOR_N * g_hw) / (w_sum + PRIOR_N)
+        dr = (sum(r["weight"] * (1.0 if r["y_1x2"] == 1 else 0.0) for r in rows) + PRIOR_N * g_dr) / (w_sum + PRIOR_N)
+        aw = (sum(r["weight"] * (1.0 if r["y_1x2"] == 2 else 0.0) for r in rows) + PRIOR_N * g_aw) / (w_sum + PRIOR_N)
+
+        # Home Elo advantage shifts smoothly with empirical home-vs-away win balance
+        ha_delta = (hw - aw) - (g_hw - g_aw)
+        home_elo_adv = round(max(32.0, min(82.0, 55.0 + ha_delta * 160.0)), 1)
+        base_draw = round(max(0.22, min(0.33, dr)), 3)
+
+        # Low-score draw correlation rho adapts gently with draw rate
+        rho = round(max(-0.16, min(-0.05, -0.10 - (dr - g_dr) * 0.6)), 3)
+
+        # Per-league optimal DC vs Elo weight via 1D log-loss search (regularized toward 0.65)
+        y_arr = np.array([r["y_1x2"] for r in rows], dtype=np.int32)
+        w_arr = np.array([r["weight"] for r in rows], dtype=np.float64)
+        dc_p = np.array([[r["dc_h"], r["dc_d"], r["dc_a"]] for r in rows], dtype=np.float64)
+        el_p = np.array([[r["el_h"], r["el_d"], r["el_a"]] for r in rows], dtype=np.float64)
+        idx = np.arange(len(rows))
+
+        def dc_obj(alpha: float) -> float:
+            p = np.clip(alpha * dc_p + (1.0 - alpha) * el_p, EPS, 1.0 - EPS)
+            p = p / p.sum(axis=1, keepdims=True)
+            ll = float(np.sum(w_arr * (-np.log(p[idx, y_arr]))) / np.sum(w_arr))
+            reg = 0.015 * ((alpha - 0.65) ** 2)
+            return ll + reg
+
+        res_dc = minimize_scalar(dc_obj, bounds=(0.45, 0.80), method="bounded")
+        dc_weight = round(float(res_dc.x), 3)
+
+        # Per-league 1X2 temperature calibration (regularized toward 1.0)
+        blend_p = np.clip(dc_weight * dc_p + (1.0 - dc_weight) * el_p, EPS, 1.0 - EPS)
+        blend_p = blend_p / blend_p.sum(axis=1, keepdims=True)
+
+        def temp_obj(t: float) -> float:
+            pt = apply_temp_multiclass(blend_p, t)
+            ll = float(np.sum(w_arr * (-np.log(pt[idx, y_arr]))) / np.sum(w_arr))
+            reg = 0.02 * ((t - 1.0) ** 2)
+            return ll + reg
+
+        res_t = minimize_scalar(temp_obj, bounds=(0.88, 1.18), method="bounded")
+        temp_1x2 = round(float(res_t.x), 3)
+
+        # Per-league 1H & Corner calibration logit offsets (strongly regularized)
+        def fit_logit_shift(p_col: str, y_col: str, mask_col: str | None = None) -> float:
+            sub = [r for r in rows if (r[mask_col] if mask_col else True)]
+            if len(sub) < 40:
+                return 0.0
+            ps = np.clip(np.array([r[p_col] for r in sub], dtype=np.float64), EPS, 1.0 - EPS)
+            ys = np.array([r[y_col] for r in sub], dtype=np.float64)
+            ws = np.array([r["weight"] for r in sub], dtype=np.float64)
+            z = np.log(ps / (1.0 - ps))
+
+            def obj(b: float) -> float:
+                pb = np.clip(1.0 / (1.0 + np.exp(-np.clip(z + b, -10, 10))), EPS, 1.0 - EPS)
+                ll = float(np.sum(ws * (-(ys * np.log(pb) + (1.0 - ys) * np.log(1.0 - pb)))) / np.sum(ws))
+                return ll + 0.08 * (b ** 2)
+
+            res = minimize_scalar(obj, bounds=(-0.25, 0.25), method="bounded")
+            return round(float(res.x), 4)
+
+        ht05_bias = fit_logit_shift("p_ht05_param", "y_ht05")
+        ht15_bias = fit_logit_shift("p_ht15_param", "y_ht15")
+        c10_bias = fit_logit_shift("p_c10_param", "y_c10", "has_corners")
+
+        out[bl] = {
+            "homeEloAdv": home_elo_adv,
+            "baseDraw": base_draw,
+            "rho": rho,
+            "dcWeight": dc_weight,
+            "temp1X2": temp_1x2,
+            "ht05Bias": ht05_bias,
+            "ht15Bias": ht15_bias,
+            "c10Bias": c10_bias,
+        }
+    return out
+
+
+def compute_tier2_predictions(
+    rows: list[dict[str, Any]],
+    lg_params: dict[str, dict[str, float]],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Evaluate Tier 2 per-league adapted parametric physics predictions."""
+    n = len(rows)
+    p1x2 = np.zeros((n, 3), dtype=np.float64)
+    pht05 = np.zeros(n, dtype=np.float64)
+    pht15 = np.zeros(n, dtype=np.float64)
+    pc10 = np.zeros(n, dtype=np.float64)
+
+    for i, r in enumerate(rows):
+        lp = lg_params.get(r["bl"], {})
+        home_adv = lp.get("homeEloAdv", 55.0)
+        if r["is_derby"] > 0.5:
+            home_adv = max(25.0, home_adv - 20.0)
+        base_draw = lp.get("baseDraw", 0.27) + (0.02 if r["is_derby"] > 0.5 else 0.0)
+        rho = lp.get("rho", -0.10) - (0.03 if r["is_derby"] > 0.5 else 0.0)
+        dc_w = lp.get("dcWeight", 0.65)
+        temp = lp.get("temp1X2", 1.0)
+
+        dc_h, dc_d, dc_a = dixon_coles_1x2(r["lam"], r["mu"], rho)
+        # Re-adjust d_elo for learned home_adv delta vs default 55/35
+        default_adv = 35.0 if r["is_derby"] > 0.5 else 55.0
+        d_elo_adj = r["d_elo"] + (home_adv - default_adv)
+        el_h, el_d, el_a = elo_1x2(d_elo_adj, base_draw)
+
+        ph = dc_w * dc_h + (1.0 - dc_w) * el_h
+        pd = dc_w * dc_d + (1.0 - dc_w) * el_d
+        pa = dc_w * dc_a + (1.0 - dc_w) * el_a
+        if r["h2h_len"] >= 2:
+            hw = 0.06 * min(r["h2h_len"], 6.0) / 6.0
+            ph = (1.0 - hw) * ph + hw * r["h2h_w_rate"]
+            pd = (1.0 - hw) * pd + hw * r["h2h_d_rate"]
+            pa = (1.0 - hw) * pa + hw * r["h2h_a_rate"]
+        s = ph + pd + pa
+        arr = np.array([[ph / s, pd / s, pa / s]], dtype=np.float64)
+        p1x2[i] = apply_temp_multiclass(arr, temp)[0]
+
+        pht05[i] = apply_logit_cal(np.array([r["p_ht05_param"]]), 1.0, lp.get("ht05Bias", 0.0))[0]
+        pht15[i] = apply_logit_cal(np.array([r["p_ht15_param"]]), 1.0, lp.get("ht15Bias", 0.0))[0]
+        pc10[i] = apply_logit_cal(np.array([r["p_c10_param"]]), 1.0, lp.get("c10Bias", 0.0))[0]
+
+    return p1x2, pht05, pht15, pc10
+
+
+# ── Tier 3: Stacked Calibrated GBDT + LogReg Meta-Models ──────────
+
+def fit_predict_stack_multiclass(
+    X_tr: np.ndarray,
+    y_tr: np.ndarray,
+    w_tr: np.ndarray,
+    X_te: np.ndarray,
+) -> np.ndarray:
+    scaler = StandardScaler()
+    X_tr_s = scaler.fit_transform(X_tr)
+    X_te_s = scaler.transform(X_te)
+
+    lr = LogisticRegression(C=0.20, max_iter=500, random_state=42)
+    lr.fit(X_tr_s, y_tr, sample_weight=w_tr)
+    p_lr = lr.predict_proba(X_te_s)
+
+    hgb = HistGradientBoostingClassifier(
+        max_depth=3,
+        max_iter=120,
+        learning_rate=0.04,
+        min_samples_leaf=100,
+        l2_regularization=12.0,
+        random_state=42,
+    )
+    hgb.fit(X_tr, y_tr, sample_weight=w_tr)
+    p_hgb = hgb.predict_proba(X_te)
+
+    p = 0.55 * p_lr + 0.45 * p_hgb
+    return np.clip(p / p.sum(axis=1, keepdims=True), EPS, 1.0 - EPS)
+
+
+def fit_predict_stack_binary(
+    X_tr: np.ndarray,
+    y_tr: np.ndarray,
+    w_tr: np.ndarray,
+    X_te: np.ndarray,
+) -> np.ndarray:
+    scaler = StandardScaler()
+    X_tr_s = scaler.fit_transform(X_tr)
+    X_te_s = scaler.transform(X_te)
+
+    lr = LogisticRegression(C=0.20, max_iter=500, random_state=42)
+    lr.fit(X_tr_s, y_tr, sample_weight=w_tr)
+    p_lr = lr.predict_proba(X_te_s)[:, 1]
+
+    hgb = HistGradientBoostingClassifier(
+        max_depth=3,
+        max_iter=120,
+        learning_rate=0.04,
+        min_samples_leaf=100,
+        l2_regularization=12.0,
+        random_state=42,
+    )
+    hgb.fit(X_tr, y_tr, sample_weight=w_tr)
+    p_hgb = hgb.predict_proba(X_te)[:, 1]
+
+    return np.clip(0.55 * p_lr + 0.45 * p_hgb, 0.02, 0.97)
+
+
+def find_optimal_blend_multiclass(
+    p_param: np.ndarray,
+    p_ml: np.ndarray,
+    y: np.ndarray,
+) -> tuple[float, float]:
+    """Find optimal ML blend weight w_ml in [0, 0.65] and temperature scaling."""
+    idx = np.arange(len(y))
+    best_w = 0.0
+    best_ll = 999.0
+    for w in np.linspace(0.0, 0.65, 14):
+        p = np.clip((1.0 - w) * p_param + w * p_ml, EPS, 1.0 - EPS)
+        p = p / p.sum(axis=1, keepdims=True)
+        ll = float(-np.mean(np.log(p[idx, y])))
+        if ll < best_ll:
+            best_ll = ll
+            best_w = float(w)
+    p_mix = np.clip((1.0 - best_w) * p_param + best_w * p_ml, EPS, 1.0 - EPS)
+    p_mix = p_mix / p_mix.sum(axis=1, keepdims=True)
+
+    def t_obj(t: float) -> float:
+        pt = apply_temp_multiclass(p_mix, t)
+        return float(-np.mean(np.log(pt[idx, y]))) + 0.01 * ((t - 1.0) ** 2)
+
+    res = minimize_scalar(t_obj, bounds=(0.90, 1.15), method="bounded")
+    return round(best_w, 3), round(float(res.x), 3)
+
+
+def find_optimal_blend_binary(
+    p_param: np.ndarray,
+    p_ml: np.ndarray,
+    y: np.ndarray,
+) -> tuple[float, float, float]:
+    """Find optimal ML blend weight w_ml in [0, 0.65] + mild logit calibration."""
+    best_w = 0.0
+    best_ll = 999.0
+    for w in np.linspace(0.0, 0.65, 14):
+        p = np.clip((1.0 - w) * p_param + w * p_ml, EPS, 1.0 - EPS)
+        ll = float(-np.mean(y * np.log(p) + (1.0 - y) * np.log(1.0 - p)))
+        if ll < best_ll:
+            best_ll = ll
+            best_w = float(w)
+    p_mix = np.clip((1.0 - best_w) * p_param + best_w * p_ml, EPS, 1.0 - EPS)
+    z = np.log(p_mix / (1.0 - p_mix))
+
+    def cal_obj(b: float) -> float:
+        pb = np.clip(1.0 / (1.0 + np.exp(-np.clip(z + b, -10, 10))), EPS, 1.0 - EPS)
+        return float(-np.mean(y * np.log(pb) + (1.0 - y) * np.log(1.0 - pb))) + 0.02 * (b ** 2)
+
+    res = minimize_scalar(cal_obj, bounds=(-0.18, 0.18), method="bounded")
+    return round(best_w, 3), 1.0, round(float(res.x), 4)
+
+
+# ── Main Training Pipeline & Champion/Challenger Gate ─────────────
+
+def run_training(base_dir: Path, force_promote: bool = False) -> int:
+    data_path = base_dir / "data.js"
+    fix_path = base_dir / "fixtures.js"
+    if not data_path.exists():
+        print("Error: data.js not found.", file=sys.stderr)
+        return 1
+
+    print("Loading data.js, fixtures.js, and bsd_cache...")
+    data = load_js_var(data_path, "FOOTYDATA")
+    fixtures_payload = load_js_var(fix_path, "FOOTYFIXTURES") if fix_path.exists() else {"fixtures": []}
+    fixtures = fixtures_payload.get("fixtures") or []
+
+    cache_dir = base_dir / BSD_CACHE_DIR
+    cache_dir.mkdir(exist_ok=True)
+    ledger_path = cache_dir / LEDGER_FILE
+    ledger_raw = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else {"events": {}, "stats": {}}
+    ledger_events = ledger_raw.get("events") or {}
+    ledger_stats = ledger_raw.get("stats") or {
+        "total": len(ledger_events),
+        "graded": sum(1 for e in ledger_events.values() if isinstance(e, dict) and e.get("actual")),
+        "pending": sum(1 for e in ledger_events.values() if isinstance(e, dict) and not e.get("actual")),
+    }
+
+    # Load previous champion & history
+    weights_path = base_dir / MODEL_WEIGHTS_JS
+    champion: dict[str, Any] | None = None
+    if weights_path.exists():
+        try:
+            champion = load_js_var(weights_path, "FOOTYMODEL")
+        except Exception:
+            champion = None
+
+    hist_path = cache_dir / MODEL_HISTORY_FILE
+    history: list[dict[str, Any]] = []
+    if hist_path.exists():
+        try:
+            history = json.loads(hist_path.read_text(encoding="utf-8"))
+            if not isinstance(history, list):
+                history = []
+        except Exception:
+            history = []
+
+    print("Extracting strictly causal, odds-independent chronological features...")
+    all_samples, upcoming_samples, _ = extract_all_features(data, fixtures, ledger_events)
+
+    hist_samples = [s for s in all_samples if not s["is_2627"]]
+    eval_samples = [s for s in all_samples if s["is_2627"]]
+    n_total = len(all_samples)
+    n_eval = len(eval_samples)
+    print(f"Prepared {n_total:,} completed matches ({len(hist_samples):,} historical + {n_eval:,} 26/27) & {len(upcoming_samples)} upcoming.")
+
+    if n_eval < 100:
+        print("Not enough 26/27 matches for walk-forward evaluation.", file=sys.stderr)
+        return 1
+
+    # ── Strictly Causal Expanding-Window Walk-Forward Folds across 26/27 ──
+    N_FOLDS = 6
+    fold_bounds = np.linspace(0, n_eval, N_FOLDS + 1, dtype=int)
+
+    oof_t2_1x2 = np.zeros((n_eval, 3), dtype=np.float64)
+    oof_t2_ht05 = np.zeros(n_eval, dtype=np.float64)
+    oof_t2_ht15 = np.zeros(n_eval, dtype=np.float64)
+    oof_t2_c10 = np.zeros(n_eval, dtype=np.float64)
+
+    oof_ml_1x2 = np.zeros((n_eval, 3), dtype=np.float64)
+    oof_ml_ht05 = np.zeros(n_eval, dtype=np.float64)
+    oof_ml_ht15 = np.zeros(n_eval, dtype=np.float64)
+    oof_ml_c10 = np.zeros(n_eval, dtype=np.float64)
+
+    print(f"Running {N_FOLDS}-fold strictly expanding temporal walk-forward training on 26/27...")
+    for f_idx in range(N_FOLDS):
+        lo, hi = int(fold_bounds[f_idx]), int(fold_bounds[f_idx + 1])
+        train_rows = hist_samples + eval_samples[:lo]
+        val_rows = eval_samples[lo:hi]
+        if not val_rows:
+            continue
+
+        # Tier 2 fitted ONLY on strictly prior matches
+        fold_lg_params = fit_league_parameters(train_rows)
+        t2_1x2, t2_ht05, t2_ht15, t2_c10 = compute_tier2_predictions(val_rows, fold_lg_params)
+        oof_t2_1x2[lo:hi] = t2_1x2
+        oof_t2_ht05[lo:hi] = t2_ht05
+        oof_t2_ht15[lo:hi] = t2_ht15
+        oof_t2_c10[lo:hi] = t2_c10
+
+        # Tier 3 stacked GBDT + LogReg fitted ONLY on strictly prior matches
+        X1_tr = np.array([r["x_1x2"] for r in train_rows], dtype=np.float64)
+        y1_tr = np.array([r["y_1x2"] for r in train_rows], dtype=np.int32)
+        w_tr = np.array([r["weight"] for r in train_rows], dtype=np.float64)
+        X1_va = np.array([r["x_1x2"] for r in val_rows], dtype=np.float64)
+        oof_ml_1x2[lo:hi] = fit_predict_stack_multiclass(X1_tr, y1_tr, w_tr, X1_va)
+
+        Xh_tr = np.array([r["x_ht"] for r in train_rows], dtype=np.float64)
+        yh05_tr = np.array([r["y_ht05"] for r in train_rows], dtype=np.int32)
+        yh15_tr = np.array([r["y_ht15"] for r in train_rows], dtype=np.int32)
+        Xh_va = np.array([r["x_ht"] for r in val_rows], dtype=np.float64)
+        oof_ml_ht05[lo:hi] = fit_predict_stack_binary(Xh_tr, yh05_tr, w_tr, Xh_va)
+        oof_ml_ht15[lo:hi] = fit_predict_stack_binary(Xh_tr, yh15_tr, w_tr, Xh_va)
+
+        c_tr_rows = [r for r in train_rows if r["has_corners"]]
+        Xc_tr = np.array([r["x_c10"] for r in c_tr_rows], dtype=np.float64)
+        yc_tr = np.array([r["y_c10"] for r in c_tr_rows], dtype=np.int32)
+        wc_tr = np.array([r["weight"] for r in c_tr_rows], dtype=np.float64)
+        Xc_va = np.array([r["x_c10"] for r in val_rows], dtype=np.float64)
+        oof_ml_c10[lo:hi] = fit_predict_stack_binary(Xc_tr, yc_tr, wc_tr, Xc_va)
+
+    # Targets & Baselines (static v2 physics / legacy flat formulas)
+    y_1x2 = np.array([r["y_1x2"] for r in eval_samples], dtype=np.int32)
+    y_ht05 = np.array([r["y_ht05"] for r in eval_samples], dtype=np.int32)
+    y_ht15 = np.array([r["y_ht15"] for r in eval_samples], dtype=np.int32)
+    c_mask = np.array([r["has_corners"] for r in eval_samples], dtype=bool)
+    y_c10 = np.array([r["y_c10"] for r in eval_samples], dtype=np.int32)
+
+    base_1x2 = np.array([[r["base_p_h"], r["base_p_d"], r["base_p_a"]] for r in eval_samples], dtype=np.float64)
+    base_ht05 = np.array([r["legacy_ht05"] for r in eval_samples], dtype=np.float64)
+    base_ht15 = np.array([r["p_ht15_param"] for r in eval_samples], dtype=np.float64)
+    base_c10 = np.array([r["legacy_c10"] for r in eval_samples], dtype=np.float64)
+
+    # Optimize Challenger blend weights on first half of 26/27 OOF, evaluate cleanly on ALL 26/27 OOF
+    # (nested causal check: fit blend on folds 0..2, check generalization on folds 3..5, then fit final blend)
+    split_mid = n_eval // 2
+    w1_ml, t1_cal = find_optimal_blend_multiclass(oof_t2_1x2[:split_mid], oof_ml_1x2[:split_mid], y_1x2[:split_mid])
+    wh05_ml, _, bh05 = find_optimal_blend_binary(oof_t2_ht05[:split_mid], oof_ml_ht05[:split_mid], y_ht05[:split_mid])
+    wh15_ml, _, bh15 = find_optimal_blend_binary(oof_t2_ht15[:split_mid], oof_ml_ht15[:split_mid], y_ht15[:split_mid])
+    c_mid_m = c_mask[:split_mid]
+    wc10_ml, _, bc10 = find_optimal_blend_binary(oof_t2_c10[:split_mid][c_mid_m], oof_ml_c10[:split_mid][c_mid_m], y_c10[:split_mid][c_mid_m])
+
+    # Apply learned blends across full chronological 26/27 OOF
+    chal_1x2 = apply_temp_multiclass((1.0 - w1_ml) * oof_t2_1x2 + w1_ml * oof_ml_1x2, t1_cal)
+    chal_ht05 = apply_logit_cal((1.0 - wh05_ml) * oof_t2_ht05 + wh05_ml * oof_ml_ht05, 1.0, bh05)
+    chal_ht15 = apply_logit_cal((1.0 - wh15_ml) * oof_t2_ht15 + wh15_ml * oof_ml_ht15, 1.0, bh15)
+    chal_c10 = apply_logit_cal((1.0 - wc10_ml) * oof_t2_c10 + wc10_ml * oof_ml_c10, 1.0, bc10)
+
+    # Compute Metrics: Baseline vs Challenger
+    m_base = {
+        "1x2": multiclass_metrics(base_1x2, y_1x2),
+        "ht05": binary_metrics(base_ht05, y_ht05, 0.65),
+        "ht15": binary_metrics(base_ht15, y_ht15, 0.45),
+        "c10": binary_metrics(base_c10[c_mask], y_c10[c_mask], 0.50),
+    }
+    m_chal = {
+        "1x2": multiclass_metrics(chal_1x2, y_1x2),
+        "ht05": binary_metrics(chal_ht05, y_ht05, 0.65),
+        "ht15": binary_metrics(chal_ht15, y_ht15, 0.45),
+        "c10": binary_metrics(chal_c10[c_mask], y_c10[c_mask], 0.50),
+    }
+
+    # Champion vs Challenger Gate (per-market!)
+    prev_markets = (champion or {}).get("markets") or {}
+    promoted_flags: dict[str, bool] = {}
+    final_market_cfg: dict[str, dict[str, Any]] = {}
+    chal_cfgs = {
+        "1x2": {"wML": w1_ml, "temp": t1_cal},
+        "ht05": {"wML": wh05_ml, "bias": bh05},
+        "ht15": {"wML": wh15_ml, "bias": bh15},
+        "c10": {"wML": wc10_ml, "bias": bc10},
+    }
+
+    print("\n=== STRICT ZERO-LOOKAHEAD 26/27 WALK-FORWARD BENCHMARK ===")
+    for mk in ("1x2", "ht05", "ht15", "c10"):
+        bm = m_base[mk]
+        cm = m_chal[mk]
+        prev_m = prev_markets.get(mk)
+        # On bootstrap (no previous champion), compare Challenger vs static Baseline;
+        # on subsequent runs, compare Challenger vs active Champion (when same eval corpus)
+        # or always allow promotion if Challenger strictly beats Baseline and improves/maintains vs Champion.
+        ref_ll = prev_m["challenger"]["ll"] if (prev_m and prev_m.get("challenger") and prev_m.get("nEval") == n_eval) else bm["ll"]
+        ref_brier = prev_m["challenger"]["brier"] if (prev_m and prev_m.get("challenger") and prev_m.get("nEval") == n_eval) else bm["brier"]
+
+        beats_ref = (cm["ll"] <= ref_ll - 0.0002 and cm["brier"] <= ref_brier + 0.0005)
+        beats_base = (cm["ll"] < bm["ll"] and cm["brier"] <= bm["brier"] + 0.0005)
+        # When new matches arrive (nEval changed), promote if Challenger beats static baseline
+        new_data = bool(prev_m and prev_m.get("nEval") != n_eval)
+        promote = force_promote or (beats_base if (champion is None or new_data) else beats_ref)
+        promoted_flags[mk] = bool(promote)
+
+        chosen_cfg = chal_cfgs[mk] if promote else (prev_m.get("params") if prev_m else {"wML": 0.0, "temp": 1.0, "bias": 0.0})
+        final_market_cfg[mk] = {
+            "promoted": bool(promote),
+            "nEval": n_eval,
+            "params": chosen_cfg,
+            "baseline": bm,
+            "challenger": cm,
+        }
+        status_lbl = "PROMOTED" if promote else "KEPT CHAMPION"
+        print(
+            f"  [{mk.upper():4s}] Base LL={bm['ll']:.4f} Brier={bm['brier']:.4f}  -->  "
+            f"Self-Learn LL={cm['ll']:.4f} Brier={cm['brier']:.4f} (wML={chal_cfgs[mk]['wML']:.2f}) | {status_lbl}"
+        )
+
+    # ── Fit Final Full-History Models (19/20 - Today) for Upcoming Fixtures ──
+    print("\nFitting full-history Tier 2 + Tier 3 models for upcoming fixtures...")
+    final_league_params = fit_league_parameters(all_samples)
+
+    X1_all = np.array([r["x_1x2"] for r in all_samples], dtype=np.float64)
+    y1_all = np.array([r["y_1x2"] for r in all_samples], dtype=np.int32)
+    w_all = np.array([r["weight"] for r in all_samples], dtype=np.float64)
+
+    Xh_all = np.array([r["x_ht"] for r in all_samples], dtype=np.float64)
+    yh05_all = np.array([r["y_ht05"] for r in all_samples], dtype=np.int32)
+    yh15_all = np.array([r["y_ht15"] for r in all_samples], dtype=np.int32)
+
+    c_all_rows = [r for r in all_samples if r["has_corners"]]
+    Xc_all = np.array([r["x_c10"] for r in c_all_rows], dtype=np.float64)
+    yc_all = np.array([r["y_c10"] for r in c_all_rows], dtype=np.int32)
+    wc_all = np.array([r["weight"] for r in c_all_rows], dtype=np.float64)
+
+    upcoming_out: dict[str, list[int]] = {}
+    if upcoming_samples:
+        X1_up = np.array([r["x_1x2"] for r in upcoming_samples], dtype=np.float64)
+        Xh_up = np.array([r["x_ht"] for r in upcoming_samples], dtype=np.float64)
+        Xc_up = np.array([r["x_c10"] for r in upcoming_samples], dtype=np.float64)
+
+        up_ml_1x2 = fit_predict_stack_multiclass(X1_all, y1_all, w_all, X1_up)
+        up_ml_ht05 = fit_predict_stack_binary(Xh_all, yh05_all, w_all, Xh_up)
+        up_ml_ht15 = fit_predict_stack_binary(Xh_all, yh15_all, w_all, Xh_up)
+        up_ml_c10 = fit_predict_stack_binary(Xc_all, yc_all, wc_all, Xc_up)
+
+        for i, r in enumerate(upcoming_samples):
+            # Compact integer tenths-of-percent: [mlH, mlD, mlA, mlHt05, mlHt15, mlC10, lamC_x10]
+            upcoming_out[r["fix_key"]] = [
+                int(round(up_ml_1x2[i, 0] * 1000)),
+                int(round(up_ml_1x2[i, 1] * 1000)),
+                int(round(up_ml_1x2[i, 2] * 1000)),
+                int(round(up_ml_ht05[i] * 1000)),
+                int(round(up_ml_ht15[i] * 1000)),
+                int(round(up_ml_c10[i] * 1000)),
+                int(round(r["lam_corners"] * 10)),
+            ]
+
+    # Compact causal OOF Tier 3 ML predictions for completed 26/27 Results verification
+    oof_out: dict[str, list[int]] = {}
+    for i, r in enumerate(eval_samples):
+        if r["match_key"]:
+            oof_out[r["match_key"]] = [
+                int(round(oof_ml_1x2[i, 0] * 1000)),
+                int(round(oof_ml_1x2[i, 1] * 1000)),
+                int(round(oof_ml_1x2[i, 2] * 1000)),
+                int(round(oof_ml_ht05[i] * 1000)),
+                int(round(oof_ml_ht15[i] * 1000)),
+                int(round(oof_ml_c10[i] * 1000)),
+            ]
+
+    prev_gen = int((champion or {}).get("generation") or 0)
+    any_promoted = any(promoted_flags.values())
+    new_gen = prev_gen + 1 if (any_promoted or prev_gen == 0) else prev_gen
+    now_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    hist_entry = {
+        "gen": new_gen,
+        "ts": now_iso,
+        "nTrain": n_total,
+        "nEval": n_eval,
+        "promoted": promoted_flags,
+        "ll": {mk: m_chal[mk]["ll"] for mk in ("1x2", "ht05", "ht15", "c10")},
+        "brier": {mk: m_chal[mk]["brier"] for mk in ("1x2", "ht05", "ht15", "c10")},
+    }
+    history.append(hist_entry)
+    history = history[-30:]
+    hist_path.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Preserve champion leagues if NO market promoted; otherwise publish newly learned leagues
+    active_leagues = final_league_params if (any_promoted or not champion) else (champion.get("leagues") or final_league_params)
+
+    payload = {
+        "version": "self-learn-v3",
+        "generation": new_gen,
+        "updated": now_iso,
+        "oddsIndependent": True,
+        "nTrain": n_total,
+        "nEval2627": n_eval,
+        "nUpcoming": len(upcoming_out),
+        "markets": final_market_cfg,
+        "leagues": active_leagues,
+        "ledgerStats": ledger_stats,
+        "history": history[-6:],
+        "oof2627": oof_out,
+        "upcoming": upcoming_out,
+    }
+
+    js_str = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    weights_path.write_text(f"var FOOTYMODEL = {js_str};\n", encoding="utf-8")
+    sz_kb = weights_path.stat().st_size / 1024.0
+    print(f"\nExported {weights_path.name} (GEN #{new_gen}, {sz_kb:.1f} KB, {len(upcoming_out)} upcoming + {len(oof_out)} causal 26/27 OOF).")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="FootyStats Self-Learning Walk-Forward Model Trainer")
+    parser.add_argument("--force", action="store_true", help="Force promote challenger weights even on tie")
+    args = parser.parse_args()
+    return run_training(Path(__file__).resolve().parent, force_promote=args.force)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

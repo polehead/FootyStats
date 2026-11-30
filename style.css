@@ -5239,6 +5239,308 @@ dialog::backdrop {
   background: var(--neon-yellow);
 }
 
+/* ── Compact Model Learning Status Panel (Native <details> Accordion) ── */
+.model-learning-status {
+  margin-top: 12px;
+  background: rgba(7, 10, 18, 0.68);
+  border: 1px solid rgba(0, 240, 255, 0.16);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.model-learning-status > summary.mls-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 12px;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #9aa8c0;
+  transition: background 0.18s var(--ease-out);
+}
+
+.model-learning-status > summary.mls-summary::-webkit-details-marker {
+  display: none;
+}
+
+.model-learning-status > summary.mls-summary:hover {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.model-learning-status > summary.mls-summary::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.52rem;
+  block-size: 0.52rem;
+  flex-shrink: 0;
+  border-right: 2px solid var(--neon-cyan);
+  border-bottom: 2px solid var(--neon-cyan);
+  rotate: -45deg;
+  margin-right: 2px;
+}
+
+.model-learning-status[open] > summary.mls-summary::before {
+  rotate: 45deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .model-learning-status > summary.mls-summary::before {
+    transition: rotate 0.2s var(--ease-out);
+  }
+}
+
+.model-learning-status::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.model-learning-status:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .model-learning-status::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.26s;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+}
+
+.mls-title {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #e8edf5;
+}
+
+.mls-badge {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #52ff88;
+  background: rgba(57, 255, 20, 0.1);
+  border: 1px solid rgba(57, 255, 20, 0.28);
+  white-space: nowrap;
+}
+
+.mls-badge.odds-free {
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.24);
+}
+
+.mls-badge.online {
+  color: #f6e076;
+  background: rgba(255, 230, 0, 0.1);
+  border-color: rgba(255, 230, 0, 0.28);
+}
+
+.mls-meta {
+  margin-left: auto;
+  font-size: 0.65rem;
+  color: #7c8aa3;
+  font-variant-numeric: tabular-nums;
+}
+
+.mls-body {
+  padding: 10px 12px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mls-markets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mls-market-card {
+  background: rgba(12, 17, 30, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 5px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-inline-size: 0;
+}
+
+.mls-market-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mls-market-name {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #d8e2f2;
+}
+
+.mls-status-pill {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.mls-status-pill.promoted {
+  color: #52ff88;
+  background: rgba(57, 255, 20, 0.12);
+  border: 1px solid rgba(57, 255, 20, 0.28);
+}
+
+.mls-status-pill.kept {
+  color: #a4b2c9;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mls-metrics-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-variant-numeric: tabular-nums;
+  color: #8493ad;
+}
+
+.mls-metrics-row strong {
+  color: #f3f7fc;
+}
+
+.mls-delta {
+  font-style: normal;
+  font-size: 0.6rem;
+  color: #8493ad;
+}
+
+.mls-delta.good {
+  color: #52ff88;
+}
+
+.mls-blend-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-variant-numeric: tabular-nums;
+  color: #7c8aa3;
+}
+
+.mls-blend-row strong {
+  color: var(--neon-cyan);
+}
+
+.mls-extra {
+  color: #b4c2d8;
+}
+
+.mls-league-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mls-league-chip {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #8d9cb5;
+  background: rgba(12, 17, 30, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  padding: 3px 7px;
+}
+
+.mls-league-chip strong {
+  color: #e8edf5;
+}
+
+.mls-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #7c8aa3;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mls-footer-bar strong {
+  color: #e8edf5;
+}
+
+.mls-history-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #6f7e99;
+}
+
+.mls-hist-label {
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  letter-spacing: 0.5px;
+  color: #7c8aa3;
+}
+
+.mls-hist-chip {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 3px;
+  padding: 2px 6px;
+  color: #9aa8c0;
+}
+
+.mls-note {
+  font-size: 0.72rem;
+  color: #8493ad;
+}
+
+@media (max-width: 900px) {
+  .mls-markets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mls-meta {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .mls-markets-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Filter Controls Panel */
 .results-filter-panel {
   background: linear-gradient(
