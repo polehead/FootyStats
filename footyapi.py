@@ -46,6 +46,7 @@ SEASON_LABEL = "26/27"
 SEASON_START_DATE = "2026-07-01"
 BSD_CACHE_DIR = "bsd_cache"
 BSD_RESULTS_CACHE_FILE = "results_2627.json"
+BSD_CUP_RESULTS_CACHE_FILE = "cup_results_2627.json"
 
 LEAGUE_ENDPOINTS = [
     f"{BASE_URL}/api/leagues/",
@@ -133,6 +134,20 @@ BASE_LEAGUE_TO_COUNTRY: dict[str, str] = {
 }
 
 LEAGUE_ORDER: list[str] = list(AVAILABLE_LEAGUE_IDS.values())
+
+# Domestic & European Cup competitions exported separately to cups.js (keeps data.js strictly domestic leagues).
+# Add future cups (e.g. 39: FA Cup, 40: Carabao Cup, 43: DFB Pokal, 42: Coppa Italia, 44: Coupe de France) here.
+CUP_COMPETITIONS: dict[int, dict[str, Any]] = {
+    41: {
+        "name": "Copa del Rey",
+        "div": "SPC",
+        "country": "spain",
+        "domestic_tiers": ["La Liga", "La Liga 2"],
+    },
+}
+
+for _cup_cfg in CUP_COMPETITIONS.values():
+    BASE_LEAGUE_TO_COUNTRY[_cup_cfg["name"]] = _cup_cfg["country"]
 
 # All 20 base leagues tracked in export_data.py (used for --leagues audit mode)
 TRACKED_LEAGUES: list[dict[str, Any]] = [
@@ -1422,6 +1437,10 @@ def update_prediction_ledger_upcoming(base_dir: Path, fixtures: list[dict[str, A
         entry["match_key"] = f"{f.get('league')} {SEASON_LABEL}|{f.get('date')}|{f.get('home')}|{f.get('away')}"
         if f.get("round") is not None:
             entry["round"] = f.get("round")
+        if f.get("round_name"):
+            entry["round_name"] = f.get("round_name")
+        if f.get("is_cup"):
+            entry["is_cup"] = True
         if f.get("derby"):
             entry["derby"] = 1
         if f.get("ai_pred"):
@@ -1800,6 +1819,434 @@ def run_export_fixtures(
     return 0
 
 
+def _compact_score_pair(obj: Any) -> dict[str, int] | None:
+    if not isinstance(obj, dict):
+        return None
+    h = obj.get("home")
+    a = obj.get("away")
+    if h is None or a is None:
+        return None
+    try:
+        return {"h": int(h), "a": int(a)}
+    except (TypeError, ValueError):
+        return None
+
+
+def slim_bsd_cup_event(ev: dict[str, Any]) -> dict[str, Any]:
+    """Store essential fields for completed 26/27 cup matches (90m regular-time + ET/Pen)."""
+    slim = slim_bsd_event(ev)
+    if ev.get("round_name"):
+        slim["round_name"] = str(ev["round_name"]).strip()
+    if ev.get("is_neutral_ground"):
+        slim["neutral"] = 1
+    et = _compact_score_pair(ev.get("extra_time_score"))
+    if et:
+        slim["et"] = et
+    pen = _compact_score_pair(ev.get("penalty_shootout"))
+    if pen:
+        slim["pen"] = pen
+    return slim
+
+
+def sync_bsd_2627_cup_results_cache(
+    api_key: str,
+    base_dir: Path,
+    full_refresh: bool = False,
+    lookback_days: int = 14,
+) -> dict[str, dict[str, Any]]:
+    """Fetch 26/27 completed cup matches into ./bsd_cache/cup_results_2627.json."""
+    cache_dir = base_dir / BSD_CACHE_DIR
+    cache_dir.mkdir(exist_ok=True)
+    cache_path = cache_dir / BSD_CUP_RESULTS_CACHE_FILE
+
+    cached_events: dict[str, dict[str, Any]] = {}
+    if cache_path.exists() and not full_refresh:
+        try:
+            loaded = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and isinstance(loaded.get("events"), dict):
+                cached_events = loaded["events"]
+        except Exception as exc:
+            print(f"Warning: could not read {cache_path.name} ({exc}); doing full cup sync.")
+
+    today = dt.date.today()
+    today_iso = today.isoformat()
+    cached_cup_ids = {ev.get("league_id") for ev in cached_events.values()}
+
+    if full_refresh:
+        cached_events = {}
+        cached_cup_ids = set()
+
+    for cup_id, cup_cfg in CUP_COMPETITIONS.items():
+        cup_name = cup_cfg["name"]
+        need_full = full_refresh or (cup_id not in cached_cup_ids)
+        date_from = SEASON_START_DATE if need_full else (today - dt.timedelta(days=lookback_days)).isoformat()
+        mode_lbl = "full" if need_full else f"incremental {date_from}"
+        _, evs = fetch_paginated(
+            EVENT_ENDPOINTS,
+            api_key,
+            params={
+                "league": str(cup_id),
+                "date_from": date_from,
+                "date_to": today_iso,
+            },
+        )
+        fin_count = 0
+        for ev in evs:
+            if not is_finished(ev):
+                continue
+            ev_id = ev.get("id")
+            if ev_id is None:
+                continue
+            cached_events[str(ev_id)] = slim_bsd_cup_event(ev)
+            fin_count += 1
+        print(f"  Cup [{cup_id:>3}] {cup_name:<22} ({mode_lbl}) -> {fin_count} finished match(es)")
+
+    cache_payload = {
+        "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "season": SEASON_LABEL,
+        "count": len(cached_events),
+        "events": cached_events,
+    }
+    cache_path.write_text(
+        json.dumps(cache_payload, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+    return cached_events
+
+
+def infer_domestic_tiers_2627(
+    base_dir: Path,
+    hist_by_league: dict[str, list[list[Any]]],
+    resolver: CanonicalTeamResolver,
+) -> tuple[dict[str, set[str]], dict[str, int]]:
+    """Return (26/27 base_league -> set of teams, total historical+26/27 match count per team)."""
+    teams_2627: dict[str, set[str]] = {}
+    match_counts: dict[str, int] = {}
+
+    for matches in hist_by_league.values():
+        for m in matches:
+            if len(m) >= 3 and m[1] and m[2]:
+                h, a = str(m[1]), str(m[2])
+                match_counts[h] = match_counts.get(h, 0) + 1
+                match_counts[a] = match_counts.get(a, 0) + 1
+
+    results_cache = base_dir / BSD_CACHE_DIR / BSD_RESULTS_CACHE_FILE
+    if results_cache.exists():
+        try:
+            cached = json.loads(results_cache.read_text(encoding="utf-8"))
+            for ev in (cached.get("events") or {}).values():
+                lg_id = ev.get("league_id")
+                if lg_id not in AVAILABLE_LEAGUE_IDS:
+                    continue
+                bl = AVAILABLE_LEAGUE_IDS[lg_id]
+                h = resolver.resolve(ev.get("home_team") or "", bl, ev.get("home_short") or "")
+                a = resolver.resolve(ev.get("away_team") or "", bl, ev.get("away_short") or "")
+                if h and a:
+                    teams_2627.setdefault(bl, set()).update((h, a))
+                    match_counts[h] = match_counts.get(h, 0) + 1
+                    match_counts[a] = match_counts.get(a, 0) + 1
+        except Exception:
+            pass
+    return teams_2627, match_counts
+
+
+def classify_cup_team_tier(
+    team: str,
+    cup_cfg: dict[str, Any],
+    teams_2627: dict[str, set[str]],
+    match_counts: dict[str, int],
+) -> tuple[int, str]:
+    """Classify a club's current domestic tier for cup cross-division modeling."""
+    tiers: list[str] = list(cup_cfg.get("domestic_tiers") or [])
+    for idx, lg_name in enumerate(tiers, start=1):
+        if team in teams_2627.get(lg_name, set()):
+            return idx, lg_name
+    base_lower = len(tiers)
+    if match_counts.get(team, 0) > 0:
+        return base_lower + 1, "Lower Tier (Hist)"
+    return base_lower + 2, "Lower Tier"
+
+
+def run_export_cups(
+    api_key: str,
+    base_dir: Path,
+    days: int = 21,
+    full_refresh: bool = False,
+    preds_map: dict[int, dict[str, Any]] | None = None,
+) -> int:
+    """Export tracked cup competitions (upcoming fixtures + 26/27 completed results) into cups.js."""
+    if not CUP_COMPETITIONS:
+        return 0
+
+    hist_by_league, country_pools, global_pool = load_historical_csv_data(base_dir)
+    resolver = CanonicalTeamResolver(country_pools, global_pool)
+    local_venue_counts, local_pair_counts = build_local_h2h_counts(
+        base_dir, hist_by_league, resolver
+    )
+    teams_2627, match_counts = infer_domestic_tiers_2627(base_dir, hist_by_league, resolver)
+
+    print(f"Syncing 26/27 cup results & upcoming fixtures across {len(CUP_COMPETITIONS)} cup competition(s)...")
+    cached_cup_results = sync_bsd_2627_cup_results_cache(
+        api_key, base_dir, full_refresh=full_refresh
+    )
+
+    if preds_map is None:
+        preds_map = fetch_upcoming_predictions_map(api_key)
+
+    # 1) Build completed 26/27 cup results list (sorted chronologically)
+    cup_results: list[dict[str, Any]] = []
+    finished_by_id: dict[str, dict[str, Any]] = {}
+    finished_by_key: dict[str, dict[str, Any]] = {}
+
+    sorted_res_evs = sorted(
+        cached_cup_results.values(),
+        key=lambda e: (str(e.get("event_date") or ""), int(e.get("id") or 0)),
+    )
+    for ev in sorted_res_evs:
+        cup_id = ev.get("league_id")
+        if cup_id not in CUP_COMPETITIONS:
+            continue
+        cup_cfg = CUP_COMPETITIONS[cup_id]
+        cup_name = cup_cfg["name"]
+        date_ddmmyyyy, _, _ = parse_iso_to_ddmmyyyy_and_hm(ev.get("event_date") or "")
+        if not date_ddmmyyyy:
+            continue
+        home = resolver.resolve(ev.get("home_team") or "", cup_name, ev.get("home_short") or "")
+        away = resolver.resolve(ev.get("away_team") or "", cup_name, ev.get("away_short") or "")
+        if not home or not away:
+            continue
+
+        fthg = safe_int_zero(ev.get("home_score"))
+        ftag = safe_int_zero(ev.get("away_score"))
+        ftr = "H" if fthg > ftag else ("A" if ftag > fthg else "D")
+        hthg = safe_int_zero(ev.get("home_score_ht"))
+        htag = safe_int_zero(ev.get("away_score_ht"))
+        hc = safe_int_zero(ev.get("home_corners"))
+        ac = safe_int_zero(ev.get("away_corners"))
+        tc = hc + ac
+        h_tier, h_tlabel = classify_cup_team_tier(home, cup_cfg, teams_2627, match_counts)
+        a_tier, a_tlabel = classify_cup_team_tier(away, cup_cfg, teams_2627, match_counts)
+
+        rec: dict[str, Any] = {
+            "event_id": ev.get("id"),
+            "comp": cup_name,
+            "div": cup_cfg["div"],
+            "date": date_ddmmyyyy,
+            "round": ev.get("round_number"),
+            "home": home,
+            "away": away,
+            "home_tier": h_tier,
+            "away_tier": a_tier,
+            "home_tier_label": h_tlabel,
+            "away_tier_label": a_tlabel,
+            "fthg": fthg,
+            "ftag": ftag,
+            "ftr": ftr,
+            "hthg": hthg,
+            "htag": htag,
+            "hc": hc,
+            "ac": ac,
+            "tc": tc,
+        }
+        if ev.get("round_name"):
+            rec["round_name"] = ev["round_name"]
+        if ev.get("et"):
+            rec["et"] = ev["et"]
+        if ev.get("pen"):
+            rec["pen"] = ev["pen"]
+        if ev.get("neutral"):
+            rec["neutral"] = True
+        oh = safe_float_opt(ev.get("odds_home"))
+        od = safe_float_opt(ev.get("odds_draw"))
+        oa = safe_float_opt(ev.get("odds_away"))
+        if oh or od or oa:
+            rec["odds"] = {"h": oh, "d": od, "a": oa}
+        cup_results.append(rec)
+
+        actual_rec = {
+            "fthg": fthg,
+            "ftag": ftag,
+            "ftr": ftr,
+            "hthg": hthg,
+            "htag": htag,
+            "hc": hc,
+            "ac": ac,
+            "tc": tc,
+        }
+        m_key = f"{cup_name} {SEASON_LABEL}|{date_ddmmyyyy}|{home}|{away}"
+        finished_by_key[m_key] = actual_rec
+        if ev.get("id") is not None:
+            finished_by_id[str(ev["id"])] = actual_rec
+
+    # 2) Fetch upcoming cup fixtures per competition
+    today = dt.date.today()
+    date_from = today.isoformat()
+    date_to = (today + dt.timedelta(days=max(days, 14))).isoformat()
+
+    cup_fixtures: list[dict[str, Any]] = []
+    seen_ids: set[int] = set()
+    n_ai_pred = 0
+    n_ff = 0
+    n_ai_prev = 0
+
+    for cup_id, cup_cfg in CUP_COMPETITIONS.items():
+        cup_name = cup_cfg["name"]
+        div = cup_cfg["div"]
+        _, evs = fetch_paginated(
+            EVENT_ENDPOINTS,
+            api_key,
+            params={
+                "league": str(cup_id),
+                "date_from": date_from,
+                "date_to": date_to,
+            },
+        )
+        for ev in evs:
+            if not is_upcoming(ev):
+                continue
+            ev_id = ev.get("id")
+            if ev_id is not None:
+                if int(ev_id) in seen_ids:
+                    continue
+                seen_ids.add(int(ev_id))
+
+            date_ddmmyyyy, time_hm, sort_date = parse_iso_to_ddmmyyyy_and_hm(ev.get("event_date") or "")
+            if not date_ddmmyyyy:
+                continue
+
+            home = resolver.resolve(extract_team_name(ev, "home"), cup_name, extract_team_short_name(ev, "home"))
+            away = resolver.resolve(extract_team_name(ev, "away"), cup_name, extract_team_short_name(ev, "away"))
+            if not home or not away:
+                continue
+
+            h_tier, h_tlabel = classify_cup_team_tier(home, cup_cfg, teams_2627, match_counts)
+            a_tier, a_tlabel = classify_cup_team_tier(away, cup_cfg, teams_2627, match_counts)
+
+            oh = safe_float_opt(ev.get("odds_home"))
+            od = safe_float_opt(ev.get("odds_draw"))
+            oa = safe_float_opt(ev.get("odds_away"))
+            odds = {"h": oh, "d": od, "a": oa} if (oh or od or oa) else None
+
+            by = safe_float_opt(ev.get("odds_btts_yes"))
+            bn = safe_float_opt(ev.get("odds_btts_no"))
+            btts = {"yes": by, "no": bn} if (by or bn) else None
+
+            ou_vals = {
+                "o15": safe_float_opt(ev.get("odds_over_15")),
+                "u15": safe_float_opt(ev.get("odds_under_15")),
+                "o25": safe_float_opt(ev.get("odds_over_25")),
+                "u25": safe_float_opt(ev.get("odds_under_25")),
+                "o35": safe_float_opt(ev.get("odds_over_35")),
+                "u35": safe_float_opt(ev.get("odds_under_35")),
+            }
+            ou = {k: v for k, v in ou_vals.items() if v is not None} or None
+
+            venue_obj = ev.get("venue")
+            venue_name = venue_obj.get("name") if isinstance(venue_obj, dict) else None
+
+            raw_ff = ev.get("funfacts")
+            funfacts = [
+                str(item.get("sentence")).strip()
+                for item in (raw_ff if isinstance(raw_ff, list) else [])
+                if isinstance(item, dict) and item.get("sentence")
+            ]
+
+            ai_preview_obj = ev.get("ai_preview")
+            ai_preview_text = (
+                str(ai_preview_obj.get("text")).strip()
+                if isinstance(ai_preview_obj, dict) and ai_preview_obj.get("text")
+                else None
+            )
+
+            ai_pred = preds_map.get(int(ev_id)) if ev_id is not None else None
+            inj_counts = extract_injury_counts(ev)
+            is_derby = bool(ev.get("is_local_derby"))
+            round_name = str(ev.get("round_name") or "").strip()
+
+            fx_obj: dict[str, Any] = {
+                "div": div,
+                "league": cup_name,
+                "is_cup": True,
+                "date": date_ddmmyyyy,
+                "time": time_hm,
+                "home": home,
+                "away": away,
+                "home_tier": h_tier,
+                "away_tier": a_tier,
+                "home_tier_label": h_tlabel,
+                "away_tier_label": a_tlabel,
+                "odds": odds,
+                "event_id": ev_id,
+                "round": ev.get("round_number"),
+                "_sort": sort_date,
+            }
+            if round_name:
+                fx_obj["round_name"] = round_name
+            if ev.get("is_neutral_ground"):
+                fx_obj["neutral"] = True
+            if btts:
+                fx_obj["btts"] = btts
+            if ou:
+                fx_obj["ou"] = ou
+            if venue_name:
+                fx_obj["venue"] = venue_name
+            if is_derby:
+                fx_obj["derby"] = True
+            if inj_counts:
+                fx_obj["inj"] = inj_counts
+            if funfacts:
+                fx_obj["funfacts"] = funfacts
+                n_ff += 1
+            if ai_preview_text:
+                fx_obj["ai_preview"] = ai_preview_text
+                n_ai_prev += 1
+            if ai_pred:
+                fx_obj["ai_pred"] = ai_pred
+                n_ai_pred += 1
+            cup_fixtures.append(fx_obj)
+
+    cup_fixtures.sort(key=lambda f: (f["league"], f["_sort"], f["time"], f["home"]))
+    for f in cup_fixtures:
+        f.pop("_sort", None)
+
+    n_h2h_miss, n_h2h_api, n_h2h_fetched = backfill_missing_api_h2h(
+        api_key, base_dir, cup_fixtures, local_venue_counts, local_pair_counts
+    )
+
+    competitions_list = [cfg["name"] for cfg in CUP_COMPETITIONS.values()]
+    comp_meta = {
+        cfg["name"]: {
+            "div": cfg["div"],
+            "country": cfg["country"],
+            "domestic_tiers": cfg["domestic_tiers"],
+        }
+        for cfg in CUP_COMPETITIONS.values()
+    }
+    payload = {
+        "source": "bsd",
+        "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "competitions": competitions_list,
+        "competition_meta": comp_meta,
+        "fixtures": cup_fixtures,
+        "results": cup_results,
+    }
+
+    out_path = base_dir / "cups.js"
+    json_str = json.dumps(payload, ensure_ascii=False, indent=2)
+    out_path.write_text(f"var FOOTYCUPS = {json_str};\n", encoding="utf-8")
+
+    update_prediction_ledger_upcoming(base_dir, cup_fixtures)
+    ledger_stats = reconcile_prediction_ledger_results(base_dir, finished_by_id, finished_by_key)
+    print(
+        f"Exported cups.js: {len(cup_fixtures)} upcoming cup fixtures + {len(cup_results)} completed 26/27 cup matches "
+        f"across {len(competitions_list)} competition(s) "
+        f"(ai_pred: {n_ai_pred}, ai_preview: {n_ai_prev}, funfacts: {n_ff}, "
+        f"api_h2h: {n_h2h_api}/{n_h2h_miss} [fetched {n_h2h_fetched}], "
+        f"ledger: {ledger_stats['total']} tracked / {ledger_stats['graded']} graded) -> {out_path.name}"
+    )
+    return 0
+
+
 def match_league(target: dict[str, Any], api_leagues: list[dict[str, Any]]) -> dict[str, Any] | None:
     target_countries = {norm(c) for c in target["countries"]}
     target_aliases = [norm(a) for a in target["aliases"]]
@@ -2055,12 +2502,17 @@ def main() -> int:
     parser.add_argument(
         "--export-fixtures",
         action="store_true",
-        help="Export upcoming BSD fixtures (with 1X2, BTTS & O/U odds) into fixtures.js",
+        help="Export upcoming BSD fixtures (with 1X2, BTTS & O/U odds) into fixtures.js (+ cup competitions into cups.js)",
+    )
+    parser.add_argument(
+        "--export-cups",
+        action="store_true",
+        help="Export tracked cup competitions (upcoming fixtures + 26/27 completed cup results) into cups.js",
     )
     parser.add_argument(
         "--export-all",
         action="store_true",
-        help="Run both --export-results and --export-fixtures",
+        help="Run --export-results, --export-fixtures, and --export-cups",
     )
     parser.add_argument(
         "--full-refresh",
@@ -2101,11 +2553,16 @@ def main() -> int:
     if args.export_all:
         rc1 = run_export_results(api_key, base_dir, full_refresh=args.full_refresh)
         rc2 = run_export_fixtures(api_key, base_dir, days=args.days)
-        return rc1 or rc2
+        rc3 = run_export_cups(api_key, base_dir, days=max(args.days, 21), full_refresh=args.full_refresh)
+        return rc1 or rc2 or rc3
     if args.export_results:
         return run_export_results(api_key, base_dir, full_refresh=args.full_refresh)
     if args.export_fixtures:
-        return run_export_fixtures(api_key, base_dir, days=args.days)
+        rc1 = run_export_fixtures(api_key, base_dir, days=args.days)
+        rc2 = run_export_cups(api_key, base_dir, days=max(args.days, 21), full_refresh=args.full_refresh)
+        return rc1 or rc2
+    if args.export_cups:
+        return run_export_cups(api_key, base_dir, days=max(args.days, 21), full_refresh=args.full_refresh)
     if args.export_pl_html:
         today = dt.date.today()
         d_from = args.date_from or today.isoformat()

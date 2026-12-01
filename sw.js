@@ -6,7 +6,7 @@
    Update flow: new SW waits → page detects it → user prompted → SKIP_WAITING → reload
 */
 
-const CACHE_NAME = "footystats-v50";
+const CACHE_NAME = "footystats-v54";
 const IMAGE_CACHE_NAME = "footystats-logos-v1";
 
 // Files to pre-cache on install (the complete runtime app shell)
@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   "./style.css",
   "./data.js",
   "./fixtures.js",
+  "./cups.js",
   "./logos.js",
   "./model_weights.js",
   "./app.js",
@@ -30,6 +31,7 @@ const LEAGUE_LOGO_URLS = [
   "./logos/leagues/bundesliga.png",
   "./logos/leagues/bundesliga-2.png",
   "./logos/leagues/championship.png",
+  "./logos/leagues/copa-del-rey.png",
   "./logos/leagues/eredivisie.png",
   "./logos/leagues/la-liga.png",
   "./logos/leagues/la-liga-2.png",

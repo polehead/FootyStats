@@ -7,12 +7,13 @@
 | Season                                        | Source                                                | How it is generated                                             |
 | --------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------- |
 | 26/27 results, stats, xG                      | [Bzzoiro Sports Data API](https://sports.bzzoiro.com) | `python footyapi.py --export-results` → `data.js`, `bsd_cache/` |
-| 26/27 upcoming fixtures, odds, my modelled predictions | Bzzoiro Sports Data API                               | `python footyapi.py --export-fixtures` → `fixtures.js`          |
+| 26/27 upcoming fixtures, odds, my modelled predictions | Bzzoiro Sports Data API                               | `python footyapi.py --export-fixtures` → `fixtures.js`, `cups.js` |
+| 26/27 cup competitions (Copa del Rey — upcoming & completed) | Bzzoiro Sports Data API                               | `python footyapi.py --export-cups` → `cups.js`, `bsd_cache/cup_results_2627.json` |
 | 19/20 – 25/26 history                         | football-data.co.uk (static cached CSVs)              | `./csv_cache/` (read by `footyapi.py`)                          |
 
 ## Automation
 
-The [Update Match Data](.github/workflows/update_data.yml) GitHub Action refreshes `data.js`, `fixtures.js` and `bsd_cache/` from the API at **09:00 and 22:00 UK time** (cron runs in UTC, so hours shift by one across GMT/BST) and commits any changes. It needs the `BZZOIRO_API_KEY` repository secret and Actions read/write permission. Trigger it manually from the Actions tab (`workflow_dispatch`) to choose `all` / `results` / `fixtures` or force a `full_refresh`.
+The [Update Match Data](.github/workflows/update_data.yml) GitHub Action refreshes `data.js`, `fixtures.js`, `cups.js`, `model_weights.js`, and `bsd_cache/` from the API at **09:00 and 22:00 UK time** (cron runs in UTC, so hours shift by one across GMT/BST) and commits any changes. It needs the `BZZOIRO_API_KEY` repository secret and Actions read/write permission. Trigger it manually from the Actions tab (`workflow_dispatch`) to choose `all` / `results` / `fixtures` / `cups` or force a `full_refresh`.
 
 ## Useful JavaScript console commands below 👍
 

@@ -196,10 +196,12 @@ const FootyDialogs = (function () {
   // ── State ─────────────────────────────────────────────────────
   const D = typeof FOOTYDATA !== "undefined" ? FOOTYDATA : null;
   const F = typeof FOOTYFIXTURES !== "undefined" ? FOOTYFIXTURES : null;
+  const C = typeof FOOTYCUPS !== "undefined" ? FOOTYCUPS : null;
   const ML = typeof FOOTYMODEL !== "undefined" ? FOOTYMODEL : null;
   const TEAM_STATS = {};
   const WINS_2PLUS_STATS = {};
   const CORNERS_10PLUS_STATS = {};
+  const CUP_FORM_2627 = {};
 
   // ── Team Crests & Badges ───────────────────────────────────────
   function getTeamInitials(team) {
@@ -289,6 +291,8 @@ const FootyDialogs = (function () {
   let fFtHome = null; // null = any, number = exact FT home goals
   let fFtAway = null; // null = any, number = exact FT away goals
   let fTodayOnly = false; // filter fixtures to today only
+  let cupSubView = "upcoming"; // "upcoming" | "completed"
+  let cupLeagueOptionsActive = false;
   let currentViewData = null;
 
   // ── Analytics Card View State (Wins 2+, Corners 10+, Custom) ───
@@ -1270,6 +1274,180 @@ const FootyDialogs = (function () {
     );
   }
 
+  // ── 26/27 Cup Form, Cross-Tier Helpers & Domestic Tier Pills ────
+  function cupTierElo(tier) {
+    var table = { 1: 0, 2: -110, 3: -210, 4: -310, 5: -365, 6: -410 };
+    if (Object.prototype.hasOwnProperty.call(table, tier)) return table[tier];
+    return Math.max(-460, -410 - 40 * (tier - 6));
+  }
+
+  function getCupTieBreakerWinner(rec) {
+    if (rec && rec.pen && rec.pen.h != null && rec.pen.a != null) {
+      if (rec.pen.h > rec.pen.a) return "H";
+      if (rec.pen.a > rec.pen.h) return "A";
+    }
+    if (rec && rec.et && rec.et.h != null && rec.et.a != null) {
+      if (rec.et.h > rec.et.a) return "H";
+      if (rec.et.a > rec.et.h) return "A";
+    }
+    return null;
+  }
+
+  function computeCupForm2627() {
+    for (const k of Object.keys(CUP_FORM_2627)) {
+      delete CUP_FORM_2627[k];
+    }
+    if (!C || !Array.isArray(C.results) || !C.results.length) return;
+
+    const ensure = (t) =>
+      CUP_FORM_2627[t] ||
+      (CUP_FORM_2627[t] = {
+        n: 0,
+        w90: 0,
+        d90: 0,
+        l90: 0,
+        gf: 0,
+        ga: 0,
+        htG: 0,
+        shockPts: 0,
+        giantKiller: false,
+        shockNote: "",
+        lastNote: "",
+      });
+
+    const ordered = C.results
+      .slice()
+      .sort(
+        (a, b) =>
+          parseDateKeyInt(a.date) - parseDateKeyInt(b.date) ||
+          (Number(a.event_id) || 0) - (Number(b.event_id) || 0),
+      );
+
+    for (let i = 0; i < ordered.length; i++) {
+      const r = ordered[i];
+      if (!r.home || !r.away) continue;
+      const fthg = Number(r.fthg) || 0;
+      const ftag = Number(r.ftag) || 0;
+      const htTot = (Number(r.hthg) || 0) + (Number(r.htag) || 0);
+      const hTier = Number(r.home_tier) || 4;
+      const aTier = Number(r.away_tier) || 4;
+      const tbWin = fthg === ftag ? getCupTieBreakerWinner(r) : null;
+
+      const hs = ensure(r.home);
+      const as_ = ensure(r.away);
+      hs.n++;
+      as_.n++;
+      hs.gf += fthg;
+      hs.ga += ftag;
+      as_.gf += ftag;
+      as_.ga += fthg;
+      hs.htG += htTot;
+      as_.htG += htTot;
+
+      let suffix = "";
+      if (r.pen) suffix = " (Pen " + r.pen.h + "-" + r.pen.a + ")";
+      else if (r.et) suffix = " (ET " + r.et.h + "-" + r.et.a + ")";
+      hs.lastNote = fthg + "-" + ftag + " vs " + r.away + suffix;
+      as_.lastNote = ftag + "-" + fthg + " @ " + r.home + suffix;
+
+      if (fthg > ftag) {
+        hs.w90++;
+        as_.l90++;
+        if (hTier > aTier) {
+          hs.shockPts += 1.0;
+          hs.giantKiller = true;
+          hs.shockNote = "Beat " + r.away + " " + fthg + "-" + ftag;
+        }
+      } else if (ftag > fthg) {
+        as_.w90++;
+        hs.l90++;
+        if (aTier > hTier) {
+          as_.shockPts += 1.0;
+          as_.giantKiller = true;
+          as_.shockNote = "Beat " + r.home + " " + ftag + "-" + fthg;
+        }
+      } else {
+        hs.d90++;
+        as_.d90++;
+        if (hTier > aTier) {
+          if (tbWin === "H") {
+            hs.shockPts += 0.85;
+            hs.giantKiller = true;
+            hs.shockNote =
+              "Knocked out " + r.away + " (" + fthg + "-" + ftag + suffix + ")";
+          } else {
+            hs.shockPts += 0.45;
+          }
+        } else if (aTier > hTier) {
+          if (tbWin === "A") {
+            as_.shockPts += 0.85;
+            as_.giantKiller = true;
+            as_.shockNote =
+              "Knocked out " + r.home + " (" + ftag + "-" + fthg + suffix + ")";
+          } else {
+            as_.shockPts += 0.45;
+          }
+        }
+      }
+    }
+  }
+
+  function renderTeamDomesticTierPill(fix, side) {
+    if (!fix || !fix.is_cup) return "";
+    var team = side === "home" ? fix.home : fix.away;
+    var tierNum = Number(side === "home" ? fix.home_tier : fix.away_tier) || 4;
+    var tierLabel = String(
+      (side === "home" ? fix.home_tier_label : fix.away_tier_label) ||
+        "Lower Tier",
+    );
+    var tbl = LEAGUE_STANDINGS_2627[tierLabel];
+    var info = tbl && tbl[team];
+    var tierCls =
+      tierNum === 1
+        ? " cup-tier-1"
+        : tierNum === 2
+          ? " cup-tier-2"
+          : " cup-tier-lower";
+    var cupRec = CUP_FORM_2627[team];
+    var cupTip = cupRec && cupRec.lastNote ? " \u00b7 Cup: " + cupRec.lastNote : "";
+    if (info) {
+      var ord = formatOrdinal(info.rank);
+      var tip =
+        ord +
+        " in " +
+        tierLabel +
+        " (26/27 \u00b7 " +
+        info.pts +
+        " pts)" +
+        cupTip;
+      return (
+        '<span class="fixture-tier-pill' +
+        tierCls +
+        '" title="' +
+        esc(tip) +
+        '">' +
+        esc(tierLabel) +
+        " \u00b7 " +
+        ord +
+        "</span>"
+      );
+    }
+    var shortLbl = tierLabel === "Lower Tier (Hist)" ? "Lower Tier" : tierLabel;
+    var lowerTip =
+      tierLabel === "Lower Tier (Hist)"
+        ? "Lower domestic tier (past La Liga/2 history in DB)" + cupTip
+        : "Lower domestic tier (0 domestic league matches in DB)" + cupTip;
+    return (
+      '<span class="fixture-tier-pill' +
+      tierCls +
+      '" title="' +
+      esc(lowerTip) +
+      '">' +
+      esc(shortLbl) +
+      "</span>"
+    );
+  }
+
   // ── Predictive Model: Tier 1 (Online Hedge + Physics) + Tier 2 (Per-League Learned) + Tier 3 (Calibrated GBDT+LogReg) ──
   function predictMatchOutright(homeTeam, awayTeam, h2h, odds, ctx) {
     ctx = ctx || {};
@@ -1346,7 +1524,48 @@ const FootyDialogs = (function () {
           curCAC: 0,
         };
 
+    var isCup = Boolean(ctx.isCup);
+    var isNeutral = Boolean(ctx.neutral);
+    var hTier = isCup ? Number(ctx.homeTier) || 4 : 1;
+    var aTier = isCup ? Number(ctx.awayTier) || 4 : 1;
+
+    // For inactive/relegated clubs in cup ties (0 games in 26/27 domestic leagues), regress stale ratings 60% toward neutral
+    if (isCup && !snap) {
+      if (ht.curSeason !== "26/27" || !ht.curN) {
+        ht = Object.assign({}, ht, {
+          att: 1.0 + (ht.att - 1.0) * 0.4,
+          def: 1.0 + (ht.def - 1.0) * 0.4,
+          elo: 1500 + (ht.elo - 1500) * 0.4,
+          att1H: 1.0 + ((ht.att1H || 1.0) - 1.0) * 0.4,
+          def1H: 1.0 + ((ht.def1H || 1.0) - 1.0) * 0.4,
+          attC: 1.0 + ((ht.attC || 1.0) - 1.0) * 0.4,
+          defC: 1.0 + ((ht.defC || 1.0) - 1.0) * 0.4,
+        });
+      }
+      if (at.curSeason !== "26/27" || !at.curN) {
+        at = Object.assign({}, at, {
+          att: 1.0 + (at.att - 1.0) * 0.4,
+          def: 1.0 + (at.def - 1.0) * 0.4,
+          elo: 1500 + (at.elo - 1500) * 0.4,
+          att1H: 1.0 + ((at.att1H || 1.0) - 1.0) * 0.4,
+          def1H: 1.0 + ((at.def1H || 1.0) - 1.0) * 0.4,
+          attC: 1.0 + ((at.attC || 1.0) - 1.0) * 0.4,
+          defC: 1.0 + ((at.defC || 1.0) - 1.0) * 0.4,
+        });
+      }
+    }
+
     var blName = ctx.league ? baseLeague(ctx.league) : "";
+    if (
+      isCup &&
+      C &&
+      C.competition_meta &&
+      C.competition_meta[blName] &&
+      Array.isArray(C.competition_meta[blName].domestic_tiers) &&
+      C.competition_meta[blName].domestic_tiers.length
+    ) {
+      blName = C.competition_meta[blName].domestic_tiers[0];
+    }
     var lgInfo = blName ? MODEL_RATINGS.leagues[blName] : null;
     // Tier 2: Learned per-league empirical-Bayes parameters (falls back safely to global defaults)
     var lp = ML && ML.leagues && blName ? ML.leagues[blName] || {} : {};
@@ -1354,14 +1573,19 @@ const FootyDialogs = (function () {
 
     // Lookup strictly causal Tier 3 ML vector:
     //  - Completed 26/27 Results: ML.oof2627[matchKey] (expanding temporal fold, zero lookahead)
-    //  - Upcoming Fixtures:       ML.upcoming[date|home|away] (full-history calibrated model)
+    //  - Upcoming Cup Fixtures:   ML.upcomingCups[date|home|away]
+    //  - Upcoming League Fixtures: ML.upcoming[date|home|away]
     var mlVec = null;
     if (ML) {
       if (snap && ctx.matchKey && ML.oof2627 && ML.oof2627[ctx.matchKey]) {
         mlVec = ML.oof2627[ctx.matchKey];
-      } else if (!snap && ctx.fixDate && ML.upcoming) {
-        mlVec =
-          ML.upcoming[ctx.fixDate + "|" + homeTeam + "|" + awayTeam] || null;
+      } else if (!snap && ctx.fixDate) {
+        var fixKey = ctx.fixDate + "|" + homeTeam + "|" + awayTeam;
+        if (isCup && ML.upcomingCups && ML.upcomingCups[fixKey]) {
+          mlVec = ML.upcomingCups[fixKey];
+        } else if (ML.upcoming && ML.upcoming[fixKey]) {
+          mlVec = ML.upcoming[fixKey];
+        }
       }
     }
 
@@ -1378,9 +1602,40 @@ const FootyDialogs = (function () {
 
     var isDerby = Boolean(ctx.derby || (snap && snap.derby));
     var learnedHomeAdv = lp.homeEloAdv != null ? lp.homeEloAdv : 55;
-    var homeEloAdv = isDerby
-      ? Math.max(25, learnedHomeAdv - 20)
-      : learnedHomeAdv;
+    var homeEloAdv = isNeutral
+      ? 0
+      : isDerby
+        ? Math.max(25, learnedHomeAdv - 20)
+        : learnedHomeAdv;
+
+    // Cross-tier bridge & 26/27 cup giant-killer credit (strictly odds-free, active on cup ties)
+    var hCupRec = isCup ? CUP_FORM_2627[homeTeam] || null : null;
+    var aCupRec = isCup ? CUP_FORM_2627[awayTeam] || null : null;
+    var hShock = hCupRec ? hCupRec.shockPts || 0 : 0;
+    var aShock = aCupRec ? aCupRec.shockPts || 0 : 0;
+    var tierAdvHome = 0;
+    var homeTierMult = 1.0;
+    var awayTierMult = 1.0;
+    var cupEloHBoost = 0;
+    var cupEloABoost = 0;
+    var cupHomeResilience = 0;
+    var cupDrawLift = 0;
+    if (isCup) {
+      tierAdvHome = cupTierElo(hTier) - cupTierElo(aTier);
+      var tierFactor = Math.max(-1.2, Math.min(1.2, tierAdvHome / 260));
+      homeTierMult = Math.exp(0.42 * tierFactor);
+      awayTierMult = Math.exp(-0.55 * tierFactor);
+      cupEloHBoost = Math.min(45, hShock * 35);
+      cupEloABoost = Math.min(45, aShock * 35);
+      homeTierMult *= Math.exp(0.08 * Math.min(1.5, hShock));
+      awayTierMult *= Math.exp(0.08 * Math.min(1.5, aShock));
+      if (hTier > aTier && !isNeutral) {
+        cupHomeResilience = 15;
+        cupDrawLift = 0.025;
+      } else if (aTier > hTier) {
+        cupDrawLift = 0.015;
+      }
+    }
 
     // Context modifier: unavailable/injured player net imbalance (capped)
     var injH = ctx.inj && ctx.inj.h ? ctx.inj.h : 0;
@@ -1402,9 +1657,9 @@ const FootyDialogs = (function () {
       ),
     );
 
-    // Expected Goals (lambda / mu) from opponent-adjusted xG/underlying ratings
-    var lambda = baseHomeGoals * ht.att * at.def * injAttMultH;
-    var mu = baseAwayGoals * at.att * ht.def * injAttMultA;
+    // Expected Goals (lambda / mu) from opponent-adjusted xG/underlying ratings (+ cup tier bridge)
+    var lambda = baseHomeGoals * ht.att * at.def * injAttMultH * homeTierMult;
+    var mu = baseAwayGoals * at.att * ht.def * injAttMultA * awayTierMult;
 
     lambda = Math.max(0.25, Math.min(4.2, lambda));
     mu = Math.max(0.25, Math.min(4.2, mu));
@@ -1454,10 +1709,19 @@ const FootyDialogs = (function () {
     );
     var eloW = 1 - dcW;
 
-    var dElo = ht.elo + homeEloAdv + injEloAdj - at.elo;
+    var dElo =
+      ht.elo +
+      cupEloHBoost +
+      homeEloAdv +
+      cupHomeResilience +
+      tierAdvHome +
+      injEloAdj -
+      (at.elo + cupEloABoost);
     var eH = 1 / (1 + Math.pow(10, -dElo / 400));
     var baseDrawRate =
-      (lp.baseDraw != null ? lp.baseDraw : 0.27) + (isDerby ? 0.02 : 0);
+      (lp.baseDraw != null ? lp.baseDraw : 0.27) +
+      (isDerby ? 0.02 : 0) +
+      cupDrawLift;
     var eDraw = baseDrawRate * Math.exp(-Math.pow(dElo / 320, 2));
     var pHE = eH * (1 - eDraw);
     var pAE = (1 - eH) * (1 - eDraw);
@@ -1545,6 +1809,113 @@ const FootyDialogs = (function () {
       }
     }
 
+    // Cup Knockout Variance Safeguard & Underdog Upset Risk Assessment (strictly odds-free)
+    var cupSafeguard = null;
+    if (isCup) {
+      var hasGkAny = Boolean(
+        (hCupRec && hCupRec.giantKiller) || (aCupRec && aCupRec.giantKiller),
+      );
+      var favInjCup =
+        hTier > aTier
+          ? injA
+          : aTier > hTier
+            ? injH
+            : Math.max(injH, injA);
+      var cupTemp = hTier !== aTier ? 1.14 : 1.1;
+      if (hasGkAny || favInjCup >= 3) {
+        cupTemp = Math.min(1.22, cupTemp + 0.05);
+      }
+      if (Math.max(pH, pD, pA) > 0.58) {
+        var softCup = applyTemp3(pH, pD, pA, cupTemp);
+        pH = softCup[0];
+        pD = softCup[1];
+        pA = softCup[2];
+      }
+
+      var tierGap = Math.abs(hTier - aTier);
+      var underdogSide =
+        hTier > aTier
+          ? "H"
+          : aTier > hTier
+            ? "A"
+            : pH < pA
+              ? "H"
+              : "A";
+      var underdogName = underdogSide === "H" ? homeTeam : awayTeam;
+      var dogCup = underdogSide === "H" ? hCupRec : aCupRec;
+      var favInjCount = underdogSide === "H" ? injA : injH;
+      var favStandTbl =
+        LEAGUE_STANDINGS_2627[
+          underdogSide === "H"
+            ? ctx.awayTierLabel || ""
+            : ctx.homeTierLabel || ""
+        ];
+      var favStandInfo =
+        favStandTbl && favStandTbl[underdogSide === "H" ? awayTeam : homeTeam];
+      var favPpg =
+        favStandInfo && favStandInfo.p > 0
+          ? favStandInfo.pts / favStandInfo.p
+          : 1.38;
+
+      var uScore = 0;
+      var uReasons = [];
+      if (tierGap > 0 && underdogSide === "H" && !isNeutral) {
+        uScore += 22;
+        uReasons.push("Lower-tier host");
+      }
+      if (tierGap === 1) {
+        uScore += 18;
+        uReasons.push("1-tier gap");
+      } else if (tierGap === 2) {
+        uScore += 8;
+      }
+      if (dogCup && dogCup.giantKiller) {
+        uScore += 28;
+        uReasons.push(dogCup.shockNote || "Round 1 giant-killer");
+      } else if (dogCup && dogCup.shockPts > 0) {
+        uScore += 14;
+        uReasons.push("Held higher-tier club in cup");
+      }
+      if (favInjCount > 0) {
+        uScore += Math.min(20, favInjCount * 5);
+        if (favInjCount >= 2) uReasons.push("Favourite " + favInjCount + " out");
+      }
+      if (Math.abs(dElo) < 140) {
+        uScore += 12;
+        uReasons.push("Tight rating gap");
+      }
+      if (favPpg < 1.15) {
+        uScore += 10;
+        uReasons.push("Favourite poor league PPG");
+      }
+      var dogDC = Math.round(((underdogSide === "H" ? pH : pA) + pD) * 1000) / 10;
+      if (tierGap > 0 && dogDC >= 32) {
+        uScore += 10;
+      }
+      uScore = Math.min(98, uScore);
+
+      var uLevel =
+        uScore >= 55 || (dogCup && dogCup.giantKiller)
+          ? "high"
+          : uScore >= 35
+            ? "moderate"
+            : "low";
+      cupSafeguard = {
+        underdogSide: underdogSide,
+        underdogName: underdogName,
+        doubleChanceCode: underdogSide === "H" ? "1X" : "X2",
+        underdogDoubleChance: dogDC,
+        tierGap: tierGap,
+        upsetScore: uScore,
+        upsetLevel: uLevel,
+        giantKiller: Boolean(dogCup && dogCup.giantKiller),
+        giantKillerNote: dogCup && dogCup.shockNote ? dogCup.shockNote : "",
+        limitedData:
+          !hStats || !aStats || !hStats.homeMatches || !aStats.awayMatches,
+        reasons: uReasons,
+      };
+    }
+
     // ── Calibrated First-Half Goals Engine (1H O0.5 + 1H O1.5: Tier 1-3 + Local & API H2H) ──
     var base1H =
       snap && snap.base1H != null
@@ -1588,8 +1959,8 @@ const FootyDialogs = (function () {
     );
     var lamFTShare = (lambda + mu) * matchShare * lgDrift;
     var lam1HOpp =
-      (base1H * (ht.att1H || 1.0) * (at.def1H || 1.0) * injAttMultH +
-        base1A * (at.att1H || 1.0) * (ht.def1H || 1.0) * injAttMultA) *
+      (base1H * (ht.att1H || 1.0) * (at.def1H || 1.0) * injAttMultH * homeTierMult +
+        base1A * (at.att1H || 1.0) * (ht.def1H || 1.0) * injAttMultA * awayTierMult) *
       lgDrift;
 
     var hCurN = 0,
@@ -1622,6 +1993,12 @@ const FootyDialogs = (function () {
       }
     }
     var curLam1H = 0.5 * (curLamH + curLamA);
+    if (isCup && hTier !== aTier) {
+      curLam1H *= Math.max(
+        0.85,
+        Math.min(1.45, 0.5 * (homeTierMult + awayTierMult)),
+      );
+    }
 
     // Dual-source H2H fusion: local DB (same-venue 1.2x + reversed 0.6x exact HT & corner totals) + deduplicated BSD API H2H
     var h2hEffN = 0;
@@ -1864,6 +2241,7 @@ const FootyDialogs = (function () {
       awayMatches: aStats ? aStats.awayMatches : 0,
       usedEnsemble: usedEnsemble,
       usedSelfLearning: usedSelfLearning,
+      cupSafeguard: cupSafeguard,
       modelVersion: ML
         ? "self-learn-v3-gen" + (ML.generation || 1)
         : "xg-dc-elo-v2",
@@ -2071,13 +2449,13 @@ const FootyDialogs = (function () {
             '<div class="coupon-leg-card">' +
             '<div class="coupon-leg-top">' +
             '<div class="coupon-leg-match">' +
-            getTeamBadgeHtml(leg.home, "coupon-slip-team-badge") +
-            " " +
             esc(leg.home) +
-            " vs " +
-            esc(leg.away) +
             " " +
+            getTeamBadgeHtml(leg.home, "coupon-slip-team-badge") +
+            " vs " +
             getTeamBadgeHtml(leg.away, "coupon-slip-team-badge") +
+            " " +
+            esc(leg.away) +
             "</div>" +
             '<button class="coupon-leg-remove-btn" data-action="remove-leg" data-mid="' +
             esc(leg.matchId) +
@@ -2341,7 +2719,7 @@ const FootyDialogs = (function () {
     if (activeTab === "coupon") {
       updateCouponMatchCard(leg.matchId);
       updateCouponSlipView();
-    } else if (activeTab === "fixtures") {
+    } else if (activeTab === "fixtures" || activeTab === "cups") {
       updateFixtureCouponChips(leg.matchId);
     }
   }
@@ -2354,7 +2732,7 @@ const FootyDialogs = (function () {
     if (activeTab === "coupon") {
       updateCouponMatchCard(matchId);
       updateCouponSlipView();
-    } else if (activeTab === "fixtures") {
+    } else if (activeTab === "fixtures" || activeTab === "cups") {
       updateFixtureCouponChips(matchId);
     }
   }
@@ -2386,7 +2764,7 @@ const FootyDialogs = (function () {
           el.classList.remove("has-selected");
         });
       updateCouponSlipView();
-    } else if (activeTab === "fixtures") {
+    } else if (activeTab === "fixtures" || activeTab === "cups") {
       document
         .querySelectorAll(".fixture-coupon-chip.active")
         .forEach(function (el) {
@@ -2546,11 +2924,36 @@ const FootyDialogs = (function () {
     }
   }
 
+  function syncLeagueDropdown(forCups) {
+    const wantCups = Boolean(forCups);
+    if ($lg.options.length > 1 && cupLeagueOptionsActive === wantCups) return;
+    cupLeagueOptionsActive = wantCups;
+    const list = wantCups
+      ? C && Array.isArray(C.competitions)
+        ? C.competitions
+        : []
+      : BASE_LEAGUES;
+    $lg.innerHTML = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "";
+    allOpt.textContent = wantCups ? "All Cup Competitions" : "All Leagues";
+    $lg.appendChild(allOpt);
+    list.forEach((name) => {
+      const o = document.createElement("option");
+      o.value = name;
+      o.textContent = name;
+      $lg.appendChild(o);
+    });
+    const lbl = document.querySelector('label[for="filter-league"]');
+    if (lbl) lbl.textContent = wantCups ? "Cup Competition" : "League";
+  }
+
   // ── Init ──────────────────────────────────────────────────────
   (function init() {
     computeTeamStats();
     computeModelRatings();
     computeLeagueStandings2627();
+    computeCupForm2627();
     computeWins2PlusStats();
     computeCorners10PlusStats();
     loadCouponSlip();
@@ -2565,21 +2968,24 @@ const FootyDialogs = (function () {
       });
     }
 
-    // Populate league select with combined base league names
-    BASE_LEAGUES.forEach((bl) => {
-      const o = document.createElement("option");
-      o.value = bl;
-      o.textContent = bl;
-      $lg.appendChild(o);
-    });
+    syncLeagueDropdown(activeTab === "cups");
 
-    // Populate datalists
+    // Populate datalists (domestic + cup clubs)
+    const teamSet = new Set(D.t);
+    if (C && Array.isArray(C.fixtures)) {
+      C.fixtures.forEach((cf) => {
+        if (cf.home) teamSet.add(cf.home);
+        if (cf.away) teamSet.add(cf.away);
+      });
+    }
     const frag = document.createDocumentFragment();
-    D.t.forEach((t) => {
-      const o = document.createElement("option");
-      o.value = t;
-      frag.appendChild(o);
-    });
+    Array.from(teamSet)
+      .sort()
+      .forEach((t) => {
+        const o = document.createElement("option");
+        o.value = t;
+        frag.appendChild(o);
+      });
     $("dl-teams").appendChild(frag.cloneNode(true));
     $("dl-opps").appendChild(frag);
 
@@ -2592,6 +2998,7 @@ const FootyDialogs = (function () {
   function bindEvents() {
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const prevIsCup = activeTab === "cups";
         document.querySelectorAll(".tab-btn").forEach((b) => {
           b.classList.remove("active");
           b.setAttribute("aria-selected", "false");
@@ -2599,6 +3006,21 @@ const FootyDialogs = (function () {
         btn.classList.add("active");
         btn.setAttribute("aria-selected", "true");
         activeTab = btn.dataset.tab;
+        const nowIsCup = activeTab === "cups";
+        if (prevIsCup !== nowIsCup) {
+          fLeague = "";
+          $lg.value = "";
+          syncLeagueDropdown(nowIsCup);
+        }
+        try {
+          btn.scrollIntoView({
+            block: "nearest",
+            inline: "nearest",
+            container: "nearest",
+          });
+        } catch (_) {
+          btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
         render();
       });
     });
@@ -3610,7 +4032,11 @@ const FootyDialogs = (function () {
       return;
     }
     if (activeTab === "fixtures") {
-      renderFixturesView();
+      renderFixturesView(false);
+      return;
+    }
+    if (activeTab === "cups") {
+      renderFixturesView(true);
       return;
     }
     if (activeTab === "results") {
@@ -4284,11 +4710,11 @@ const FootyDialogs = (function () {
         "</div>" +
         '<div class="coupon-card-teams">' +
         '<div class="coupon-team home">' +
-        '<div class="coupon-team-row">' +
-        getTeamBadgeHtml(home, "coupon-team-badge") +
+        '<div class="coupon-team-row home">' +
         '<span class="coupon-team-name">' +
         esc(home) +
         "</span>" +
+        getTeamBadgeHtml(home, "coupon-team-badge") +
         "</div>" +
         '<span class="coupon-team-sub">' +
         homeSub +
@@ -4296,11 +4722,11 @@ const FootyDialogs = (function () {
         "</div>" +
         '<span class="coupon-vs">VS</span>' +
         '<div class="coupon-team away">' +
-        '<div class="coupon-team-row">' +
+        '<div class="coupon-team-row away">' +
+        getTeamBadgeHtml(away, "coupon-team-badge") +
         '<span class="coupon-team-name">' +
         esc(away) +
         "</span>" +
-        getTeamBadgeHtml(away, "coupon-team-badge") +
         "</div>" +
         '<span class="coupon-team-sub">' +
         awaySub +
@@ -4795,20 +5221,28 @@ const FootyDialogs = (function () {
       "</div>";
   }
 
-  // ── Upcoming Fixtures View ────────────────────────────────────
-  function renderFixturesView() {
+  // ── Upcoming Fixtures & Cup Fixtures View ───────────────────────
+  function renderFixturesView(isCup) {
+    isCup = Boolean(isCup);
     $filterBar.style.display = "none";
     $customBanner.classList.remove("visible");
 
-    if (!F || !F.fixtures || !F.fixtures.length) {
+    const sourceObj = isCup ? C : F;
+    const rawFixtures =
+      sourceObj && Array.isArray(sourceObj.fixtures) ? sourceObj.fixtures : [];
+    const rawCupResults =
+      isCup && C && Array.isArray(C.results) ? C.results : [];
+
+    if (!rawFixtures.length && (!isCup || !rawCupResults.length)) {
       $stats.innerHTML = renderStatKpiCard({
-        label: "Upcoming Fixtures",
+        label: isCup ? "Cup Fixtures" : "Upcoming Fixtures",
         value: "0",
-        meta: "No fixtures loaded",
-        accent: "cyan",
+        meta: isCup ? "No cup fixtures loaded" : "No fixtures loaded",
+        accent: isCup ? "amber" : "cyan",
       });
-      $main.innerHTML =
-        '<div class="empty-state"><h2>NO FIXTURES LOADED</h2><p>Could not find fixtures in fixtures.js. Run <code>python footyapi.py --export-fixtures</code> to download upcoming matches.</p></div>';
+      $main.innerHTML = isCup
+        ? '<div class="empty-state"><h2>NO CUP FIXTURES LOADED</h2><p>Could not find cup fixtures in cups.js. Run <code>python footyapi.py --export-cups</code> to download cup competitions.</p></div>'
+        : '<div class="empty-state"><h2>NO FIXTURES LOADED</h2><p>Could not find fixtures in fixtures.js. Run <code>python footyapi.py --export-fixtures</code> to download upcoming matches.</p></div>';
       return;
     }
 
@@ -4821,7 +5255,7 @@ const FootyDialogs = (function () {
       "/" +
       _now.getFullYear();
 
-    const baseFiltered = F.fixtures.filter((fix) => {
+    const baseFiltered = rawFixtures.filter((fix) => {
       if (fLeague && fix.league !== fLeague) return false;
       const h = fix.home.toLowerCase();
       const a = fix.away.toLowerCase();
@@ -4849,7 +5283,7 @@ const FootyDialogs = (function () {
       ? baseFiltered.filter((fix) => fix.date === _todayStr)
       : baseFiltered;
 
-    // Group by league preserving order of occurrence
+    // Group by league / cup competition preserving order of occurrence
     const groups = {};
     const leaguesOrder = [];
     filtered.forEach((fix) => {
@@ -4860,25 +5294,31 @@ const FootyDialogs = (function () {
       groups[fix.league].push(fix);
     });
 
-    // Stats strip — KPI cards matching Results page + Today Only toggle card
-    const updatedDate = F.updated
-      ? new Date(F.updated).toLocaleDateString(undefined, {
-          month: "short",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        })
-      : "";
+    // Stats strip — identical KPI card architecture for domestic & cup fixtures
+    const updatedDate =
+      sourceObj && sourceObj.updated
+        ? new Date(sourceObj.updated).toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          })
+        : "";
 
     $stats.innerHTML =
       renderStatKpiCard({
-        label: "Leagues",
-        value: leaguesOrder.length.toLocaleString(),
-        meta: "Active schedules",
+        label: isCup ? "Cup Competitions" : "Leagues",
+        value: (isCup && C && Array.isArray(C.competitions)
+          ? C.competitions.length
+          : leaguesOrder.length
+        ).toLocaleString(),
+        meta: isCup
+          ? `${rawCupResults.length} completed 26/27 cup games`
+          : "Active schedules",
         accent: "cyan",
       }) +
       renderStatKpiCard({
-        label: "Upcoming Fixtures",
+        label: isCup ? "Upcoming Cup Ties" : "Upcoming Fixtures",
         value: filtered.length.toLocaleString(),
         meta: fTodayOnly
           ? "Filtered to today"
@@ -4889,7 +5329,7 @@ const FootyDialogs = (function () {
         ? renderStatKpiCard({
             label: "Feed Synced",
             value: updatedDate,
-            meta: "Latest fixtures snapshot",
+            meta: isCup ? "Cup safeguard active" : "Latest fixtures snapshot",
             accent: "amber",
             compactValue: true,
           })
@@ -4909,10 +5349,34 @@ const FootyDialogs = (function () {
       });
     }
 
+    // Cup Fixtures view switch: Upcoming Ties vs Completed Results & Model Insights
+    let cupSubNavHtml = "";
+    if (isCup) {
+      const upActive = cupSubView !== "completed";
+      cupSubNavHtml =
+        `<div class="cup-subnav" role="tablist" aria-label="Cup view mode">` +
+        `<button type="button" class="cup-subnav-btn${upActive ? " active" : ""}" data-cup-sub="upcoming" role="tab" aria-selected="${upActive ? "true" : "false"}">` +
+        `Upcoming Ties <span class="cup-subnav-count">${filtered.length}</span>` +
+        `</button>` +
+        `<button type="button" class="cup-subnav-btn${!upActive ? " active" : ""}" data-cup-sub="completed" role="tab" aria-selected="${!upActive ? "true" : "false"}">` +
+        `Completed &amp; Model Backtest <span class="cup-subnav-count">${rawCupResults.length}</span>` +
+        `</button>` +
+        `</div>`;
+    }
+
+    if (isCup && cupSubView === "completed") {
+      $main.innerHTML = cupSubNavHtml + renderCupCompletedPanel(rawCupResults);
+      bindCupSubNavEvents();
+      return;
+    }
+
     if (!filtered.length) {
-      $main.innerHTML = fTodayOnly
-        ? '<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p></div>'
-        : '<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the team or league filter.</p></div>';
+      $main.innerHTML =
+        cupSubNavHtml +
+        (fTodayOnly
+          ? '<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p></div>'
+          : '<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the team or competition filter.</p></div>');
+      if (isCup) bindCupSubNavEvents();
       return;
     }
 
@@ -4939,7 +5403,178 @@ const FootyDialogs = (function () {
       );
     });
 
-    $main.innerHTML = parts.join("");
+    $main.innerHTML = cupSubNavHtml + parts.join("");
+    if (isCup) bindCupSubNavEvents();
+  }
+
+  function bindCupSubNavEvents() {
+    document.querySelectorAll(".cup-subnav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.getAttribute("data-cup-sub") || "upcoming";
+        if (nextMode !== cupSubView) {
+          cupSubView = nextMode;
+          render();
+        }
+      });
+    });
+  }
+
+  function renderCupCompletedPanel(allResults) {
+    const filtered = allResults.filter((r) => {
+      if (fLeague && r.comp !== fLeague) return false;
+      const h = (r.home || "").toLowerCase();
+      const a = (r.away || "").toLowerCase();
+      if (fTeam && !h.includes(fTeam) && !a.includes(fTeam)) return false;
+      if (fOpp && !h.includes(fOpp) && !a.includes(fOpp)) return false;
+      return true;
+    });
+
+    const n = filtered.length;
+    let totGoals = 0,
+      ht05Hits = 0,
+      ht15Hits = 0,
+      draws90 = 0,
+      upsets = 0;
+    filtered.forEach((r) => {
+      const fthg = Number(r.fthg) || 0;
+      const ftag = Number(r.ftag) || 0;
+      const htTot = (Number(r.hthg) || 0) + (Number(r.htag) || 0);
+      totGoals += fthg + ftag;
+      if (htTot >= 1) ht05Hits++;
+      if (htTot >= 2) ht15Hits++;
+      if (fthg === ftag) draws90++;
+      const ht = Number(r.home_tier) || 4;
+      const at = Number(r.away_tier) || 4;
+      const tb = fthg === ftag ? getCupTieBreakerWinner(r) : null;
+      if (
+        (ht > at && (fthg > ftag || (fthg === ftag && tb === "H"))) ||
+        (at > ht && (ftag > fthg || (fthg === ftag && tb === "A")))
+      ) {
+        upsets++;
+      }
+    });
+
+    const cm = ML && ML.cupMetrics ? ML.cupMetrics : null;
+    let backtestHtml = "";
+    if (cm && cm["1x2"] && cm["1x2"].cupAware) {
+      const allRaw = cm["1x2"].raw;
+      const allSafe = cm["1x2"].cupAware;
+      const ct = cm.crossTier1x2 && cm.crossTier1x2.cupAware ? cm.crossTier1x2 : null;
+      const ht05m = cm.ht05 && cm.ht05.cupAware ? cm.ht05.cupAware : null;
+      backtestHtml =
+        `<div class="cup-insights-banner">` +
+        `<div class="cup-insights-head">` +
+        `<span class="cup-insights-title">Cup-Aware Safeguard Backtest (26/27 Completed Ties)</span>` +
+        `<span class="cup-insights-tag">Strictly Odds-Free</span>` +
+        `</div>` +
+        `<div class="cup-insights-grid">` +
+        `<div class="cup-insight-box">` +
+        `<span class="cup-insight-lbl">All Cup 1X2 (n=${cm.nCompleted})</span>` +
+        `<strong class="cup-insight-val">${allSafe.acc}% <span class="cup-insight-delta">vs ${allRaw.acc}% raw</span></strong>` +
+        `<span class="cup-insight-sub">Log-Loss ${allRaw.ll} &rarr; <strong>${allSafe.ll}</strong> &middot; Brier ${allSafe.brier}</span>` +
+        `</div>` +
+        (ct
+          ? `<div class="cup-insight-box">` +
+            `<span class="cup-insight-lbl">Cross-Tier Ties (n=${ct.n})</span>` +
+            `<strong class="cup-insight-val">${ct.cupAware.acc}% <span class="cup-insight-delta">vs ${ct.raw.acc}% raw</span></strong>` +
+            `<span class="cup-insight-sub">Log-Loss ${ct.raw.ll} &rarr; <strong>${ct.cupAware.ll}</strong> &middot; Brier ${ct.cupAware.brier}</span>` +
+            `</div>`
+          : "") +
+        (ht05m
+          ? `<div class="cup-insight-box">` +
+            `<span class="cup-insight-lbl">1st Half O0.5 Goals</span>` +
+            `<strong class="cup-insight-val">${ht05m.q_hit}% Hit</strong>` +
+            `<span class="cup-insight-sub">Actual ${ht05m.actual}% vs Model ${ht05m.mean_p}% &middot; LL ${ht05m.ll}</span>` +
+            `</div>`
+          : "") +
+        `<div class="cup-insight-box">` +
+        `<span class="cup-insight-lbl">Cup Empirical Profile</span>` +
+        `<strong class="cup-insight-val">${n ? (totGoals / n).toFixed(2) : "—"} g/m</strong>` +
+        `<span class="cup-insight-sub">${n ? Math.round((draws90 / n) * 100) : 0}% 90m draws &middot; ${upsets} giant-killing${upsets === 1 ? "" : "s"}</span>` +
+        `</div>` +
+        `</div>` +
+        `</div>`;
+    }
+
+    if (!n) {
+      return (
+        backtestHtml +
+        '<div class="empty-state"><h2>No completed cup matches</h2><p>Try clearing your search or competition filter.</p></div>'
+      );
+    }
+
+    // Group completed matches by competition + round (newest first)
+    const groups = {};
+    const groupOrder = [];
+    filtered
+      .slice()
+      .sort((a, b) => parseDateKeyInt(b.date) - parseDateKeyInt(a.date))
+      .forEach((r) => {
+        const gk = `${r.comp || "Cup"} — ${r.round_name || (r.round != null ? "Round " + r.round : "Completed")}`;
+        if (!groups[gk]) {
+          groups[gk] = [];
+          groupOrder.push(gk);
+        }
+        groups[gk].push(r);
+      });
+
+    const sectionsHtml = groupOrder
+      .map((gk) => {
+        const rows = groups[gk];
+        const compName = rows[0].comp || "";
+        const trHtml = rows
+          .map((r) => {
+            const fthg = Number(r.fthg) || 0;
+            const ftag = Number(r.ftag) || 0;
+            const ht = Number(r.home_tier) || 4;
+            const at = Number(r.away_tier) || 4;
+            const tb = fthg === ftag ? getCupTieBreakerWinner(r) : null;
+            const isShock =
+              (ht > at && (fthg > ftag || (fthg === ftag && tb === "H"))) ||
+              (at > ht && (ftag > fthg || (fthg === ftag && tb === "A")));
+            const isCloseDraw = fthg === ftag && ht !== at && !isShock;
+            let extraNote = "";
+            if (r.pen) extraNote = `Pen ${r.pen.h}-${r.pen.a}`;
+            else if (r.et) extraNote = `ET ${r.et.h}-${r.et.a}`;
+            const shockBadge = isShock
+              ? '<span class="fixture-tag cup-giant-killer">Upset</span>'
+              : isCloseDraw
+                ? '<span class="fixture-tag cup-upset-watch">90m Draw</span>'
+                : "";
+            const cnrTxt = r.tc > 0 ? `${r.hc}-${r.ac} (${r.tc})` : "\u2014";
+            return (
+              `<tr class="${isShock ? "cup-res-shock" : ""}">` +
+              `<td class="cup-res-date">${esc(formatFixtureDateShort(r.date))}</td>` +
+              `<td class="cup-res-team home"><span class="cup-res-team-inner"><span class="cup-res-tier">${esc(r.home_tier_label === "Lower Tier (Hist)" ? "Lower" : r.home_tier_label || "Lower")}</span><span class="cup-res-tname">${esc(r.home)}</span>${getTeamBadgeHtml(r.home, "cup-res-logo")}</span></td>` +
+              `<td class="cup-res-score"><strong>${fthg}&ndash;${ftag}</strong>${extraNote ? `<span class="cup-res-et">${esc(extraNote)}</span>` : ""}</td>` +
+              `<td class="cup-res-team away"><span class="cup-res-team-inner">${getTeamBadgeHtml(r.away, "cup-res-logo")}<span class="cup-res-tname">${esc(r.away)}</span><span class="cup-res-tier">${esc(r.away_tier_label === "Lower Tier (Hist)" ? "Lower" : r.away_tier_label || "Lower")}</span></span></td>` +
+              `<td class="cup-res-ht">${r.hthg}&ndash;${r.htag}</td>` +
+              `<td class="cup-res-cnr">${cnrTxt}</td>` +
+              `<td class="cup-res-flag">${shockBadge}</td>` +
+              `</tr>`
+            );
+          })
+          .join("");
+
+        return (
+          `<section class="league-section fixtures-league-section">` +
+          `<div class="league-header fixtures-league-header" role="button" tabindex="0" aria-label="Toggle ${esc(gk)}">` +
+          `<div class="league-title-group">` +
+          getLeagueCrestHtml(compName, "league-header-logo") +
+          `<h2 class="league-name">${esc(gk)}</h2>` +
+          `</div>` +
+          `<span class="league-badge">${rows.length} completed</span>` +
+          `<span class="league-toggle" aria-hidden="true">&#9660;</span></div>` +
+          `<div class="league-body"><div class="cup-results-table-wrap">` +
+          `<table class="cup-results-table"><thead><tr>` +
+          `<th>Date</th><th>Home</th><th>90m FT</th><th>Away</th><th>HT</th><th>Corners</th><th>Note</th>` +
+          `</tr></thead><tbody>${trHtml}</tbody></table>` +
+          `</div></div></section>`
+        );
+      })
+      .join("");
+
+    return backtestHtml + sectionsHtml;
   }
 
   // ── Results & Backtesting View ──────────────────────────────────
@@ -5931,11 +6566,16 @@ const FootyDialogs = (function () {
   function renderFixtureCard(fix) {
     var home = fix.home;
     var away = fix.away;
+    var isCup = Boolean(fix.is_cup);
 
     var homeStats = renderVenueFormHint(home, true);
     var awayStats = renderVenueFormHint(away, false);
-    var homeRankHtml = renderLeagueRankPill(fix.league, home);
-    var awayRankHtml = renderLeagueRankPill(fix.league, away);
+    var homeRankHtml = isCup
+      ? renderTeamDomesticTierPill(fix, "home")
+      : renderLeagueRankPill(fix.league, home);
+    var awayRankHtml = isCup
+      ? renderTeamDomesticTierPill(fix, "away")
+      : renderLeagueRankPill(fix.league, away);
     var injH = fix.inj && fix.inj.h ? Number(fix.inj.h) : 0;
     var injA = fix.inj && fix.inj.a ? Number(fix.inj.a) : 0;
     var homeInjHtml =
@@ -5971,6 +6611,12 @@ const FootyDialogs = (function () {
       apiH2H: fix.api_h2h,
       derby: fix.derby,
       inj: fix.inj,
+      isCup: isCup,
+      homeTier: fix.home_tier,
+      awayTier: fix.away_tier,
+      homeTierLabel: fix.home_tier_label,
+      awayTierLabel: fix.away_tier_label,
+      neutral: fix.neutral,
     });
     var htGoalPct =
       outrightPred.probHt05 != null
@@ -6089,17 +6735,55 @@ const FootyDialogs = (function () {
       })
       .join("");
 
+    var cupSafeguardBarHtml = "";
+    var sg = outrightPred.cupSafeguard;
+    if (isCup && sg) {
+      var sgCls =
+        sg.upsetLevel === "high"
+          ? " is-high"
+          : sg.upsetLevel === "moderate"
+            ? " is-moderate"
+            : "";
+      var sgReasonsTxt = sg.reasons.length
+        ? sg.reasons.slice(0, 3).join(" \u00b7 ")
+        : "Knockout variance applied";
+      cupSafeguardBarHtml =
+        '<div class="cup-safeguard-strip' +
+        sgCls +
+        '" title="Odds-free Cup Underdog Safeguard: ' +
+        esc(sgReasonsTxt) +
+        '">' +
+        '<span class="cup-sg-main">' +
+        '<span class="cup-sg-code">' +
+        esc(sg.doubleChanceCode) +
+        " Safeguard</span>" +
+        '<strong class="cup-sg-pct">' +
+        sg.underdogDoubleChance.toFixed(1) +
+        "%</strong>" +
+        '<span class="cup-sg-risk">Upset Risk ' +
+        sg.upsetScore +
+        "</span>" +
+        "</span>" +
+        '<span class="cup-sg-reasons">' +
+        esc(sgReasonsTxt) +
+        "</span>" +
+        "</div>";
+    }
+
     var marketBlockHtml =
       '<div class="fixture-market-block" data-fixture-id="' +
       esc(matchId) +
       '">' +
       '<div class="fixture-market-kicker">' +
-      "<span>1X2 Market &amp; Model</span>" +
+      "<span>" +
+      (isCup ? "1X2 (90m) &amp; Cup Model" : "1X2 Market &amp; Model") +
+      "</span>" +
       '<span class="fixture-market-hint">Click tile to add to coupon</span>' +
       "</div>" +
       '<div class="fixture-market-grid">' +
       marketTilesHtml +
       "</div>" +
+      cupSafeguardBarHtml +
       "</div>";
 
     // Compact Triple Probability Meters (1H Goal + 1H O1.5 + 10+ Corners) & Secondary Markets (BTTS / O2.5)
@@ -6289,14 +6973,57 @@ const FootyDialogs = (function () {
     var intelHtml = renderFixtureIntelHtml(fix, home, away, h2h);
 
     var metaTagsHtml = "";
-    if (fix.round != null && fix.round !== "") {
+    if (fix.round_name) {
+      metaTagsHtml +=
+        '<span class="fixture-tag">' + esc(String(fix.round_name)) + "</span>";
+    } else if (fix.round != null && fix.round !== "") {
       metaTagsHtml +=
         '<span class="fixture-tag">R' + esc(String(fix.round)) + "</span>";
     }
     if (fix.derby) {
       metaTagsHtml += '<span class="fixture-tag derby">Derby</span>';
     }
+    if (isCup && sg) {
+      if (sg.giantKiller) {
+        metaTagsHtml +=
+          '<span class="fixture-tag cup-giant-killer" title="' +
+          esc(sg.giantKillerNote || "Giant-killer in earlier 26/27 cup round") +
+          '">Giant-Killer</span>';
+      } else if (sg.upsetLevel === "high") {
+        metaTagsHtml +=
+          '<span class="fixture-tag cup-upset-high" title="Elevated cup upset risk (' +
+          sg.upsetScore +
+          "/100): " +
+          esc(sg.reasons.join(" · ")) +
+          '">Upset Alert</span>';
+      } else if (sg.upsetLevel === "moderate") {
+        metaTagsHtml +=
+          '<span class="fixture-tag cup-upset-watch" title="Moderate cup upset risk (' +
+          sg.upsetScore +
+          "/100): " +
+          esc(sg.reasons.join(" · ")) +
+          '">Upset Watch</span>';
+      }
+      if (sg.limitedData) {
+        metaTagsHtml +=
+          '<span class="fixture-tag cup-tier-prior" title="Lower-tier club has 0 domestic league matches in DB — cross-tier prior + cup form applied">Tier Prior</span>';
+      }
+    }
     var venueTitle = fix.venue ? String(fix.venue).trim() : "";
+    var homeMetaHtml = homeInjHtml + homeStats + homeRankHtml;
+    var awayMetaHtml = awayRankHtml + awayStats + awayInjHtml;
+    var fixtureMetaRowHtml =
+      homeMetaHtml || awayMetaHtml
+        ? '<div class="fixture-meta-row">' +
+          '<div class="fixture-team-meta home">' +
+          homeMetaHtml +
+          "</div>" +
+          '<span class="fixture-meta-divider" aria-hidden="true"></span>' +
+          '<div class="fixture-team-meta away">' +
+          awayMetaHtml +
+          "</div>" +
+          "</div>"
+        : "";
 
     return (
       '<article class="fixture-card">' +
@@ -6317,37 +7044,26 @@ const FootyDialogs = (function () {
         : "") +
       "</div>" +
       '<div class="fixture-teams">' +
+      '<div class="fixture-scoreboard-row">' +
       '<div class="fixture-team home">' +
       '<div class="fixture-team-row">' +
-      getTeamBadgeHtml(home, "fixture-team-badge") +
       '<span class="fixture-team-name">' +
       esc(home) +
       "</span>" +
+      getTeamBadgeHtml(home, "fixture-team-badge") +
       "</div>" +
-      (homeRankHtml || homeStats || homeInjHtml
-        ? '<div class="fixture-team-meta">' +
-          homeRankHtml +
-          homeStats +
-          homeInjHtml +
-          "</div>"
-        : "") +
       "</div>" +
       '<div class="fixture-vs" aria-hidden="true">VS</div>' +
       '<div class="fixture-team away">' +
       '<div class="fixture-team-row">' +
+      getTeamBadgeHtml(away, "fixture-team-badge") +
       '<span class="fixture-team-name">' +
       esc(away) +
       "</span>" +
-      getTeamBadgeHtml(away, "fixture-team-badge") +
       "</div>" +
-      (awayRankHtml || awayStats || awayInjHtml
-        ? '<div class="fixture-team-meta">' +
-          awayInjHtml +
-          awayStats +
-          awayRankHtml +
-          "</div>"
-        : "") +
       "</div>" +
+      "</div>" +
+      fixtureMetaRowHtml +
       "</div>" +
       marketBlockHtml +
       signalsStripHtml +

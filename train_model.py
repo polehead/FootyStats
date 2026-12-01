@@ -968,7 +968,518 @@ def extract_all_features(
         sample["fix_key"] = f"{date_str}|{home}|{away}"
         upcoming_samples.append(sample)
 
-    return samples, upcoming_samples, leagues
+    state_ctx = {
+        "teams": teams,
+        "leagues": leagues,
+        "h2h_venue": h2h_venue,
+        "h2h_pair": h2h_pair,
+        "h2h_dates_by_pair": h2h_dates_by_pair,
+    }
+    return samples, upcoming_samples, state_ctx
+
+
+# ── Cup-Aware Cross-Tier Bridge & Underdog Upset Safeguard ────────
+
+def cup_tier_elo(tier: int) -> float:
+    """Strictly odds-free cross-tier Elo offset relative to domestic Tier 1."""
+    table = {1: 0.0, 2: -110.0, 3: -210.0, 4: -310.0, 5: -365.0, 6: -410.0}
+    if tier in table:
+        return table[tier]
+    return max(-460.0, -410.0 - 40.0 * (tier - 6))
+
+
+def _et_or_pen_winner(rec: dict[str, Any]) -> str | None:
+    """Determine tie-breaker winner ('H' or 'A') when 90m score is level."""
+    pen = rec.get("pen")
+    if isinstance(pen, dict) and pen.get("h") is not None and pen.get("a") is not None:
+        if int(pen["h"]) > int(pen["a"]):
+            return "H"
+        if int(pen["a"]) > int(pen["h"]):
+            return "A"
+    et = rec.get("et")
+    if isinstance(et, dict) and et.get("h") is not None and et.get("a") is not None:
+        if int(et["h"]) > int(et["a"]):
+            return "H"
+        if int(et["a"]) > int(et["h"]):
+            return "A"
+    return None
+
+
+def compute_cup_form_map(
+    cup_results: list[dict[str, Any]],
+    before_date_int: int | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Build strictly causal 26/27 cup form & giant-killer map from completed cup rounds."""
+    form: dict[str, dict[str, Any]] = {}
+
+    def _ensure(t: str) -> dict[str, Any]:
+        st = form.get(t)
+        if st is None:
+            st = {
+                "n": 0,
+                "w90": 0,
+                "d90": 0,
+                "l90": 0,
+                "gf": 0,
+                "ga": 0,
+                "ht_g": 0,
+                "shock_pts": 0.0,
+                "giant_killer": False,
+                "shock_note": "",
+                "last_note": "",
+            }
+            form[t] = st
+        return st
+
+    ordered = sorted(cup_results, key=lambda r: (date_key_int(r.get("date") or ""), int(r.get("event_id") or 0)))
+    for r in ordered:
+        dk = date_key_int(r.get("date") or "")
+        if before_date_int is not None and dk >= before_date_int:
+            continue
+        h = str(r.get("home") or "")
+        a = str(r.get("away") or "")
+        if not h or not a:
+            continue
+        fthg = int(r.get("fthg") or 0)
+        ftag = int(r.get("ftag") or 0)
+        ht_tot = int(r.get("hthg") or 0) + int(r.get("htag") or 0)
+        htier = int(r.get("home_tier") or 4)
+        atier = int(r.get("away_tier") or 4)
+        tb_win = _et_or_pen_winner(r) if fthg == ftag else None
+
+        hs = _ensure(h)
+        as_ = _ensure(a)
+        hs["n"] += 1
+        as_["n"] += 1
+        hs["gf"] += fthg
+        hs["ga"] += ftag
+        as_["gf"] += ftag
+        as_["ga"] += fthg
+        hs["ht_g"] += ht_tot
+        as_["ht_g"] += ht_tot
+
+        suffix = ""
+        if r.get("pen"):
+            suffix = f" (Pen {r['pen'].get('h')}-{r['pen'].get('a')})"
+        elif r.get("et"):
+            suffix = f" (ET {r['et'].get('h')}-{r['et'].get('a')})"
+        hs["last_note"] = f"{fthg}-{ftag} vs {a}{suffix}"
+        as_["last_note"] = f"{ftag}-{fthg} @ {h}{suffix}"
+
+        if fthg > ftag:
+            hs["w90"] += 1
+            as_["l90"] += 1
+            if htier > atier:
+                hs["shock_pts"] += 1.0
+                hs["giant_killer"] = True
+                hs["shock_note"] = f"Beat {a} {fthg}-{ftag}"
+        elif ftag > fthg:
+            as_["w90"] += 1
+            hs["l90"] += 1
+            if atier > htier:
+                as_["shock_pts"] += 1.0
+                as_["giant_killer"] = True
+                as_["shock_note"] = f"Beat {h} {ftag}-{fthg}"
+        else:
+            hs["d90"] += 1
+            as_["d90"] += 1
+            if htier > atier:
+                if tb_win == "H":
+                    hs["shock_pts"] += 0.85
+                    hs["giant_killer"] = True
+                    hs["shock_note"] = f"Knocked out {a} ({fthg}-{ftag}{suffix})"
+                else:
+                    hs["shock_pts"] += 0.45
+            elif atier > htier:
+                if tb_win == "A":
+                    as_["shock_pts"] += 0.85
+                    as_["giant_killer"] = True
+                    as_["shock_note"] = f"Knocked out {h} ({ftag}-{fthg}{suffix})"
+                else:
+                    as_["shock_pts"] += 0.45
+    return form
+
+
+def build_cup_sample(
+    fix: dict[str, Any],
+    state_ctx: dict[str, Any],
+    cup_form_map: dict[str, dict[str, Any]],
+    comp_meta: dict[str, Any],
+    apply_safeguard: bool = True,
+) -> dict[str, Any]:
+    """Build strictly odds-free cup feature sample with cross-tier bridge & upset safeguard."""
+    teams = state_ctx["teams"]
+    leagues = state_ctx["leagues"]
+    h2h_venue = state_ctx["h2h_venue"]
+    h2h_pair = state_ctx["h2h_pair"]
+    h2h_dates_by_pair = state_ctx["h2h_dates_by_pair"]
+
+    home = str(fix.get("home") or "")
+    away = str(fix.get("away") or "")
+    date_str = str(fix.get("date") or "")
+    comp = str(fix.get("league") or fix.get("comp") or "Copa del Rey")
+    h_tier = int(fix.get("home_tier") or 4)
+    a_tier = int(fix.get("away_tier") or 4)
+    is_derby = bool(fix.get("derby"))
+    is_neutral = bool(fix.get("neutral"))
+    inj = fix.get("inj")
+    api_h2h = fix.get("api_h2h")
+
+    def _team_view(name: str, tier: int) -> dict[str, Any]:
+        raw = teams.get(name)
+        if raw is None:
+            return {
+                "att": 1.0, "def": 1.0, "elo": 1500.0,
+                "att1H": 1.0, "def1H": 1.0, "attC": 1.0, "defC": 1.0,
+                "g1": 0.0, "gft": 0.0, "n": 0, "last_date": None,
+                "cur_season": "", "cur_n": 0, "cur_pts": 0, "cur_gf": 0, "cur_ga": 0,
+                "cur_gf1": 0, "cur_ga1": 0, "cur_hn": 0, "cur_hgf1": 0, "cur_hga1": 0,
+                "cur_an": 0, "cur_agf1": 0, "cur_aga1": 0,
+                "cur_cn": 0, "cur_cf": 0, "cur_ca": 0, "cur_chn": 0, "cur_chc": 0, "cur_can": 0, "cur_cac": 0,
+                "r_gf": [], "r_ga": [], "r_pts": [], "r_xgd": [], "r_ht": [], "r_tc": [], "r_c10": [],
+            }
+        # If team has no 26/27 domestic matches (relegated / historical), regress stale ratings toward neutral
+        stale = raw.get("cur_season") != SEASON_2627 or int(raw.get("cur_n") or 0) == 0
+        if apply_safeguard and stale:
+            return {
+                **raw,
+                "att": 1.0 + (raw["att"] - 1.0) * 0.40,
+                "def": 1.0 + (raw["def"] - 1.0) * 0.40,
+                "elo": 1500.0 + (raw["elo"] - 1500.0) * 0.40,
+                "att1H": 1.0 + (raw["att1H"] - 1.0) * 0.40,
+                "def1H": 1.0 + (raw["def1H"] - 1.0) * 0.40,
+                "attC": 1.0 + (raw["attC"] - 1.0) * 0.40,
+                "defC": 1.0 + (raw["defC"] - 1.0) * 0.40,
+            }
+        return raw
+
+    ht = _team_view(home, h_tier)
+    at = _team_view(away, a_tier)
+
+    # Anchor cup goal/1H/corner baselines to the country's top domestic tier (e.g., La Liga for Copa del Rey)
+    dom_tiers = (comp_meta.get(comp) or {}).get("domestic_tiers") or []
+    anchor_bl = dom_tiers[0] if dom_tiers and dom_tiers[0] in leagues else ""
+    lt = leagues.get(anchor_bl) if anchor_bl else None
+
+    base_h = lt["hg"] / lt["w"] if (lt and lt["w"] >= 30) else 1.48
+    base_a = lt["ag"] / lt["w"] if (lt and lt["w"] >= 30) else 1.18
+    base_1h = lt["hg1"] / lt["w1"] if (lt and lt["w1"] >= 30) else 0.65
+    base_1a = lt["ag1"] / lt["w1"] if (lt and lt["w1"] >= 30) else 0.51
+    base_lg1_hist = base_1h + base_1a
+    base_lg1_tot = (
+        (lt["cur_g1"] + 40.0 * base_lg1_hist) / (lt["cur_w1"] + 40.0)
+        if (lt and lt["cur_w1"] > 0)
+        else base_lg1_hist
+    )
+    lg_drift = max(0.88, min(1.15, base_lg1_tot / max(0.5, base_lg1_hist)))
+    ht_share = (
+        (lt["hg1"] + lt["ag1"]) / max(1.0, lt["hg"] + lt["ag"])
+        if (lt and lt["w1"] >= 30 and lt["w"] >= 30)
+        else 0.438
+    )
+    base_ch = lt["hc"] / lt["wc"] if (lt and lt["wc"] >= 30) else 5.45
+    base_ca = lt["ac"] / lt["wc"] if (lt and lt["wc"] >= 30) else 4.55
+    base_lgc_hist = base_ch + base_ca
+    base_lgc_tot = (
+        (lt["cur_tc"] + 40.0 * base_lgc_hist) / (lt["cur_wc"] + 40.0)
+        if (lt and lt["cur_wc"] > 0)
+        else base_lgc_hist
+    )
+    lg_cdrift = max(0.88, min(1.14, base_lgc_tot / max(4.0, base_lgc_hist)))
+
+    # Cross-tier strength bridge & 26/27 cup giant-killer credit (strictly odds-free)
+    h_cup = cup_form_map.get(home) or {}
+    a_cup = cup_form_map.get(away) or {}
+    h_shock = float(h_cup.get("shock_pts") or 0.0)
+    a_shock = float(a_cup.get("shock_pts") or 0.0)
+
+    tier_adv_home = 0.0
+    home_tier_mult = 1.0
+    away_tier_mult = 1.0
+    cup_elo_h_boost = 0.0
+    cup_elo_a_boost = 0.0
+    cup_home_resilience = 0.0
+    cup_draw_lift = 0.0
+
+    if apply_safeguard:
+        tier_adv_home = cup_tier_elo(h_tier) - cup_tier_elo(a_tier)
+        tier_factor = max(-1.2, min(1.2, tier_adv_home / 260.0))
+        home_tier_mult = math.exp(0.42 * tier_factor)
+        away_tier_mult = math.exp(-0.55 * tier_factor)
+        cup_elo_h_boost = min(45.0, h_shock * 35.0)
+        cup_elo_a_boost = min(45.0, a_shock * 35.0)
+        home_tier_mult *= math.exp(0.08 * min(1.5, h_shock))
+        away_tier_mult *= math.exp(0.08 * min(1.5, a_shock))
+        # Lower-tier club hosting a higher-tier club gets tight-pitch resilience + 90m draw lift
+        if h_tier > a_tier and not is_neutral:
+            cup_home_resilience = 15.0
+            cup_draw_lift = 0.025
+        elif a_tier > h_tier:
+            cup_draw_lift = 0.015
+
+    # Injury modifiers
+    inj_h = int((inj or {}).get("h") or 0)
+    inj_a = int((inj or {}).get("a") or 0)
+    net_inj = inj_a - inj_h
+    inj_elo = max(-24.0, min(24.0, net_inj * 6.0))
+    inj_mult_h = max(0.92, min(1.08, 1.0 + max(-4.0, min(4.0, -inj_h * 0.012 + inj_a * 0.008))))
+    inj_mult_a = max(0.92, min(1.08, 1.0 + max(-4.0, min(4.0, -inj_a * 0.012 + inj_h * 0.008))))
+
+    lam = max(0.25, min(4.2, base_h * ht["att"] * at["def"] * inj_mult_h * home_tier_mult))
+    mu = max(0.25, min(4.2, base_a * at["att"] * ht["def"] * inj_mult_a * away_tier_mult))
+    rho = -0.13 if is_derby else -0.10
+    dc_h, dc_d, dc_a = dixon_coles_1x2(lam, mu, rho)
+
+    home_elo_adv = 0.0 if is_neutral else (35.0 if is_derby else 55.0)
+    d_elo = (
+        ht["elo"] + cup_elo_h_boost + home_elo_adv + cup_home_resilience + tier_adv_home + inj_elo
+        - (at["elo"] + cup_elo_a_boost)
+    )
+    base_draw = (0.29 if is_derby else 0.27) + cup_draw_lift
+    el_h, el_d, el_a = elo_1x2(d_elo, base_draw)
+
+    p_h = 0.65 * dc_h + 0.35 * el_h
+    p_d = 0.65 * dc_d + 0.35 * el_d
+    p_a = 0.65 * dc_a + 0.35 * el_a
+
+    vk = f"{home}|{away}"
+    pk = pair_key(home, away)
+    hv = h2h_venue.get(vk)
+    hp = h2h_pair.get(pk)
+    nv = int(hv["n"]) if hv else 0
+    h2h_w_rate = (hv["hw"] / nv) if nv > 0 else 0.42
+    h2h_d_rate = (hv["dr"] / nv) if nv > 0 else 0.27
+    h2h_a_rate = (hv["aw"] / nv) if nv > 0 else 0.31
+    if nv >= 2:
+        hw = 0.06 * min(nv, 6) / 6.0
+        p_h = (1.0 - hw) * p_h + hw * h2h_w_rate
+        p_d = (1.0 - hw) * p_d + hw * h2h_d_rate
+        p_a = (1.0 - hw) * p_a + hw * h2h_a_rate
+    s1 = p_h + p_d + p_a
+    base_p_h, base_p_d, base_p_a = p_h / s1, p_d / s1, p_a / s1
+
+    # 1H signals
+    h_share = (ht["g1"] + 25.0 * ht_share) / (ht["gft"] + 25.0)
+    a_share = (at["g1"] + 25.0 * ht_share) / (at["gft"] + 25.0)
+    match_share = 0.5 * (h_share + a_share)
+    lam_ft_share = (lam + mu) * match_share * lg_drift
+    lam_1h_opp = (
+        base_1h * ht["att1H"] * at["def1H"] * inj_mult_h * home_tier_mult
+        + base_1a * at["att1H"] * ht["def1H"] * inj_mult_a * away_tier_mult
+    ) * lg_drift
+
+    h_cur_n = ht["cur_n"] if ht["cur_season"] == SEASON_2627 else 0
+    a_cur_n = at["cur_n"] if at["cur_season"] == SEASON_2627 else 0
+    cur_lam_h = (
+        (ht["cur_gf1"] + ht["cur_ga1"] + 0.5 * (ht["cur_hgf1"] + ht["cur_hga1"]) + 10.0 * base_lg1_tot)
+        / (h_cur_n + 0.5 * ht["cur_hn"] + 10.0)
+        if h_cur_n > 0 else base_lg1_tot
+    )
+    cur_lam_a = (
+        (at["cur_gf1"] + at["cur_ga1"] + 0.5 * (at["cur_agf1"] + at["cur_aga1"]) + 10.0 * base_lg1_tot)
+        / (a_cur_n + 0.5 * at["cur_an"] + 10.0)
+        if a_cur_n > 0 else base_lg1_tot
+    )
+    cur_lam_1h = 0.5 * (cur_lam_h + cur_lam_a)
+    if apply_safeguard and h_tier != a_tier:
+        cur_lam_1h *= max(0.85, min(1.45, 0.5 * (home_tier_mult + away_tier_mult)))
+
+    gv = hv["g1"] if hv else 0.0
+    n_all = int(hp["n"]) if hp else 0
+    g_all = hp["g1"] if hp else 0.0
+    n_rev = max(0, n_all - nv)
+    g_rev = max(0.0, g_all - gv)
+    h2h_eff_n = nv * 1.2 + n_rev * 0.6
+    h2h_w_g1 = gv * 1.2 + g_rev * 0.6
+    if api_h2h:
+        seen_d = set(h2h_dates_by_pair.get(pk) or ())
+        for ar in (api_h2h.get("m") or []):
+            if not isinstance(ar, list) or len(ar) < 4:
+                continue
+            ad = str(ar[0] or "")
+            if ad and ad in seen_d:
+                continue
+            w_api = 0.75 if ar[1] == 1 else 0.45
+            h2h_w_g1 += w_api * (float(ar[2] or 0) + float(ar[3] or 0)) * match_share
+            h2h_eff_n += w_api
+            if ad:
+                seen_d.add(ad)
+    h2h_lam_1h = (h2h_w_g1 + 8.0 * base_lg1_tot) / (h2h_eff_n + 8.0) if h2h_eff_n > 0 else base_lg1_tot
+    w_h2h_1h = min(0.08, (h2h_eff_n / 6.0) * 0.08)
+    lam_1h = (1.0 - w_h2h_1h) * (0.65 * lam_ft_share + 0.20 * lam_1h_opp + 0.15 * cur_lam_1h) + w_h2h_1h * h2h_lam_1h
+    p_ht05_param = negbin_tail_prob(lam_1h, 1, r=12.0)
+    p_ht15_param = negbin_tail_prob(lam_1h, 2, r=12.0)
+
+    # Corners signals
+    def _mean_last(seq: Any, k: int, default: float) -> float:
+        vals = list(seq)[-k:] if seq else []
+        return sum(vals) / len(vals) if vals else default
+
+    lam_c_opp = (base_ch * ht["attC"] * at["defC"] + base_ca * at["attC"] * ht["defC"]) * lg_cdrift
+    h_cn = ht["cur_cn"] if ht["cur_season"] == SEASON_2627 else 0
+    a_cn = at["cur_cn"] if at["cur_season"] == SEASON_2627 else 0
+    cur_lam_ch = (ht["cur_cf"] + ht["cur_ca"] + 0.5 * ht["cur_chc"] + 8.0 * base_lgc_tot) / (h_cn + 0.5 * ht["cur_chn"] + 8.0) if h_cn > 0 else base_lgc_tot
+    cur_lam_ca = (at["cur_cf"] + at["cur_ca"] + 0.5 * at["cur_cac"] + 8.0 * base_lgc_tot) / (a_cn + 0.5 * at["cur_can"] + 8.0) if a_cn > 0 else base_lgc_tot
+    cur_lam_c = 0.5 * (cur_lam_ch + cur_lam_ca)
+    h_c5 = _mean_last(ht["r_tc"], 5, base_lgc_tot)
+    a_c5 = _mean_last(at["r_tc"], 5, base_lgc_tot)
+    h_c10_10 = _mean_last(ht["r_c10"], 10, 0.50)
+    a_c10_10 = _mean_last(at["r_c10"], 10, 0.50)
+    roll_c5 = 0.5 * (h_c5 + a_c5)
+    nvc = int(hv["nc"]) if hv else 0
+    cv = hv["tc"] if hv else 0.0
+    n_allc = int(hp["nc"]) if hp else 0
+    c_all = hp["tc"] if hp else 0.0
+    h2h_eff_nc = nvc * 1.2 + max(0, n_allc - nvc) * 0.6
+    h2h_lam_c = (cv * 1.2 + max(0.0, c_all - cv) * 0.6 + 8.0 * base_lgc_tot) / (h2h_eff_nc + 8.0) if h2h_eff_nc > 0 else base_lgc_tot
+    w_h2h_c = min(0.08, (h2h_eff_nc / 6.0) * 0.08)
+    lam_corners = (1.0 - w_h2h_c) * (0.58 * lam_c_opp + 0.27 * cur_lam_c + 0.15 * roll_c5) + w_h2h_c * h2h_lam_c
+    p_c10_param = negbin_tail_prob(lam_corners, 10, r=18.0)
+
+    # Rest, standings, momentum
+    cur_d = parse_date_obj(date_str)
+    h_rest = float(max(2, min(21, (cur_d - ht["last_date"]).days))) if (cur_d and ht["last_date"]) else 7.0
+    a_rest = float(max(2, min(21, (cur_d - at["last_date"]).days))) if (cur_d and at["last_date"]) else 7.0
+    h_ppg = (ht["cur_pts"] + 4.0 * 1.38) / (h_cur_n + 4.0) if h_cur_n > 0 else 1.38
+    a_ppg = (at["cur_pts"] + 4.0 * 1.38) / (a_cur_n + 4.0) if a_cur_n > 0 else 1.38
+    h_gdg = (ht["cur_gf"] - ht["cur_ga"]) / (h_cur_n + 4.0) if h_cur_n > 0 else 0.0
+    a_gdg = (at["cur_gf"] - at["cur_ga"]) / (a_cur_n + 4.0) if a_cur_n > 0 else 0.0
+    season_prog = min(1.0, (h_cur_n + a_cur_n) / 60.0)
+
+    h_gf5 = _mean_last(ht["r_gf"], 5, base_h)
+    h_ga5 = _mean_last(ht["r_ga"], 5, base_a)
+    a_gf5 = _mean_last(at["r_gf"], 5, base_a)
+    a_ga5 = _mean_last(at["r_ga"], 5, base_h)
+    h_pts5 = _mean_last(ht["r_pts"], 5, 1.38)
+    a_pts5 = _mean_last(at["r_pts"], 5, 1.38)
+    h_pts10 = _mean_last(ht["r_pts"], 10, 1.38)
+    a_pts10 = _mean_last(at["r_pts"], 10, 1.38)
+    h_xgd5 = _mean_last(ht["r_xgd"], 5, 0.0)
+    a_xgd5 = _mean_last(at["r_xgd"], 5, 0.0)
+    h_ht5 = _mean_last(ht["r_ht"], 5, base_lg1_tot)
+    a_ht5 = _mean_last(at["r_ht"], 5, base_lg1_tot)
+
+    # Align lower-tier clubs' form features onto a common Tier-1 equivalent scale so Tier 3 ML agrees with cross-tier physics
+    if apply_safeguard and h_tier != a_tier:
+        h_t_off = cup_tier_elo(h_tier) / 360.0
+        a_t_off = cup_tier_elo(a_tier) / 360.0
+        h_ppg = max(0.25, h_ppg + h_t_off)
+        a_ppg = max(0.25, a_ppg + a_t_off)
+        h_pts5 = max(0.20, h_pts5 + h_t_off)
+        a_pts5 = max(0.20, a_pts5 + a_t_off)
+        h_pts10 = max(0.20, h_pts10 + h_t_off)
+        a_pts10 = max(0.20, a_pts10 + a_t_off)
+        h_gdg = h_gdg + 0.75 * h_t_off
+        a_gdg = a_gdg + 0.75 * a_t_off
+        h_xgd5 = h_xgd5 + 0.85 * h_t_off
+        a_xgd5 = a_xgd5 + 0.85 * a_t_off
+        h_gf5 = h_gf5 * home_tier_mult
+        a_gf5 = a_gf5 * away_tier_mult
+        h_ga5 = h_ga5 * away_tier_mult
+        a_ga5 = a_ga5 * home_tier_mult
+
+    lg_draw_r = (lt["draws"] + 30.0 * 0.27) / (lt["w"] + 30.0) if lt else 0.27
+    lg_hw_r = (lt["h_wins"] + 30.0 * 0.44) / (lt["w"] + 30.0) if lt else 0.44
+    lg_ht05_r = (lt["ht05"] + 30.0 * 0.70) / (lt["w1"] + 30.0) if lt else 0.70
+    lg_ht15_r = (lt["ht15"] + 30.0 * 0.35) / (lt["w1"] + 30.0) if lt else 0.35
+    lg_c10_r = (lt["c10"] + 30.0 * 0.50) / (lt["wc"] + 30.0) if lt else 0.50
+
+    # Cup knockout variance softening (prevents overconfident 95% locks in single-leg cups)
+    soft_p = np.array([[base_p_h, base_p_d, base_p_a]], dtype=np.float64)
+    if apply_safeguard:
+        fav_inj = inj_a if h_tier > a_tier else (inj_h if a_tier > h_tier else max(inj_h, inj_a))
+        fav_rest = a_rest if h_tier > a_tier else (h_rest if a_tier > h_tier else min(h_rest, a_rest))
+        has_gk = bool(h_cup.get("giant_killer") or a_cup.get("giant_killer"))
+        cup_temp = 1.10
+        if h_tier != a_tier:
+            cup_temp = 1.14
+        if has_gk or fav_inj >= 3 or fav_rest <= 4:
+            cup_temp = min(1.22, cup_temp + 0.05)
+        if float(np.max(soft_p)) > 0.58:
+            soft_p = apply_temp_multiclass(soft_p, cup_temp)
+
+    # Underdog upset risk score (0-100, strictly non-odds)
+    tier_gap = abs(h_tier - a_tier)
+    underdog_side = "H" if h_tier > a_tier else ("A" if a_tier > h_tier else ("H" if soft_p[0, 0] < soft_p[0, 2] else "A"))
+    upset_score = 0
+    if tier_gap > 0 and underdog_side == "H" and not is_neutral:
+        upset_score += 22
+    if tier_gap == 1:
+        upset_score += 18
+    elif tier_gap == 2:
+        upset_score += 8
+    dog_cup = h_cup if underdog_side == "H" else a_cup
+    if dog_cup.get("giant_killer"):
+        upset_score += 28
+    elif float(dog_cup.get("shock_pts") or 0.0) > 0:
+        upset_score += 14
+    fav_inj_c = inj_a if underdog_side == "H" else inj_h
+    fav_rest_c = a_rest if underdog_side == "H" else h_rest
+    fav_ppg_c = a_ppg if underdog_side == "H" else h_ppg
+    if fav_inj_c > 0:
+        upset_score += min(20, fav_inj_c * 5)
+    if fav_rest_c <= 4:
+        upset_score += 12
+    if abs(d_elo) < 140:
+        upset_score += 12
+    if fav_ppg_c < 1.15:
+        upset_score += 10
+    upset_score = min(98, upset_score)
+
+    return {
+        "fix_key": f"{date_str}|{home}|{away}",
+        "bl": anchor_bl or comp,
+        "comp": comp,
+        "date": date_str,
+        "home": home,
+        "away": away,
+        "home_tier": h_tier,
+        "away_tier": a_tier,
+        "lam": lam,
+        "mu": mu,
+        "lam_1h": lam_1h,
+        "lam_corners": lam_corners,
+        "p_1x2": soft_p[0],
+        "p_ht05_param": p_ht05_param,
+        "p_ht15_param": p_ht15_param,
+        "p_c10_param": p_c10_param,
+        "upset_score": upset_score,
+        "giant_killer": bool(dog_cup.get("giant_killer")),
+        "x_1x2": [
+            lam, mu, lam - mu, lam + mu, d_elo / 100.0,
+            dc_h, dc_d, dc_a, el_h, el_d, el_a,
+            ht["att"] * home_tier_mult - at["att"] * away_tier_mult,
+            at["def"] - ht["def"],
+            h_pts5 - a_pts5, h_pts10 - a_pts10,
+            h_gf5 - a_gf5, a_ga5 - h_ga5, h_xgd5 - a_xgd5,
+            h_ppg - a_ppg, h_gdg - a_gdg,
+            h_rest - a_rest, min(h_rest, a_rest),
+            season_prog, 1.0 if is_derby else 0.0,
+            lg_hw_r, lg_draw_r,
+            (h2h_w_rate - h2h_a_rate) * min(nv, 6) / 6.0,
+        ],
+        "x_ht": [
+            lam_1h, lam_ft_share, lam_1h_opp, cur_lam_1h, h2h_lam_1h,
+            lam + mu, abs(lam - mu), match_share, h_share, a_share,
+            ht["att1H"] + at["att1H"], ht["def1H"] + at["def1H"],
+            h_ht5, a_ht5, h_gf5 + a_gf5, h_ga5 + a_ga5,
+            abs(d_elo) / 100.0, lg_drift, base_lg1_tot,
+            lg_ht05_r, lg_ht15_r,
+            p_ht05_param, p_ht15_param,
+            season_prog, 1.0 if is_derby else 0.0,
+            min(h_rest, a_rest),
+        ],
+        "x_c10": [
+            lam_corners, lam_c_opp, cur_lam_c, roll_c5, h2h_lam_c,
+            base_lgc_tot, lg_cdrift, lg_c10_r, p_c10_param,
+            ht["attC"], ht["defC"], at["attC"], at["defC"],
+            h_c5, a_c5, h_c10_10, a_c10_10,
+            lam + mu, abs(lam - mu), lam - mu, abs(d_elo) / 100.0,
+            h_gf5 + a_gf5, h_ga5 + a_ga5,
+            season_prog, 1.0 if is_derby else 0.0,
+            h_rest - a_rest,
+        ],
+    }
 
 
 # ── Tier 2: Empirical-Bayes Per-League Parameter Learner ──────────
@@ -1238,10 +1749,15 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         print("Error: data.js not found.", file=sys.stderr)
         return 1
 
-    print("Loading data.js, fixtures.js, and bsd_cache...")
+    print("Loading data.js, fixtures.js, cups.js, and bsd_cache...")
     data = load_js_var(data_path, "FOOTYDATA")
     fixtures_payload = load_js_var(fix_path, "FOOTYFIXTURES") if fix_path.exists() else {"fixtures": []}
     fixtures = fixtures_payload.get("fixtures") or []
+    cups_path = base_dir / "cups.js"
+    cups_payload = load_js_var(cups_path, "FOOTYCUPS") if cups_path.exists() else {"fixtures": [], "results": [], "competition_meta": {}}
+    cup_fixtures = cups_payload.get("fixtures") or []
+    cup_results = cups_payload.get("results") or []
+    cup_comp_meta = cups_payload.get("competition_meta") or {}
 
     cache_dir = base_dir / BSD_CACHE_DIR
     cache_dir.mkdir(exist_ok=True)
@@ -1274,7 +1790,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
             history = []
 
     print("Extracting strictly causal, odds-independent chronological features...")
-    all_samples, upcoming_samples, _ = extract_all_features(data, fixtures, ledger_events)
+    all_samples, upcoming_samples, state_ctx = extract_all_features(data, fixtures, ledger_events)
 
     hist_samples = [s for s in all_samples if not s["is_2627"]]
     eval_samples = [s for s in all_samples if s["is_2627"]]
@@ -1438,28 +1954,152 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
     yc_all = np.array([r["y_c10"] for r in c_all_rows], dtype=np.int32)
     wc_all = np.array([r["weight"] for r in c_all_rows], dtype=np.float64)
 
+    # Build cup-aware upcoming & completed backtest samples (strictly separate from domestic corpus)
+    full_cup_form = compute_cup_form_map(cup_results)
+    cup_up_samples: list[dict[str, Any]] = [
+        build_cup_sample(cf, state_ctx, full_cup_form, cup_comp_meta, apply_safeguard=True)
+        for cf in cup_fixtures
+        if cf.get("home") and cf.get("away")
+    ]
+    cup_res_safe_samples: list[dict[str, Any]] = []
+    cup_res_raw_samples: list[dict[str, Any]] = []
+    for cr in cup_results:
+        if not cr.get("home") or not cr.get("away"):
+            continue
+        prior_form = compute_cup_form_map(cup_results, before_date_int=date_key_int(cr.get("date") or ""))
+        s_safe = build_cup_sample(cr, state_ctx, prior_form, cup_comp_meta, apply_safeguard=True)
+        s_raw = build_cup_sample(cr, state_ctx, {}, cup_comp_meta, apply_safeguard=False)
+        ftr = str(cr.get("ftr") or "D")
+        ht_tot = int(cr.get("hthg") or 0) + int(cr.get("htag") or 0)
+        tc = int(cr.get("tc") or 0)
+        for obj in (s_safe, s_raw):
+            obj["y_1x2"] = 0 if ftr == "H" else (1 if ftr == "D" else 2)
+            obj["y_ht05"] = 1 if ht_tot >= 1 else 0
+            obj["y_ht15"] = 1 if ht_tot >= 2 else 0
+            obj["y_c10"] = 1 if tc >= 10 else 0
+            obj["has_corners"] = tc > 0
+        cup_res_safe_samples.append(s_safe)
+        cup_res_raw_samples.append(s_raw)
+
+    # Batch-score domestic upcoming + cup upcoming + completed cup matches in a single full-history fit
+    batch_rows = upcoming_samples + cup_up_samples + cup_res_safe_samples
     upcoming_out: dict[str, list[int]] = {}
-    if upcoming_samples:
-        X1_up = np.array([r["x_1x2"] for r in upcoming_samples], dtype=np.float64)
-        Xh_up = np.array([r["x_ht"] for r in upcoming_samples], dtype=np.float64)
-        Xc_up = np.array([r["x_c10"] for r in upcoming_samples], dtype=np.float64)
+    upcoming_cups_out: dict[str, list[int]] = {}
+    cup_metrics_out: dict[str, Any] = {}
 
-        up_ml_1x2 = fit_predict_stack_multiclass(X1_all, y1_all, w_all, X1_up)
-        up_ml_ht05 = fit_predict_stack_binary(Xh_all, yh05_all, w_all, Xh_up)
-        up_ml_ht15 = fit_predict_stack_binary(Xh_all, yh15_all, w_all, Xh_up)
-        up_ml_c10 = fit_predict_stack_binary(Xc_all, yc_all, wc_all, Xc_up)
+    if batch_rows:
+        X1_b = np.array([r["x_1x2"] for r in batch_rows], dtype=np.float64)
+        Xh_b = np.array([r["x_ht"] for r in batch_rows], dtype=np.float64)
+        Xc_b = np.array([r["x_c10"] for r in batch_rows], dtype=np.float64)
 
-        for i, r in enumerate(upcoming_samples):
+        b_ml_1x2 = fit_predict_stack_multiclass(X1_all, y1_all, w_all, X1_b)
+        b_ml_ht05 = fit_predict_stack_binary(Xh_all, yh05_all, w_all, Xh_b)
+        b_ml_ht15 = fit_predict_stack_binary(Xh_all, yh15_all, w_all, Xh_b)
+        b_ml_c10 = fit_predict_stack_binary(Xc_all, yc_all, wc_all, Xc_b)
+
+        n_dom = len(upcoming_samples)
+        n_cup_up = len(cup_up_samples)
+
+        for i in range(n_dom):
+            r = upcoming_samples[i]
             # Compact integer tenths-of-percent: [mlH, mlD, mlA, mlHt05, mlHt15, mlC10, lamC_x10]
             upcoming_out[r["fix_key"]] = [
-                int(round(up_ml_1x2[i, 0] * 1000)),
-                int(round(up_ml_1x2[i, 1] * 1000)),
-                int(round(up_ml_1x2[i, 2] * 1000)),
-                int(round(up_ml_ht05[i] * 1000)),
-                int(round(up_ml_ht15[i] * 1000)),
-                int(round(up_ml_c10[i] * 1000)),
+                int(round(b_ml_1x2[i, 0] * 1000)),
+                int(round(b_ml_1x2[i, 1] * 1000)),
+                int(round(b_ml_1x2[i, 2] * 1000)),
+                int(round(b_ml_ht05[i] * 1000)),
+                int(round(b_ml_ht15[i] * 1000)),
+                int(round(b_ml_c10[i] * 1000)),
                 int(round(r["lam_corners"] * 10)),
             ]
+
+        for j in range(n_cup_up):
+            idx_b = n_dom + j
+            r = cup_up_samples[j]
+            upcoming_cups_out[r["fix_key"]] = [
+                int(round(b_ml_1x2[idx_b, 0] * 1000)),
+                int(round(b_ml_1x2[idx_b, 1] * 1000)),
+                int(round(b_ml_1x2[idx_b, 2] * 1000)),
+                int(round(b_ml_ht05[idx_b] * 1000)),
+                int(round(b_ml_ht15[idx_b] * 1000)),
+                int(round(b_ml_c10[idx_b] * 1000)),
+                int(round(r["lam_corners"] * 10)),
+            ]
+
+        if cup_res_safe_samples:
+            off_res = n_dom + n_cup_up
+            y_c_1x2 = np.array([r["y_1x2"] for r in cup_res_safe_samples], dtype=np.int32)
+            y_c_ht05 = np.array([r["y_ht05"] for r in cup_res_safe_samples], dtype=np.int32)
+            y_c_ht15 = np.array([r["y_ht15"] for r in cup_res_safe_samples], dtype=np.int32)
+
+            p_raw_1x2 = np.array([r["p_1x2"] for r in cup_res_raw_samples], dtype=np.float64)
+            p_raw_ht05 = np.array([r["p_ht05_param"] for r in cup_res_raw_samples], dtype=np.float64)
+            p_raw_ht15 = np.array([r["p_ht15_param"] for r in cup_res_raw_samples], dtype=np.float64)
+
+            p_safe_base = np.array([r["p_1x2"] for r in cup_res_safe_samples], dtype=np.float64)
+            p_safe_ml = b_ml_1x2[off_res:]
+            m1_p = final_market_cfg["1x2"]["params"]
+            w1_c = float(m1_p.get("wML") or 0.0)
+            p_safe_blend = np.clip((1.0 - w1_c) * p_safe_base + w1_c * p_safe_ml, EPS, 1.0 - EPS)
+            p_safe_blend = p_safe_blend / p_safe_blend.sum(axis=1, keepdims=True)
+            p_safe_blend = apply_temp_multiclass(p_safe_blend, float(m1_p.get("temp") or 1.0))
+
+            mh05_p = final_market_cfg["ht05"]["params"]
+            wh05_c = float(mh05_p.get("wML") or 0.0)
+            p_safe_ht05 = apply_logit_cal(
+                (1.0 - wh05_c) * np.array([r["p_ht05_param"] for r in cup_res_safe_samples]) + wh05_c * b_ml_ht05[off_res:],
+                1.0,
+                float(mh05_p.get("bias") or 0.0),
+            )
+            mh15_p = final_market_cfg["ht15"]["params"]
+            wh15_c = float(mh15_p.get("wML") or 0.0)
+            p_safe_ht15 = apply_logit_cal(
+                (1.0 - wh15_c) * np.array([r["p_ht15_param"] for r in cup_res_safe_samples]) + wh15_c * b_ml_ht15[off_res:],
+                1.0,
+                float(mh15_p.get("bias") or 0.0),
+            )
+
+            m_cup_raw_1x2 = multiclass_metrics(p_raw_1x2, y_c_1x2)
+            m_cup_safe_1x2 = multiclass_metrics(p_safe_blend, y_c_1x2)
+            m_cup_raw_ht05 = binary_metrics(p_raw_ht05, y_c_ht05, 0.65)
+            m_cup_safe_ht05 = binary_metrics(p_safe_ht05, y_c_ht05, 0.65)
+            m_cup_safe_ht15 = binary_metrics(p_safe_ht15, y_c_ht15, 0.45)
+
+            # Cross-tier subset metrics (where domestic vs lower-tier safeguard really shines)
+            ct_idx = [idx for idx, r in enumerate(cup_res_safe_samples) if r["home_tier"] != r["away_tier"]]
+            ct_summary: dict[str, Any] = {}
+            if ct_idx:
+                m_ct_raw = multiclass_metrics(p_raw_1x2[ct_idx], y_c_1x2[ct_idx])
+                m_ct_safe = multiclass_metrics(p_safe_blend[ct_idx], y_c_1x2[ct_idx])
+                ct_summary = {"n": len(ct_idx), "raw": m_ct_raw, "cupAware": m_ct_safe}
+
+            cup_metrics_out = {
+                "nCompleted": len(cup_res_safe_samples),
+                "nUpcoming": n_cup_up,
+                "1x2": {"raw": m_cup_raw_1x2, "cupAware": m_cup_safe_1x2},
+                "crossTier1x2": ct_summary,
+                "ht05": {"raw": m_cup_raw_ht05, "cupAware": m_cup_safe_ht05},
+                "ht15": {"cupAware": m_cup_safe_ht15},
+            }
+
+            print("\n=== COPA DEL REY 26/27 COMPLETED BACKTEST (RAW LEAGUE vs CUP-AWARE SAFEGUARD) ===")
+            print(
+                f"  [ALL  n={len(cup_res_safe_samples):2d}] 1X2 Raw LL={m_cup_raw_1x2['ll']:.4f} Acc={m_cup_raw_1x2['acc']:.1f}%  -->  "
+                f"Cup-Aware LL={m_cup_safe_1x2['ll']:.4f} Acc={m_cup_safe_1x2['acc']:.1f}% (Brier {m_cup_raw_1x2['brier']:.4f} -> {m_cup_safe_1x2['brier']:.4f})"
+            )
+            if ct_summary:
+                print(
+                    f"  [TIER n={ct_summary['n']:2d}] 1X2 Raw LL={ct_summary['raw']['ll']:.4f} Acc={ct_summary['raw']['acc']:.1f}%  -->  "
+                    f"Cup-Aware LL={ct_summary['cupAware']['ll']:.4f} Acc={ct_summary['cupAware']['acc']:.1f}% (Brier {ct_summary['raw']['brier']:.4f} -> {ct_summary['cupAware']['brier']:.4f})"
+                )
+            print(
+                f"  [1H O0.5  ] Raw LL={m_cup_raw_ht05['ll']:.4f}  -->  Cup-Aware LL={m_cup_safe_ht05['ll']:.4f} "
+                f"(Actual {m_cup_safe_ht05['actual']:.1f}%, MeanP {m_cup_safe_ht05['mean_p']:.1f}%, >=65% Hit {m_cup_safe_ht05['q_hit']:.1f}% [{m_cup_safe_ht05['q_n']}])"
+            )
+            print(
+                f"  [1H O1.5  ] Cup-Aware LL={m_cup_safe_ht15['ll']:.4f} "
+                f"(Actual {m_cup_safe_ht15['actual']:.1f}%, MeanP {m_cup_safe_ht15['mean_p']:.1f}%, >=45% Hit {m_cup_safe_ht15['q_hit']:.1f}% [{m_cup_safe_ht15['q_n']}])"
+            )
 
     # Compact causal OOF Tier 3 ML predictions for completed 26/27 Results verification
     oof_out: dict[str, list[int]] = {}
@@ -1503,18 +2143,21 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         "nTrain": n_total,
         "nEval2627": n_eval,
         "nUpcoming": len(upcoming_out),
+        "nUpcomingCups": len(upcoming_cups_out),
         "markets": final_market_cfg,
         "leagues": active_leagues,
         "ledgerStats": ledger_stats,
         "history": history[-6:],
+        "cupMetrics": cup_metrics_out,
         "oof2627": oof_out,
         "upcoming": upcoming_out,
+        "upcomingCups": upcoming_cups_out,
     }
 
     js_str = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     weights_path.write_text(f"var FOOTYMODEL = {js_str};\n", encoding="utf-8")
     sz_kb = weights_path.stat().st_size / 1024.0
-    print(f"\nExported {weights_path.name} (GEN #{new_gen}, {sz_kb:.1f} KB, {len(upcoming_out)} upcoming + {len(oof_out)} causal 26/27 OOF).")
+    print(f"\nExported {weights_path.name} (GEN #{new_gen}, {sz_kb:.1f} KB, {len(upcoming_out)} upcoming + {len(upcoming_cups_out)} cup + {len(oof_out)} causal 26/27 OOF).")
     return 0
 
 

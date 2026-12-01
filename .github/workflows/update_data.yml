@@ -21,6 +21,7 @@ on:
           - all
           - results
           - fixtures
+          - cups
         default: all
       full_refresh:
         description: "Force a full 26/27 results re-sync instead of incremental"
@@ -70,6 +71,7 @@ jobs:
           args="--export-all"
           if [ "$MODE" = "results" ]; then args="--export-results"; fi
           if [ "$MODE" = "fixtures" ]; then args="--export-fixtures"; fi
+          if [ "$MODE" = "cups" ]; then args="--export-cups"; fi
           if [ "$FULL_REFRESH" = "true" ] && [ "$MODE" != "fixtures" ]; then args="$args --full-refresh"; fi
           python footyapi.py $args
 
@@ -80,7 +82,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.js fixtures.js model_weights.js bsd_cache/
+          git add data.js fixtures.js cups.js model_weights.js bsd_cache/
           if git diff --staged --quiet; then
             echo "No data changes detected."
           else

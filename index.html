@@ -34,6 +34,7 @@
         <div class="logo">FootyStats<span>Analyser</span></div>
         <nav class="tab-bar" role="tablist" aria-label="Analysis sections">
           <button
+            type="button"
             class="tab-btn active"
             data-tab="fixtures"
             role="tab"
@@ -43,6 +44,17 @@
             Upcoming Fixtures
           </button>
           <button
+            type="button"
+            class="tab-btn"
+            data-tab="cups"
+            role="tab"
+            aria-selected="false"
+            id="tab-cups"
+          >
+            Cup Fixtures
+          </button>
+          <button
+            type="button"
             class="tab-btn"
             data-tab="results"
             role="tab"
@@ -52,6 +64,7 @@
             Results
           </button>
           <button
+            type="button"
             class="tab-btn"
             data-tab="wins"
             role="tab"
@@ -61,6 +74,7 @@
             Wins 2+ Goals
           </button>
           <button
+            type="button"
             class="tab-btn"
             data-tab="corners"
             role="tab"
@@ -70,6 +84,7 @@
             10+ Corners
           </button>
           <button
+            type="button"
             class="tab-btn"
             data-tab="custom"
             role="tab"
@@ -81,6 +96,7 @@
             >
           </button>
           <button
+            type="button"
             class="tab-btn"
             data-tab="coupon"
             role="tab"
@@ -325,6 +341,7 @@
     <!-- Core Scripts: Data & Application Logic -->
     <script src="data.js"></script>
     <script src="fixtures.js"></script>
+    <script src="cups.js"></script>
     <script src="logos.js"></script>
     <script src="model_weights.js"></script>
     <script src="app.js"></script>
