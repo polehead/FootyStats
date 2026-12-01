@@ -8284,17 +8284,23 @@ dialog::backdrop {
 
 .cup-res-score {
   text-align: center;
+  vertical-align: middle;
 }
 
 .cup-res-score strong {
+  display: block;
   color: var(--neon-cyan);
   font-size: 0.82rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .cup-res-et {
   display: inline-block;
-  margin-left: 6px;
-  font-size: 0.62rem;
+  margin-block-start: 3px;
+  font-size: 0.6rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
   color: #fbbf24;
   padding: 1px 5px;
   border-radius: 4px;
