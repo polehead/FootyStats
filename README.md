@@ -15,6 +15,12 @@
 
 The [Update Match Data](.github/workflows/update_data.yml) GitHub Action refreshes `data.js`, `fixtures.js`, `cups.js`, `model_weights.js`, and `bsd_cache/` from the API at **09:00 and 22:00 UK time** (cron runs in UTC, so hours shift by one across GMT/BST) and commits any changes. It needs the `BZZOIRO_API_KEY` repository secret and Actions read/write permission. Trigger it manually from the Actions tab (`workflow_dispatch`) to choose `all` / `results` / `fixtures` / `cups` or force a `full_refresh`.
 
+## Appearance & Theme Support
+
+FootyStats Analyser supports **Auto (OS Theme)**, **Light (Daylight Precision Terminal)**, and **Dark (Neon Precision Terminal)** modes via the header theme switcher:
+- **OS Auto-Detect by Default:** Uses `<meta name="color-scheme" content="light dark">` and `prefers-color-scheme` with a synchronous pre-paint inline script in `index.html` for zero flash of un-themed content (FOUC), dynamically tracking live OS theme changes while in `Auto` mode.
+- **Manual Override & Cross-Tab Sync:** Choosing `Light` or `Dark` saves `"color-scheme"` in `localStorage` (and stays pinned even if the OS schedule shifts); selecting `Auto` clears the override to follow the OS again. Changes synchronize across open browser tabs via the `storage` event.
+
 ## Useful JavaScript console commands below 👍
 
 ```js

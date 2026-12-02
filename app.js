@@ -164,6 +164,135 @@ const FootyDialogs = (function () {
   return { open, close, isOpen, enhanceModal };
 })();
 
+// ── Color Theme Controller (OS Auto-Detect + Light / Dark Override) ─
+const FootyTheme = (function () {
+  "use strict";
+
+  const STORAGE_KEY = "color-scheme";
+  const THEME_COLOR_LIGHT = "#eef3f9";
+  const THEME_COLOR_DARK = "#0a0e18";
+  let initialized = false;
+  let mediaQuery = null;
+
+  function getStoredPreference() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (_) {}
+    return "system";
+  }
+
+  function getSystemScheme() {
+    try {
+      if (
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: light)").matches
+      ) {
+        return "light";
+      }
+    } catch (_) {}
+    return "dark";
+  }
+
+  function resolveTheme(pref) {
+    return pref === "light" || pref === "dark" ? pref : getSystemScheme();
+  }
+
+  function syncButtons(pref, sysScheme) {
+    const switcher = document.getElementById("theme-switcher");
+    if (!switcher) return;
+    const sysLabel = sysScheme === "light" ? "Light" : "Dark";
+    switcher.querySelectorAll(".theme-btn").forEach((btn) => {
+      const choice = btn.dataset.themeChoice;
+      const isActive = choice === pref;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      if (choice === "system") {
+        const autoTip = "Auto (OS: " + sysLabel + ")";
+        btn.setAttribute("title", autoTip);
+        btn.setAttribute("aria-label", autoTip);
+      }
+    });
+  }
+
+  function applyTheme(pref, opts) {
+    const persist = Boolean(opts && opts.persist);
+    const normalized =
+      pref === "light" || pref === "dark" ? pref : "system";
+    if (persist) {
+      try {
+        if (normalized === "system") {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          localStorage.setItem(STORAGE_KEY, normalized);
+        }
+      } catch (_) {}
+    }
+
+    const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (schemeMeta) {
+      schemeMeta.content = normalized === "system" ? "light dark" : normalized;
+    }
+
+    const sysScheme = getSystemScheme();
+    const resolved = normalized === "system" ? sysScheme : normalized;
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.dataset.themePref = normalized;
+
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.content =
+        resolved === "light" ? THEME_COLOR_LIGHT : THEME_COLOR_DARK;
+    }
+
+    syncButtons(normalized, sysScheme);
+    return { preference: normalized, resolved, system: sysScheme };
+  }
+
+  function setPreference(pref) {
+    return applyTheme(pref, { persist: true });
+  }
+
+  function init() {
+    applyTheme(getStoredPreference(), { persist: false });
+    if (initialized) return;
+    initialized = true;
+
+    const switcher = document.getElementById("theme-switcher");
+    if (switcher) {
+      switcher.addEventListener("click", (e) => {
+        const btn = e.target && e.target.closest
+          ? e.target.closest(".theme-btn[data-theme-choice]")
+          : null;
+        if (!btn) return;
+        setPreference(btn.dataset.themeChoice);
+      });
+    }
+
+    // Track live OS theme changes without erasing an explicit user override
+    if (window.matchMedia) {
+      mediaQuery = window.matchMedia("(prefers-color-scheme: light)");
+      const handleSystemChange = () => {
+        applyTheme(getStoredPreference(), { persist: false });
+      };
+      if (typeof mediaQuery.addEventListener === "function") {
+        mediaQuery.addEventListener("change", handleSystemChange);
+      } else if (typeof mediaQuery.addListener === "function") {
+        mediaQuery.addListener(handleSystemChange);
+      }
+    }
+
+    // Stay in sync when another tab updates the stored color-scheme preference
+    window.addEventListener("storage", (e) => {
+      if (!e || e.key === STORAGE_KEY || e.key === null) {
+        applyTheme(getStoredPreference(), { persist: false });
+      }
+    });
+  }
+
+  return { init, applyTheme, setPreference, getStoredPreference, getSystemScheme, resolveTheme };
+})();
+
 // ── Application Engine ─────────────────────────────────────────────
 (function () {
   "use strict";
@@ -298,6 +427,9 @@ const FootyDialogs = (function () {
   // ── Analytics Card View State (Wins 2+, Corners 10+, Custom) ───
   let analyticsSort = "pct"; // "pct" (default highest %) | "home" | "away" | "az"
   let analyticsQualOnly = false; // default drawer filter: qualifying matches only
+  let standoutsVenue = "overall"; // "overall" | "home" | "away"
+  let standoutsCollapsed = false;
+  let currentStandoutCtx = null; // cached candidates for in-place venue toggling
 
   // ── Results View State ─────────────────────────────────────────
   let rLeague = ""; // "" = all 26/27 leagues
@@ -2990,6 +3122,7 @@ const FootyDialogs = (function () {
     $("dl-teams").appendChild(frag.cloneNode(true));
     $("dl-opps").appendChild(frag);
 
+    FootyTheme.init();
     bindEvents();
     render();
     initMobileNavPeek();
@@ -3280,6 +3413,42 @@ const FootyDialogs = (function () {
       const copyBtn = e.target.closest('[data-action="copy-slip"]');
       if (copyBtn) {
         copyCouponSummary(copyBtn);
+        return;
+      }
+
+      // Model Standouts venue switch (Overall / Home / Away) in place
+      const soVenueBtn = e.target.closest("[data-standouts-venue]");
+      if (soVenueBtn) {
+        const nextVenue = soVenueBtn.dataset.standoutsVenue || "overall";
+        if (nextVenue !== standoutsVenue) {
+          standoutsVenue = nextVenue;
+          refreshModelStandoutsInPlace();
+        }
+        return;
+      }
+
+      // Model Standouts collapse / expand toggle
+      const soToggleBtn = e.target.closest('[data-action="toggle-standouts"]');
+      if (soToggleBtn) {
+        standoutsCollapsed = !standoutsCollapsed;
+        const sec = soToggleBtn.closest(".standouts-section");
+        if (sec) {
+          sec.classList.toggle("collapsed", standoutsCollapsed);
+        }
+        soToggleBtn.setAttribute(
+          "aria-expanded",
+          standoutsCollapsed ? "false" : "true",
+        );
+        return;
+      }
+
+      // Model Standouts click-to-jump to team card & expand drawer
+      const soCardBtn = e.target.closest("[data-standout-team]");
+      if (soCardBtn) {
+        jumpToStandoutTeam(
+          soCardBtn.dataset.standoutTeam || "",
+          soCardBtn.dataset.standoutLeague || "",
+        );
         return;
       }
 
@@ -3920,6 +4089,359 @@ const FootyDialogs = (function () {
     return cfg.primarySortLabel;
   }
 
+  // ── Model Standouts (Top 20 Performing Teams — Wins 2+ & 10+ Corners) ─
+  function collectStandoutCandidates(data, baseOrder, baseGroups, isWins) {
+    const byTeam = new Map();
+    const seasonsSeen = new Set();
+
+    baseOrder.forEach((bl) => {
+      const seasons = baseGroups[bl].slice().sort((a, b) => {
+        const la = a.slice(bl.length).trim();
+        const lb = b.slice(bl.length).trim();
+        return la.localeCompare(lb);
+      });
+      const activeLg = seasons[seasons.length - 1];
+      if (!activeLg || !data[activeLg]) return;
+      const seasonTag = activeLg.slice(bl.length).trim() || "26/27";
+      seasonsSeen.add(seasonTag);
+
+      const teamsObj = data[activeLg];
+      Object.keys(teamsObj).forEach((name) => {
+        const met = computeTeamCardMetrics(
+          name,
+          teamsObj[name],
+          isWins,
+          false,
+          activeLg,
+        );
+        if (met.totalPlayed <= 0) return;
+        const entry = { met, baseLeagueName: bl, seasonTag };
+        const prev = byTeam.get(name);
+        if (!prev || met.totalPlayed > prev.met.totalPlayed) {
+          byTeam.set(name, entry);
+        }
+      });
+    });
+
+    const singleLeagueName = baseOrder.length === 1 ? baseOrder[0] : "";
+    const seasonTag =
+      seasonsSeen.size === 1 ? Array.from(seasonsSeen)[0] : "Latest";
+
+    return {
+      candidates: Array.from(byTeam.values()),
+      singleLeagueName,
+      seasonTag,
+    };
+  }
+
+  function rankStandoutCandidates(candidates, venue) {
+    const isHome = venue === "home";
+    const isAway = venue === "away";
+    const minSample = isHome || isAway ? 2 : 3;
+
+    const getMetric = (c) => {
+      const m = c.met;
+      if (isHome) {
+        return {
+          rate: m.homeRate,
+          pct: m.homePct,
+          hits: m.homeHits,
+          played: m.homePlayed,
+        };
+      }
+      if (isAway) {
+        return {
+          rate: m.awayRate,
+          pct: m.awayPct,
+          hits: m.awayHits,
+          played: m.awayPlayed,
+        };
+      }
+      return {
+        rate: m.totalRate,
+        pct: m.totalPct,
+        hits: m.totalHits,
+        played: m.totalPlayed,
+      };
+    };
+
+    let pool = candidates.filter((c) => getMetric(c).played >= minSample);
+    if (!pool.length) {
+      pool = candidates.filter((c) => getMetric(c).played >= 1);
+    }
+
+    const ranked = pool
+      .map((c) => ({ ...c, active: getMetric(c) }))
+      .sort((a, b) => {
+        if (b.active.rate !== a.active.rate) return b.active.rate - a.active.rate;
+        if (b.active.hits !== a.active.hits) return b.active.hits - a.active.hits;
+        if (b.active.played !== a.active.played)
+          return b.active.played - a.active.played;
+        if (b.met.totalRate !== a.met.totalRate)
+          return b.met.totalRate - a.met.totalRate;
+        return a.met.name.localeCompare(b.met.name);
+      });
+
+    return ranked.slice(0, 20);
+  }
+
+  function renderStandoutLast5Html(last5, modeCfg) {
+    return last5
+      .map((item) => {
+        const m = item.m;
+        const opp = item.isHome ? teamName(m[M.AWAY]) : teamName(m[M.HOME]);
+        const venueTxt = item.isHome ? "H vs" : "A @";
+        const scoreTxt = `${m[M.FTHG]}-${m[M.FTAG]}`;
+        const hitTxt = item.hit ? ` \u00b7 \u2713 ${modeCfg.qualChipText}` : "";
+        const tip = `${m[M.DATE]} \u00b7 ${venueTxt} ${opp} \u00b7 ${scoreTxt}${hitTxt}`;
+        return `<span class="af-pip ${item.hit ? "hit" : "miss"}" title="${esc(tip)}"></span>`;
+      })
+      .join("");
+  }
+
+  function renderModelStandoutsBody(ctx, isWins, modeCfg) {
+    const topList = rankStandoutCandidates(ctx.candidates, standoutsVenue);
+    if (!topList.length) return "";
+
+    const podium = topList.slice(0, 3);
+    const rest = topList.slice(3);
+    const venueWord =
+      standoutsVenue === "home"
+        ? "Home"
+        : standoutsVenue === "away"
+          ? "Away"
+          : "Overall";
+
+    const podiumHtml =
+      `<div class="standouts-podium">` +
+      podium
+        .map((item, idx) => {
+          const rank = idx + 1;
+          const met = item.met;
+          const act = item.active;
+          const crestHtml = getTeamBadgeHtml(met.name, "so-podium-crest");
+          const lgCrestHtml = getLeagueCrestHtml(
+            item.baseLeagueName,
+            "so-league-logo",
+          );
+          const last5Html = renderStandoutLast5Html(met.last5, modeCfg);
+          const hPctTxt = met.homePlayed ? `${met.homePct}%` : "\u2014";
+          const aPctTxt = met.awayPlayed ? `${met.awayPct}%` : "\u2014";
+          const ariaTxt = `Rank ${rank}: ${met.name}, ${item.baseLeagueName}, ${act.pct}% ${venueWord} (${act.hits} of ${act.played}). Jump to team match cards.`;
+
+          return (
+            `<button type="button" class="so-podium-card rank-${rank}" ` +
+            `data-standout-team="${esc(met.name)}" data-standout-league="${esc(met.lg)}" ` +
+            `aria-label="${esc(ariaTxt)}">` +
+            `<span class="so-podium-top">` +
+            `<span class="so-rank-badge rank-${rank}" aria-hidden="true">${rank === 1 ? "&#9733; " : ""}#${rank}</span>` +
+            `<span class="so-league-chip">${lgCrestHtml}<span class="so-league-txt">${esc(item.baseLeagueName)}</span></span>` +
+            `</span>` +
+            `<span class="so-podium-main">` +
+            `<span class="so-podium-identity">` +
+            crestHtml +
+            `<span class="so-podium-name-wrap">` +
+            `<span class="so-podium-name" title="${esc(met.name)}">${esc(met.name)}</span>` +
+            `<span class="so-podium-frac">${act.hits} / ${act.played} ${esc(isWins ? "2+ goal wins" : "10+ corner games")}</span>` +
+            `</span>` +
+            `</span>` +
+            `<span class="so-podium-pct-wrap">` +
+            `<strong class="so-podium-pct">${act.pct}%</strong>` +
+            `<span class="so-podium-scope">${esc(venueWord)}</span>` +
+            `</span>` +
+            `</span>` +
+            `<span class="so-progress-track" aria-hidden="true"><span class="so-progress-fill" style="width:${act.pct}%"></span></span>` +
+            `<span class="so-podium-foot">` +
+            `<span class="so-split-pills">` +
+            `<span class="so-split-pill${standoutsVenue === "home" ? " is-focus" : ""}">H <strong>${hPctTxt}</strong></span>` +
+            `<span class="so-split-pill${standoutsVenue === "away" ? " is-focus" : ""}">A <strong>${aPctTxt}</strong></span>` +
+            `</span>` +
+            `<span class="so-pips" aria-label="Last 5 matches">${last5Html}</span>` +
+            `</span>` +
+            `</button>`
+          );
+        })
+        .join("") +
+      `</div>`;
+
+    const gridHtml = rest.length
+      ? `<div class="standouts-grid">` +
+        rest
+          .map((item, idx) => {
+            const rank = idx + 4;
+            const rankStr = String(rank).padStart(2, "0");
+            const met = item.met;
+            const act = item.active;
+            const crestHtml = getTeamBadgeHtml(met.name, "so-row-crest");
+            const hPctTxt = met.homePlayed ? `${met.homePct}%` : "\u2014";
+            const aPctTxt = met.awayPlayed ? `${met.awayPct}%` : "\u2014";
+            const last5Html = renderStandoutLast5Html(met.last5, modeCfg);
+            const ariaTxt = `Rank ${rank}: ${met.name}, ${item.baseLeagueName}, ${act.pct}% ${venueWord} (${act.hits} of ${act.played}). Jump to team match cards.`;
+
+            return (
+              `<button type="button" class="so-row-card" ` +
+              `data-standout-team="${esc(met.name)}" data-standout-league="${esc(met.lg)}" ` +
+              `aria-label="${esc(ariaTxt)}">` +
+              `<span class="so-row-main">` +
+              `<span class="so-row-rank" aria-hidden="true">${rankStr}</span>` +
+              crestHtml +
+              `<span class="so-row-info">` +
+              `<span class="so-row-name" title="${esc(met.name)}">${esc(met.name)}</span>` +
+              `<span class="so-row-sub">` +
+              `<span class="so-row-league">${esc(item.baseLeagueName)}</span>` +
+              `<span class="so-row-dot" aria-hidden="true">&middot;</span>` +
+              `<span class="so-row-split">H ${hPctTxt} &middot; A ${aPctTxt}</span>` +
+              `</span>` +
+              `</span>` +
+              `<span class="so-row-right">` +
+              `<span class="so-row-metric">` +
+              `<strong class="so-row-pct">${act.pct}%</strong>` +
+              `<span class="so-row-frac">${act.hits}/${act.played}</span>` +
+              `</span>` +
+              `<span class="so-pips so-pips-compact" aria-hidden="true">${last5Html}</span>` +
+              `</span>` +
+              `</span>` +
+              `<span class="so-row-bar" aria-hidden="true"><span class="so-row-bar-fill" style="width:${act.pct}%"></span></span>` +
+              `</button>`
+            );
+          })
+          .join("") +
+        `</div>`
+      : "";
+
+    return podiumHtml + gridHtml;
+  }
+
+  function renderModelStandoutsSection(ctx, isWins, modeCfg) {
+    if (!ctx || !ctx.candidates || ctx.candidates.length < 2) return "";
+    const shownCount = Math.min(
+      20,
+      rankStandoutCandidates(ctx.candidates, standoutsVenue).length,
+    );
+    if (shownCount < 2) return "";
+
+    const metricLabel = isWins ? "Win 2+ Rate" : "10+ Corners Rate";
+    const scopeLabel = ctx.singleLeagueName
+      ? `${ctx.singleLeagueName} \u00b7 ${ctx.seasonTag}`
+      : `${ctx.seasonTag} Across All Leagues`;
+    const venueBtns = [
+      { id: "overall", label: "Overall" },
+      { id: "home", label: "Home" },
+      { id: "away", label: "Away" },
+    ]
+      .map((v) => {
+        const active = standoutsVenue === v.id;
+        return (
+          `<button type="button" class="so-venue-btn${active ? " active" : ""}" ` +
+          `data-standouts-venue="${v.id}" aria-pressed="${active ? "true" : "false"}">${v.label}</button>`
+        );
+      })
+      .join("");
+
+    return (
+      `<section class="standouts-section mode-${modeCfg.mode}${standoutsCollapsed ? " collapsed" : ""}" id="model-standouts" aria-labelledby="standouts-heading">` +
+      `<div class="standouts-header">` +
+      `<div class="standouts-title-wrap">` +
+      `<span class="standouts-spark" aria-hidden="true">&#10022;</span>` +
+      `<div class="standouts-title-block">` +
+      `<div class="standouts-title-row">` +
+      `<h2 class="standouts-title" id="standouts-heading">Model Standouts</h2>` +
+      `<span class="standouts-pill">Top ${shownCount} &middot; ${esc(metricLabel)}</span>` +
+      `</div>` +
+      `<p class="standouts-sub">${esc(scopeLabel)} &middot; Click any club to inspect match cards</p>` +
+      `</div>` +
+      `</div>` +
+      `<div class="standouts-actions">` +
+      `<div class="standouts-venue-group" role="group" aria-label="Standouts venue split">${venueBtns}</div>` +
+      `<button type="button" class="standouts-toggle-btn" data-action="toggle-standouts" aria-expanded="${standoutsCollapsed ? "false" : "true"}" aria-label="Toggle Model Standouts">&#9660;</button>` +
+      `</div>` +
+      `</div>` +
+      `<div class="standouts-body" id="standouts-body">` +
+      renderModelStandoutsBody(ctx, isWins, modeCfg) +
+      `</div>` +
+      `</section>`
+    );
+  }
+
+  function refreshModelStandoutsInPlace() {
+    if (!currentStandoutCtx) return;
+    const isWins = activeTab === "wins";
+    const modeCfg = getAnalyticsModeConfig(isWins, false);
+    const sec = document.getElementById("model-standouts");
+    if (!sec) return;
+
+    sec.querySelectorAll("[data-standouts-venue]").forEach((btn) => {
+      const active = btn.dataset.standoutsVenue === standoutsVenue;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const body = sec.querySelector("#standouts-body");
+    if (body) {
+      body.innerHTML = renderModelStandoutsBody(
+        currentStandoutCtx,
+        isWins,
+        modeCfg,
+      );
+    }
+  }
+
+  function jumpToStandoutTeam(teamName, leagueName) {
+    if (!teamName) return;
+    const cards = $main.querySelectorAll(".analytics-team-card");
+    let targetCard = null;
+    for (let i = 0; i < cards.length; i++) {
+      const c = cards[i];
+      if (
+        c.dataset.team === teamName &&
+        (!leagueName || c.dataset.league === leagueName)
+      ) {
+        targetCard = c;
+        break;
+      }
+    }
+    if (!targetCard) return;
+
+    // Ensure enclosing league section & season panel are visible
+    const leagueSec = targetCard.closest(".league-section");
+    if (leagueSec && leagueSec.classList.contains("collapsed")) {
+      leagueSec.classList.remove("collapsed");
+    }
+    const panel = targetCard.closest(".season-panel");
+    if (panel && panel.classList.contains("hidden")) {
+      const body = panel.parentElement;
+      if (body) {
+        body.querySelectorAll(".season-panel").forEach((p) => p.classList.add("hidden"));
+      }
+      panel.classList.remove("hidden");
+    }
+
+    // Expand & hydrate the team card
+    ensureDrawerHydrated(targetCard);
+    targetCard.classList.add("expanded");
+    const trigger = targetCard.querySelector(".analytics-card-trigger");
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
+
+    // Highlight flash + smooth scroll below sticky header
+    targetCard.classList.remove("standout-jump-flash");
+    void targetCard.offsetWidth;
+    targetCard.classList.add("standout-jump-flash");
+    setTimeout(() => targetCard.classList.remove("standout-jump-flash"), 1600);
+
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => {
+      const header = document.querySelector(".site-header");
+      const headerHeight = header ? header.getBoundingClientRect().height : 70;
+      const cardTop = targetCard.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({
+        top: Math.max(0, Math.round(cardTop - headerHeight - 16)),
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+    }, 60);
+  }
+
   function reorderAnalyticsCardsInPlace(sortMode) {
     analyticsSort = sortMode;
     const isWins = activeTab === "wins";
@@ -4225,6 +4747,23 @@ const FootyDialogs = (function () {
       `</div>`;
 
     const parts = [controlsBarHtml];
+
+    if (!isCustom) {
+      currentStandoutCtx = collectStandoutCandidates(
+        data,
+        baseOrder,
+        baseGroups,
+        isWins,
+      );
+      const standoutsHtml = renderModelStandoutsSection(
+        currentStandoutCtx,
+        isWins,
+        modeCfg,
+      );
+      if (standoutsHtml) parts.push(standoutsHtml);
+    } else {
+      currentStandoutCtx = null;
+    }
 
     baseOrder.forEach((bl, bli) => {
       const seasons = baseGroups[bl];
@@ -5097,7 +5636,7 @@ const FootyDialogs = (function () {
                 "</div>" +
                 '<div class="hot-pick-recommendation">' +
                 '<div class="hot-pick-selection-title">' +
-                '&#9654; <span style="color:#fff;">' +
+                '&#9654; <span class="hot-pick-selection-name">' +
                 esc(hp.pickLabel) +
                 "</span>" +
                 "</div>" +

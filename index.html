@@ -6,7 +6,30 @@
     <title>FootyStats Analyser | Match Intelligence</title>
     <!-- .PWA. -->
     <link rel="manifest" href="manifest.json" />
-    <meta name="theme-color" content="#00f0ff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0e18" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("color-scheme");
+          var scheme =
+            saved === "light" || saved === "dark" ? saved : "light dark";
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = scheme;
+          var isLight =
+            scheme === "light" ||
+            (scheme === "light dark" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: light)").matches);
+          var resolved = isLight ? "light" : "dark";
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.themePref =
+            saved === "light" || saved === "dark" ? saved : "system";
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.content = isLight ? "#eef3f9" : "#0a0e18";
+        } catch (_) {}
+      })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
@@ -23,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -111,6 +134,95 @@
             >
           </button>
         </nav>
+        <div
+          class="theme-switcher"
+          id="theme-switcher"
+          role="group"
+          aria-label="Color theme"
+        >
+          <button
+            type="button"
+            class="theme-btn"
+            data-theme-choice="system"
+            aria-pressed="true"
+            aria-label="Auto theme (follow system)"
+            title="Auto (follow OS theme)"
+          >
+            <svg
+              class="theme-icon"
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+            <span class="theme-btn-label">Auto</span>
+          </button>
+          <button
+            type="button"
+            class="theme-btn"
+            data-theme-choice="light"
+            aria-pressed="false"
+            aria-label="Light theme"
+            title="Light theme"
+          >
+            <svg
+              class="theme-icon"
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
+              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+            </svg>
+            <span class="theme-btn-label">Light</span>
+          </button>
+          <button
+            type="button"
+            class="theme-btn"
+            data-theme-choice="dark"
+            aria-pressed="false"
+            aria-label="Dark theme"
+            title="Dark theme"
+          >
+            <svg
+              class="theme-icon"
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span class="theme-btn-label">Dark</span>
+          </button>
+        </div>
       </div>
     </header>
 
