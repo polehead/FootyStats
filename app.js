@@ -1409,7 +1409,8 @@ const FootyDialogs = (function () {
           ? " cup-tier-2"
           : " cup-tier-lower";
     var cupRec = CUP_FORM_2627[team];
-    var cupTip = cupRec && cupRec.lastNote ? " \u00b7 Cup: " + cupRec.lastNote : "";
+    var cupTip =
+      cupRec && cupRec.lastNote ? " \u00b7 Cup: " + cupRec.lastNote : "";
     if (info) {
       var ord = formatOrdinal(info.rank);
       var tip =
@@ -1816,11 +1817,7 @@ const FootyDialogs = (function () {
         (hCupRec && hCupRec.giantKiller) || (aCupRec && aCupRec.giantKiller),
       );
       var favInjCup =
-        hTier > aTier
-          ? injA
-          : aTier > hTier
-            ? injH
-            : Math.max(injH, injA);
+        hTier > aTier ? injA : aTier > hTier ? injH : Math.max(injH, injA);
       var cupTemp = hTier !== aTier ? 1.14 : 1.1;
       if (hasGkAny || favInjCup >= 3) {
         cupTemp = Math.min(1.22, cupTemp + 0.05);
@@ -1834,13 +1831,7 @@ const FootyDialogs = (function () {
 
       var tierGap = Math.abs(hTier - aTier);
       var underdogSide =
-        hTier > aTier
-          ? "H"
-          : aTier > hTier
-            ? "A"
-            : pH < pA
-              ? "H"
-              : "A";
+        hTier > aTier ? "H" : aTier > hTier ? "A" : pH < pA ? "H" : "A";
       var underdogName = underdogSide === "H" ? homeTeam : awayTeam;
       var dogCup = underdogSide === "H" ? hCupRec : aCupRec;
       var favInjCount = underdogSide === "H" ? injA : injH;
@@ -1878,7 +1869,8 @@ const FootyDialogs = (function () {
       }
       if (favInjCount > 0) {
         uScore += Math.min(20, favInjCount * 5);
-        if (favInjCount >= 2) uReasons.push("Favourite " + favInjCount + " out");
+        if (favInjCount >= 2)
+          uReasons.push("Favourite " + favInjCount + " out");
       }
       if (Math.abs(dElo) < 140) {
         uScore += 12;
@@ -1888,7 +1880,8 @@ const FootyDialogs = (function () {
         uScore += 10;
         uReasons.push("Favourite poor league PPG");
       }
-      var dogDC = Math.round(((underdogSide === "H" ? pH : pA) + pD) * 1000) / 10;
+      var dogDC =
+        Math.round(((underdogSide === "H" ? pH : pA) + pD) * 1000) / 10;
       if (tierGap > 0 && dogDC >= 32) {
         uScore += 10;
       }
@@ -1959,8 +1952,16 @@ const FootyDialogs = (function () {
     );
     var lamFTShare = (lambda + mu) * matchShare * lgDrift;
     var lam1HOpp =
-      (base1H * (ht.att1H || 1.0) * (at.def1H || 1.0) * injAttMultH * homeTierMult +
-        base1A * (at.att1H || 1.0) * (ht.def1H || 1.0) * injAttMultA * awayTierMult) *
+      (base1H *
+        (ht.att1H || 1.0) *
+        (at.def1H || 1.0) *
+        injAttMultH *
+        homeTierMult +
+        base1A *
+          (at.att1H || 1.0) *
+          (ht.def1H || 1.0) *
+          injAttMultA *
+          awayTierMult) *
       lgDrift;
 
     var hCurN = 0,
@@ -3290,7 +3291,9 @@ const FootyDialogs = (function () {
       }
 
       // Global qualifying-only toggle (syncs all hydrated drawers & Custom zero-hit cards)
-      const globalQualBtn = e.target.closest('[data-action="toggle-global-qual"]');
+      const globalQualBtn = e.target.closest(
+        '[data-action="toggle-global-qual"]',
+      );
       if (globalQualBtn) {
         analyticsQualOnly = !analyticsQualOnly;
         syncGlobalQualToggle();
@@ -3301,9 +3304,11 @@ const FootyDialogs = (function () {
       const drawerVenueBtn = e.target.closest("[data-drawer-venue]");
       if (drawerVenueBtn) {
         const drawer = drawerVenueBtn.closest(".team-fixtures-drawer");
-        const controls = drawer && drawer.querySelector(".team-drawer-controls");
+        const controls =
+          drawer && drawer.querySelector(".team-drawer-controls");
         if (controls) {
-          controls.dataset.venueFilter = drawerVenueBtn.dataset.drawerVenue || "all";
+          controls.dataset.venueFilter =
+            drawerVenueBtn.dataset.drawerVenue || "all";
           applyDrawerFilter(drawer);
         }
         return;
@@ -3313,7 +3318,8 @@ const FootyDialogs = (function () {
       const drawerQualBtn = e.target.closest('[data-drawer-qual="toggle"]');
       if (drawerQualBtn) {
         const drawer = drawerQualBtn.closest(".team-fixtures-drawer");
-        const controls = drawer && drawer.querySelector(".team-drawer-controls");
+        const controls =
+          drawer && drawer.querySelector(".team-drawer-controls");
         if (controls) {
           controls.dataset.qualFilter =
             controls.dataset.qualFilter === "1" ? "0" : "1";
@@ -3411,7 +3417,14 @@ const FootyDialogs = (function () {
             const sorted = sortTeamNames(teams, isWins, isCustom, lg);
             panel.innerHTML = sorted.names
               .map((t) =>
-                renderTeam(t, teams[t], isWins, isCustom, lg, sorted.metricsMap[t]),
+                renderTeam(
+                  t,
+                  teams[t],
+                  isWins,
+                  isCustom,
+                  lg,
+                  sorted.metricsMap[t],
+                ),
               )
               .join("");
             panel.dataset.rendered = "true";
@@ -3715,7 +3728,8 @@ const FootyDialogs = (function () {
         homeMeterLabel: "HOME HITS",
         awayMeterLabel: "AWAY HITS",
         badgeNoun: "matches highlighted",
-        primaryTipPrefix: "Selected season matches matching custom HT/FT criteria",
+        primaryTipPrefix:
+          "Selected season matches matching custom HT/FT criteria",
       };
     }
     return {
@@ -3796,20 +3810,28 @@ const FootyDialogs = (function () {
       allTime = {
         homePlayed: st.homeMatches || 0,
         homeHits: st.w2h || 0,
-        homePct: st.homeMatches ? Math.round((st.w2h / st.homeMatches) * 100) : null,
+        homePct: st.homeMatches
+          ? Math.round((st.w2h / st.homeMatches) * 100)
+          : null,
         awayPlayed: st.awayMatches || 0,
         awayHits: st.w2a || 0,
-        awayPct: st.awayMatches ? Math.round((st.w2a / st.awayMatches) * 100) : null,
+        awayPct: st.awayMatches
+          ? Math.round((st.w2a / st.awayMatches) * 100)
+          : null,
       };
     } else if (!isWins && !isCustom && CORNERS_10PLUS_STATS[name]) {
       const st = CORNERS_10PLUS_STATS[name];
       allTime = {
         homePlayed: st.homeMatches || 0,
         homeHits: st.c10h || 0,
-        homePct: st.homeMatches ? Math.round((st.c10h / st.homeMatches) * 100) : null,
+        homePct: st.homeMatches
+          ? Math.round((st.c10h / st.homeMatches) * 100)
+          : null,
         awayPlayed: st.awayMatches || 0,
         awayHits: st.c10a || 0,
-        awayPct: st.awayMatches ? Math.round((st.c10a / st.awayMatches) * 100) : null,
+        awayPct: st.awayMatches
+          ? Math.round((st.c10a / st.awayMatches) * 100)
+          : null,
       };
     }
 
@@ -3860,7 +3882,13 @@ const FootyDialogs = (function () {
     const names = Object.keys(teamsObj || {});
     const metricsMap = {};
     names.forEach((n) => {
-      metricsMap[n] = computeTeamCardMetrics(n, teamsObj[n], isWins, isCustom, lg);
+      metricsMap[n] = computeTeamCardMetrics(
+        n,
+        teamsObj[n],
+        isWins,
+        isCustom,
+        lg,
+      );
     });
     names.sort((a, b) =>
       compareAnalyticsSortRows(metricsMap[a], metricsMap[b], analyticsSort),
@@ -3907,7 +3935,9 @@ const FootyDialogs = (function () {
     $main
       .querySelectorAll('.season-panel[data-rendered="true"]')
       .forEach((panel) => {
-        const cards = Array.from(panel.querySelectorAll(".analytics-team-card"));
+        const cards = Array.from(
+          panel.querySelectorAll(".analytics-team-card"),
+        );
         if (!cards.length) return;
         const rows = cards.map((el) => ({
           el,
@@ -4007,7 +4037,8 @@ const FootyDialogs = (function () {
 
     const lg = card.dataset.league || "";
     const name = card.dataset.team || "";
-    const rec = currentViewData && currentViewData[lg] && currentViewData[lg][name];
+    const rec =
+      currentViewData && currentViewData[lg] && currentViewData[lg][name];
     if (!rec) return drawer;
 
     const isWins = activeTab === "wins";
@@ -4257,7 +4288,14 @@ const FootyDialogs = (function () {
               `<div class="season-panel${hidden}" data-season-idx="${si}" data-league="${esc(lg)}" data-rendered="true">` +
               sorted.names
                 .map((t) =>
-                  renderTeam(t, teams[t], isWins, isCustom, lg, sorted.metricsMap[t]),
+                  renderTeam(
+                    t,
+                    teams[t],
+                    isWins,
+                    isCustom,
+                    lg,
+                    sorted.metricsMap[t],
+                  ),
                 )
                 .join("") +
               "</div>"
@@ -4324,8 +4362,10 @@ const FootyDialogs = (function () {
 
     let baselineHtml = "";
     if (met.allTime) {
-      const hAll = met.allTime.homePct !== null ? `${met.allTime.homePct}%` : "\u2014";
-      const aAll = met.allTime.awayPct !== null ? `${met.allTime.awayPct}%` : "\u2014";
+      const hAll =
+        met.allTime.homePct !== null ? `${met.allTime.homePct}%` : "\u2014";
+      const aAll =
+        met.allTime.awayPct !== null ? `${met.allTime.awayPct}%` : "\u2014";
       baselineHtml =
         `<span class="ab-label">All-Time</span>` +
         `<span class="ab-val">H <strong>${hAll}</strong> &middot; A <strong>${aAll}</strong></span>`;
@@ -4360,7 +4400,10 @@ const FootyDialogs = (function () {
       .join("");
 
     const hideZeroHitCustom =
-      isCustom && hasCustomScorelineCriteria() && analyticsQualOnly && met.totalHits === 0;
+      isCustom &&
+      hasCustomScorelineCriteria() &&
+      analyticsQualOnly &&
+      met.totalHits === 0;
 
     return (
       `<article class="team-block team-bento-card analytics-team-card mode-${modeCfg.mode}"` +
@@ -4454,7 +4497,9 @@ const FootyDialogs = (function () {
       `</div>`;
 
     const cardsHtml = met.allEntries
-      .map((entry) => renderAnalyticsMatchCard(entry, name, isWins, isCustom, modeCfg))
+      .map((entry) =>
+        renderAnalyticsMatchCard(entry, name, isWins, isCustom, modeCfg),
+      )
       .join("");
 
     return (
@@ -4464,7 +4509,13 @@ const FootyDialogs = (function () {
     );
   }
 
-  function renderAnalyticsMatchCard(entry, focusTeam, isWins, isCustom, modeCfg) {
+  function renderAnalyticsMatchCard(
+    entry,
+    focusTeam,
+    isWins,
+    isCustom,
+    modeCfg,
+  ) {
     const m = entry.m;
     const hTeam = teamName(m[M.HOME]);
     const aTeam = teamName(m[M.AWAY]);
@@ -5459,7 +5510,8 @@ const FootyDialogs = (function () {
     if (cm && cm["1x2"] && cm["1x2"].cupAware) {
       const allRaw = cm["1x2"].raw;
       const allSafe = cm["1x2"].cupAware;
-      const ct = cm.crossTier1x2 && cm.crossTier1x2.cupAware ? cm.crossTier1x2 : null;
+      const ct =
+        cm.crossTier1x2 && cm.crossTier1x2.cupAware ? cm.crossTier1x2 : null;
       const ht05m = cm.ht05 && cm.ht05.cupAware ? cm.ht05.cupAware : null;
       backtestHtml =
         `<div class="cup-insights-banner">` +
@@ -7377,7 +7429,7 @@ const FootyDialogs = (function () {
       predHtml =
         '<div class="fixture-ai-pred">' +
         '<div class="fixture-ai-pred-top">' +
-        '<span class="fixture-ai-label"><span class="fixture-ai-spark" aria-hidden="true">&#10022;</span> Model Pick' +
+        '<span class="fixture-ai-label"><span class="fixture-ai-spark" aria-hidden="true">&#10022;</span> AI Pick' +
         (pickText
           ? ': <strong class="fixture-ai-pick">' + pickText + "</strong>"
           : "") +
@@ -7430,7 +7482,7 @@ const FootyDialogs = (function () {
       predHtml =
         '<div class="fixture-ai-pred fixture-ai-pred-tbd">' +
         '<div class="fixture-ai-pred-top">' +
-        '<span class="fixture-ai-label"><span class="fixture-ai-spark" aria-hidden="true">&#10022;</span> Model Pick: <strong class="fixture-ai-pick fixture-ai-tbd">TBD</strong></span>' +
+        '<span class="fixture-ai-label"><span class="fixture-ai-spark" aria-hidden="true">&#10022;</span> AI Pick: <strong class="fixture-ai-pick fixture-ai-tbd">TBD</strong></span>' +
         "</div>" +
         "</div>";
     }
@@ -7467,7 +7519,7 @@ const FootyDialogs = (function () {
       accordionsHtml +=
         '<details class="fixture-intel-details ai-preview">' +
         '<summary class="fixture-intel-summary">' +
-        '<span class="fixture-intel-title">Match Preview</span>' +
+        '<span class="fixture-intel-title">AI Match Preview</span>' +
         (teaser
           ? '<span class="fixture-intel-pill purple">' + esc(teaser) + "</span>"
           : "") +

@@ -7960,7 +7960,10 @@ dialog::backdrop {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: color 0.2s, background 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .cup-subnav-btn:hover {
