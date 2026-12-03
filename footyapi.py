@@ -135,14 +135,73 @@ BASE_LEAGUE_TO_COUNTRY: dict[str, str] = {
 
 LEAGUE_ORDER: list[str] = list(AVAILABLE_LEAGUE_IDS.values())
 
-# Domestic & European Cup competitions exported separately to cups.js (keeps data.js strictly domestic leagues).
-# Add future cups (e.g. 39: FA Cup, 40: Carabao Cup, 43: DFB Pokal, 42: Coppa Italia, 44: Coupe de France) here.
+# Domestic Cup competitions across tracked European countries, exported separately to cups.js
+# (keeps data.js strictly domestic leagues while linking each cup to its tracked domestic tiers).
 CUP_COMPETITIONS: dict[int, dict[str, Any]] = {
+    39: {
+        "name": "FA Cup",
+        "div": "ENC",
+        "country": "england",
+        "domestic_tiers": [
+            "Premier League",
+            "Championship",
+            "League One",
+            "League Two",
+            "National League",
+        ],
+    },
+    40: {
+        "name": "Carabao Cup",
+        "div": "ENL",
+        "country": "england",
+        "domestic_tiers": [
+            "Premier League",
+            "Championship",
+            "League One",
+            "League Two",
+        ],
+    },
     41: {
         "name": "Copa del Rey",
         "div": "SPC",
         "country": "spain",
         "domestic_tiers": ["La Liga", "La Liga 2"],
+    },
+    42: {
+        "name": "Coppa Italia",
+        "div": "ITC",
+        "country": "italy",
+        "domestic_tiers": ["Serie A", "Serie B"],
+    },
+    43: {
+        "name": "DFB Pokal",
+        "div": "DEC",
+        "country": "germany",
+        "domestic_tiers": ["Bundesliga", "Bundesliga 2"],
+    },
+    44: {
+        "name": "Coupe de France",
+        "div": "FRC",
+        "country": "france",
+        "domestic_tiers": ["Ligue 1", "Ligue 2"],
+    },
+    92: {
+        "name": "Taça de Portugal",
+        "div": "PTC",
+        "country": "portugal",
+        "domestic_tiers": ["Primeira Liga"],
+    },
+    93: {
+        "name": "Taça da Liga",
+        "div": "PTL",
+        "country": "portugal",
+        "domestic_tiers": ["Primeira Liga"],
+    },
+    110: {
+        "name": "Ziraat Turkiye Kupasi",
+        "div": "TRC",
+        "country": "turkey",
+        "domestic_tiers": ["Super Lig"],
     },
 }
 
@@ -1970,7 +2029,7 @@ def classify_cup_team_tier(
 def run_export_cups(
     api_key: str,
     base_dir: Path,
-    days: int = 21,
+    days: int = 28,
     full_refresh: bool = False,
     preds_map: dict[int, dict[str, Any]] | None = None,
 ) -> int:
@@ -2553,16 +2612,16 @@ def main() -> int:
     if args.export_all:
         rc1 = run_export_results(api_key, base_dir, full_refresh=args.full_refresh)
         rc2 = run_export_fixtures(api_key, base_dir, days=args.days)
-        rc3 = run_export_cups(api_key, base_dir, days=max(args.days, 21), full_refresh=args.full_refresh)
+        rc3 = run_export_cups(api_key, base_dir, days=max(args.days, 28), full_refresh=args.full_refresh)
         return rc1 or rc2 or rc3
     if args.export_results:
         return run_export_results(api_key, base_dir, full_refresh=args.full_refresh)
     if args.export_fixtures:
         rc1 = run_export_fixtures(api_key, base_dir, days=args.days)
-        rc2 = run_export_cups(api_key, base_dir, days=max(args.days, 21), full_refresh=args.full_refresh)
+        rc2 = run_export_cups(api_key, base_dir, days=max(args.days, 28), full_refresh=args.full_refresh)
         return rc1 or rc2
     if args.export_cups:
-        return run_export_cups(api_key, base_dir, days=max(args.days, 21), full_refresh=args.full_refresh)
+        return run_export_cups(api_key, base_dir, days=max(args.days, 28), full_refresh=args.full_refresh)
     if args.export_pl_html:
         today = dt.date.today()
         d_from = args.date_from or today.isoformat()

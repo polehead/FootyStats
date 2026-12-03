@@ -2082,7 +2082,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
                 "ht15": {"cupAware": m_cup_safe_ht15},
             }
 
-            print("\n=== COPA DEL REY 26/27 COMPLETED BACKTEST (RAW LEAGUE vs CUP-AWARE SAFEGUARD) ===")
+            print("\n=== DOMESTIC CUPS 26/27 COMPLETED BACKTEST (RAW LEAGUE vs CUP-AWARE SAFEGUARD) ===")
             print(
                 f"  [ALL  n={len(cup_res_safe_samples):2d}] 1X2 Raw LL={m_cup_raw_1x2['ll']:.4f} Acc={m_cup_raw_1x2['acc']:.1f}%  -->  "
                 f"Cup-Aware LL={m_cup_safe_1x2['ll']:.4f} Acc={m_cup_safe_1x2['acc']:.1f}% (Brier {m_cup_raw_1x2['brier']:.4f} -> {m_cup_safe_1x2['brier']:.4f})"

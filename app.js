@@ -6110,9 +6110,12 @@ const FootyTheme = (function () {
       });
 
     const sectionsHtml = groupOrder
-      .map((gk) => {
+      .map((gk, idx) => {
         const rows = groups[gk];
         const compName = rows[0].comp || "";
+        const initialCollapse =
+          !fLeague && !fTeam && !fOpp && idx >= 2 ? " collapsed" : "";
+        const deferredCls = idx >= 2 ? " fixtures-league-deferred" : "";
         const trHtml = rows
           .map((r) => {
             const fthg = Number(r.fthg) || 0;
@@ -6148,7 +6151,7 @@ const FootyTheme = (function () {
           .join("");
 
         return (
-          `<section class="league-section fixtures-league-section">` +
+          `<section class="league-section fixtures-league-section${initialCollapse}${deferredCls}">` +
           `<div class="league-header fixtures-league-header" role="button" tabindex="0" aria-label="Toggle ${esc(gk)}">` +
           `<div class="league-title-group">` +
           getLeagueCrestHtml(compName, "league-header-logo") +
