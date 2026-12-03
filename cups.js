@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-02T06:44:15Z",
+  "updated": "2026-12-03T11:06:46Z",
   "competitions": [
     "Copa del Rey"
   ],
@@ -19,746 +19,6 @@ var FOOTYCUPS = {
       "div": "SPC",
       "league": "Copa del Rey",
       "is_cup": true,
-      "date": "02/12/2026",
-      "time": "17:30",
-      "home": "Ceuta",
-      "away": "Cadiz",
-      "home_tier": 2,
-      "away_tier": 2,
-      "home_tier_label": "La Liga 2",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 2.61,
-        "d": 3.3,
-        "a": 2.51
-      },
-      "event_id": 655543,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.6,
-        "no": 2.2
-      },
-      "ou": {
-        "o15": 1.23,
-        "u15": 3.81,
-        "o25": 1.8,
-        "u25": 1.99,
-        "o35": 2.81,
-        "u35": 1.38
-      },
-      "venue": "Estadio Municipal Alfonso Murube",
-      "inj": {
-        "h": 2,
-        "a": 0
-      },
-      "funfacts": [
-        "Ceuta have a losing streak of 4 matches at home.",
-        "Ceuta have lost 5 matches in a row."
-      ],
-      "ai_preview": "**Ceuta are spiraling — Cádiz smell blood in a dead-rubber Cup tie.** This is the classic mismatch: a team on a five-game losing streak faces visitors with actual momentum and a superior xG profile. 🔴\n\nCeuta's leaking goals (conceded 11 in those five games), while Cádiz just hammered Real Sociedad B 3-0 and proved they can turn it on away from home. The home-crowd factor barely registers when you're this out of form.\n\nKey storylines:\n\n- **Ceuta's injury troubles** (J. Escobar out) leave defensive gaps that Cádiz will exploit\n- **Cádiz's away swagger** backed by solid underlying numbers — xG of 2.5 tells the story\n- **History slightly favors Ceuta** (2-1 h2h edge), but form trumps history every time\n\nExpected lineups:\n\n- **AD Ceuta**: G. Vallejo, Carlos, J. Matos, A. Caparrós, C. Teguia, K. Zalazar, M. Illescas, Y. Bodiger, K. A. Kone\n- **Cádiz**: D. Gil, C. Gutiérrez, S. Arribas, M. Fernández, B. d. Jesús, D. Z. Hidalgo, A. Cordero, I. Sánchez\n\nPrediction:\n\n**Ceuta 1–2 Cádiz**\n\nCádiz have enough quality to grind out a road win here. Ceuta won't roll over, but their form is too dire. 📋",
-      "ai_pred": {
-        "res": "A",
-        "ph": 35.3,
-        "pd": 27.9,
-        "pa": 36.7,
-        "xhg": 1.22,
-        "xag": 2.53,
-        "o25": 53.5,
-        "btts": 58.2,
-        "score": "1-2",
-        "conf": 0.37
-      },
-      "api_h2h": {
-        "n": 4,
-        "w": 2,
-        "d": 1,
-        "l": 1,
-        "m": [
-          [
-            "25/10/2026",
-            0,
-            3,
-            1,
-            "L"
-          ],
-          [
-            "29/07/2026",
-            0,
-            1,
-            3,
-            "W"
-          ],
-          [
-            "28/03/2026",
-            1,
-            2,
-            1,
-            "W"
-          ],
-          [
-            "28/09/2025",
-            0,
-            0,
-            0,
-            "D"
-          ]
-        ],
-        "ag": 2.75
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "18:00",
-      "home": "Club Portugalete",
-      "away": "La Coruna",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 6.28,
-        "d": 4.42,
-        "a": 1.43
-      },
-      "event_id": 655544,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.85,
-        "no": 1.87
-      },
-      "ou": {
-        "o15": 1.2,
-        "u15": 4.2,
-        "o25": 1.7,
-        "u25": 2.06,
-        "o35": 2.73,
-        "u35": 1.43
-      },
-      "venue": "Estadio La Florida",
-      "inj": {
-        "h": 0,
-        "a": 1
-      },
-      "ai_preview": "**Second-tier heavyweight Deportivo visits a Basque minnow in Copa del Rey — this should be a mismatch on paper, but Depor's recent form is shakier than their pedigree.** 🔴\n\nPortugalete are grinding hard at home with 2 wins in their last five, though that 1-2 loss to Gernika Club shows they can be breached. Deportivo, meanwhile, just took a 5-1 hammering from Barcelona and a 3-1 thrashing from Alavés — the kind of results that mess with your head in a cup tie.\n\nKey storylines:\n\n- **Deportivo's defensive fragility** (1-5 and 1-3 losses recently) hands **I. Aranburu** and **O. Erdozia** a genuine chance to exploit the wings from Portugalete's compact 5-4-1\n\n- **L. Román** in goal for Depor will face a disciplined, organized block — not the chaotic setups that led to those heavy defeats\n\n- Depor's midfield axis of **M. Soriano** and **L. Amatucci** needs to control tempo early or the tie tightens\n\nExpected lineups:\n\n- **Club Portugalete**: I. González, G. Tapiador, I. Recio, A. González, G. Crespo, A. Arreitunandia, I. Llamazares, Y. Cuello, A. Pérez, O. Erdozia, I. Aranburu\n\n- **Deportivo de A Coruña**: L. Román, J. M. Giménez, M. Loureiro, G. Quagliata, A. Altimira, M. Soriano, L. Amatucci, B. Nsongo, L. Cruz, Y. Hernández, K. Sánchez\n\nPrediction:\n\nDeportivo edge this one, but it won't be pretty — expect a scrappy, low-scoring Copa affair where their quality eventually tells. 🤐",
-      "ai_pred": {
-        "res": "A",
-        "ph": 14.7,
-        "pd": 20.9,
-        "pa": 64.5,
-        "o25": 54.8,
-        "btts": 50.3,
-        "conf": 0.64
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "18:00",
-      "home": "UE Sant Andreu",
-      "away": "Eibar",
-      "home_tier": 4,
-      "away_tier": 2,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 3.13,
-        "d": 3.45,
-        "a": 2.1
-      },
-      "event_id": 655545,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.61,
-        "no": 2.19
-      },
-      "ou": {
-        "o15": 1.22,
-        "u15": 3.84,
-        "o25": 1.75,
-        "u25": 2.03,
-        "o35": 2.81,
-        "u35": 1.39
-      },
-      "venue": "Estadio Narcis Sala",
-      "ai_preview": "**Sant Andreu's riding high on draws and wins, but Eibar comes in hot from the top flight** 🔥 This Copa del Rey showdown pits a Catalan regional side buzzing with form against a Segunda División outfit that just dismantled Burgos 3-0.\n\nSant Andreu are unbeaten in five (2W 3D), mixing solid defensive showings with clinical finishes. Eibar, though, have that extra gear — they've won twice and drawn twice in their last five, with their recent loss to Girona the only blemish. This is the kind of step up where experience and league pedigree tend to matter.\n\nKey storylines:\n\n- **Sant Andreu's defensive solidity** tested against **Eibar's clinical attack** that just buried Burgos\n- Copa del Rey gives smaller clubs a shot, but **Eibar's depth and consistency** could be the difference\n- **J. Bautista and J. Guruzeta** lead Eibar's strikeforce, while **S. Armero and J. d. León** anchor Sant Andreu's shape up front\n\nExpected lineups:\n\n- **UE Sant Andreu**: I. Álvarez, E. Lucas, C. Blanco, J. Gómez, J. Méndez, Albertito, D. Torices, P. Darbra, S. Armero, J. d. León\n- **Eibar**: J. M. Magunagoitia, J. Bernat, A. Arbilla, Á. Rodríguez, P. Nolaskoain, A. Madariaga, J. Guruzeta, E. Gift, A. Garrido, J. Martón, J. Bautista\n\nPrediction:\n\n**Eibar edge through.** The Segunda División side's ruthless finishing and experience should prove too much for Sant Andreu to contain over 90 minutes.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 29.4,
-        "pd": 26.7,
-        "pa": 43.9,
-        "o25": 53.7,
-        "btts": 57.6,
-        "conf": 0.44
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "19:00",
-      "home": "Almeria",
-      "away": "Granada",
-      "home_tier": 2,
-      "away_tier": 2,
-      "home_tier_label": "La Liga 2",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 1.99,
-        "d": 3.42,
-        "a": 3.47
-      },
-      "event_id": 655547,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.67,
-        "no": 2.09
-      },
-      "ou": {
-        "o15": 1.26,
-        "u15": 3.46,
-        "o25": 1.84,
-        "u25": 1.92,
-        "o35": 2.97,
-        "u35": 1.34
-      },
-      "venue": "UD Almeria Stadium",
-      "inj": {
-        "h": 1,
-        "a": 1
-      },
-      "funfacts": [
-        "When playing at home, Almeria have not lost to Granada in their last 8 encounters.",
-        "Almeria haven't lost in their last 13 games.",
-        "Granada haven't lost in their last 9 games."
-      ],
-      "ai_preview": "**Almería rolls in hot, but Granada's got the edge in this Copa del Rey showdown.** Both sides are buzzing with four wins in their last five — this is a proper cup clash between two in-form squads. 🔥\n\nAlmería's looking sharp on home turf, though they'll be without **N. Melamed** to a muscle injury. Granada arrive as slight favorites on the numbers, but Almería's head-to-head record (7 wins in the last 15) gives them real confidence here. The xG suggests Granada might edge it in chances, but that's cup football for you.\n\nKey storylines:\n\n- **Almería's** frontline of **Léo Baptistão** and **M. d. l. Fuente** will need to be clinical — chances may be sparse\n- **Granada** missing **O. Emeka** but arrive with serious momentum and a balanced midfield through **R. Alcaraz** and **G. Gumbau**\n- Both defenses have been stingy lately; expect a tactical, cagey affair\n\nExpected lineups:\n\n- **Almería**: A. Fernández, Á. Muñoz, F. Bonini, Chumi, M. Luna, Q. Junyent, J. Muñoz, B. Cipenga, S. Arribas, Léo Baptistão, M. d. l. Fuente\n- **Granada**: A. Flores, M. L. Maroto, J. Flores, D. Pampín, S. Lopez, G. Gumbau, R. Alcaraz, P. Alemañ, S. Rodelas, J. Pascual, J. M. Arnáiz\n\nPrediction:\n\n**Almería 1–2 Granada.** Granada edge it despite being away — the xG and form both favor the visitors here. ⚽",
-      "ai_pred": {
-        "res": "H",
-        "ph": 46.4,
-        "pd": 27.0,
-        "pa": 26.6,
-        "xhg": 1.6,
-        "xag": 2.19,
-        "o25": 52.2,
-        "btts": 56.7,
-        "score": "1-2",
-        "conf": 0.46
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "19:00",
-      "home": "Cultural Leonesa",
-      "away": "Castellon",
-      "home_tier": 3,
-      "away_tier": 2,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 3.82,
-        "d": 3.48,
-        "a": 1.87
-      },
-      "event_id": 655550,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.74,
-        "no": 1.99
-      },
-      "ou": {
-        "o15": 1.27,
-        "u15": 3.41,
-        "o25": 1.88,
-        "u25": 1.89,
-        "o35": 3.03,
-        "u35": 1.33
-      },
-      "venue": "Estadio Reino de León",
-      "inj": {
-        "h": 0,
-        "a": 2
-      },
-      "funfacts": [
-        "Castellon haven't lost in their last 6 games.",
-        "Castellon have lost none of their last 4 away matches."
-      ],
-      "ai_preview": "**Cultural Leonesa's Cup dreams face a stiff test** against a Castellón side riding a three-game win streak. 🔥 This is a classic mismatch in form — one team's solid, the other's on fire.\n\nLeonesa pulled off a 5-0 demolition of Salamanca to stay unbeaten, but Castellón's the real deal right now. They've won three of their last five and demolished Real Valladolid on the road. That's the kind of pedigree that travels in the Copa del Rey.\n\nKey storylines:\n\n- **CD Castellón's firepower** (3.0 expected goals) will test Leonesa's backline hard — Parera's night could get long\n- **Leonesa need set-piece chaos** to nick something; they're solid but not explosive enough to outscore this version of Castellón\n- **Castellón's injuries** (Brignani and Castillo out) could slow them slightly, but they've got enough depth to hurt their hosts\n\nExpected lineups:\n\n- **Cultural Leonesa**: M. Parera, G. Ortega, A. N. Dione, B. Țîru, I. López, Á. Cardero, Bicho, S. Maestre, P. Benito, A. Morante\n- **CD Castellón**: R. Matthys, A. Sienra, A. Jiménez, J. Mellot, J. Nieto, D. Barri, I. Cordoba, I. Suero, A. Jakobsen, O. Camara\n\nPrediction:\n\n**Castellón 2–0 Leonesa.** Visitors have too much quality and momentum — this one's theirs to lose.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 24.1,
-        "pd": 26.5,
-        "pa": 49.3,
-        "xhg": 0.92,
-        "xag": 2.99,
-        "o25": 51.4,
-        "btts": 53.6,
-        "score": "0-2",
-        "conf": 0.49
-      },
-      "api_h2h": {
-        "n": 2,
-        "w": 0,
-        "d": 1,
-        "l": 1,
-        "m": [
-          [
-            "23/03/2026",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "20/09/2025",
-            1,
-            1,
-            3,
-            "L"
-          ]
-        ],
-        "ag": 3.0
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "19:00",
-      "home": "Eldense",
-      "away": "Tenerife",
-      "home_tier": 2,
-      "away_tier": 2,
-      "home_tier_label": "La Liga 2",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 2.31,
-        "d": 3.06,
-        "a": 3.1
-      },
-      "event_id": 655552,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.96,
-        "no": 1.76
-      },
-      "ou": {
-        "o15": 1.43,
-        "u15": 2.66,
-        "o25": 2.36,
-        "u25": 1.56,
-        "o35": 4.42,
-        "u35": 1.18
-      },
-      "venue": "Estadio Pepico Amat",
-      "funfacts": [
-        "Tenerife haven't lost in their last 7 games."
-      ],
-      "ai_preview": "**Eldense host Tenerife in a Copa del Rey shootout where the visitor's firepower might just edge a tricky home side.** Both teams are streaky—Eldense won two straight before losing their last, while Tenerife mixed a demolition of Badajoz with a shutout loss to Albacete. 🔥\n\nEldense's win streak included a 3-2 thriller at home, so they can score, but Tenerife's 5-2 rampage shows they've got ruthless moments. The head-to-head is split 2-2, so there's zero form edge either way.\n\nKey storylines:\n\n- **Fidel and Carmona** need to be clinical up top for Eldense to breach a Tenerife side that's plugged in defensively most of the time\n- **Tenerife's attack** (Moreno, Gallego, Gomis) has the x-factor to punish any slip in Eldense's shape, especially on the break\n- Cup football chaos: **one mistake could sink either side** in a fixture where finishing matters more than possession\n\nExpected lineups:\n\n- **CD Eldense**: Vila, Smand, Á. Serradell, Recio, Larios, Bustillo, Smith, Guirao, Fidel, Olabarrieta, Carmona\n- **CD Tenerife**: D. Martín, Jureškin, Landázuri, D. R. Ramos, Álvarez, N. Gil, Assis, Krdžalić, Moreno, Gallego, Gomis\n\nPrediction:\n\n**Eldense 1–2 Tenerife.** Slight lean to the visitors—their expected goals edge and clinical output lately suggest they'll nick it on the road despite Eldense's home push.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 40.0,
-        "pd": 30.2,
-        "pa": 29.8,
-        "xhg": 1.25,
-        "xag": 2.12,
-        "o25": 41.1,
-        "btts": 48.6,
-        "score": "1-2",
-        "conf": 0.4
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "19:00",
-      "home": "Mirandes",
-      "away": "Leganes",
-      "home_tier": 3,
-      "away_tier": 2,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 2.59,
-        "d": 3.26,
-        "a": 2.55
-      },
-      "event_id": 655548,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.62,
-        "no": 2.16
-      },
-      "ou": {
-        "o15": 1.25,
-        "u15": 3.58,
-        "o25": 1.84,
-        "u25": 1.93,
-        "o35": 2.97,
-        "u35": 1.35
-      },
-      "venue": "Estadio Municipal de Anduva",
-      "inj": {
-        "h": 0,
-        "a": 1
-      },
-      "funfacts": [
-        "Leganes haven't lost in their last 4 games.",
-        "Mirandes's last home win against Leganes was in 2014.",
-        "During the last 7 meetings with Mirandes playing at home, Mirandes have won 1 times, there have been 3 draws while Leganes have won 3 times. The goal difference is 6-3 in favour of Leganes."
-      ],
-      "ai_preview": "**Leganés roll in as Cup favorites** — they've been ruthless in the second round while Mirandés' form is choppy at best. 🏆\n\nMirandés are 2W-1D-2L lately, mixing solid wins with some bruising defeats (that 0-4 away at Logroñés still stings). Leganés, meanwhile, are clicking at 3W-1D-1L and have beaten stronger sides in this competition. The head-to-head tilts decisively in Leganés' favor (8 wins to 1 since 2010).\n\nKey storylines:\n\n- **Leganés' attacking depth** will be tested without Á. Morata sidelined, but P. Soko and N. García give them enough firepower\n- **Mirandés need early control** to avoid getting dragged into a pace game they don't win on current form\n- **Cup pedigree matters** — Leganés are second-round specialists; Mirandés are still finding their feet\n\nExpected lineups:\n\n- **Mirandés**: J. Ruiz Suarez, P. Pérez, A. Arambarri, C. Navarro, A. Verde, P. Rodríguez, A. Uzkudun, R. d. Moraes, A. Rodrigo, R. Puertolas\n- **Leganés**: L. Zidane, I. Gharbi, Marvel, I. Miquel, D. Rodríguez, M. Atienza, A. Diawara, N. García, Á. Sancris, P. Soko\n\nPrediction: **1-2 Leganés** — the visitors have too much quality and consistency right now.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 35.6,
-        "pd": 28.3,
-        "pa": 36.1,
-        "xhg": 1.46,
-        "xag": 2.18,
-        "o25": 52.2,
-        "btts": 57.8,
-        "score": "1-2",
-        "conf": 0.36
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "19:00",
-      "home": "Sabadell",
-      "away": "Sp Gijon",
-      "home_tier": 2,
-      "away_tier": 2,
-      "home_tier_label": "La Liga 2",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 2.19,
-        "d": 3.12,
-        "a": 3.27
-      },
-      "event_id": 655551,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.84,
-        "no": 1.87
-      },
-      "ou": {
-        "o15": 1.36,
-        "u15": 2.95,
-        "o25": 2.14,
-        "u25": 1.67,
-        "o35": 3.78,
-        "u35": 1.23
-      },
-      "venue": "Nova Creu Alta",
-      "funfacts": [
-        "When playing at home, Sabadell have not lost to Gijon in their last 4 encounters.",
-        "Sabadell haven't lost in any of their last 9 home matches."
-      ],
-      "ai_preview": "**Sabadell's grinding form meets Gijón's wobble in a Copa del Rey toss-up.** Both sides are wound tight — one's solid if uninspiring, the other's leaking goals. 🏆\n\nSabadell have been Mr. Reliable lately (1W-3D), posting a shutout at Leganés and that impressive 3-0 blowout at Utebo. Gijón? They're a mess right now, three losses in five and looking vulnerable on the road especially.\n\nKey storylines:\n\n- **Sabadell's compact defense** has tightened under pressure, but **N. Obolskiy** and **G. Valles** will need to stay sharp against a Gijón side that can still conjure chances even when misfiring\n- **Gijón missing A. Casas** (hamstring) adds more pain to an already-thin attacking lineup; **I. Martín** and **A. Sarco** have to do heavy lifting\n- Home advantage cuts both ways in a Cup tie — Sabadell's crowd will push, but Gijón have won 8 of their last 17 h2h, so they know this ground\n\nExpected lineups:\n\n- **CE Sabadell**: D. Fuoli, T. Ripoll, E. González, A. Bonaldo, G. Fornés, Á. Baena, A. Orriols, Q. Liameed, J. Priego, G. Valles, N. Obolskiy\n- **Sporting Gijón**: R. Yáñez, P. García, J. Sáenz, A. Cuenca, G. Rosas, G. Campos, Á. Corredera, M. Rodriguez, I. Martín, A. Sarco, J. Otero\n\nPrediction:\n\n**1-1 draw.** Sabadell's shape holds firm at home, but Gijón's desperation and historical edge in this fixture nab a point. Coin flip on who advances. ⚽",
-      "ai_pred": {
-        "res": "H",
-        "ph": 42.2,
-        "pd": 29.6,
-        "pa": 28.2,
-        "xhg": 1.08,
-        "xag": 1.7,
-        "o25": 44.3,
-        "btts": 50.7,
-        "score": "1-1",
-        "conf": 0.42
-      },
-      "api_h2h": {
-        "n": 17,
-        "w": 4,
-        "d": 5,
-        "l": 8,
-        "m": [
-          [
-            "17/08/2026",
-            0,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "20/03/2021",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "25/11/2020",
-            0,
-            3,
-            1,
-            "L"
-          ],
-          [
-            "31/05/2015",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "11/01/2015",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "12/04/2014",
-            1,
-            2,
-            0,
-            "W"
-          ]
-        ],
-        "ag": 2.65
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "19:00",
-      "home": "Zamora CF",
-      "away": "Valladolid",
-      "home_tier": 4,
-      "away_tier": 2,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 3.3,
-        "d": 3.4,
-        "a": 2.06
-      },
-      "event_id": 655549,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.72,
-        "no": 2.01
-      },
-      "ou": {
-        "o15": 1.28,
-        "u15": 3.36,
-        "o25": 1.89,
-        "u25": 1.88,
-        "o35": 3.15,
-        "u35": 1.31
-      },
-      "ai_preview": "**Zamora host Real Valladolid in a Copa del Rey second-round clash** where the Segunda División outfit will need to bring serious grit against La Liga's visiting outfit. 🔴\n\nZamora come in hot with back-to-back wins and three straight games unbeaten, but Real Valladolid just dismantled Real Sociedad B 3-1 at home—classic cup form for a bigger fish.\n\nKey storylines:\n\n- **Zamora's defensive wall** hasn't cracked in five games (2W, 3D); can they frustrate a Valladolid side that's won twice in their last five?\n- **Real Valladolid's attacking depth** with **V. Barberá**, **T. A. Kassus**, and **A. Arnu** should give them the edge in quality, though a cup banana skin lurks.\n- **Isaiah** and **M. Losada** will be central to Zamora's counter hopes if they sit deep.\n\nExpected lineups:\n\n- **Zamora CF**: F. Árbol, L. Luengo, A. Gorjón, I. Indias, D. Moreno, F. Urzain, C. Ramos, Isaiah, M. C. Bueso, P. Mascaró, M. Losada\n- **Real Valladolid**: A. A. Catalina, H. Al-Amin, D. Torres, I. Alejo, M. Rubio, J. Ponceau, V. Fernández, M. Lachuer, A. Arnu, T. A. Kassus, V. Barberá\n\nPrediction:\n\n**Real Valladolid edge this one.** Expect them to control possession and grind through, though Zamora's form keeps it competitive. ⚪",
-      "ai_pred": {
-        "res": "A",
-        "ph": 28.0,
-        "pd": 27.2,
-        "pa": 44.8,
-        "o25": 49.9,
-        "btts": 53.9,
-        "conf": 0.45
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "20:00",
-      "home": "Arosa SC",
-      "away": "Celta",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 10.5,
-        "d": 6.7,
-        "a": 1.2
-      },
-      "event_id": 655554,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.78,
-        "no": 1.94
-      },
-      "ou": {
-        "o25": 1.36,
-        "u25": 3.1,
-        "o35": 1.21,
-        "u35": 3.78
-      },
-      "inj": {
-        "h": 0,
-        "a": 2
-      },
-      "ai_preview": "**David vs. Goliath energy** — Arosa, riding a hot streak at home, host a La Liga giant looking to escape a rough patch. 🔥\n\nArosa are **2-0 and 3-1 against Pontevedra lately**, showing real form in front of goal. Celta, meanwhile, are **dropping points like loose change**, with only one win in five and losses to Villarreal, Bournemouth, and Real Madrid. This is exactly the kind of fixture where a lower-division side believes.\n\nKey storylines:\n\n- **Arosa's home fortress** — unbeaten at their ground with back-to-back wins, they'll press hard early and try to stun the visitors\n- **Celta's injury woes** — missing A. Faye and H. González leaves their defense thin, and that defensive shape could be tested relentlessly\n- **Copa chaos potential** — La Liga sides often sleepwalk through early-round replays; Arosa won't be intimidated\n\nExpected lineups:\n\n- **Arosa SC**: J. M. Leobalde, C. Pacheco, M. Remeseiro, S. Santos, M. Diz, Iñaki, A. Concheiro, M. Arellano, C. Torrado, J. Rivera, Á. Rey\n- **Celta Vigo**: I. Radu, M. Alonso, Y. Lago, J. Rodríguez, J. Galán, S. Cáceres, H. Burcio, J. Rueda, F. Jutglà, P. Durán, W. Swedberg\n\nPrediction:\n\n**Celta Vigo win, but it's closer than you'd think.** A spirited Arosa will threaten, but Celta's quality edges through despite the fatigue. 🎯",
-      "ai_pred": {
-        "res": "A",
-        "ph": 8.8,
-        "pd": 13.9,
-        "pa": 77.3,
-        "o25": 69.5,
-        "btts": 52.1,
-        "conf": 0.77
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "20:00",
-      "home": "Rayo Majadahonda",
-      "away": "Mallorca",
-      "home_tier": 4,
-      "away_tier": 2,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 4.39,
-        "d": 3.65,
-        "a": 1.72
-      },
-      "event_id": 655546,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.82,
-        "no": 1.9
-      },
-      "ou": {
-        "o15": 1.29,
-        "u15": 3.3,
-        "o25": 1.92,
-        "u25": 1.85,
-        "o35": 3.09,
-        "u35": 1.33
-      },
-      "venue": "Estadio Cerro del Espino",
-      "inj": {
-        "h": 0,
-        "a": 6
-      },
-      "funfacts": [
-        "Majadahonda haven't won in their last 6 games.",
-        "Majadahonda haven't won any of their last 4 games against Mallorca.",
-        "Mallorca haven't lost in their last 8 games."
-      ],
-      "ai_preview": "**Rayo Majadahonda's got nothing to lose, but Mallorca's the class act here** — the Segunda División side faces a LaLiga outfit that's rolling without drama, while the hosts are desperate for a giant-killing moment. 🔴\n\nMajadahonda has scraped wins recently and need the magic; Mallorca are mixing draws with slick victories and have **swept the last two head-to-heads** against this opponent. The islanders are heavy favorites, though five injury absentees could chip away at their usual rhythm.\n\nKey storylines:\n\n- **Mallorca's injury crisis** — A. Moreno, A. Sánchez, D. López, J. Salas, and J. Donald all out; depth will be tested in midfield and defense\n- **Rayo's home hunger** — Won both recent home matches (vs Ciudad de Lucena, Gimnástica Segoviana); a Copa upset starts with intensity at the Estadio\n- **Mallorca's draw tendency** — Three of last five ended goalless; if they don't break Majadahonda early, this could get scrappy\n\nExpected lineups:\n\n- **Rayo Majadahonda**: M. Prieto, Ó. Mesa, D. D. Pozo, D. Ramos, A. D. Salomón, Amaro, N. Celorio, M. Gonzaga, J. Cambra, Y. Yoshimura, R. Hernández\n- **Mallorca**: A. Tenas, A. Raíllo, M. Valjent, A. Soumahoro, M. Calatayud, A. Sala, P. Torre, S. Darder, A. Roca, A. Fuentes, A. Liso\n\nPrediction:\n\n**Mallorca 2–0 Rayo Majadahonda.** Class gap should tell, but those missing bodies could keep it tighter than you'd think.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 21.0,
-        "pd": 25.3,
-        "pa": 53.7,
-        "o25": 49.1,
-        "btts": 51.1,
-        "conf": 0.54
-      },
-      "api_h2h": {
-        "n": 2,
-        "w": 0,
-        "d": 0,
-        "l": 2,
-        "m": [
-          [
-            "20/04/2019",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "27/08/2018",
-            1,
-            0,
-            1,
-            "L"
-          ]
-        ],
-        "ag": 1.5
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "02/12/2026",
-      "time": "20:00",
-      "home": "Sestao River",
-      "away": "Villarreal",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 9.07,
-        "d": 6.38,
-        "a": 1.23
-      },
-      "event_id": 655553,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.67,
-        "no": 2.07
-      },
-      "ou": {
-        "o25": 1.36,
-        "u25": 3.1,
-        "o35": 1.46,
-        "u35": 2.46
-      },
-      "inj": {
-        "h": 0,
-        "a": 4
-      },
-      "funfacts": [
-        "Sestao haven't lost in their last 14 games.",
-        "Sestao haven't lost in any of their last 11 home matches.",
-        "Sestao have won 6 home matches in a row."
-      ],
-      "ai_preview": "**Minnow Sestao River host a weakened Villarreal side in a Copa del Rey clash** where the Spanish fourth-tier team smell genuine opportunity. 🔥\n\nSestao are on a decent run — two wins in their last five — while Villarreal limp in missing three key defenders and sitting on just three wins in their last five themselves. This isn't a typical heavyweight-vs-nobody blueprint.\n\nKey storylines:\n\n- **Villarreal's injury crisis**: Without **A. Diatta**, **I. Akhomach**, and **N. Saliba**, the visitors are stretched thin at the back and in attack\n- **Sestao's home form**: The hosts showed real teeth with a 4-3 demolition of Espanyol at home and won't fear a makeshift Villarreal XI\n- **Copa unpredictability**: Lower-league minnows thrive in this competition; **G. Zorrilla** and co. could absolutely cause problems\n\nExpected lineups:\n\n- **Sestao River**: A. Iru, J. R. Sagarna, A. Ugarte, A. Efremov, M. Etxeberria, E. D. Ginés, A. Laka, P. Miguélez, J. Castañeda, A. Castillo, G. Zorrilla\n- **Villarreal**: P. Gulácsi, R. Veiga, S. Mouriño, P. Navarro, J. Foyth, T. Buchanan, C. Macia, P. Gueye, S. Comesaña, T. Oluwaseyi, G. Mikautadze\n\nPrediction:\n\n**Villarreal edge it, but Sestao will make them sweat.** This feels like a banana-skin game — expect a tense cup tie where the visitors just about survive.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 10.2,
-        "pd": 14.5,
-        "pa": 75.3,
-        "o25": 69.5,
-        "btts": 55.4,
-        "conf": 0.75
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
       "date": "03/12/2026",
       "time": "18:00",
       "home": "CD Atlético Paso",
@@ -768,33 +28,40 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 8.56,
-        "d": 5.97,
-        "a": 1.26
+        "h": 9.05,
+        "d": 5.9,
+        "a": 1.25
       },
       "event_id": 655555,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.8,
-        "no": 1.95
+        "yes": 1.76,
+        "no": 1.96
       },
       "ou": {
-        "o25": 1.44,
-        "u25": 2.7
+        "o15": 1.09,
+        "u15": 5.92,
+        "o25": 1.41,
+        "u25": 2.7,
+        "o35": 2.06,
+        "u35": 1.7
       },
       "inj": {
         "h": 0,
         "a": 2
       },
+      "funfacts": [
+        "Paso haven't lost in any of their last 5 home matches."
+      ],
       "ai_preview": "**Sevilla rolls into the Copa del Rey second round as heavy favorites**, but don't sleep on CD Atlético Paso's recent form — they've won two of their last five and know how to scrappy their way through a cup tie. 🏆\n\nThe visitors are dealing with injury headaches (J. Á. Carmona and Miguel Sierra both sidelined), which could affect defensive stability. Paso are peaking at home though — that 3-1 demolition of Córdoba shows bite when it matters.\n\nKey storylines:\n\n- **Sevilla's depth vs Paso's grit**: Even without Carmona and Sierra, the Andalusians field a far superior XI; Paso need to stay compact and capitalize on set pieces.\n- **L. Stassin's movement**: The Sevilla forward is a natural finisher and should feast on space if Paso's midfield gets overrun.\n- **Home intensity**: Paso thrive at their own ground — expect them to press early and frustrate Sevilla's buildup play.\n\nExpected lineups:\n\n- **CD Atlético Paso**: E. Loscos, C. Barreda, Nili, I. Munoz, J. Borao, F. G. Rodriguez, G. Roque, E. Castano, F. Rivera, I. Villoslada, A. Perera\n- **Sevilla**: O. Vlachodimos, G. Suazo, K. Salas, A. Castrin, J. Iglesias, Y. Fofana, L. Agoumé, F. Correia, J. Guridi, R. Vargas, L. Stassin\n\nPrediction:\n\n**Sevilla win**, but Paso's home fortress keeps it tight enough to hurt.",
       "ai_pred": {
         "res": "A",
-        "ph": 10.8,
-        "pd": 15.5,
-        "pa": 73.6,
-        "o25": 65.2,
-        "btts": 52.0,
+        "ph": 10.2,
+        "pd": 15.7,
+        "pa": 74.1,
+        "o25": 65.7,
+        "btts": 52.7,
         "conf": 0.74
       }
     },
@@ -811,35 +78,42 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 5.88,
-        "d": 3.79,
-        "a": 1.55
+        "h": 5.61,
+        "d": 3.82,
+        "a": 1.56
       },
       "event_id": 655556,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
         "yes": 1.95,
-        "no": 1.8
+        "no": 1.78
       },
       "ou": {
-        "o25": 1.9,
-        "u25": 1.9
+        "o15": 1.29,
+        "u15": 3.3,
+        "o25": 1.92,
+        "u25": 1.85,
+        "o35": 3.04,
+        "u35": 1.33
       },
       "venue": "Estadio Adolfo Suarez",
       "inj": {
         "h": 0,
         "a": 5
       },
+      "funfacts": [
+        "Getafe have lost 4 matches in a row."
+      ],
       "ai_preview": "**Real Ávila's rolling hot, but Getafe's desperate for a Cup statement.** This is the classic mismatch — a resurgent fourth-tier side against a stumbling La Liga outfit that *needs* to show up. 🔥\n\nReal Ávila have won four of five, including a demolition of Pozuelo, while Getafe are spiraling (four losses in five). But here's the thing: Getafe will field a proper squad, even with **Abqar, Carvajal, and Boselli** sidelined. The gulf in quality usually shows.\n\nKey storylines:\n\n- **Real Ávila's attack** has fire — Sarr and Ndiaye linking up — but Getafe's defense (even short-handed) is a different beast\n- Getafe need this result *badly*; a stumble here would be catastrophic for morale\n- **Soria and the Getafe backline** can't afford another mare after the Atlético drubbing\n\nExpected lineups:\n\n- **Real Ávila CF**: Á. Cortés, F. Díaz, J. d. Amo, K. Fall, A. Molina, Safrai, B. Aniekan, D. Gonzalez, G. Castrillejo, M. Sarr, M. Ndiaye\n- **Getafe**: D. Soria, J. Mojica, Djené, N. Gudelj, A. García, M. Martín, R. Terrats, F. Serrano, K. Femenía, M. Satriano, B. Mayoral\n\nPrediction:\n\n**Getafe 2–1 Real Ávila.** Real Ávila will battle hard, but Getafe's depth edges it — a tighter affair than expected, but the La Liga side finds a way.",
       "ai_pred": {
         "res": "A",
-        "ph": 15.8,
-        "pd": 24.4,
-        "pa": 59.8,
-        "o25": 50.0,
-        "btts": 48.0,
-        "conf": 0.6
+        "ph": 16.5,
+        "pd": 24.2,
+        "pa": 59.3,
+        "o25": 49.1,
+        "btts": 47.7,
+        "conf": 0.59
       }
     },
     {
@@ -855,37 +129,44 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 5.99,
-        "d": 4.4,
-        "a": 1.46
+        "h": 6.22,
+        "d": 4.51,
+        "a": 1.43
       },
       "event_id": 655558,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.7,
-        "no": 2.05
+        "yes": 1.73,
+        "no": 2.0
       },
       "ou": {
-        "o25": 1.61,
-        "u25": 2.25
+        "o15": 1.17,
+        "u15": 4.5,
+        "o25": 1.59,
+        "u25": 2.23,
+        "o35": 2.51,
+        "u35": 1.49
       },
       "inj": {
         "h": 0,
         "a": 2
       },
+      "funfacts": [
+        "Amorebieta haven't lost in any of their last 5 home matches."
+      ],
       "ai_preview": "**Osasuna rolls into Vitoria with a sharper edge** — the visitors are cruising form-wise, while SD Amorebieta are inconsistent and hungry for the upset. 📺\n\nAmorebieta grabbed a tidy win over Logroñés but got hammered at home by Aurrerá De Vitoria; meanwhile Osasuna keep churning out results (2W 2D 1L across their last five), mixing draws with Valencia and Athletic Club alongside a clean-sheet win over Málaga. This is very much a Segunda División outfit hosting a La Liga side in a cup tie.\n\nKey storylines:\n\n- **Osasuna's missing trio** — A. Bretones, A. Fernández, and R. Yeboah all out — could force rotation headaches\n- **Home edge vs experience gap** — Amorebieta need magic from **J. Luis** and **G. Agirre** to rattle a slick Osasuna midfield anchored by **L. Torró** and **J. Moncayola**\n- **Attack vs defense** — Osasuna's expected goals (2.0) dwarf Amorebieta's (1.2); **R. Moro** and **A. Budimir** are the visitors' creative threat\n\nExpected lineups:\n\n- **SD Amorebieta**: J. Altamira, A. Intxausti, J. Muguruza, E. Diaz, A. Hernaiz, T. Ajuriagoikoa, E. Morán, J. Luis\n- **Osasuna**: S. Herrera, D. Rico, E. Boyomo, A. Catena, V. Rosier, L. Torró, J. Moncayola, R. Moro\n\nPrediction:\n\n**1-1** — Amorebieta scraps hard at home and nabs a draw, forcing extra time or penalties. Classic cup chaos.",
       "ai_pred": {
         "res": "A",
-        "ph": 15.5,
-        "pd": 21.1,
-        "pa": 63.5,
-        "xhg": 1.27,
-        "xag": 2.0,
-        "o25": 58.5,
-        "btts": 55.2,
+        "ph": 14.9,
+        "pd": 20.5,
+        "pa": 64.6,
+        "xhg": 1.28,
+        "xag": 1.99,
+        "o25": 58.6,
+        "btts": 54.2,
         "score": "1-1",
-        "conf": 0.63
+        "conf": 0.65
       }
     },
     {
@@ -901,38 +182,41 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 3.89,
-        "d": 3.76,
-        "a": 1.8
+        "h": 3.71,
+        "d": 3.67,
+        "a": 1.84
       },
       "event_id": 655559,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.75,
-        "no": 2.0
+        "yes": 1.69,
+        "no": 2.05
       },
       "ou": {
-        "o15": 1.25,
-        "u15": 3.75,
-        "o25": 1.85,
-        "u25": 1.95,
-        "o35": 3.0,
+        "o15": 1.24,
+        "u15": 3.7,
+        "o25": 1.79,
+        "u25": 1.99,
+        "o35": 2.95,
         "u35": 1.36
       },
       "inj": {
         "h": 0,
         "a": 4
       },
+      "funfacts": [
+        "Malaga have lost 3 matches in a row."
+      ],
       "ai_preview": "**Málaga rolls into Coria's modest stadium as a LaLiga side, but form says otherwise.** The visitors are in freefall while the locals are flying — this cup tie has classic trap-game energy written all over it. 🏆\n\nCD Coria are the story here: **4 wins in their last 5**, including a demolition of Betis Deportivo (4-3 away). Málaga, meanwhile, have won just once in their past five and lost to Athletic and Osasuna. The gap between these squads on paper is huge, but Coria's confidence is intoxicating.\n\nKey storylines:\n\n- **CD Coria's attacking momentum** — D. Morcillo and A. Arcos have been clinical in the forward line, riding a wave of wins\n- **Málaga's injury crisis** — A. Ochoa, F. Calero, J. Lobete, and R. Garrido all out; depth will be tested early\n- **Cup tie unpredictability** — form matters less than hunger, and Coria have shown they can score freely\n\nExpected lineups:\n\n- **CD Coria**: A. Alonso, R. Núñez, Á. Blanco, I. León, M. L. Acros, A. Toper, S. Gómez, J. Tapia, A. Moreno, A. Arcos, D. Morcillo\n- **Málaga CF**: A. Herrero, J. Salinas, Á. Recio, E. Galilea, C. Puga, R. Enríquez, P. Martínez, C. Dotor, D. Lorenzo, D. Larrubia, A. Niño\n\nPrediction:\n\nMálaga's class should prevail despite the stumble, but expect a scare. **Slight edge to Málaga** in a tighter contest than the league tables suggest. ⚪",
       "ai_pred": {
         "res": "A",
-        "ph": 23.8,
-        "pd": 24.7,
-        "pa": 51.5,
-        "o25": 51.3,
-        "btts": 53.3,
-        "conf": 0.52
+        "ph": 24.8,
+        "pd": 25.1,
+        "pa": 50.1,
+        "o25": 52.6,
+        "btts": 54.8,
+        "conf": 0.5
       }
     },
     {
@@ -948,39 +232,43 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 4.14,
-        "d": 3.95,
-        "a": 1.72
+        "h": 4.3,
+        "d": 3.88,
+        "a": 1.7
       },
       "event_id": 655557,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.75,
-        "no": 2.0
+        "yes": 1.65,
+        "no": 2.1
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 5.5,
-        "o25": 1.66,
-        "u25": 2.15,
-        "o35": 2.25,
-        "u35": 1.57
+        "o15": 1.19,
+        "u15": 4.38,
+        "o25": 1.68,
+        "u25": 2.12,
+        "o35": 2.56,
+        "u35": 1.46
       },
       "venue": "Nuevo Estadio de La Victoria",
       "inj": {
         "h": 0,
         "a": 3
       },
+      "funfacts": [
+        "Valencia have lost none of their last 5 away matches.",
+        "Valencia have a winning streak of 3 matches away from home."
+      ],
       "ai_preview": "**Real Jaén are on fire, but Valencia's class should muscle through here.** 🔥 This is peak Copa del Rey chaos — a third-tier side that's won four of their last five taking on a LaLiga outfit looking to shake off rust.\n\nJaén's form is genuinely scary right now, three straight away wins and a 2-1 gutsy result. Valencia, though, haven't lost in five and just buried UE Tavernes 6-0 — they know how to flip a switch in the cup. Missing **D. López** and **S. Canós** hurts, but the depth is there.\n\nKey storylines:\n\n- **Real Jaén's** relentless road form meets **Valencia's** superior pedigree in a classic David-and-Goliath tie\n- **A. Danjuma** and **L. Rioja** vs a scrappy Jaén backline that's held up surprisingly well this run\n- Jaén's midfield engine **Adri** and **F. Gallego** trying to disrupt **Pepelu** and **R. Sato** at the base\n\nExpected lineups:\n\n- **Real Jaén**: J. Morillas, M. Martos, M. Cabello, J. Moyano, D. Serrano, Adri, F. Gallego, A. Caballero\n- **Valencia**: S. Dimitrievski, J. L. Gayà, P. Maffeo, I. Córdoba, D. Foulquier, R. Sato, Pepelu, L. Rioja\n\nPrediction:\n\n**Valencia 2–0 Real Jaén**\n\nValencia's class eventually shows; Jaén runs out of gas against superior attacking talent.",
       "ai_pred": {
         "res": "A",
-        "ph": 22.4,
-        "pd": 23.5,
-        "pa": 54.0,
-        "o25": 56.4,
-        "btts": 53.3,
-        "conf": 0.54
+        "ph": 21.6,
+        "pd": 23.9,
+        "pa": 54.5,
+        "o25": 55.8,
+        "btts": 56.0,
+        "conf": 0.55
       }
     },
     {
@@ -996,42 +284,47 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "La Liga 2",
       "odds": {
-        "h": 2.49,
-        "d": 3.22,
-        "a": 2.7
+        "h": 2.43,
+        "d": 3.2,
+        "a": 2.77
       },
       "event_id": 655560,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.9,
-        "no": 1.9
+        "yes": 1.83,
+        "no": 1.88
       },
       "ou": {
         "o15": 1.36,
-        "u15": 3.0,
-        "o25": 2.15,
-        "u25": 1.66,
-        "o35": 4.0,
-        "u35": 1.22
+        "u15": 2.95,
+        "o25": 2.12,
+        "u25": 1.68,
+        "o35": 3.81,
+        "u35": 1.23
       },
       "venue": "La Romareda",
       "inj": {
         "h": 0,
-        "a": 2
+        "a": 3
       },
+      "funfacts": [
+        "Zaragoza haven't lost in their last 14 games.",
+        "Zaragoza haven't lost in any of their last 6 home matches.",
+        "Zaragoza's last home win against Burgos was in 2021."
+      ],
       "ai_preview": "**Zaragoza's Cup run just got spicy** — the visitors have momentum for days, but this road test could flip the script. 🔥\n\nZaragoza waltzed through their last five with four wins, including a 4-0 demolition of Tudelano. Burgos, though? Choppy waters. Two losses in their last three, and they're leaking goals (shipped three to Eibar, three to Leganés). That said, the head-to-head is dead even over 20 games, so respect the history.\n\nKey storylines:\n\n- **Zaragoza's attack** looks lethal right now — L. Torres and J. Delgado have been clinical and need to stay ruthless on foreign turf.\n- **Burgos defending without D. González** (thigh injury) is a real concern against a side that's found the net with ease.\n- **Cup chaos is real** — these segunda división clashes always throw curveballs, and Burgos proved at home they can nick a goal (1-0 over Albacete).\n\nExpected lineups:\n\n- **Real Zaragoza**: A. Peña, H. Pinilla, Y. Saidu, J. Gabilondo, M. Cuenca, D. Monzón, T. Lucas, J. Tobajas\n- **Burgos Club de Fútbol**: A. Cantero, B. Martínez, O. Luengo, S. d. Cerro, Á. Lizancos, J. Llabrés, U. Vencedor, P. Galdames\n\nPrediction:\n\n**Zaragoza 1–2 Burgos** — the visitors grab a shock away win. Burgos' xG is higher here, and without González, they'll ride a counter-attacking edge. Zaragoza's form is scary, but Cup football rewards the bold. 📍",
       "ai_pred": {
         "res": "H",
-        "ph": 37.1,
-        "pd": 28.7,
-        "pa": 34.2,
-        "xhg": 1.14,
-        "xag": 2.12,
-        "o25": 44.6,
-        "btts": 50.8,
+        "ph": 37.9,
+        "pd": 28.8,
+        "pa": 33.3,
+        "xhg": 1.15,
+        "xag": 2.11,
+        "o25": 45.2,
+        "btts": 51.4,
         "score": "1-2",
-        "conf": 0.37
+        "conf": 0.38
       }
     }
   ],
@@ -3433,6 +2726,350 @@ var FOOTYCUPS = {
         "h": 3.48,
         "d": 3.58,
         "a": 1.94
+      }
+    },
+    {
+      "event_id": 655543,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Ceuta",
+      "away": "Cadiz",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "La Liga 2",
+      "away_tier_label": "La Liga 2",
+      "fthg": 1,
+      "ftag": 1,
+      "ftr": "D",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "et": {
+        "h": 0,
+        "a": 1
+      },
+      "odds": {
+        "h": 2.53,
+        "d": 3.3,
+        "a": 2.64
+      }
+    },
+    {
+      "event_id": 655544,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Club Portugalete",
+      "away": "La Coruna",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 2,
+      "ftag": 3,
+      "ftr": "A",
+      "hthg": 2,
+      "htag": 3,
+      "hc": 8,
+      "ac": 2,
+      "tc": 10,
+      "round_name": "Round 2",
+      "odds": {
+        "h": 6.39,
+        "d": 4.43,
+        "a": 1.44
+      }
+    },
+    {
+      "event_id": 655545,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "UE Sant Andreu",
+      "away": "Eibar",
+      "home_tier": 4,
+      "away_tier": 2,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga 2",
+      "fthg": 3,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "odds": {
+        "h": 3.21,
+        "d": 3.47,
+        "a": 2.09
+      }
+    },
+    {
+      "event_id": 655547,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Almeria",
+      "away": "Granada",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "La Liga 2",
+      "away_tier_label": "La Liga 2",
+      "fthg": 0,
+      "ftag": 2,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 2,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "odds": {
+        "h": 1.94,
+        "d": 3.5,
+        "a": 3.55
+      }
+    },
+    {
+      "event_id": 655548,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Mirandes",
+      "away": "Leganes",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "La Liga 2",
+      "fthg": 4,
+      "ftag": 4,
+      "ftr": "D",
+      "hthg": 1,
+      "htag": 3,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "et": {
+        "h": 1,
+        "a": 0
+      },
+      "odds": {
+        "h": 2.57,
+        "d": 3.27,
+        "a": 2.58
+      }
+    },
+    {
+      "event_id": 655549,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Zamora CF",
+      "away": "Valladolid",
+      "home_tier": 4,
+      "away_tier": 2,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga 2",
+      "fthg": 0,
+      "ftag": 0,
+      "ftr": "D",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "et": {
+        "h": 1,
+        "a": 0
+      },
+      "odds": {
+        "h": 3.25,
+        "d": 3.39,
+        "a": 2.08
+      }
+    },
+    {
+      "event_id": 655550,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Cultural Leonesa",
+      "away": "Castellon",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "La Liga 2",
+      "fthg": 0,
+      "ftag": 4,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "odds": {
+        "h": 3.85,
+        "d": 3.5,
+        "a": 1.86
+      }
+    },
+    {
+      "event_id": 655551,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Sabadell",
+      "away": "Sp Gijon",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "La Liga 2",
+      "away_tier_label": "La Liga 2",
+      "fthg": 0,
+      "ftag": 3,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "odds": {
+        "h": 2.21,
+        "d": 3.01,
+        "a": 3.36
+      }
+    },
+    {
+      "event_id": 655552,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Eldense",
+      "away": "Tenerife",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "La Liga 2",
+      "away_tier_label": "La Liga 2",
+      "fthg": 1,
+      "ftag": 2,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "odds": {
+        "h": 2.26,
+        "d": 3.02,
+        "a": 3.25
+      }
+    },
+    {
+      "event_id": 655546,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Rayo Majadahonda",
+      "away": "Mallorca",
+      "home_tier": 4,
+      "away_tier": 2,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga 2",
+      "fthg": 0,
+      "ftag": 0,
+      "ftr": "D",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2",
+      "et": {
+        "h": 1,
+        "a": 1
+      },
+      "pen": {
+        "h": 4,
+        "a": 3
+      },
+      "odds": {
+        "h": 4.33,
+        "d": 3.61,
+        "a": 1.75
+      }
+    },
+    {
+      "event_id": 655553,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Sestao River",
+      "away": "Villarreal",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 1,
+      "ftag": 2,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 2,
+      "hc": 3,
+      "ac": 8,
+      "tc": 11,
+      "round_name": "Round 2",
+      "odds": {
+        "h": 9.01,
+        "d": 6.05,
+        "a": 1.24
+      }
+    },
+    {
+      "event_id": 655554,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "02/12/2026",
+      "round": 2,
+      "home": "Arosa SC",
+      "away": "Celta",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 1,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 1,
+      "ac": 9,
+      "tc": 10,
+      "round_name": "Round 2",
+      "odds": {
+        "h": 10.05,
+        "d": 6.42,
+        "a": 1.21
       }
     }
   ]
