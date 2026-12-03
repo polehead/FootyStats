@@ -90,15 +90,86 @@ def pair_key(a: str, b: str) -> str:
     return f"{a}|{b}" if a < b else f"{b}|{a}"
 
 
+_JS_DATA_TOKEN_RE = re.compile(
+    r'("(?:\\.|[^"\\])*")'                                    # 1: double-quoted string
+    r"|('(?:\\.|[^'\\])*')"                                   # 2: single-quoted string
+    r"|(//[^\r\n]*|/\*[\s\S]*?\*/)"                           # 3: JS comment
+    r"|(\s+)"                                                 # 4: whitespace
+    r"|([A-Za-z_$\u0080-\uffff][A-Za-z0-9_$\u0080-\uffff]*)"  # 5: identifier / keyword
+    r"|([,\{\}\[\]:])"                                        # 6: structural punctuation
+    r"|([^\"'/\s,\{\}\[\]:]+|.)"                              # 7: number or fallback char
+)
+
+
+def _single_to_double_quoted_json(sq: str) -> str:
+    inner = sq[1:-1]
+    out: list[str] = ['"']
+    i = 0
+    n = len(inner)
+    while i < n:
+        ch = inner[i]
+        if ch == "\\" and i + 1 < n:
+            nxt = inner[i + 1]
+            if nxt == "'":
+                out.append("'")
+            else:
+                out.append("\\")
+                out.append(nxt)
+            i += 2
+        elif ch == '"':
+            out.append('\\"')
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+    out.append('"')
+    return "".join(out)
+
+
+def _js_literal_to_json(body: str) -> str:
+    """Convert a Prettier-formatted JS data literal (unquoted keys, trailing commas) into strict JSON."""
+    tokens: list[tuple[str, str]] = []
+    for m in _JS_DATA_TOKEN_RE.finditer(body):
+        dq, sq, comment, ws, ident, punct, other = m.groups()
+        if comment or ws:
+            continue
+        if dq:
+            tokens.append(("str", dq))
+        elif sq:
+            tokens.append(("str", _single_to_double_quoted_json(sq)))
+        elif ident:
+            tokens.append(("id", ident))
+        elif punct:
+            tokens.append(("p", punct))
+        elif other:
+            tokens.append(("o", other))
+
+    out: list[str] = []
+    total = len(tokens)
+    for idx, (kind, val) in enumerate(tokens):
+        nxt = tokens[idx + 1] if idx + 1 < total else ("", "")
+        prev = tokens[idx - 1] if idx > 0 else ("", "")
+        if kind == "p" and val == "," and nxt[0] == "p" and nxt[1] in ("}", "]"):
+            continue
+        if kind == "id" and nxt == ("p", ":") and prev in (("p", "{"), ("p", ",")):
+            out.append(json.dumps(val, ensure_ascii=False))
+        else:
+            out.append(val)
+    return "".join(out)
+
+
 def load_js_var(path: Path, prefix: str) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8").strip()
-    m = re.match(rf"^var\s+{re.escape(prefix)}\s*=\s*", text)
+    m = re.match(rf"^(?:var|let|const)\s+{re.escape(prefix)}\s*=\s*", text)
     if not m:
         raise ValueError(f"Could not locate `var {prefix} =` in {path.name}")
     body = text[m.end():].rstrip()
     if body.endswith(";"):
         body = body[:-1].rstrip()
-    return json.loads(body)
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        return json.loads(_js_literal_to_json(body))
 
 
 def poisson_pmf(k: int, lam: float) -> float:

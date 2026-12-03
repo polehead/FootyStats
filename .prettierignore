@@ -1,0 +1,8 @@
+# Generated data & model bundles (parsed by Python pipelines)
+data.js
+fixtures.js
+cups.js
+model_weights.js
+logos.js
+bsd_cache/
+csv_cache/
