@@ -6637,11 +6637,13 @@ const FootyTheme = (function () {
           `</div>`;
       }
 
-      const updShort = ML.updated
-        ? String(ML.updated)
-            .replace("T", " ")
-            .replace(/:\d{2}Z$/, " UTC")
-        : "—";
+      const updShort = (() => {
+        if (!ML.updated) return "—";
+        const d = new Date(ML.updated);
+        if (Number.isNaN(d.getTime())) return String(ML.updated);
+        const pad2 = (n) => String(n).padStart(2, "0");
+        return `${pad2(d.getUTCDate())}/${pad2(d.getUTCMonth() + 1)}/${d.getUTCFullYear()} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())} GMT`;
+      })();
       const lStats = ML.ledgerStats || {};
       const ledgerStr = lStats.total
         ? `Ledger: ${lStats.total} tracked (${lStats.graded || 0} graded)`
