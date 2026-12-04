@@ -411,8 +411,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656594,
       "round": 32,
-      "round_name": "Round of 64",
-      "venue": "Stade Gabriel Montpied"
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -667,8 +666,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656585,
       "round": 32,
-      "round_name": "Round of 64",
-      "venue": "Stade de la Mosson"
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -704,7 +702,6 @@ var FOOTYCUPS = {
       "event_id": 656579,
       "round": 32,
       "round_name": "Round of 64",
-      "venue": "Stade des Costieres",
       "api_h2h": {
         "n": 2,
         "w": 1,
@@ -1243,11 +1240,7 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 1.45,
-        "d": 4.3,
-        "a": 5.94
-      },
+      "odds": null,
       "event_id": 654198,
       "round": 2,
       "round_name": "Round 2",
@@ -1291,11 +1284,7 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 3.24,
-        "d": 3.5,
-        "a": 1.99
-      },
+      "odds": null,
       "event_id": 654274,
       "round": 2,
       "round_name": "Round 2",
@@ -1339,11 +1328,7 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 3.08,
-        "d": 3.24,
-        "a": 2.15
-      },
+      "odds": null,
       "event_id": 654199,
       "round": 2,
       "round_name": "Round 2",
@@ -1387,11 +1372,7 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 1.85,
-        "d": 3.64,
-        "a": 3.67
-      },
+      "odds": null,
       "event_id": 654267,
       "round": 2,
       "round_name": "Round 2",
@@ -1435,11 +1416,7 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.38,
-        "d": 3.5,
-        "a": 2.55
-      },
+      "odds": null,
       "event_id": 654265,
       "round": 2,
       "round_name": "Round 2",
@@ -1483,11 +1460,7 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League One",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.58,
-        "d": 3.53,
-        "a": 2.34
-      },
+      "odds": null,
       "event_id": 654270,
       "round": 2,
       "round_name": "Round 2",
@@ -1531,11 +1504,7 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 2.25,
-        "d": 3.37,
-        "a": 2.85
-      },
+      "odds": null,
       "event_id": 654273,
       "round": 2,
       "round_name": "Round 2",
@@ -1578,11 +1547,7 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 2.97,
-        "d": 3.34,
-        "a": 2.2
-      },
+      "odds": null,
       "event_id": 654271,
       "round": 2,
       "round_name": "Round 2",
@@ -1626,11 +1591,7 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.24,
-        "d": 3.17,
-        "a": 2.97
-      },
+      "odds": null,
       "event_id": 654272,
       "round": 2,
       "round_name": "Round 2",
@@ -1674,11 +1635,7 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League One",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.24,
-        "d": 3.5,
-        "a": 2.74
-      },
+      "odds": null,
       "event_id": 654200,
       "round": 2,
       "round_name": "Round 2",
@@ -1722,11 +1679,7 @@ var FOOTYCUPS = {
       "away_tier": 5,
       "home_tier_label": "League Two",
       "away_tier_label": "National League",
-      "odds": {
-        "h": 1.88,
-        "d": 3.8,
-        "a": 3.43
-      },
+      "odds": null,
       "event_id": 654201,
       "round": 2,
       "round_name": "Round 2",
@@ -2265,8 +2218,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 655520,
       "round": 5,
-      "round_name": "Round 5",
-      "venue": "Estádio José Alvalade"
+      "round_name": "Round 5"
     },
     {
       "div": "PTC",
@@ -24131,11 +24083,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 3,
         "a": 1
-      },
-      "odds": {
-        "h": 1.08,
-        "d": 10.0,
-        "a": 21.11
       }
     },
     {
@@ -24158,12 +24105,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.24,
-        "d": 3.44,
-        "a": 1.97
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643074,
@@ -24185,12 +24127,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.98,
-        "d": 3.8,
-        "a": 1.7
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643069,
@@ -24212,12 +24149,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.62,
-        "d": 3.02,
-        "a": 2.01
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643072,
@@ -24239,12 +24171,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.61,
-        "d": 3.65,
-        "a": 4.8
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643075,
@@ -24274,11 +24201,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 3,
         "a": 2
-      },
-      "odds": {
-        "h": 1.58,
-        "d": 3.67,
-        "a": 5.02
       }
     },
     {
@@ -24301,12 +24223,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": null,
-        "d": 28.25,
-        "a": 46.0
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643067,
@@ -24328,12 +24245,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 2.9,
-        "d": 3.1,
-        "a": 2.25
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643078,
@@ -24355,12 +24267,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 4.7,
-        "d": 4.28,
-        "a": 1.55
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643068,
@@ -24382,12 +24289,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.04,
-        "d": 11.0,
-        "a": 30.5
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643070,
@@ -24409,12 +24311,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.4,
-        "d": 3.66,
-        "a": 1.88
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643079,
@@ -24436,12 +24333,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.55,
-        "d": 3.71,
-        "a": 1.85
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643076,
@@ -24463,12 +24355,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.22,
-        "d": 5.35,
-        "a": 11.05
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643071,
@@ -24490,12 +24377,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.66,
-        "d": 3.47,
-        "a": 4.74
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643077,
@@ -24521,11 +24403,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 2,
         "a": 0
-      },
-      "odds": {
-        "h": 1.44,
-        "d": 4.1,
-        "a": 6.04
       }
     },
     {
@@ -24545,15 +24422,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 1,
-      "ac": 6,
-      "tc": 7,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 12.35,
-        "d": 6.81,
-        "a": 1.16
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 4"
     },
     {
       "event_id": 655384,
@@ -24583,11 +24455,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 3
-      },
-      "odds": {
-        "h": 2.32,
-        "d": 3.08,
-        "a": 2.94
       }
     },
     {
@@ -24610,12 +24477,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.89,
-        "d": 3.66,
-        "a": 2.1
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655375,
@@ -24637,12 +24499,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 13.0,
-        "d": 8.0,
-        "a": 1.1
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655386,
@@ -24664,12 +24521,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 5.41,
-        "d": 4.06,
-        "a": 1.53
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655388,
@@ -24713,12 +24565,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 10.9,
-        "d": 8.23,
-        "a": 1.11
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655398,
@@ -24762,12 +24609,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 3.61,
-        "d": 3.24,
-        "a": 1.94
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655405,
@@ -24841,11 +24683,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 5
-      },
-      "odds": {
-        "h": 1.45,
-        "d": 4.15,
-        "a": 6.14
       }
     },
     {
@@ -24934,12 +24771,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 4.12,
-        "d": 4.08,
-        "a": 1.64
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655395,
@@ -24965,11 +24797,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 5
-      },
-      "odds": {
-        "h": 2.29,
-        "d": 3.18,
-        "a": 2.93
       }
     },
     {
@@ -24992,12 +24819,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 3.1,
-        "d": 3.16,
-        "a": 2.19
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655378,
@@ -25041,12 +24863,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 1.7,
-        "d": 3.46,
-        "a": 4.79
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655392,
@@ -25134,12 +24951,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.16,
-        "d": 3.4,
-        "a": 2.95
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655416,
@@ -25161,12 +24973,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.51,
-        "d": 3.22,
-        "a": 2.59
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655409,
@@ -25218,11 +25025,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 3
-      },
-      "odds": {
-        "h": 5.75,
-        "d": 4.75,
-        "a": 1.36
       }
     },
     {
@@ -25407,12 +25209,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 1.24,
-        "d": 5.42,
-        "a": 8.41
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655399,
@@ -25456,12 +25253,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.95,
-        "d": 3.65,
-        "a": 2.07
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655396,
@@ -25597,11 +25389,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 1,
         "a": 3
-      },
-      "odds": {
-        "h": 6.34,
-        "d": 4.41,
-        "a": 1.44
       }
     },
     {
@@ -25646,12 +25433,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.8,
-        "d": 3.19,
-        "a": 2.32
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655371,
@@ -25717,12 +25499,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 17.0,
-        "d": 7.5,
-        "a": 1.12
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654177,
@@ -25744,12 +25521,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.38,
-        "d": 4.93,
-        "a": 6.7
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654178,
@@ -25771,12 +25543,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 2.2,
-        "d": 3.69,
-        "a": 2.69
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654179,
@@ -25798,12 +25565,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.07,
-        "d": 3.95,
-        "a": 1.99
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654174,
@@ -25825,12 +25587,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 2.85,
-        "d": 3.64,
-        "a": 2.07
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654162,
@@ -25852,12 +25609,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.34,
-        "d": 4.84,
-        "a": 6.86
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654160,
@@ -25879,12 +25631,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 7.08,
-        "d": 4.72,
-        "a": 1.34
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 649899,
@@ -25903,15 +25650,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 1,
       "htag": 1,
-      "hc": 9,
-      "ac": 7,
-      "tc": 16,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.26,
-        "d": 6.31,
-        "a": 8.41
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 649903,
@@ -25930,15 +25672,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 2,
       "htag": 1,
-      "hc": 4,
-      "ac": 9,
-      "tc": 13,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 3.77,
-        "d": 3.87,
-        "a": 1.79
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 654158,
@@ -25960,12 +25697,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 5.07,
-        "d": 4.06,
-        "a": 1.54
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 655533,
@@ -25984,15 +25716,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 0,
       "htag": 0,
-      "hc": 4,
-      "ac": 2,
-      "tc": 6,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 4.04,
-        "d": 3.69,
-        "a": 1.78
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655541,
@@ -26011,15 +25738,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 2,
       "htag": 0,
-      "hc": 8,
-      "ac": 7,
-      "tc": 15,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 6.08,
-        "d": 4.82,
-        "a": 1.42
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655536,
@@ -26041,12 +25763,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 3.76,
-        "d": 3.32,
-        "a": 1.95
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655540,
@@ -26068,12 +25785,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 2.06,
-        "d": 3.49,
-        "a": 3.24
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655542,
@@ -26099,11 +25811,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 1,
         "a": 2
-      },
-      "odds": {
-        "h": 2.45,
-        "d": 3.2,
-        "a": 2.58
       }
     },
     {
@@ -26123,15 +25830,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 3,
       "htag": 1,
-      "hc": 5,
-      "ac": 3,
-      "tc": 8,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.33,
-        "d": 5.51,
-        "a": 6.85
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 649901,
@@ -26150,15 +25852,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 0,
-      "hc": 6,
-      "ac": 3,
-      "tc": 9,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.51,
-        "d": 4.39,
-        "a": 5.42
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 604420,
@@ -26177,15 +25874,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 1,
       "htag": 0,
-      "hc": 5,
-      "ac": 4,
-      "tc": 9,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.2,
-        "d": 6.41,
-        "a": 12.74
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 655534,
@@ -26204,15 +25896,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 1,
       "htag": 1,
-      "hc": 3,
-      "ac": 4,
-      "tc": 7,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 8.77,
-        "d": 5.6,
-        "a": 1.27
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655535,
@@ -26231,15 +25918,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 2,
-      "ac": 6,
-      "tc": 8,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 8.63,
-        "d": 4.76,
-        "a": 1.33
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655537,
@@ -26258,9 +25940,9 @@ var FOOTYCUPS = {
       "ftr": "D",
       "hthg": 1,
       "htag": 2,
-      "hc": 1,
+      "hc": 0,
       "ac": 0,
-      "tc": 1,
+      "tc": 0,
       "round_name": "Round 2",
       "et": {
         "h": 0,
@@ -26269,11 +25951,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 3
-      },
-      "odds": {
-        "h": 4.65,
-        "d": 3.98,
-        "a": 1.62
       }
     },
     {
@@ -26293,15 +25970,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 4,
-      "ac": 3,
-      "tc": 7,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 8.01,
-        "d": 4.91,
-        "a": 1.33
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655539,
@@ -26320,18 +25992,13 @@ var FOOTYCUPS = {
       "ftr": "D",
       "hthg": 1,
       "htag": 3,
-      "hc": 5,
-      "ac": 8,
-      "tc": 13,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
       "round_name": "Round 2",
       "et": {
         "h": 1,
         "a": 0
-      },
-      "odds": {
-        "h": 3.48,
-        "d": 3.58,
-        "a": 1.94
       }
     },
     {
@@ -26358,11 +26025,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 0,
         "a": 2
-      },
-      "odds": {
-        "h": 4.71,
-        "d": 4.11,
-        "a": 1.58
       }
     },
     {
@@ -26385,12 +26047,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.48,
-        "d": 4.23,
-        "a": 5.54
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654168,
@@ -26412,12 +26069,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.87,
-        "d": 3.66,
-        "a": 1.76
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654173,
@@ -26439,12 +26091,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.03,
-        "d": 3.9,
-        "a": 1.91
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654175,
@@ -26466,12 +26113,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.58,
-        "d": 4.14,
-        "a": 4.49
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654176,
@@ -26493,12 +26135,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 2.19,
-        "d": 3.5,
-        "a": 2.78
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654180,
@@ -26524,11 +26161,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 0,
         "a": 1
-      },
-      "odds": {
-        "h": 1.44,
-        "d": 4.43,
-        "a": 5.51
       }
     },
     {
@@ -26551,12 +26183,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.7,
-        "d": 3.78,
-        "a": 4.18
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654155,
@@ -26578,12 +26205,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 5.06,
-        "d": 4.2,
-        "a": 1.48
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654165,
@@ -26605,12 +26227,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.22,
-        "d": 5.93,
-        "a": 9.05
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654171,
@@ -26632,12 +26249,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.43,
-        "d": 4.39,
-        "a": 5.71
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654172,
@@ -26659,12 +26271,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.3,
-        "d": 3.85,
-        "a": 1.86
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654170,
@@ -26686,12 +26293,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 4.55,
-        "d": 4.16,
-        "a": 1.56
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654166,
@@ -26713,12 +26315,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.06,
-        "d": 11.84,
-        "a": 25.0
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 649898,
@@ -26737,18 +26334,13 @@ var FOOTYCUPS = {
       "ftr": "D",
       "hthg": 1,
       "htag": 2,
-      "hc": 11,
-      "ac": 10,
-      "tc": 21,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
       "round_name": "Round of 16",
       "et": {
         "h": 1,
         "a": 2
-      },
-      "odds": {
-        "h": 1.94,
-        "d": 3.94,
-        "a": 3.28
       }
     },
     {
@@ -26768,15 +26360,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 6,
-      "ac": 4,
-      "tc": 10,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 4.81,
-        "d": 4.07,
-        "a": 1.59
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 654156,
@@ -26798,12 +26385,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.1,
-        "d": 8.74,
-        "a": 16.85
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 655543,
@@ -26829,11 +26411,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 0,
         "a": 1
-      },
-      "odds": {
-        "h": 2.53,
-        "d": 3.3,
-        "a": 2.64
       }
     },
     {
@@ -26853,15 +26430,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 2,
       "htag": 3,
-      "hc": 8,
-      "ac": 2,
-      "tc": 10,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 6.39,
-        "d": 4.43,
-        "a": 1.44
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655545,
@@ -26883,12 +26455,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 3.21,
-        "d": 3.47,
-        "a": 2.09
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655547,
@@ -26910,12 +26477,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 1.94,
-        "d": 3.5,
-        "a": 3.55
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655548,
@@ -26941,11 +26503,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 1,
         "a": 0
-      },
-      "odds": {
-        "h": 2.57,
-        "d": 3.27,
-        "a": 2.58
       }
     },
     {
@@ -26972,11 +26529,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 1,
         "a": 0
-      },
-      "odds": {
-        "h": 3.25,
-        "d": 3.39,
-        "a": 2.08
       }
     },
     {
@@ -26999,12 +26551,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 3.85,
-        "d": 3.5,
-        "a": 1.86
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655551,
@@ -27026,12 +26573,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 2.21,
-        "d": 3.01,
-        "a": 3.36
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655552,
@@ -27053,12 +26595,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 2.26,
-        "d": 3.02,
-        "a": 3.25
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 649897,
@@ -27077,15 +26614,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 1,
       "htag": 0,
-      "hc": 4,
-      "ac": 9,
-      "tc": 13,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 3.09,
-        "d": 3.8,
-        "a": 2.04
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 649902,
@@ -27104,15 +26636,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 1,
       "htag": 0,
-      "hc": 2,
-      "ac": 4,
-      "tc": 6,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 3.14,
-        "d": 3.66,
-        "a": 2.06
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 602295,
@@ -27131,15 +26658,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 0,
-      "hc": 11,
-      "ac": 4,
-      "tc": 15,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.18,
-        "d": 7.08,
-        "a": 12.5
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 655546,
@@ -27169,11 +26691,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 3
-      },
-      "odds": {
-        "h": 4.33,
-        "d": 3.61,
-        "a": 1.75
       }
     },
     {
@@ -27193,15 +26710,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 2,
-      "hc": 3,
-      "ac": 8,
-      "tc": 11,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 9.01,
-        "d": 6.05,
-        "a": 1.24
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655554,
@@ -27220,15 +26732,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 0,
       "htag": 0,
-      "hc": 1,
-      "ac": 9,
-      "tc": 10,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 10.05,
-        "d": 6.42,
-        "a": 1.21
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 654159,
@@ -27250,12 +26757,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 4.06,
-        "d": 4.44,
-        "a": 1.62
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654161,

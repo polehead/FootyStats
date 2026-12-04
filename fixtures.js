@@ -45,7 +45,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 212838,
       "round": 14,
-      "venue": "Guldensporenstadion",
       "api_h2h": {
         "n": 2,
         "w": 2,
@@ -1068,11 +1067,7 @@ var FOOTYFIXTURES = {
       "time": "12:00",
       "home": "Kaiserslautern",
       "away": "Greuther Furth",
-      "odds": {
-        "h": 1.87,
-        "d": 3.62,
-        "a": 3.61
-      },
+      "odds": null,
       "event_id": 602740,
       "round": 14,
       "btts": {
@@ -1160,11 +1155,7 @@ var FOOTYFIXTURES = {
       "time": "12:00",
       "home": "Nurnberg",
       "away": "Bochum",
-      "odds": {
-        "h": 2.06,
-        "d": 3.52,
-        "a": 3.14
-      },
+      "odds": null,
       "event_id": 602741,
       "round": 14,
       "btts": {
@@ -1576,8 +1567,29 @@ var FOOTYFIXTURES = {
       "away": "St Pauli",
       "odds": null,
       "event_id": 602757,
-      "round": 15,
-      "venue": "Bremer Brücke"
+      "round": 15
+    },
+    {
+      "div": "D2",
+      "league": "Bundesliga 2",
+      "date": "18/12/2026",
+      "time": "17:30",
+      "home": "Cottbus",
+      "away": "Holstein Kiel",
+      "odds": null,
+      "event_id": 602761,
+      "round": 16
+    },
+    {
+      "div": "D2",
+      "league": "Bundesliga 2",
+      "date": "18/12/2026",
+      "time": "17:30",
+      "home": "Nurnberg",
+      "away": "Osnabruck",
+      "odds": null,
+      "event_id": 602759,
+      "round": 16
     },
     {
       "div": "D2",
@@ -3729,8 +3741,7 @@ var FOOTYFIXTURES = {
       "away": "Excelsior",
       "odds": null,
       "event_id": 210939,
-      "round": 16,
-      "venue": "Mac3Park Stadion"
+      "round": 16
     },
     {
       "div": "N1",
@@ -4995,11 +5006,7 @@ var FOOTYFIXTURES = {
       "time": "17:30",
       "home": "AD Ceuta",
       "away": "Albacete",
-      "odds": {
-        "h": 2.42,
-        "d": 3.37,
-        "a": 2.62
-      },
+      "odds": null,
       "event_id": 214942,
       "round": 17,
       "btts": {
@@ -5110,11 +5117,7 @@ var FOOTYFIXTURES = {
       "time": "20:00",
       "home": "Girona",
       "away": "Valladolid",
-      "odds": {
-        "h": 1.69,
-        "d": 3.72,
-        "a": 4.34
-      },
+      "odds": null,
       "event_id": 214950,
       "round": 17,
       "btts": {
@@ -5852,8 +5855,7 @@ var FOOTYFIXTURES = {
       "away": "Reading",
       "odds": null,
       "event_id": 224263,
-      "round": 19,
-      "venue": "Pirelli Stadium"
+      "round": 19
     },
     {
       "div": "E2",
@@ -5864,8 +5866,7 @@ var FOOTYFIXTURES = {
       "away": "Stockport",
       "odds": null,
       "event_id": 224264,
-      "round": 19,
-      "venue": "Broadhall Way"
+      "round": 19
     },
     {
       "div": "E2",
@@ -5876,8 +5877,7 @@ var FOOTYFIXTURES = {
       "away": "AFC Wimbledon",
       "odds": null,
       "event_id": 224265,
-      "round": 19,
-      "venue": "Valley Parade"
+      "round": 19
     },
     {
       "div": "E2",
@@ -5889,7 +5889,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224266,
       "round": 19,
-      "venue": "Eco-Power Stadium",
       "api_h2h": {
         "n": 2,
         "w": 0,
@@ -5923,8 +5922,7 @@ var FOOTYFIXTURES = {
       "away": "Leyton Orient",
       "odds": null,
       "event_id": 224267,
-      "round": 19,
-      "venue": "Accu Stadium"
+      "round": 19
     },
     {
       "div": "E2",
@@ -5935,8 +5933,7 @@ var FOOTYFIXTURES = {
       "away": "Wigan",
       "odds": null,
       "event_id": 224268,
-      "round": 19,
-      "venue": "Kenilworth Road"
+      "round": 19
     },
     {
       "div": "E2",
@@ -5947,8 +5944,7 @@ var FOOTYFIXTURES = {
       "away": "Wycombe",
       "odds": null,
       "event_id": 224269,
-      "round": 19,
-      "venue": "One Call Stadium"
+      "round": 19
     },
     {
       "div": "E2",
@@ -5959,8 +5955,7 @@ var FOOTYFIXTURES = {
       "away": "Cambridge",
       "odds": null,
       "event_id": 224270,
-      "round": 19,
-      "venue": "Stadium MK"
+      "round": 19
     },
     {
       "div": "E2",
@@ -5972,7 +5967,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224271,
       "round": 19,
-      "venue": "Meadow Lane",
       "api_h2h": {
         "n": 7,
         "w": 3,
@@ -6034,8 +6028,7 @@ var FOOTYFIXTURES = {
       "away": "Blackpool",
       "odds": null,
       "event_id": 224272,
-      "round": 19,
-      "venue": "Kassam Stadium"
+      "round": 19
     },
     {
       "div": "E2",
@@ -6110,7 +6103,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 649366,
       "round": 9,
-      "venue": "Oakwell Ground",
       "api_h2h": {
         "n": 7,
         "w": 3,
@@ -6172,8 +6164,7 @@ var FOOTYFIXTURES = {
       "away": "Oxford",
       "odds": null,
       "event_id": 604471,
-      "round": 8,
-      "venue": "Eco-Power Stadium"
+      "round": 8
     },
     {
       "div": "E2",
@@ -6343,8 +6334,7 @@ var FOOTYFIXTURES = {
       "away": "Grimsby",
       "odds": null,
       "event_id": 224763,
-      "round": 19,
-      "venue": "SMH Group  Stadium"
+      "round": 19
     },
     {
       "div": "E3",
@@ -6356,7 +6346,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224764,
       "round": 19,
-      "venue": "Prenton Park",
       "api_h2h": {
         "n": 4,
         "w": 1,
@@ -6405,7 +6394,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224765,
       "round": 19,
-      "venue": "The Hive Stadium",
       "api_h2h": {
         "n": 10,
         "w": 5,
@@ -6467,8 +6455,7 @@ var FOOTYFIXTURES = {
       "away": "Accrington",
       "odds": null,
       "event_id": 224766,
-      "round": 19,
-      "venue": "Memorial Stadium"
+      "round": 19
     },
     {
       "div": "E3",
@@ -6479,8 +6466,7 @@ var FOOTYFIXTURES = {
       "away": "Crewe",
       "odds": null,
       "event_id": 224767,
-      "round": 19,
-      "venue": "Whaddon Road"
+      "round": 19
     },
     {
       "div": "E3",
@@ -6491,8 +6477,7 @@ var FOOTYFIXTURES = {
       "away": "Newport County",
       "odds": null,
       "event_id": 224768,
-      "round": 19,
-      "venue": "Broadfield Stadium"
+      "round": 19
     },
     {
       "div": "E3",
@@ -6504,7 +6489,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224769,
       "round": 19,
-      "venue": "St James Park",
       "api_h2h": {
         "n": 12,
         "w": 6,
@@ -6566,8 +6550,7 @@ var FOOTYFIXTURES = {
       "away": "Swindon",
       "odds": null,
       "event_id": 224770,
-      "round": 19,
-      "venue": "Highbury Stadium"
+      "round": 19
     },
     {
       "div": "E3",
@@ -6579,7 +6562,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224771,
       "round": 19,
-      "venue": "Boundary Park",
       "api_h2h": {
         "n": 14,
         "w": 7,
@@ -6642,7 +6624,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224772,
       "round": 19,
-      "venue": "New York Stadium",
       "api_h2h": {
         "n": 6,
         "w": 3,
@@ -6704,8 +6685,7 @@ var FOOTYFIXTURES = {
       "away": "Colchester",
       "odds": null,
       "event_id": 224773,
-      "round": 19,
-      "venue": "Peninsula"
+      "round": 19
     },
     {
       "div": "E3",
@@ -6716,8 +6696,7 @@ var FOOTYFIXTURES = {
       "away": "Port Vale",
       "odds": null,
       "event_id": 224774,
-      "round": 19,
-      "venue": "Croud Meadow"
+      "round": 19
     },
     {
       "div": "E3",
@@ -6728,8 +6707,7 @@ var FOOTYFIXTURES = {
       "away": "Port Vale",
       "odds": null,
       "event_id": 606188,
-      "round": 9,
-      "venue": "Jobserve Community Stadium"
+      "round": 9
     },
     {
       "div": "E3",
@@ -6740,8 +6718,7 @@ var FOOTYFIXTURES = {
       "away": "Salford",
       "odds": null,
       "event_id": 224775,
-      "round": 20,
-      "venue": "Alexandra Stadium"
+      "round": 20
     },
     {
       "div": "F1",
@@ -7823,11 +7800,7 @@ var FOOTYFIXTURES = {
       "time": "19:45",
       "home": "Rodez",
       "away": "Reims",
-      "odds": {
-        "h": 2.87,
-        "d": 3.45,
-        "a": 2.17
-      },
+      "odds": null,
       "event_id": 580592,
       "round": 14,
       "btts": {
@@ -7890,7 +7863,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 580604,
       "round": 15,
-      "venue": "Stade de la Libération",
       "api_h2h": {
         "n": 2,
         "w": 0,
@@ -7924,8 +7896,7 @@ var FOOTYFIXTURES = {
       "away": "Dijon",
       "odds": null,
       "event_id": 580596,
-      "round": 15,
-      "venue": "Stade du Roudourou"
+      "round": 15
     },
     {
       "div": "F2",
@@ -7936,8 +7907,7 @@ var FOOTYFIXTURES = {
       "away": "Dunkerque",
       "odds": null,
       "event_id": 580603,
-      "round": 15,
-      "venue": "Stade Francis-Le Basser"
+      "round": 15
     },
     {
       "div": "F2",
@@ -7948,8 +7918,7 @@ var FOOTYFIXTURES = {
       "away": "Clermont",
       "odds": null,
       "event_id": 580598,
-      "round": 15,
-      "venue": "Stade Marcel Picot"
+      "round": 15
     },
     {
       "div": "F2",
@@ -7960,8 +7929,7 @@ var FOOTYFIXTURES = {
       "away": "Annecy",
       "odds": null,
       "event_id": 580599,
-      "round": 15,
-      "venue": "Stade de la Beaujoire"
+      "round": 15
     },
     {
       "div": "F2",
@@ -7972,8 +7940,7 @@ var FOOTYFIXTURES = {
       "away": "St Etienne",
       "odds": null,
       "event_id": 580600,
-      "round": 15,
-      "venue": "Nouste Camp"
+      "round": 15
     },
     {
       "div": "F2",
@@ -7984,8 +7951,7 @@ var FOOTYFIXTURES = {
       "away": "Grenoble",
       "odds": null,
       "event_id": 580601,
-      "round": 15,
-      "venue": "Stade de Paris"
+      "round": 15
     },
     {
       "div": "F2",
@@ -7996,8 +7962,7 @@ var FOOTYFIXTURES = {
       "away": "Reims",
       "odds": null,
       "event_id": 580597,
-      "round": 15,
-      "venue": "Stade Saint Symphorien"
+      "round": 15
     },
     {
       "div": "F2",
@@ -8009,7 +7974,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 580602,
       "round": 15,
-      "venue": "Stade Bonal",
       "api_h2h": {
         "n": 35,
         "w": 12,
@@ -8159,11 +8123,7 @@ var FOOTYFIXTURES = {
       "time": "15:00",
       "home": "Aldershot",
       "away": "Forest Green",
-      "odds": {
-        "h": 3.55,
-        "d": 3.8,
-        "a": 1.79
-      },
+      "odds": null,
       "event_id": 588343,
       "round": 21,
       "btts": {
@@ -8201,11 +8161,7 @@ var FOOTYFIXTURES = {
       "time": "15:00",
       "home": "Solihull",
       "away": "Eastleigh",
-      "odds": {
-        "h": 1.7,
-        "d": 3.74,
-        "a": 4.04
-      },
+      "odds": null,
       "event_id": 588345,
       "round": 21,
       "btts": {
@@ -8243,11 +8199,7 @@ var FOOTYFIXTURES = {
       "time": "15:00",
       "home": "Southend",
       "away": "Harrogate",
-      "odds": {
-        "h": 2.13,
-        "d": 3.54,
-        "a": 2.85
-      },
+      "odds": null,
       "event_id": 588346,
       "round": 21,
       "btts": {
@@ -8308,11 +8260,7 @@ var FOOTYFIXTURES = {
       "time": "15:00",
       "home": "Tamworth",
       "away": "Altrincham",
-      "odds": {
-        "h": 2.35,
-        "d": 3.4,
-        "a": 2.6
-      },
+      "odds": null,
       "event_id": 588348,
       "round": 21,
       "btts": {
@@ -8392,11 +8340,7 @@ var FOOTYFIXTURES = {
       "time": "15:00",
       "home": "Yeovil",
       "away": "Hartlepool",
-      "odds": {
-        "h": 1.96,
-        "d": 3.53,
-        "a": 3.23
-      },
+      "odds": null,
       "event_id": 588350,
       "round": 21,
       "btts": {
@@ -8893,8 +8837,7 @@ var FOOTYFIXTURES = {
       "away": "Forest Green",
       "odds": null,
       "event_id": 649791,
-      "round": 14,
-      "venue": "Holker Street"
+      "round": 14
     },
     {
       "div": "EC",
@@ -10311,11 +10254,7 @@ var FOOTYFIXTURES = {
       "time": "18:00",
       "home": "Estoril",
       "away": "Guimaraes",
-      "odds": {
-        "h": 3.4,
-        "d": 3.7,
-        "a": 1.96
-      },
+      "odds": null,
       "event_id": 215584,
       "round": 13,
       "btts": {
@@ -10521,7 +10460,6 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 215591,
       "round": 14,
-      "venue": "Estádio Municipal do Fontelo",
       "api_h2h": {
         "n": 6,
         "w": 1,
@@ -10583,8 +10521,7 @@ var FOOTYFIXTURES = {
       "away": "Santa Clara",
       "odds": null,
       "event_id": 215595,
-      "round": 14,
-      "venue": "Estadio Antonio Coimbra da Mota"
+      "round": 14
     },
     {
       "div": "P1",
@@ -10658,8 +10595,7 @@ var FOOTYFIXTURES = {
       "away": "Sp Lisbon",
       "odds": null,
       "event_id": 215597,
-      "round": 14,
-      "venue": "Estádio Cidade de Barcelos"
+      "round": 14
     },
     {
       "div": "P1",
@@ -12464,11 +12400,7 @@ var FOOTYFIXTURES = {
       "time": "16:15",
       "home": "Verona",
       "away": "Palermo",
-      "odds": {
-        "h": 2.21,
-        "d": 3.42,
-        "a": 2.94
-      },
+      "odds": null,
       "event_id": 605742,
       "round": 15,
       "btts": {
@@ -13314,8 +13246,7 @@ var FOOTYFIXTURES = {
       "away": "Benevento",
       "odds": null,
       "event_id": 605763,
-      "round": 17,
-      "venue": "Stadio Danilo Martelli"
+      "round": 17
     },
     {
       "div": "I2",
