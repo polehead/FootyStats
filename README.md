@@ -6,9 +6,9 @@
 
 | Season                                        | Source                                                | How it is generated                                             |
 | --------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------- |
-| 26/27 results, stats, xG                      | [Bzzoiro Sports Data API](https://sports.bzzoiro.com) | `python footyapi.py --export-results` → `data.js`, `bsd_cache/` |
-| 26/27 upcoming fixtures, odds, my modelled predictions | Bzzoiro Sports Data API                               | `python footyapi.py --export-fixtures` → `fixtures.js`, `cups.js` |
-| 26/27 domestic cups (FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB Pokal, Coupe de France, Taça de Portugal, Taça da Liga, Ziraat Turkiye Kupasi) | Bzzoiro Sports Data API | `python footyapi.py --export-cups` → `cups.js`, `bsd_cache/cup_results_2627.json` |
+| 26/27 results, stats, xG                      | [Bzzoiro Sports Data API v2](https://sports.bzzoiro.com) | `python footyapi.py --export-results` → `data.js`, `bsd_cache/` (enriches corners, xG & attack stats from `/api/v2/events/{id}/stats/`) |
+| 26/27 upcoming fixtures, odds, my modelled predictions | Bzzoiro Sports Data API v2                               | `python footyapi.py --export-fixtures` → `fixtures.js`, `cups.js` (uses `/api/v2/predictions/`, `/odds/`, `/lineups/`, `/metadata/`, `/venues/`) |
+| 26/27 domestic cups (FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB Pokal, Coupe de France, Taça de Portugal, Taça da Liga, Ziraat Turkiye Kupasi) | Bzzoiro Sports Data API v2 | `python footyapi.py --export-cups` → `cups.js`, `bsd_cache/cup_results_2627.json` |
 | 19/20 – 25/26 history                         | football-data.co.uk (static cached CSVs)              | `./csv_cache/` (read by `footyapi.py`)                          |
 
 ## Automation

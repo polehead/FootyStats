@@ -19,11 +19,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime as dt
 import json
 import os
 import re
 import sys
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -36,8 +38,8 @@ import export_data
 if sys.platform == "win32":
     os.environ.setdefault("PYTHONUTF8", "1")
     try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
     except Exception:
         pass
 
@@ -47,20 +49,19 @@ SEASON_START_DATE = "2026-07-01"
 BSD_CACHE_DIR = "bsd_cache"
 BSD_RESULTS_CACHE_FILE = "results_2627.json"
 BSD_CUP_RESULTS_CACHE_FILE = "cup_results_2627.json"
+BSD_VENUES_CACHE_FILE = "venues_cache.json"
 
 LEAGUE_ENDPOINTS = [
-    f"{BASE_URL}/api/leagues/",
     f"{BASE_URL}/api/v2/leagues/",
-    f"{BASE_URL}/api/football/leagues/",
+    f"{BASE_URL}/api/leagues/",
 ]
 EVENT_ENDPOINTS = [
-    f"{BASE_URL}/api/events/",
     f"{BASE_URL}/api/v2/events/",
-    f"{BASE_URL}/api/football/events/",
+    f"{BASE_URL}/api/events/",
 ]
 PREDICTION_ENDPOINTS = [
-    f"{BASE_URL}/api/predictions/",
     f"{BASE_URL}/api/v2/predictions/",
+    f"{BASE_URL}/api/predictions/",
 ]
 
 # Verified 19 / 20 FootyStats leagues available in BSD API (Scottish League One excluded for 26/27)
@@ -653,6 +654,7 @@ FINISHED_STATUSES = {
     "ft",
     "aet",
     "pen",
+    "penalties",
     "after_penalties",
     "ended",
     "complete",
@@ -693,17 +695,35 @@ def base_league(name: str) -> str:
     return re.sub(r"\s+\d{2}/\d{2}$", "", name).strip()
 
 
-def fetch_json(url: str, api_key: str) -> Any:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Authorization": f"Token {api_key}",
-            "Accept": "application/json",
-            "User-Agent": "FootyStats-Analyser/1.0",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=25) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def fetch_json(url: str, api_key: str, retries: int = 1, timeout: int = 15) -> Any:
+    last_exc: Exception | None = None
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Authorization": f"Token {api_key}",
+                "Accept": "application/json",
+                "User-Agent": "FootyStats-Analyser/1.0",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 502, 503, 504) and attempt < retries:
+                time.sleep(0.5 * (2 ** attempt))
+                continue
+            raise
+        except Exception as exc:
+            last_exc = exc
+            if attempt < retries:
+                time.sleep(0.5 * (2 ** attempt))
+                continue
+            raise
+    if last_exc:
+        raise last_exc
+    return None
 
 
 def fetch_paginated(
@@ -713,8 +733,13 @@ def fetch_paginated(
     list_keys: tuple[str, ...] = ("results", "data", "events", "leagues"),
 ) -> tuple[str, list[dict[str, Any]]]:
     errors: list[str] = []
-    qs = f"?{urllib.parse.urlencode(params)}" if params else ""
     for base_ep in endpoints:
+        eff_params = dict(params or {})
+        if "/api/v2/" in base_ep:
+            if "league" in eff_params and "league_id" not in eff_params:
+                eff_params["league_id"] = eff_params.pop("league")
+            eff_params.setdefault("limit", "200")
+        qs = f"?{urllib.parse.urlencode(eff_params)}" if eff_params else ""
         start_url = f"{base_ep}{qs}"
         try:
             url: str | None = start_url
@@ -1023,8 +1048,41 @@ def load_historical_csv_data(
     return hist_by_league, country_pools, global_pool
 
 
+def extract_xg_from_stats(event_or_stats: dict[str, Any]) -> tuple[float | None, float | None]:
+    """Extract (home_xg, away_xg) from flat event fields or BSD v2 /stats/ payload."""
+    hxg = event_or_stats.get("actual_home_xg")
+    axg = event_or_stats.get("actual_away_xg")
+    stats = event_or_stats.get("live_stats") or event_or_stats.get("statistics") or event_or_stats.get("stats")
+    if isinstance(stats, dict):
+        home_s = stats.get("home") if isinstance(stats.get("home"), dict) else {}
+        away_s = stats.get("away") if isinstance(stats.get("away"), dict) else {}
+        if hxg is None:
+            xg_h = home_s.get("xg")
+            hxg = xg_h.get("actual") if isinstance(xg_h, dict) else None
+            if hxg is None:
+                hxg = home_s.get("expected_goals")
+        if axg is None:
+            xg_a = away_s.get("xg")
+            axg = xg_a.get("actual") if isinstance(xg_a, dict) else None
+            if axg is None:
+                axg = away_s.get("expected_goals")
+    out_h: float | None = None
+    out_a: float | None = None
+    if hxg is not None:
+        try:
+            out_h = round(float(hxg), 2)
+        except (TypeError, ValueError):
+            out_h = None
+    if axg is not None:
+        try:
+            out_a = round(float(axg), 2)
+        except (TypeError, ValueError):
+            out_a = None
+    return out_h, out_a
+
+
 def extract_live_attack_stats(event: dict[str, Any]) -> dict[str, Any]:
-    """Extract shots on target, big chances, and xGOT from BSD live_stats."""
+    """Extract shots on target, big chances, and xGOT from BSD live_stats or v2 /stats/."""
     stats = event.get("live_stats") or event.get("statistics") or event.get("stats")
     if not isinstance(stats, dict):
         return {}
@@ -1053,6 +1111,308 @@ def extract_live_attack_stats(event: dict[str, Any]) -> dict[str, Any]:
             except (TypeError, ValueError):
                 pass
     return out
+
+
+_PRESERVE_CACHED_KEYS = (
+    "home_corners",
+    "away_corners",
+    "actual_home_xg",
+    "actual_away_xg",
+    "hsot",
+    "asot",
+    "hbc",
+    "abc",
+    "hxgot",
+    "axgot",
+    "odds_home",
+    "odds_draw",
+    "odds_away",
+    "odds_btts_yes",
+    "odds_btts_no",
+    "odds_over_25",
+    "odds_under_25",
+    "stats_v2",
+    "stats_checked",
+    "odds_checked",
+)
+
+
+def merge_slim_bsd_event(
+    existing: dict[str, Any] | None,
+    fresh: dict[str, Any],
+) -> dict[str, Any]:
+    """Merge refreshed event metadata without wiping previously enriched corners, xG, or odds."""
+    if not isinstance(existing, dict):
+        return fresh
+    merged = dict(fresh)
+    for k in _PRESERVE_CACHED_KEYS:
+        if merged.get(k) is None and existing.get(k) is not None:
+            merged[k] = existing[k]
+    return merged
+
+
+def _apply_v2_consensus_odds(target: dict[str, Any], odds_payload: dict[str, Any] | None) -> bool:
+    """Copy BSD v2 /events/{id}/odds/ consensus prices onto an event dict."""
+    if not isinstance(odds_payload, dict):
+        return False
+    odds = odds_payload.get("odds")
+    if not isinstance(odds, dict):
+        return False
+    mapping = (
+        ("home_win", "odds_home"),
+        ("draw", "odds_draw"),
+        ("away_win", "odds_away"),
+        ("btts_yes", "odds_btts_yes"),
+        ("btts_no", "odds_btts_no"),
+        ("over_15_goals", "odds_over_15"),
+        ("under_15_goals", "odds_under_15"),
+        ("over_25_goals", "odds_over_25"),
+        ("under_25_goals", "odds_under_25"),
+        ("over_35_goals", "odds_over_35"),
+        ("under_35_goals", "odds_under_35"),
+    )
+    found = False
+    for src_k, dst_k in mapping:
+        v = safe_float_opt(odds.get(src_k))
+        if v is not None:
+            target[dst_k] = v
+            found = True
+    return found
+
+
+def enrich_finished_events_with_v2_stats(
+    api_key: str,
+    cached_events: dict[str, dict[str, Any]],
+    candidate_eids: list[str],
+    recent_cutoff_iso: str,
+    fetch_odds: bool = False,
+    odds_cutoff_iso: str = "",
+    max_workers: int = 8,
+) -> tuple[int, int, int]:
+    """Fetch BSD v2 /events/{id}/stats/ (and optional closing /odds/) for finished events missing stats."""
+    stats_targets: list[str] = []
+    odds_targets: list[str] = []
+
+    for eid in candidate_eids:
+        ev = cached_events.get(eid)
+        if not isinstance(ev, dict):
+            continue
+        ev_date = str(ev.get("event_date") or "")[:10]
+        is_recent = bool(ev_date and ev_date >= recent_cutoff_iso)
+        missing_cnr = ev.get("home_corners") is None or ev.get("away_corners") is None
+        missing_xg = ev.get("actual_home_xg") is None and ev.get("actual_away_xg") is None
+        checked = bool(ev.get("stats_checked"))
+
+        # Fetch stats if corners are missing (never checked, or recent enough for late arrival)
+        # or if a recent match hasn't been checked yet for v2 xG/attack stats.
+        if (missing_cnr and (not checked or is_recent)) or (is_recent and not checked and missing_xg):
+            stats_targets.append(eid)
+
+        if (
+            fetch_odds
+            and ev.get("odds_home") is None
+            and not ev.get("odds_checked")
+            and (not odds_cutoff_iso or (ev_date and ev_date >= odds_cutoff_iso))
+        ):
+            odds_targets.append(eid)
+
+    if not stats_targets and not odds_targets:
+        return 0, 0, 0
+
+    def _fetch_one_stats(eid: str) -> tuple[str, dict[str, Any] | None]:
+        try:
+            payload = fetch_json(f"{BASE_URL}/api/v2/events/{eid}/stats/", api_key)
+            return eid, payload if isinstance(payload, dict) else None
+        except Exception:
+            return eid, None
+
+    def _fetch_one_odds(eid: str) -> tuple[str, dict[str, Any] | None]:
+        try:
+            payload = fetch_json(f"{BASE_URL}/api/v2/events/{eid}/odds/", api_key)
+            return eid, payload if isinstance(payload, dict) else None
+        except Exception:
+            return eid, None
+
+    cnr_populated = 0
+    stats_fetched = 0
+    odds_populated = 0
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        stats_futs = [pool.submit(_fetch_one_stats, eid) for eid in stats_targets]
+        odds_futs = [pool.submit(_fetch_one_odds, eid) for eid in odds_targets]
+
+        for fut in concurrent.futures.as_completed(stats_futs):
+            eid, payload = fut.result()
+            ev = cached_events.get(eid)
+            if not isinstance(ev, dict):
+                continue
+            if payload is None:
+                continue
+            stats_fetched += 1
+            hc, ac = extract_corners(payload)
+            if hc is not None and ac is not None:
+                ev["home_corners"] = hc
+                ev["away_corners"] = ac
+                cnr_populated += 1
+            hxg, axg = extract_xg_from_stats(payload)
+            if hxg is not None:
+                ev["actual_home_xg"] = hxg
+            if axg is not None:
+                ev["actual_away_xg"] = axg
+            atk = extract_live_attack_stats(payload)
+            if atk:
+                ev.update(atk)
+            ev["stats_checked"] = 1
+            if (hc is not None and ac is not None) or hxg is not None or atk:
+                ev["stats_v2"] = 1
+
+        for fut in concurrent.futures.as_completed(odds_futs):
+            eid, payload = fut.result()
+            ev = cached_events.get(eid)
+            if not isinstance(ev, dict) or payload is None:
+                continue
+            if _apply_v2_consensus_odds(ev, payload):
+                odds_populated += 1
+            ev["odds_checked"] = 1
+
+    return stats_fetched, cnr_populated, odds_populated
+
+
+def load_or_fetch_venue_names(
+    api_key: str,
+    base_dir: Path,
+    venue_ids: set[int],
+    max_workers: int = 6,
+) -> dict[int, str]:
+    """Resolve BSD v2 venue_id -> stadium name using a persistent local cache."""
+    if not venue_ids:
+        return {}
+    cache_dir = base_dir / BSD_CACHE_DIR
+    cache_dir.mkdir(exist_ok=True)
+    cache_path = cache_dir / BSD_VENUES_CACHE_FILE
+
+    cached: dict[str, str] = {}
+    if cache_path.exists():
+        try:
+            raw = json.loads(cache_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                cached = {str(k): str(v) for k, v in raw.items() if v}
+        except Exception:
+            cached = {}
+
+    missing = [vid for vid in sorted(venue_ids) if str(vid) not in cached]
+    dirty = False
+    if len(missing) > 12:
+        # Bulk-paginate /api/v2/venues/?limit=200 (~17 calls total) to populate cache once
+        try:
+            _, all_venues = fetch_paginated([f"{BASE_URL}/api/v2/venues/"], api_key)
+            for v in all_venues:
+                vid = v.get("id")
+                name = str(v.get("name") or "").strip()
+                if vid is not None and name:
+                    cached[str(vid)] = name
+                    dirty = True
+            missing = [vid for vid in missing if str(vid) not in cached]
+        except Exception:
+            pass
+
+    if missing:
+        def _fetch_venue(vid: int) -> tuple[int, str | None]:
+            try:
+                data = fetch_json(f"{BASE_URL}/api/v2/venues/{vid}/", api_key)
+                if isinstance(data, dict) and data.get("name"):
+                    return vid, str(data["name"]).strip()
+            except Exception:
+                pass
+            return vid, None
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+            for vid, name in pool.map(_fetch_venue, missing):
+                if name:
+                    cached[str(vid)] = name
+                    dirty = True
+
+    if dirty:
+        cache_path.write_text(json.dumps(cached, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    return {int(k): v for k, v in cached.items() if k.isdigit()}
+
+
+def enrich_upcoming_events_v2(
+    api_key: str,
+    events: list[dict[str, Any]],
+    odds_cutoff_iso: str,
+    near_cutoff_iso: str,
+    predicted_ids: set[int] | None = None,
+    max_workers: int = 6,
+) -> tuple[int, int, int]:
+    """Enrich BSD v2 upcoming events concurrently with /odds/, near-term /lineups/, and /metadata/."""
+    odds_evs: list[dict[str, Any]] = []
+    near_evs: list[dict[str, Any]] = []
+    pred_set = predicted_ids or set()
+
+    for ev in events:
+        if ev.get("id") is None:
+            continue
+        eid = int(ev["id"])
+        ev_date = str(ev.get("event_date") or "")[:10]
+        if ev.get("odds_home") is None and ((ev_date and ev_date <= odds_cutoff_iso) or eid in pred_set):
+            odds_evs.append(ev)
+        if ev_date and ev_date <= near_cutoff_iso:
+            near_evs.append(ev)
+
+    if not odds_evs and not near_evs:
+        return 0, 0, 0
+
+    def _get_sub(eid: int, sub: str) -> tuple[int, str, dict[str, Any] | None]:
+        try:
+            data = fetch_json(f"{BASE_URL}/api/v2/events/{eid}/{sub}/", api_key)
+            return eid, sub, data if isinstance(data, dict) else None
+        except Exception:
+            return eid, sub, None
+
+    ev_by_id = {int(ev["id"]): ev for ev in events if ev.get("id") is not None}
+    n_odds = 0
+    n_inj = 0
+    n_meta = 0
+
+    tasks: list[tuple[int, str]] = []
+    for ev in odds_evs:
+        tasks.append((int(ev["id"]), "odds"))
+    for ev in near_evs:
+        eid = int(ev["id"])
+        if ev.get("unavailable_players") is None:
+            tasks.append((eid, "lineups"))
+        if ev.get("funfacts") is None and ev.get("ai_preview") is None:
+            tasks.append((eid, "metadata"))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futs = [pool.submit(_get_sub, eid, sub) for eid, sub in tasks]
+        for fut in concurrent.futures.as_completed(futs):
+            eid, sub, data = fut.result()
+            ev = ev_by_id.get(eid)
+            if not ev or not data:
+                continue
+            if sub == "odds":
+                if _apply_v2_consensus_odds(ev, data):
+                    n_odds += 1
+            elif sub == "lineups":
+                unavail = data.get("unavailable_players")
+                if isinstance(unavail, dict):
+                    ev["unavailable_players"] = unavail
+                    if extract_injury_counts(ev):
+                        n_inj += 1
+            elif sub == "metadata":
+                ff = data.get("funfacts")
+                if isinstance(ff, list) and ff:
+                    ev["funfacts"] = ff
+                ap = data.get("ai_preview")
+                if isinstance(ap, dict) and ap.get("text"):
+                    ev["ai_preview"] = ap
+                if (isinstance(ff, list) and ff) or (isinstance(ap, dict) and ap.get("text")):
+                    n_meta += 1
+
+    return n_odds, n_inj, n_meta
 
 
 def extract_injury_counts(event: dict[str, Any]) -> dict[str, int] | None:
@@ -1126,16 +1486,19 @@ def sync_bsd_2627_results_cache(
 
     today = dt.date.today()
     today_iso = today.isoformat()
+    recent_stats_cutoff = (today - dt.timedelta(days=5)).isoformat()
+    recent_odds_cutoff = (today - dt.timedelta(days=14)).isoformat()
 
     if not cached_events or full_refresh:
         print(f"Full BSD 26/27 sync ({SEASON_START_DATE} -> {today_iso}) across {len(AVAILABLE_LEAGUE_IDS)} leagues...")
+        prev_events = cached_events if full_refresh else {}
         cached_events = {}
         for lg_id, lg_name in AVAILABLE_LEAGUE_IDS.items():
             _, evs = fetch_paginated(
                 EVENT_ENDPOINTS,
                 api_key,
                 params={
-                    "league": str(lg_id),
+                    "league_id": str(lg_id),
                     "date_from": SEASON_START_DATE,
                     "date_to": today_iso,
                 },
@@ -1147,7 +1510,8 @@ def sync_bsd_2627_results_cache(
                 ev_id = ev.get("id")
                 if ev_id is None:
                     continue
-                cached_events[str(ev_id)] = slim_bsd_event(ev)
+                eid_str = str(ev_id)
+                cached_events[eid_str] = merge_slim_bsd_event(prev_events.get(eid_str), slim_bsd_event(ev))
                 fin_count += 1
             print(f"  [{lg_id:>3}] {lg_name:<25} -> {fin_count} finished matches")
     else:
@@ -1168,9 +1532,24 @@ def sync_bsd_2627_results_cache(
             ev_id = ev.get("id")
             if ev_id is None:
                 continue
-            cached_events[str(ev_id)] = slim_bsd_event(ev)
+            eid_str = str(ev_id)
+            cached_events[eid_str] = merge_slim_bsd_event(cached_events.get(eid_str), slim_bsd_event(ev))
             added_or_updated += 1
         print(f"  Upserted {added_or_updated} recent finished match(es); total cached: {len(cached_events)}")
+
+    st_fetched, st_cnr, st_odds = enrich_finished_events_with_v2_stats(
+        api_key,
+        cached_events,
+        list(cached_events.keys()),
+        recent_cutoff_iso=recent_stats_cutoff,
+        fetch_odds=True,
+        odds_cutoff_iso=recent_odds_cutoff,
+    )
+    if st_fetched or st_odds:
+        print(
+            f"  BSD v2 stats enrichment: fetched {st_fetched} match(es) "
+            f"(corners populated: {st_cnr}, closing odds: {st_odds})"
+        )
 
     cache_payload = {
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -1249,12 +1628,13 @@ def run_export_results(
                 ftr = "H" if fthg > ftag else ("A" if ftag > fthg else "D")
                 hthg = safe_int_zero(ev.get("home_score_ht"))
                 htag = safe_int_zero(ev.get("away_score_ht"))
+                has_corners = ev.get("home_corners") is not None and ev.get("away_corners") is not None
                 hc = safe_int_zero(ev.get("home_corners"))
                 ac = safe_int_zero(ev.get("away_corners"))
                 tc = hc + ac
                 w2h = 1 if (ftr == "H" and fthg >= 2) else 0
                 w2a = 1 if (ftr == "A" and ftag >= 2) else 0
-                c10 = 1 if tc >= 10 else 0
+                c10 = 1 if (has_corners and tc >= 10) else 0
 
                 all_matches.append(
                     [date_ddmmyyyy, home, away, fthg, ftag, ftr, hthg, htag, hc, ac, tc, w2h, w2a, c10, lg_idx]
@@ -1277,6 +1657,8 @@ def run_export_results(
 
                 # Store rich 26/27 BSD fields under the hood for the xG/chance model & future UI upgrades
                 meta_entry: dict[str, Any] = {"id": ev.get("id")}
+                if not has_corners:
+                    meta_entry["no_cnr"] = 1
                 if ev.get("actual_home_xg") is not None:
                     meta_entry["hxg"] = round(float(ev["actual_home_xg"]), 2)
                 if ev.get("actual_away_xg") is not None:
@@ -1346,39 +1728,48 @@ def run_export_results(
 
 
 def fetch_upcoming_predictions_map(api_key: str) -> dict[int, dict[str, Any]]:
-    """Fetch all upcoming BSD ML predictions keyed by BSD event ID.
-
-    Note: /api/predictions/ returns next=null even when count > page size, so we
-    explicitly step through offset/limit pages until all predictions are fetched.
-    """
+    """Fetch all upcoming BSD ML predictions (v2 primary, v1 fallback) keyed by BSD event ID."""
     preds: list[dict[str, Any]] = []
     limit = 200
-    offset = 0
-    total_count: int | None = None
-    try:
-        while True:
-            qs = urllib.parse.urlencode(
-                {"upcoming": "true", "limit": str(limit), "offset": str(offset)}
-            )
-            data = fetch_json(f"{PREDICTION_ENDPOINTS[0]}?{qs}", api_key)
-            if isinstance(data, list):
-                preds.extend(data)
-                break
-            if not isinstance(data, dict):
-                break
-            batch = data.get("results") or []
-            if not isinstance(batch, list) or not batch:
-                break
-            preds.extend(batch)
-            if total_count is None and isinstance(data.get("count"), int):
-                total_count = data["count"]
-            offset += len(batch)
-            if total_count is not None and offset >= total_count:
-                break
-            if len(batch) < limit:
-                break
-    except Exception as exc:
-        print(f"Warning: could not fetch BSD predictions ({exc}); continuing with {len(preds)} loaded.")
+    loaded_from_ep = False
+    for ep in PREDICTION_ENDPOINTS:
+        is_v2 = "/api/v2/" in ep
+        offset = 0
+        total_count: int | None = None
+        ep_preds: list[dict[str, Any]] = []
+        try:
+            while True:
+                q_params = (
+                    {"status": "upcoming", "limit": str(limit), "offset": str(offset)}
+                    if is_v2
+                    else {"upcoming": "true", "limit": str(limit), "offset": str(offset)}
+                )
+                qs = urllib.parse.urlencode(q_params)
+                data = fetch_json(f"{ep}?{qs}", api_key)
+                if isinstance(data, list):
+                    ep_preds.extend(data)
+                    break
+                if not isinstance(data, dict):
+                    break
+                batch = data.get("results") or []
+                if not isinstance(batch, list) or not batch:
+                    break
+                ep_preds.extend(batch)
+                if total_count is None and isinstance(data.get("count"), int):
+                    total_count = data["count"]
+                offset += len(batch)
+                if total_count is not None and offset >= total_count:
+                    break
+                if len(batch) < limit:
+                    break
+            preds = ep_preds
+            loaded_from_ep = True
+            break
+        except Exception as exc:
+            print(f"Warning: could not fetch BSD predictions from {ep} ({exc}); trying fallback...")
+
+    if not loaded_from_ep:
+        print(f"Warning: no BSD predictions loaded; continuing with {len(preds)} entries.")
 
     by_event: dict[int, dict[str, Any]] = {}
     for p in preds:
@@ -1391,38 +1782,83 @@ def fetch_upcoming_predictions_map(api_key: str) -> dict[int, dict[str, Any]]:
         except (TypeError, ValueError):
             continue
 
-        recs: list[str] = []
-        if p.get("winner_recommend"):
-            recs.append("winner")
-        elif p.get("favorite_recommend"):
-            recs.append("favorite")
-        if p.get("over_25_recommend"):
-            recs.append("over_25")
-        if p.get("btts_recommend"):
-            recs.append("btts")
-
         entry: dict[str, Any] = {}
-        if p.get("predicted_result"):
-            entry["res"] = str(p["predicted_result"]).upper()
-        for src_k, dst_k in (
-            ("prob_home_win", "ph"),
-            ("prob_draw", "pd"),
-            ("prob_away_win", "pa"),
-            ("expected_home_goals", "xhg"),
-            ("expected_away_goals", "xag"),
-            ("prob_over_25", "o25"),
-            ("prob_btts_yes", "btts"),
-        ):
-            v = safe_float_opt(p.get(src_k))
-            if v is not None:
-                entry[dst_k] = v
-        if p.get("most_likely_score"):
-            entry["score"] = str(p["most_likely_score"]).strip()
-        if p.get("confidence") is not None:
-            try:
-                entry["conf"] = round(float(p["confidence"]), 2)
-            except (TypeError, ValueError):
-                pass
+        recs: list[str] = []
+
+        markets = p.get("markets")
+        if isinstance(markets, dict):
+            # BSD API v2 nested markets schema
+            mr = markets.get("match_result") if isinstance(markets.get("match_result"), dict) else {}
+            xg = markets.get("expected_goals") if isinstance(markets.get("expected_goals"), dict) else {}
+            ou = markets.get("over_under") if isinstance(markets.get("over_under"), dict) else {}
+            btts = markets.get("btts") if isinstance(markets.get("btts"), dict) else {}
+            score = markets.get("score") if isinstance(markets.get("score"), dict) else {}
+            corners = markets.get("corners") if isinstance(markets.get("corners"), dict) else {}
+
+            if mr.get("predicted"):
+                entry["res"] = str(mr["predicted"]).upper()
+            for raw_val, dst_k in (
+                (mr.get("prob_home"), "ph"),
+                (mr.get("prob_draw"), "pd"),
+                (mr.get("prob_away"), "pa"),
+                (xg.get("home"), "xhg"),
+                (xg.get("away"), "xag"),
+                (ou.get("prob_over_25"), "o25"),
+                (btts.get("prob_yes"), "btts"),
+                (corners.get("prob_over_95"), "c95"),
+            ):
+                v = safe_float_opt(raw_val)
+                if v is not None:
+                    entry[dst_k] = v
+            if score.get("most_likely"):
+                entry["score"] = str(score["most_likely"]).strip()
+            model_blk = p.get("model") if isinstance(p.get("model"), dict) else {}
+            if model_blk.get("confidence") is not None:
+                try:
+                    entry["conf"] = round(float(model_blk["confidence"]), 2)
+                except (TypeError, ValueError):
+                    pass
+            rec_blk = p.get("recommendations") if isinstance(p.get("recommendations"), dict) else {}
+            if rec_blk.get("winner"):
+                recs.append("winner")
+            elif rec_blk.get("bet_favorite"):
+                recs.append("favorite")
+            if rec_blk.get("over_25"):
+                recs.append("over_25")
+            if rec_blk.get("btts"):
+                recs.append("btts")
+        else:
+            # Legacy BSD v1 flat prediction schema fallback
+            if p.get("winner_recommend"):
+                recs.append("winner")
+            elif p.get("favorite_recommend"):
+                recs.append("favorite")
+            if p.get("over_25_recommend"):
+                recs.append("over_25")
+            if p.get("btts_recommend"):
+                recs.append("btts")
+            if p.get("predicted_result"):
+                entry["res"] = str(p["predicted_result"]).upper()
+            for src_k, dst_k in (
+                ("prob_home_win", "ph"),
+                ("prob_draw", "pd"),
+                ("prob_away_win", "pa"),
+                ("expected_home_goals", "xhg"),
+                ("expected_away_goals", "xag"),
+                ("prob_over_25", "o25"),
+                ("prob_btts_yes", "btts"),
+            ):
+                v = safe_float_opt(p.get(src_k))
+                if v is not None:
+                    entry[dst_k] = v
+            if p.get("most_likely_score"):
+                entry["score"] = str(p["most_likely_score"]).strip()
+            if p.get("confidence") is not None:
+                try:
+                    entry["conf"] = round(float(p["confidence"]), 2)
+                except (TypeError, ValueError):
+                    pass
+
         if recs:
             entry["rec"] = recs
         if entry:
@@ -1591,13 +2027,18 @@ def build_local_h2h_counts(
 
 
 def extract_compact_api_h2h(ev_detail: dict[str, Any]) -> dict[str, Any] | None:
-    """Extract compact H2H summary + up to 6 recent meetings from /api/events/<id>/."""
+    """Extract compact H2H summary + up to 6 recent meetings from BSD v2 event or /h2h/ payload."""
     h2h = ev_detail.get("head_to_head")
     if not isinstance(h2h, dict):
-        return None
+        if "recent_matches" in ev_detail or "total_matches" in ev_detail:
+            h2h = ev_detail
+        else:
+            return None
 
     home_obj = ev_detail.get("home_team_obj")
-    cur_home_id = home_obj.get("id") if isinstance(home_obj, dict) else None
+    cur_home_id = ev_detail.get("home_team_id")
+    if cur_home_id is None and isinstance(home_obj, dict):
+        cur_home_id = home_obj.get("id")
     cur_home_norm = norm(extract_team_name(ev_detail, "home"))
 
     recent_compact: list[list[Any]] = []
@@ -1656,8 +2097,9 @@ def backfill_missing_api_h2h(
     local_venue_counts: dict[tuple[str, str], int],
     local_pair_counts: dict[tuple[str, str], int],
     min_pair_meetings: int = MIN_LOCAL_PAIR_H2H,
+    events_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[int, int, int]:
-    """Fetch & cache BSD /api/events/<id>/ head_to_head for fixtures missing venue H2H or <min local pair meetings."""
+    """Populate BSD head_to_head (inline v2 event field or /api/v2/events/<id>/h2h/) for fixtures with sparse local H2H."""
     cache_dir = base_dir / BSD_CACHE_DIR
     cache_dir.mkdir(exist_ok=True)
     cache_path = cache_dir / BSD_H2H_CACHE_FILE
@@ -1689,12 +2131,22 @@ def backfill_missing_api_h2h(
 
     for f in missing_targets:
         eid_key = str(f["event_id"])
+        inline_ev = events_by_id.get(eid_key) if events_by_id else None
         if eid_key in cached_events:
             api_h2h = cached_events[eid_key]
+        elif isinstance(inline_ev, dict) and isinstance(inline_ev.get("head_to_head"), dict):
+            api_h2h = extract_compact_api_h2h(inline_ev)
+            cached_events[eid_key] = api_h2h
+            dirty = True
         else:
             try:
-                detail = fetch_json(f"{BASE_URL}/api/events/{eid_key}/", api_key)
-                api_h2h = extract_compact_api_h2h(detail) if isinstance(detail, dict) else None
+                detail = fetch_json(f"{BASE_URL}/api/v2/events/{eid_key}/h2h/", api_key)
+                if isinstance(detail, dict) and isinstance(inline_ev, dict):
+                    detail_wrap = dict(inline_ev)
+                    detail_wrap["head_to_head"] = detail.get("head_to_head") or detail
+                    api_h2h = extract_compact_api_h2h(detail_wrap)
+                else:
+                    api_h2h = extract_compact_api_h2h(detail) if isinstance(detail, dict) else None
                 cached_events[eid_key] = api_h2h
                 fetched += 1
                 dirty = True
@@ -1730,6 +2182,8 @@ def run_export_fixtures(
     today = dt.date.today()
     date_from = today.isoformat()
     date_to = (today + dt.timedelta(days=days)).isoformat()
+    odds_cutoff_iso = (today + dt.timedelta(days=min(days, 7))).isoformat()
+    near_cutoff_iso = (today + dt.timedelta(days=min(days, 4))).isoformat()
     print(f"Fetching upcoming BSD fixtures ({date_from} -> {date_to}) across {len(AVAILABLE_LEAGUE_IDS)} leagues...")
 
     _, all_events = fetch_paginated(
@@ -1740,12 +2194,11 @@ def run_export_fixtures(
     preds_map = fetch_upcoming_predictions_map(api_key)
     print(f"Loaded {len(preds_map)} upcoming BSD ML predictions.")
 
-    fixtures: list[dict[str, Any]] = []
+    # Filter unique tracked upcoming events first, then enrich concurrently via BSD v2 sub-resources
+    upcoming_events: list[dict[str, Any]] = []
+    events_by_id: dict[str, dict[str, Any]] = {}
     seen_ids: set[int] = set()
-    n_ff = 0
-    n_ai_prev = 0
-    n_ai_pred = 0
-
+    venue_ids: set[int] = set()
     for ev in all_events:
         lg_id = extract_league_id(ev)
         if lg_id not in AVAILABLE_LEAGUE_IDS:
@@ -1757,6 +2210,37 @@ def run_export_fixtures(
             if int(ev_id) in seen_ids:
                 continue
             seen_ids.add(int(ev_id))
+            events_by_id[str(ev_id)] = ev
+        if ev.get("venue_id") is not None:
+            try:
+                venue_ids.add(int(ev["venue_id"]))
+            except (TypeError, ValueError):
+                pass
+        upcoming_events.append(ev)
+
+    n_odds_enr, n_inj_enr, n_meta_enr = enrich_upcoming_events_v2(
+        api_key,
+        upcoming_events,
+        odds_cutoff_iso=odds_cutoff_iso,
+        near_cutoff_iso=near_cutoff_iso,
+        predicted_ids=set(preds_map.keys()),
+    )
+    venue_names = load_or_fetch_venue_names(api_key, base_dir, venue_ids)
+    print(
+        f"  BSD v2 fixture enrichment ({len(upcoming_events)} events): "
+        f"odds={n_odds_enr}, injuries={n_inj_enr}, metadata={n_meta_enr}, venues={len(venue_names)}"
+    )
+
+    fixtures: list[dict[str, Any]] = []
+    n_ff = 0
+    n_ai_prev = 0
+    n_ai_pred = 0
+
+    for ev in upcoming_events:
+        lg_id = extract_league_id(ev)
+        if lg_id not in AVAILABLE_LEAGUE_IDS:
+            continue
+        ev_id = ev.get("id")
 
         league_name = AVAILABLE_LEAGUE_IDS[lg_id]
         div = LEAGUE_ID_TO_DIV[lg_id]
@@ -1790,6 +2274,11 @@ def run_export_fixtures(
 
         venue_obj = ev.get("venue")
         venue_name = venue_obj.get("name") if isinstance(venue_obj, dict) else None
+        if not venue_name and ev.get("venue_id") is not None:
+            try:
+                venue_name = venue_names.get(int(ev["venue_id"]))
+            except (TypeError, ValueError):
+                venue_name = None
 
         raw_ff = ev.get("funfacts")
         funfacts = [
@@ -1847,7 +2336,8 @@ def run_export_fixtures(
         f.pop("_sort", None)
 
     n_h2h_miss, n_h2h_api, n_h2h_fetched = backfill_missing_api_h2h(
-        api_key, base_dir, fixtures, local_venue_counts, local_pair_counts
+        api_key, base_dir, fixtures, local_venue_counts, local_pair_counts,
+        events_by_id=events_by_id,
     )
 
     leagues_with_fixtures = sorted({f["league"] for f in fixtures})
@@ -1929,12 +2419,15 @@ def sync_bsd_2627_cup_results_cache(
 
     today = dt.date.today()
     today_iso = today.isoformat()
+    recent_stats_cutoff = (today - dt.timedelta(days=5)).isoformat()
     cached_cup_ids = {ev.get("league_id") for ev in cached_events.values()}
 
+    prev_events = cached_events if full_refresh else {}
     if full_refresh:
         cached_events = {}
         cached_cup_ids = set()
 
+    synced_eids: list[str] = []
     for cup_id, cup_cfg in CUP_COMPETITIONS.items():
         cup_name = cup_cfg["name"]
         need_full = full_refresh or (cup_id not in cached_cup_ids)
@@ -1944,7 +2437,7 @@ def sync_bsd_2627_cup_results_cache(
             EVENT_ENDPOINTS,
             api_key,
             params={
-                "league": str(cup_id),
+                "league_id": str(cup_id),
                 "date_from": date_from,
                 "date_to": today_iso,
             },
@@ -1956,9 +2449,24 @@ def sync_bsd_2627_cup_results_cache(
             ev_id = ev.get("id")
             if ev_id is None:
                 continue
-            cached_events[str(ev_id)] = slim_bsd_cup_event(ev)
+            eid_str = str(ev_id)
+            base_prev = prev_events.get(eid_str) if full_refresh else cached_events.get(eid_str)
+            cached_events[eid_str] = merge_slim_bsd_event(base_prev, slim_bsd_cup_event(ev))
+            synced_eids.append(eid_str)
             fin_count += 1
         print(f"  Cup [{cup_id:>3}] {cup_name:<22} ({mode_lbl}) -> {fin_count} finished match(es)")
+
+    # Enrich newly synced cup matches with BSD v2 /stats/ (corners + xG)
+    if synced_eids:
+        st_fetched, st_cnr, _ = enrich_finished_events_with_v2_stats(
+            api_key,
+            cached_events,
+            synced_eids,
+            recent_cutoff_iso=recent_stats_cutoff,
+            fetch_odds=False,
+        )
+        if st_fetched:
+            print(f"  Cup v2 stats enrichment: fetched {st_fetched} match(es) (corners populated: {st_cnr})")
 
     cache_payload = {
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -2141,21 +2649,20 @@ def run_export_cups(
     today = dt.date.today()
     date_from = today.isoformat()
     date_to = (today + dt.timedelta(days=max(days, 14))).isoformat()
+    odds_cutoff_iso = (today + dt.timedelta(days=14)).isoformat()
+    near_cutoff_iso = (today + dt.timedelta(days=7)).isoformat()
 
-    cup_fixtures: list[dict[str, Any]] = []
+    raw_cup_upcoming: list[tuple[int, dict[str, Any], dict[str, Any]]] = []
+    cup_events_by_id: dict[str, dict[str, Any]] = {}
+    cup_venue_ids: set[int] = set()
     seen_ids: set[int] = set()
-    n_ai_pred = 0
-    n_ff = 0
-    n_ai_prev = 0
 
     for cup_id, cup_cfg in CUP_COMPETITIONS.items():
-        cup_name = cup_cfg["name"]
-        div = cup_cfg["div"]
         _, evs = fetch_paginated(
             EVENT_ENDPOINTS,
             api_key,
             params={
-                "league": str(cup_id),
+                "league_id": str(cup_id),
                 "date_from": date_from,
                 "date_to": date_to,
             },
@@ -2168,108 +2675,140 @@ def run_export_cups(
                 if int(ev_id) in seen_ids:
                     continue
                 seen_ids.add(int(ev_id))
+                cup_events_by_id[str(ev_id)] = ev
+            if ev.get("venue_id") is not None:
+                try:
+                    cup_venue_ids.add(int(ev["venue_id"]))
+                except (TypeError, ValueError):
+                    pass
+            raw_cup_upcoming.append((cup_id, cup_cfg, ev))
 
-            date_ddmmyyyy, time_hm, sort_date = parse_iso_to_ddmmyyyy_and_hm(ev.get("event_date") or "")
-            if not date_ddmmyyyy:
-                continue
+    enrich_upcoming_events_v2(
+        api_key,
+        [ev for _, _, ev in raw_cup_upcoming],
+        odds_cutoff_iso=odds_cutoff_iso,
+        near_cutoff_iso=near_cutoff_iso,
+        predicted_ids=set(preds_map.keys()),
+    )
+    cup_venue_names = load_or_fetch_venue_names(api_key, base_dir, cup_venue_ids)
 
-            home = resolver.resolve(extract_team_name(ev, "home"), cup_name, extract_team_short_name(ev, "home"))
-            away = resolver.resolve(extract_team_name(ev, "away"), cup_name, extract_team_short_name(ev, "away"))
-            if not home or not away:
-                continue
+    cup_fixtures: list[dict[str, Any]] = []
+    n_ai_pred = 0
+    n_ff = 0
+    n_ai_prev = 0
 
-            h_tier, h_tlabel = classify_cup_team_tier(home, cup_cfg, teams_2627, match_counts)
-            a_tier, a_tlabel = classify_cup_team_tier(away, cup_cfg, teams_2627, match_counts)
+    for cup_id, cup_cfg, ev in raw_cup_upcoming:
+        cup_name = cup_cfg["name"]
+        div = cup_cfg["div"]
+        ev_id = ev.get("id")
 
-            oh = safe_float_opt(ev.get("odds_home"))
-            od = safe_float_opt(ev.get("odds_draw"))
-            oa = safe_float_opt(ev.get("odds_away"))
-            odds = {"h": oh, "d": od, "a": oa} if (oh or od or oa) else None
+        date_ddmmyyyy, time_hm, sort_date = parse_iso_to_ddmmyyyy_and_hm(ev.get("event_date") or "")
+        if not date_ddmmyyyy:
+            continue
 
-            by = safe_float_opt(ev.get("odds_btts_yes"))
-            bn = safe_float_opt(ev.get("odds_btts_no"))
-            btts = {"yes": by, "no": bn} if (by or bn) else None
+        home = resolver.resolve(extract_team_name(ev, "home"), cup_name, extract_team_short_name(ev, "home"))
+        away = resolver.resolve(extract_team_name(ev, "away"), cup_name, extract_team_short_name(ev, "away"))
+        if not home or not away:
+            continue
 
-            ou_vals = {
-                "o15": safe_float_opt(ev.get("odds_over_15")),
-                "u15": safe_float_opt(ev.get("odds_under_15")),
-                "o25": safe_float_opt(ev.get("odds_over_25")),
-                "u25": safe_float_opt(ev.get("odds_under_25")),
-                "o35": safe_float_opt(ev.get("odds_over_35")),
-                "u35": safe_float_opt(ev.get("odds_under_35")),
-            }
-            ou = {k: v for k, v in ou_vals.items() if v is not None} or None
+        h_tier, h_tlabel = classify_cup_team_tier(home, cup_cfg, teams_2627, match_counts)
+        a_tier, a_tlabel = classify_cup_team_tier(away, cup_cfg, teams_2627, match_counts)
 
-            venue_obj = ev.get("venue")
-            venue_name = venue_obj.get("name") if isinstance(venue_obj, dict) else None
+        oh = safe_float_opt(ev.get("odds_home"))
+        od = safe_float_opt(ev.get("odds_draw"))
+        oa = safe_float_opt(ev.get("odds_away"))
+        odds = {"h": oh, "d": od, "a": oa} if (oh or od or oa) else None
 
-            raw_ff = ev.get("funfacts")
-            funfacts = [
-                str(item.get("sentence")).strip()
-                for item in (raw_ff if isinstance(raw_ff, list) else [])
-                if isinstance(item, dict) and item.get("sentence")
-            ]
+        by = safe_float_opt(ev.get("odds_btts_yes"))
+        bn = safe_float_opt(ev.get("odds_btts_no"))
+        btts = {"yes": by, "no": bn} if (by or bn) else None
 
-            ai_preview_obj = ev.get("ai_preview")
-            ai_preview_text = (
-                str(ai_preview_obj.get("text")).strip()
-                if isinstance(ai_preview_obj, dict) and ai_preview_obj.get("text")
-                else None
-            )
+        ou_vals = {
+            "o15": safe_float_opt(ev.get("odds_over_15")),
+            "u15": safe_float_opt(ev.get("odds_under_15")),
+            "o25": safe_float_opt(ev.get("odds_over_25")),
+            "u25": safe_float_opt(ev.get("odds_under_25")),
+            "o35": safe_float_opt(ev.get("odds_over_35")),
+            "u35": safe_float_opt(ev.get("odds_under_35")),
+        }
+        ou = {k: v for k, v in ou_vals.items() if v is not None} or None
 
-            ai_pred = preds_map.get(int(ev_id)) if ev_id is not None else None
-            inj_counts = extract_injury_counts(ev)
-            is_derby = bool(ev.get("is_local_derby"))
-            round_name = str(ev.get("round_name") or "").strip()
+        venue_obj = ev.get("venue")
+        venue_name = venue_obj.get("name") if isinstance(venue_obj, dict) else None
+        if not venue_name and ev.get("venue_id") is not None:
+            try:
+                venue_name = cup_venue_names.get(int(ev["venue_id"]))
+            except (TypeError, ValueError):
+                venue_name = None
 
-            fx_obj: dict[str, Any] = {
-                "div": div,
-                "league": cup_name,
-                "is_cup": True,
-                "date": date_ddmmyyyy,
-                "time": time_hm,
-                "home": home,
-                "away": away,
-                "home_tier": h_tier,
-                "away_tier": a_tier,
-                "home_tier_label": h_tlabel,
-                "away_tier_label": a_tlabel,
-                "odds": odds,
-                "event_id": ev_id,
-                "round": ev.get("round_number"),
-                "_sort": sort_date,
-            }
-            if round_name:
-                fx_obj["round_name"] = round_name
-            if ev.get("is_neutral_ground"):
-                fx_obj["neutral"] = True
-            if btts:
-                fx_obj["btts"] = btts
-            if ou:
-                fx_obj["ou"] = ou
-            if venue_name:
-                fx_obj["venue"] = venue_name
-            if is_derby:
-                fx_obj["derby"] = True
-            if inj_counts:
-                fx_obj["inj"] = inj_counts
-            if funfacts:
-                fx_obj["funfacts"] = funfacts
-                n_ff += 1
-            if ai_preview_text:
-                fx_obj["ai_preview"] = ai_preview_text
-                n_ai_prev += 1
-            if ai_pred:
-                fx_obj["ai_pred"] = ai_pred
-                n_ai_pred += 1
-            cup_fixtures.append(fx_obj)
+        raw_ff = ev.get("funfacts")
+        funfacts = [
+            str(item.get("sentence")).strip()
+            for item in (raw_ff if isinstance(raw_ff, list) else [])
+            if isinstance(item, dict) and item.get("sentence")
+        ]
+
+        ai_preview_obj = ev.get("ai_preview")
+        ai_preview_text = (
+            str(ai_preview_obj.get("text")).strip()
+            if isinstance(ai_preview_obj, dict) and ai_preview_obj.get("text")
+            else None
+        )
+
+        ai_pred = preds_map.get(int(ev_id)) if ev_id is not None else None
+        inj_counts = extract_injury_counts(ev)
+        is_derby = bool(ev.get("is_local_derby"))
+        round_name = str(ev.get("round_name") or "").strip()
+
+        fx_obj: dict[str, Any] = {
+            "div": div,
+            "league": cup_name,
+            "is_cup": True,
+            "date": date_ddmmyyyy,
+            "time": time_hm,
+            "home": home,
+            "away": away,
+            "home_tier": h_tier,
+            "away_tier": a_tier,
+            "home_tier_label": h_tlabel,
+            "away_tier_label": a_tlabel,
+            "odds": odds,
+            "event_id": ev_id,
+            "round": ev.get("round_number"),
+            "_sort": sort_date,
+        }
+        if round_name:
+            fx_obj["round_name"] = round_name
+        if ev.get("is_neutral_ground"):
+            fx_obj["neutral"] = True
+        if btts:
+            fx_obj["btts"] = btts
+        if ou:
+            fx_obj["ou"] = ou
+        if venue_name:
+            fx_obj["venue"] = venue_name
+        if is_derby:
+            fx_obj["derby"] = True
+        if inj_counts:
+            fx_obj["inj"] = inj_counts
+        if funfacts:
+            fx_obj["funfacts"] = funfacts
+            n_ff += 1
+        if ai_preview_text:
+            fx_obj["ai_preview"] = ai_preview_text
+            n_ai_prev += 1
+        if ai_pred:
+            fx_obj["ai_pred"] = ai_pred
+            n_ai_pred += 1
+        cup_fixtures.append(fx_obj)
 
     cup_fixtures.sort(key=lambda f: (f["league"], f["_sort"], f["time"], f["home"]))
     for f in cup_fixtures:
         f.pop("_sort", None)
 
     n_h2h_miss, n_h2h_api, n_h2h_fetched = backfill_missing_api_h2h(
-        api_key, base_dir, cup_fixtures, local_venue_counts, local_pair_counts
+        api_key, base_dir, cup_fixtures, local_venue_counts, local_pair_counts,
+        events_by_id=cup_events_by_id,
     )
 
     competitions_list = [cfg["name"] for cfg in CUP_COMPETITIONS.values()]
@@ -2385,6 +2924,25 @@ def run_today_results(
             continue
         filtered.append((AVAILABLE_LEAGUE_IDS[lg_id], ev))
 
+    # Populate corners from BSD v2 /stats/ for finished CLI matches lacking inline corners
+    cli_stats_targets = [
+        ev for _, ev in filtered
+        if is_finished(ev) and ev.get("id") is not None and extract_corners(ev) == (None, None)
+    ]
+    if cli_stats_targets:
+        def _fetch_cli_stats(ev: dict[str, Any]) -> None:
+            try:
+                st = fetch_json(f"{BASE_URL}/api/v2/events/{ev['id']}/stats/", api_key)
+                if isinstance(st, dict):
+                    hc, ac = extract_corners(st)
+                    if hc is not None and ac is not None:
+                        ev["home_corners"] = hc
+                        ev["away_corners"] = ac
+            except Exception:
+                pass
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(_fetch_cli_stats, cli_stats_targets))
+
     if as_json:
         print(
             json.dumps(
@@ -2484,7 +3042,7 @@ def run_export_pl_html(
     for ev in pl_events:
         detail: dict[str, Any] = {}
         try:
-            detail = fetch_json(f"{BASE_URL}/api/events/{ev['id']}/", api_key)
+            detail = fetch_json(f"{BASE_URL}/api/v2/events/{ev['id']}/", api_key)
         except Exception as exc:
             print(f"Warning: detail fetch failed for event {ev.get('id')}: {exc}", file=sys.stderr)
 

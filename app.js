@@ -332,6 +332,19 @@ const FootyTheme = (function () {
   const CORNERS_10PLUS_STATS = {};
   const CUP_FORM_2627 = {};
 
+  function hasTrackedCorners(m, lgName) {
+    const tc = (m[M.HC] || 0) + (m[M.AC] || 0);
+    if (tc > 0 || (m[M.TC] || 0) > 0) return true;
+    const lg = lgName || (D && D.l ? D.l[m[M.LG]] : "");
+    if (D && D.bsd2627 && lg && lg.includes("26/27")) {
+      const mk = `${lg}|${m[M.DATE]}|${teamName(m[M.HOME])}|${teamName(m[M.AWAY])}`;
+      const meta = D.bsd2627[mk];
+      if (meta && meta.no_cnr) return false;
+      if (meta) return true;
+    }
+    return false;
+  }
+
   // ── Team Crests & Badges ───────────────────────────────────────
   function getTeamInitials(team) {
     if (!team) return "";
@@ -616,11 +629,11 @@ const FootyTheme = (function () {
     });
     for (let i = 0, len = D.m.length; i < len; i++) {
       const m = D.m[i];
-      // Exclude matches where corner statistics were untracked (e.g. National League)
-      if (!m[M.HC] && !m[M.AC] && !m[M.TC]) continue;
+      const lgName = D.l[m[M.LG]];
+      // Exclude matches where corner statistics were untracked (e.g. National League / unreported BSD matches)
+      if (!hasTrackedCorners(m, lgName)) continue;
       const h = teamName(m[M.HOME]);
       const a = teamName(m[M.AWAY]);
-      const lgName = D.l[m[M.LG]];
       const isC10 = m[M.C10] ? 1 : 0;
       const sides = [
         [h, true, isC10],
@@ -834,7 +847,7 @@ const FootyTheme = (function () {
       const hc = m[M.HC] || 0;
       const ac = m[M.AC] || 0;
       const tc = hc + ac;
-      const hasCorners = tc > 0;
+      const hasCorners = hasTrackedCorners(m, lgName);
       const ftr = m[M.FTR];
 
       const ht = ensureT(h);
@@ -3743,6 +3756,7 @@ const FootyTheme = (function () {
 
       // Scoreline filters (no-op in custom mode)
       if (!passesScorelineFilter(m)) continue;
+      if (!isWins && !isCustom && !hasTrackedCorners(m, lgName)) continue;
 
       if (!lgSet.has(lgName)) {
         lgOrder.push(lgName);
@@ -6314,8 +6328,9 @@ const FootyTheme = (function () {
 
       const c10Prob = pred.probC10 != null ? pred.probC10 : 0;
       const totalCorners = (m[M.HC] || 0) + (m[M.AC] || 0);
-      const c10Pick = totalCorners > 0 && c10Prob >= 50;
-      const actualC10 = m[M.C10] === 1 || totalCorners >= 10;
+      const hasCorners = hasTrackedCorners(m, item.lgName);
+      const c10Pick = hasCorners && c10Prob >= 50;
+      const actualC10 = hasCorners && (m[M.C10] === 1 || totalCorners >= 10);
 
       let actualLabel = "Draw";
       if (actualFTR === "H") actualLabel = "Home Win";
@@ -6334,6 +6349,7 @@ const FootyTheme = (function () {
         hc: m[M.HC] || 0,
         ac: m[M.AC] || 0,
         totalCorners,
+        hasCorners,
         pred,
         pick,
         pickLabel,
@@ -6776,7 +6792,9 @@ const FootyTheme = (function () {
         ? `<span class="res-sub-badge info" title="2+ HT goals occurred (${res.htO15Prob}% model)">2+</span>`
         : "";
 
-    const actualC10Text = `${res.totalCorners} (${res.hc}-${res.ac})`;
+    const actualC10Text = res.hasCorners
+      ? `${res.totalCorners} (${res.hc}-${res.ac})`
+      : "\u2014";
     const c10PickBadge = res.c10Pick
       ? res.actualC10
         ? `<span class="res-sub-badge hit" title="10+ Corners pick hit">✓ 10+</span>`
@@ -7048,6 +7066,7 @@ const FootyTheme = (function () {
 
       for (var i = 0, len = D.m.length; i < len; i++) {
         var m = D.m[i];
+        if (!hasTrackedCorners(m)) continue;
         var h = teamName(m[M.HOME]);
         var a = teamName(m[M.AWAY]);
 
@@ -7066,11 +7085,14 @@ const FootyTheme = (function () {
     }
 
     var h2hRate = null;
-    if (h2h.length >= 2) {
-      var h2hC10 = h2h.filter(function (m) {
+    var h2hTracked = h2h.filter(function (m) {
+      return hasTrackedCorners(m);
+    });
+    if (h2hTracked.length >= 2) {
+      var h2hC10 = h2hTracked.filter(function (m) {
         return m[M.C10];
       }).length;
-      h2hRate = h2hC10 / h2h.length;
+      h2hRate = h2hC10 / h2hTracked.length;
     }
 
     var signals = [];

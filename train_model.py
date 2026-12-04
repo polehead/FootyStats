@@ -373,9 +373,11 @@ def extract_all_features(
                 # Legacy flat counters for baseline comparison (1H O0.5 & 10+ Corners)
                 "h_n": 0,
                 "h_ht05": 0,
+                "h_cn": 0,
                 "h_c10": 0,
                 "a_n": 0,
                 "a_ht05": 0,
+                "a_cn": 0,
                 "a_c10": 0,
             }
             teams[name] = st
@@ -639,10 +641,10 @@ def extract_all_features(
 
         # Legacy flat 10+ Corners baseline (matching old app.js calcCorners10PlusPct)
         sig_c10 = []
-        if ht["h_n"] >= 3:
-            sig_c10.append(ht["h_c10"] / ht["h_n"])
-        if at["a_n"] >= 3:
-            sig_c10.append(at["a_c10"] / at["a_n"])
+        if ht["h_cn"] >= 3:
+            sig_c10.append(ht["h_c10"] / ht["h_cn"])
+        if at["a_cn"] >= 3:
+            sig_c10.append(at["a_c10"] / at["a_cn"])
         if nvc >= 2 and hv:
             sig_c10.append(hv["c10"] / nvc)
         legacy_c10 = (sum(sig_c10) / len(sig_c10)) if sig_c10 else 0.50
@@ -780,8 +782,10 @@ def extract_all_features(
         hc = int(m[8] or 0)
         ac = int(m[9] or 0)
         tc = hc + ac
-        has_corners = tc > 0
-        c10 = 1 if (m[13] == 1 or tc >= 10) else 0
+        match_key = f"{lg_name}|{m[0]}|{home}|{away}" if is_2627 else ""
+        meta = bsd_meta.get(match_key) if match_key else None
+        has_corners = (tc > 0) or (bool(meta) and not meta.get("no_cnr"))
+        c10 = 1 if (has_corners and (m[13] == 1 or tc >= 10)) else 0
 
         ht = ensure_t(home)
         at = ensure_t(away)
@@ -789,8 +793,6 @@ def extract_all_features(
         reset_season_if_needed(ht, season)
         reset_season_if_needed(at, season)
 
-        match_key = f"{lg_name}|{m[0]}|{home}|{away}" if is_2627 else ""
-        meta = bsd_meta.get(match_key) if match_key else None
         is_derby = bool(meta and meta.get("derby"))
         # Optional pre-match injuries from ledger (if graded match had pre-match snapshot)
         led_ev = ledger_events.get(str(meta.get("id"))) if (meta and meta.get("id") is not None) else None
@@ -938,9 +940,12 @@ def extract_all_features(
         if ht_tot > 0:
             ht["h_ht05"] += 1
             at["a_ht05"] += 1
-        if c10:
-            ht["h_c10"] += 1
-            at["a_c10"] += 1
+        if has_corners:
+            ht["h_cn"] += 1
+            at["a_cn"] += 1
+            if c10:
+                ht["h_c10"] += 1
+                at["a_c10"] += 1
 
         if has_corners:
             ht["cur_cn"] += 1
