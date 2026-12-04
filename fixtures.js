@@ -1,6 +1,6 @@
 var FOOTYFIXTURES = {
   "source": "bsd",
-  "updated": "2026-12-04T10:59:19Z",
+  "updated": "2026-12-04T16:19:35Z",
   "leagues": [
     "Belgium First Division A",
     "Bundesliga",
@@ -276,23 +276,23 @@ var FOOTYFIXTURES = {
       "home": "Bayern Munich",
       "away": "Paderborn",
       "odds": {
-        "h": 1.14,
-        "d": 9.04,
-        "a": 14.45
+        "h": 1.15,
+        "d": 8.97,
+        "a": 13.35
       },
       "event_id": 213771,
       "round": 12,
       "btts": {
-        "yes": 1.63,
-        "no": 2.16
+        "yes": 1.58,
+        "no": 2.27
       },
       "ou": {
         "o15": 1.03,
-        "u15": 10.35,
-        "o25": 1.17,
-        "u25": 4.52,
-        "o35": 1.51,
-        "u35": 2.46
+        "u15": 10.77,
+        "o25": 1.16,
+        "u25": 4.71,
+        "o35": 1.49,
+        "u35": 2.54
       },
       "venue": "Allianz Arena",
       "inj": {
@@ -307,16 +307,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Bayern are wounded but still the house favorites** — Paderborn visit the Allianz Arena as a massive underdog, though both sides have flashed brilliance and brittleness in equal measure recently. 🔴\n\nBayern's injury list is brutal: Kane, Musiala, Kimmich, Laimer all out. Paderborn haven't been much healthier, missing three starters of their own. The hosts' 6-1 demolition of Hertha looks better on paper than their latest efforts, but that H2H record (5-0 to Bayern) says everything you need to know.\n\nKey storylines:\n\n- **Bayern's depth test**: without Kane and Musiala, the burden shifts to Olise and Díaz to carry the attacking load\n- **Paderborn's boom-or-bust form**: 8-1 win then 0-4 hammering within days — consistency is the enemy\n- **Home fortress**: Munich's Allianz Arena rarely lets visitors leave with anything\n\nExpected lineups:\n\n- **FC Bayern München**: Urbig, Brown, Upamecano, Tah, Stanišić, Bischof, Pavlović, Díaz, Olise, Karl, Codjo-Evora\n- **SC Paderborn 07**: Noll, Sticker, L. Scheller, Hansen, Ter-Horst, Castaneda, Obermair, Baack, Vidović, Marino, Curda\n\nPrediction:\n\n**Bayern 2-1 Paderborn** — hosts scrape through despite the absences. Edge to Munich all day. ⚪",
       "ai_pred": {
         "res": "H",
-        "ph": 83.0,
-        "pd": 10.5,
-        "pa": 6.5,
+        "ph": 82.3,
+        "pd": 10.6,
+        "pa": 7.1,
         "xhg": 2.93,
         "xag": 1.01,
-        "o25": 78.7,
-        "btts": 56.8,
+        "o25": 79.9,
+        "btts": 58.8,
         "c95": 52.4,
         "score": "2-1",
-        "conf": 0.83
+        "conf": 0.82
       },
       "api_h2h": {
         "n": 5,
@@ -371,21 +371,21 @@ var FOOTYFIXTURES = {
       "home": "Augsburg",
       "away": "FC Koln",
       "odds": {
-        "h": 2.03,
+        "h": 2.02,
         "d": 3.88,
-        "a": 3.18
+        "a": 3.22
       },
       "event_id": 213770,
       "round": 12,
       "btts": {
         "yes": 1.38,
-        "no": 2.87
+        "no": 2.85
       },
       "ou": {
         "o15": 1.11,
-        "u15": 5.71,
+        "u15": 5.68,
         "o25": 1.42,
-        "u25": 2.75,
+        "u25": 2.74,
         "o35": 2.05,
         "u35": 1.73
       },
@@ -394,19 +394,24 @@ var FOOTYFIXTURES = {
         "h": 5,
         "a": 6
       },
+      "funfacts": [
+        "1. FC Cologne's away record this season: 0-2-3.",
+        "Michael Gregoritsch is Augsburg's top scorer with 7 goals. Said El Mala has scored 5 times for 1. FC Cologne.",
+        "A year ago, Augsburg were number 13 in the table with 10 points. Now they are number 8 with 15 points."
+      ],
       "ai_preview": "**Augsburg's on a roll, but Köln's got nothing to lose** — the hosts are flying with three wins in their last five, while the visitors are limping in with serious squad issues. 🔥\n\nAugsburg's offensive juice has been real (four goals vs Hoffenheim, three vs Mainz), but they're missing some key bodies in defense. Köln, meanwhile, are dealing with a decimated roster — five players out — yet somehow pulled off a 5-0 demolition of Elversberg and held Bayern to a draw.\n\nKey storylines:\n\n- **M. Gregoritsch and M. Wolf** leading Augsburg's attack against a Köln side stretched thin across the back line\n- **Köln's injury crisis** in defense (Castro-Montes, Lochoshvili, Rondić all out) will test whether lightning strikes twice\n- Home advantage at the WWK ARENA for Augsburg, though Köln's unpredictability could spoil the party\n\nExpected lineups:\n\n- **FC Augsburg**: F. Dahmen, H. Behrens, A. J. Bah, C. Brackelmann, Y. W. Seol, F. Rieder, H. Massengo, M. Gregoritsch, M. Wolf\n- **1. FC Köln**: M. Schwäbe, B. Sosa, J. Simpson-Pusey, S. Sebulonsen, J. Schmied, M. Moore, R. Heskey\n\nPrediction:\n\n**1-1 draw** — Augsburg should edge it on paper, but Köln's chaotic energy and thin margins make this a classic trap game. Lean slight Augsburg.",
       "ai_pred": {
         "res": "H",
-        "ph": 46.2,
+        "ph": 46.6,
         "pd": 24.2,
-        "pa": 29.5,
+        "pa": 29.2,
         "xhg": 1.88,
         "xag": 1.54,
-        "o25": 65.9,
-        "btts": 67.1,
-        "c95": 53.5,
+        "o25": 65.8,
+        "btts": 66.9,
+        "c95": 53.4,
         "score": "1-1",
-        "conf": 0.46
+        "conf": 0.47
       }
     },
     {
@@ -417,39 +422,44 @@ var FOOTYFIXTURES = {
       "home": "Freiburg",
       "away": "Hoffenheim",
       "odds": {
-        "h": 1.84,
-        "d": 3.91,
-        "a": 3.78
+        "h": 1.85,
+        "d": 3.9,
+        "a": 3.77
       },
       "event_id": 213774,
       "round": 12,
       "btts": {
-        "yes": 1.46,
-        "no": 2.55
+        "yes": 1.47,
+        "no": 2.54
       },
       "ou": {
         "o15": 1.14,
-        "u15": 5.09,
+        "u15": 5.07,
         "o25": 1.49,
         "u25": 2.5,
-        "o35": 2.23,
-        "u35": 1.62
+        "o35": 2.24,
+        "u35": 1.61
       },
       "venue": "Europa-Park-Stadion",
       "inj": {
         "h": 2,
         "a": 7
       },
+      "funfacts": [
+        "When playing at home, Freiburg have not lost to Hoffenheim in their last 4 encounters.",
+        "A year ago, Freiburg were number 11 in the table with 13 points. Now they are number 3 with 23 points.",
+        "A year ago, Hoffenheim were number 7 in the table with 20 points. Now they are number 15 with 12 points."
+      ],
       "ai_preview": "**Freiburg's on a tear, but Hoffenheim's injuries might actually help them grind out a point here.** 🔥 The hosts are rolling with a 4W-1D stretch while Hoffenheim limps in with five players out, yet somehow this feels like a classic low-block smash-and-grab scenario.\n\nFreiburg's form is genuinely elite right now, but Hoffenheim have that nasty H2H edge (7 wins in 34 against Freiburg) and a knack for parking the bus when decimated by injuries. With O. Baumann behind a makeshift backline, expect a cagey affair.\n\nKey storylines:\n\n- **SC Freiburg** hunting three straight wins at home — M. Eggestein and Y. Engelhardt holding the midfield against reduced Hoffenheim creativity\n- **TSG Hoffenheim** forced into ultra-defensive mode with A. Hajdari, M. Rots, N. D. Cat, O. Kabak, and R. Hranáč all unavailable\n- Classic Bundesliga asymmetry: form vs. injury chaos; Freiburg favored but Hoffenheim's setup breeds frustration\n\nExpected lineups:\n\n- **SC Freiburg**: M. Backhaus, M. Ginter, P. Lienhart, L. Kübler, M. Eggestein, Y. Engelhardt, Y. Suzuki, I. Matanović, L. Höler, K. Goto\n- **TSG Hoffenheim**: O. Baumann, K. Machida, V. Coufal, Bernardo, N. Abraha, L. Avdullahu, A. Prass, F. Asllani, B. Conté, A. Kramarić\n\nPrediction:\n\n**1-1 draw.** Freiburg presses but Hoffenheim's defensive shell holds; a stalemate edges ahead despite Freiburg's red-hot run.",
       "ai_pred": {
         "res": "H",
-        "ph": 51.1,
-        "pd": 24.0,
-        "pa": 24.9,
+        "ph": 50.9,
+        "pd": 24.1,
+        "pa": 25.0,
         "xhg": 2.05,
         "xag": 1.34,
         "o25": 62.7,
-        "btts": 63.3,
+        "btts": 63.1,
         "c95": 53.6,
         "score": "1-1",
         "conf": 0.51
@@ -463,41 +473,46 @@ var FOOTYFIXTURES = {
       "home": "Leverkusen",
       "away": "M'gladbach",
       "odds": {
-        "h": 1.28,
-        "d": 6.19,
-        "a": 8.29
+        "h": 1.29,
+        "d": 6.14,
+        "a": 8.22
       },
       "event_id": 213768,
       "round": 12,
       "btts": {
-        "yes": 1.56,
-        "no": 2.3
+        "yes": 1.55,
+        "no": 2.31
       },
       "ou": {
         "o15": 1.06,
-        "u15": 7.81,
-        "o25": 1.29,
-        "u25": 3.39,
-        "o35": 1.76,
-        "u35": 2.02
+        "u15": 7.87,
+        "o25": 1.28,
+        "u25": 3.41,
+        "o35": 1.75,
+        "u35": 2.03
       },
       "venue": "BayArena",
       "derby": true,
       "inj": {
-        "h": 3,
+        "h": 4,
         "a": 5
       },
+      "funfacts": [
+        "When playing at home, Leverkusen have not lost to M´gladbach in their last 6 encounters.",
+        "Patrik Schick is Leverkusen's top scorer with 10 goals. Joe Scally has scored 4 times for M´gladbach.",
+        "A year ago, M´gladbach were number 12 in the table with 12 points. Now they are number 18 with 5 points."
+      ],
       "ai_preview": "**Leverkusen's cruising, Gladbach's limping — this feels like a coronation waiting to happen.** Florian Wirtz and co. are on an absolute tear, while the visitors are drowning in injuries and inconsistency. 🔴⚫\n\nLeverkusen have won 4 of their last 5 and just smashed Dortmund on the road. Gladbach? They've picked up just one win in five and look genuinely fragile right now. The form gap is **massive**.\n\nKey storylines:\n\n- **Leverkusen's attacking depth** will face a Gladbach defense stretched thin by injury — expect the hosts to control the tempo early\n- **Florian Neuhaus** and Gladbach's midfield need to press aggressively or risk being overrun by **Exequiel Palacios** and Garcia's distribution\n- **Aleksander Schick** leading the line for Leverkusen with **Amine Adli** providing thrust; the Gladbach back three has to stay compact or get picked apart\n\nExpected lineups:\n\n- **Bayer 04 Leverkusen**: M. Flekken, J. Quansah, M. Gutiérrez, F. Medina, E. Tapsoba, A. García, E. Fernández, P. Schick, M. Tillman, I. Maza, A. Moreira\n- **Borussia M'gladbach**: D. Batz, J. Scally, F. Chiarodia, K. Diks, Y. Konoplya, W. Mohya, P. Sander, F. Neuhaus, S. Machino, N. Kühn, I. Lidberg\n\nPrediction: **Leverkusen 2–1** — the hosts edge it with their superior depth and rhythm, though Gladbach's desperation might net one on the counter.",
       "ai_pred": {
         "res": "H",
-        "ph": 73.4,
-        "pd": 15.2,
-        "pa": 11.3,
+        "ph": 73.2,
+        "pd": 15.4,
+        "pa": 11.5,
         "xhg": 2.5,
         "xag": 1.09,
-        "o25": 72.4,
-        "btts": 59.4,
-        "c95": 55.1,
+        "o25": 72.5,
+        "btts": 59.7,
+        "c95": 55.2,
         "score": "2-1",
         "conf": 0.73
       }
@@ -511,8 +526,8 @@ var FOOTYFIXTURES = {
       "away": "Mainz",
       "odds": {
         "h": 1.51,
-        "d": 4.81,
-        "a": 5.1
+        "d": 4.77,
+        "a": 5.13
       },
       "event_id": 213773,
       "round": 12,
@@ -522,10 +537,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.07,
-        "u15": 7.53,
+        "u15": 7.48,
         "o25": 1.3,
         "u25": 3.34,
-        "o35": 1.77,
+        "o35": 1.78,
         "u35": 2.0
       },
       "venue": "Red Bull Arena",
@@ -533,17 +548,22 @@ var FOOTYFIXTURES = {
         "h": 2,
         "a": 4
       },
+      "funfacts": [
+        "Leipzig's home record this season: 5-0-0.",
+        "Neil El Aynaoui has more yellow cards (3) than any other player at Leipzig. Phillipp Mwene has collected 5 for Mainz.",
+        "A year ago, Mainz were number 17 in the table with 6 points. Now they are number 12 with 13 points."
+      ],
       "ai_preview": "**Leipzig rolls into this one as heavy favorites** — Mainz's injury crisis is brutal, and the Red Bulls have been absolutely ripping it up. 🔥\n\nLeipzig are 3W-1D-1L over their last five with that wild 5-4 road win over Leverkusen still fresh. Mainz? They've won just once in five and took a hammering from Bayern last time out. The form gap is enormous.\n\nKey storylines:\n\n- **RB Leipzig's attacking momentum** keeps building with El Aynaoui and Nusa causing problems in the final third\n- **Mainz's depleted squad** (Kohr, Potulski, Ruoppi, and Mvumpa all out) has to grind and survive\n- **Leipzig's home record** at the Red Bull Arena typically spells danger for visiting sides\n\nExpected lineups:\n\n- **RB Leipzig**: Vandevoordt, Lukeba, Orbán, Raum, Baku, Banzuzi, Gruda, Nusa, El Aynaoui, Rômulo, Gomis\n- **1. FSV Mainz 05**: Zentner, Costa, Posch, Gruber, Mwene, Caci, Sano, Amiri, Martel, Becker, Tietz\n\nPrediction:\n\n**RB Leipzig 2-1** — The hosts should dominate possession and create chances galore, but Mainz's stubborn defending (when fit bodies are on the pitch) keeps it tighter than the xG suggests. 📊",
       "ai_pred": {
         "res": "H",
         "ph": 62.1,
-        "pd": 19.5,
-        "pa": 18.4,
+        "pd": 19.7,
+        "pa": 18.3,
         "xhg": 2.26,
-        "xag": 1.4,
+        "xag": 1.39,
         "o25": 71.8,
         "btts": 66.6,
-        "c95": 54.9,
+        "c95": 55.0,
         "score": "2-1",
         "conf": 0.62
       }
@@ -557,38 +577,43 @@ var FOOTYFIXTURES = {
       "away": "Hamburg",
       "odds": {
         "h": 2.4,
-        "d": 3.4,
+        "d": 3.39,
         "a": 2.83
       },
       "event_id": 213767,
       "round": 12,
       "btts": {
         "yes": 1.61,
-        "no": 2.19
+        "no": 2.2
       },
       "ou": {
         "o15": 1.23,
         "u15": 3.82,
         "o25": 1.8,
         "u25": 1.98,
-        "o35": 2.93,
-        "u35": 1.38
+        "o35": 2.92,
+        "u35": 1.37
       },
       "venue": "An der alten Försterei",
       "inj": {
         "h": 5,
         "a": 6
       },
+      "funfacts": [
+        "Union Berlin haven't won in their last 7 games.",
+        "Janik Haberer is Union Berlin's top scorer with 3 goals. Miro Muheim has scored 3 times for Hamburg.",
+        "Zeno Van Den Bosch has more yellow cards (5) than any other player at Union Berlin. Warmed Omari has collected 4 for Hamburg."
+      ],
       "ai_preview": "**Union Berlin's in freefall, but Hamburg's hardly cruising either.** A matchup between two teams limping through December, with neither looking sharp enough to break through convincingly. 🔴\n\nUnion have dropped four of their last five and got battered at home by Leipzig. Hamburg salvaged a draw with Bayern but then got hammered by Bremen — classic rollercoaster stuff. Both squads are injury-hit and searching for momentum.\n\nKey storylines:\n\n- **Union's backline is leaky** — Markgraf and Uduokhai out, leaving Van Den Bosch and Friedrich to anchor a defense that's conceded 11 in five games\n- **Hamburg's attack has teeth but inconsistency** — Moffi and Daka can punish sloppiness, but the defense (three-at-back with Omari and Bornauw) is fragile too\n- **Dead rubber feel** — only two draws in the last four H2H; expect a cagey, low-rhythm affair rather than fireworks\n\nExpected lineups:\n\n- **1. FC Union Berlin**: Rønnow, Köhn, Van Den Bosch, Friedrich, Haberer, Schäfer, Aebischer, Jeong, Imeri, Skarke\n- **Hamburger SV**: Fernandes, Omari, Bornauw, Nandja, Ouahdi, Adeline, Grønbæk, Capaldo, Daka, Moffi\n\nPrediction:\n\n**1-1 draw.** Lean toward Union at home but neither side has enough juice to convert. Stalemate feels honest here.",
       "ai_pred": {
         "res": "H",
         "ph": 39.1,
-        "pd": 27.6,
-        "pa": 33.3,
-        "xhg": 1.53,
+        "pd": 27.7,
+        "pa": 33.2,
+        "xhg": 1.52,
         "xag": 1.61,
         "o25": 52.8,
-        "btts": 57.8,
+        "btts": 57.9,
         "c95": 48.2,
         "score": "1-1",
         "conf": 0.39
@@ -640,18 +665,18 @@ var FOOTYFIXTURES = {
       "away": "Werder Bremen",
       "odds": {
         "h": 2.05,
-        "d": 3.86,
-        "a": 3.14
+        "d": 3.87,
+        "a": 3.13
       },
       "event_id": 213769,
       "round": 12,
       "btts": {
         "yes": 1.37,
-        "no": 2.91
+        "no": 2.88
       },
       "ou": {
         "o15": 1.1,
-        "u15": 5.98,
+        "u15": 5.95,
         "o25": 1.4,
         "u25": 2.81,
         "o35": 2.01,
@@ -666,13 +691,13 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 45.8,
-        "pd": 24.3,
-        "pa": 29.9,
+        "pd": 24.2,
+        "pa": 30.0,
         "xhg": 2.07,
         "xag": 1.36,
         "o25": 66.6,
-        "btts": 67.4,
-        "c95": 51.7,
+        "btts": 67.2,
+        "c95": 51.6,
         "score": "1-1",
         "conf": 0.46
       }
@@ -761,10 +786,10 @@ var FOOTYFIXTURES = {
         "pd": 22.5,
         "pa": 50.8,
         "xhg": 1.77,
-        "xag": 1.63,
+        "xag": 1.64,
         "o25": 69.2,
         "btts": 68.5,
-        "c95": 61.7,
+        "c95": 61.5,
         "score": "1-1",
         "conf": 0.51
       }
@@ -895,31 +920,27 @@ var FOOTYFIXTURES = {
       "date": "04/12/2026",
       "time": "17:30",
       "home": "Bielefeld",
-      "away": "SG Dynamo Dresden",
+      "away": "Dresden",
       "odds": {
         "h": 1.82,
-        "d": 3.67,
-        "a": 3.88
+        "d": 3.7,
+        "a": 3.91
       },
       "event_id": 602742,
       "round": 14,
       "btts": {
-        "yes": 1.63,
-        "no": 2.16
+        "yes": 1.62,
+        "no": 2.18
       },
       "ou": {
-        "o15": 1.21,
-        "u15": 4.1,
-        "o25": 1.7,
-        "u25": 2.1,
-        "o35": 2.65,
-        "u35": 1.44
+        "o15": 1.2,
+        "u15": 4.14,
+        "o25": 1.69,
+        "u25": 2.12,
+        "o35": 2.67,
+        "u35": 1.43
       },
       "venue": "Schüco-Arena",
-      "inj": {
-        "h": 2,
-        "a": 3
-      },
       "funfacts": [
         "Dresden's away record this season: 0-3-4.",
         "Joel Grodowski is Bielefeld's top scorer with 7 goals. Ben Bobzien has scored 3 times for Dresden.",
@@ -928,67 +949,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Both teams are quietly cooking in the second tier** — three wins in their last five apiece, but form alone won't cut it here. 🔥\n\nArminia have the home edge and a **stellar head-to-head record** (7 wins in 13), though they just took a loss to Magdeburg at the Schüco. Dresden arrive in decent shape but are missing defensive cover with **Ezeh and Herrmann** sidelined.\n\nKey storylines:\n\n- **Arminia's midfield** (Russo, Wörl, Jensen) will anchor possession and set the tempo for Grodowski and Rochelt up top\n- **Dresden's counter threat** hinges on Vermeij and Čović finding space in transition — a tall order on the road\n- Home form vs. away frailty: Bielefeld are stronger at the Schüco, while Dresden have wobbled defensively in recent games\n\nExpected lineups:\n\n- **Arminia Bielefeld**: Kersken, Großer, Bauer, Sicker, Hagmann, Russo, Wörl, Jensen, Momuluh, Rochelt, Grodowski\n- **SG Dynamo Dresden**: Grill, Sterner, Müller, Rapp, Straudi, Wagner, Raschl, Vermeij, Čović, Bobzien, Hauptmann\n\nPrediction:\n\n**1-1 draw.** Both defenses tighten up under Friday night lights; a share of the spoils feels right.",
       "ai_pred": {
         "res": "H",
-        "ph": 50.9,
-        "pd": 25.2,
-        "pa": 23.9,
+        "ph": 51.1,
+        "pd": 25.1,
+        "pa": 23.8,
         "xhg": 1.65,
         "xag": 1.33,
-        "o25": 55.3,
-        "btts": 57.0,
+        "o25": 55.7,
+        "btts": 57.4,
         "c95": 56.6,
         "score": "1-1",
         "conf": 0.51
-      },
-      "api_h2h": {
-        "n": 13,
-        "w": 7,
-        "d": 3,
-        "l": 3,
-        "m": [
-          [
-            "01/02/2026",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "24/08/2025",
-            1,
-            1,
-            2,
-            "L"
-          ],
-          [
-            "15/06/2020",
-            1,
-            4,
-            0,
-            "W"
-          ],
-          [
-            "26/10/2019",
-            0,
-            0,
-            1,
-            "W"
-          ],
-          [
-            "30/01/2019",
-            0,
-            3,
-            4,
-            "W"
-          ],
-          [
-            "11/08/2018",
-            1,
-            2,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 3.08
       }
     },
     {
@@ -999,43 +969,37 @@ var FOOTYFIXTURES = {
       "home": "Cottbus",
       "away": "Osnabruck",
       "odds": {
-        "h": 2.49,
-        "d": 3.5,
-        "a": 2.51
+        "h": 2.47,
+        "d": 3.53,
+        "a": 2.56
       },
       "event_id": 602744,
       "round": 14,
       "btts": {
         "yes": 1.51,
-        "no": 2.44
+        "no": 2.43
       },
       "ou": {
-        "o15": 1.18,
-        "u15": 4.55,
-        "o25": 1.63,
-        "u25": 2.17,
-        "o35": 2.5,
-        "u35": 1.5
+        "o15": 1.17,
+        "u15": 4.77,
+        "o25": 1.59,
+        "u25": 2.28,
+        "o35": 2.44,
+        "u35": 1.53
       },
       "venue": "Stadion der Freundschaft",
-      "funfacts": [
-        "Osnabruck haven't won in their last 4 games.",
-        "Cottbus haven't won in their last 9 games.",
-        "Cottbus haven't won any of their last 3 games against Osnabruck."
-      ],
-      "ai_preview": "**Neither side can find the win button** — Cottbus and Osnabrück are both limping through December, and this feels like a draw waiting to happen. 📉\n\nCottbus just got walloped 4-0 at home by Hertha and can't string wins together, while Osnabrück's one victory in five came weeks ago. Both squads are bleeding goals and searching for answers, so expect a cagey, low-rhythm affair at the Stadion der Freundschaft.\n\nKey storylines:\n\n- **Energie Cottbus** need to tighten up defensively after the Hertha collapse, with **L. Bittencourt** and **L. Michelbrink** tasked with controlling the midfield\n- **VfL Osnabrück's** three-man backline of **J. Gómez**, **R. Fabinski**, and **J. Müller** faces a stern test against **D. Bogdanov** and **L. Copado** up front\n- Form-wise, both teams are in freefall — this is a \"first to stop the bleeding\" contest\n\nExpected lineups:\n\n- **Energie Cottbus**: M. Lotka, L. Guwara, K. S. Manu, L. Erlein, H. Rorig, L. Michelbrink, L. Bittencourt, J. Butler, T. Ciğerci, D. Bogdanov, L. Copado\n- **VfL Osnabrück**: J. Krumrey, J. Gómez, R. Fabinski, J. Müller, P. Kammerbauer, N. Wiemann, B. Jacobsen, L. Flach, A. Beck, R. Meißner, L. Raimund\n\nPrediction: **1–1**. Osnabrück edge it slightly, but expect a stalemate that leaves both sides frustrated. ⚪",
       "ai_pred": {
         "res": "H",
-        "ph": 37.0,
+        "ph": 37.5,
         "pd": 26.3,
-        "pa": 36.7,
+        "pa": 36.2,
         "xhg": 1.59,
         "xag": 1.36,
-        "o25": 57.0,
-        "btts": 61.3,
+        "o25": 58.8,
+        "btts": 61.2,
         "c95": 59.5,
         "score": "1-1",
-        "conf": 0.37
+        "conf": 0.38
       },
       "api_h2h": {
         "n": 2,
@@ -1077,7 +1041,7 @@ var FOOTYFIXTURES = {
       "round": 14,
       "btts": {
         "yes": 1.6,
-        "no": 2.24
+        "no": 2.23
       },
       "ou": {
         "o15": 1.2,
@@ -1092,6 +1056,11 @@ var FOOTYFIXTURES = {
         "h": 2,
         "a": 1
       },
+      "funfacts": [
+        "Greuther Furth haven't won any of their last 4 games against Kaiserslautern.",
+        "Greuther Furth haven't won any of their last 6 away matches.",
+        "Greuther Furth have lost 5 away matches in a row."
+      ],
       "ai_preview": "**Kaiserslautern's looking to bounce back at home, but Fürth won't roll over** — the visitors have found some rhythm with two wins in their last five, while the Red Devils are desperate to stop the bleeding after a rough spell. 🔴\n\nLautern's form is patchy (1W-1D-3L), but they've got the Fritz-Walter crowd at their back and a historic edge over Fürth in head-to-head play. Fürth's steadier lately though, mixing solid defending with just enough bite up front to nick a point.\n\nKey storylines:\n\n- **1. FC Kaiserslautern** will lean on midfield control via M. Haas and J. Rasmussen to dominate possession at home\n- **M. Berisha and N. Skyttä** up top need to convert chances; Lautern's attack has been blunt without E. Kamga (eye injury)\n- **SpVgg Greuther Fürth's** back line—anchored by J. Heuer and H. Blank—will sit deep and hunt counters through O. Sillah and F. Klaus\n\nExpected lineups:\n\n- **1. FC Kaiserslautern**: J. Krahl, J. Elvedi, A. Murphy, M. Haas, J. Rasmussen, S. Şahin, M. Berisha, N. Skyttä\n- **SpVgg Greuther Fürth**: F. Hellstern, L. Itter, J. Heuer, H. Blank, S. Bansé, P. Will, O. Sillah, F. Klaus\n\nPrediction:\n\n**1-1 draw**. Lautern should edge it at home but Fürth's defensive shape and counter threat will frustrate—expect a cagey affair that feels more like a point gained for the visitors than dropped by the hosts.",
       "ai_pred": {
         "res": "H",
@@ -1099,10 +1068,10 @@ var FOOTYFIXTURES = {
         "pd": 25.4,
         "pa": 25.5,
         "xhg": 1.72,
-        "xag": 1.08,
-        "o25": 55.5,
-        "btts": 57.8,
-        "c95": 59.6,
+        "xag": 1.07,
+        "o25": 55.6,
+        "btts": 57.7,
+        "c95": 59.8,
         "score": "1-1",
         "conf": 0.49
       }
@@ -1122,8 +1091,8 @@ var FOOTYFIXTURES = {
       "event_id": 602747,
       "round": 14,
       "btts": {
-        "yes": 1.48,
-        "no": 2.5
+        "yes": 1.49,
+        "no": 2.46
       },
       "ou": {
         "o15": 1.17,
@@ -1138,16 +1107,21 @@ var FOOTYFIXTURES = {
         "h": 1,
         "a": 0
       },
+      "funfacts": [
+        "Kiel's away record this season: 0-1-5.",
+        "A year ago, Karlsruhe were number 8 in the table with 21 points. Now they are number 16 with 12 points.",
+        "A year ago, Kiel were number 11 in the table with 15 points. Now they are number 17 with 11 points."
+      ],
       "ai_preview": "**Kiel rolls in hot, but Karlsruhe's home fortress might keep this tight.** Holstein's on a three-win streak while KSC have spiraled (1W in their last 5), yet the Wildparkstadion is no joke — head-to-head shows Kiel holds the edge, but draws happen here too. 🔥\n\nKarlsruhe's leaky defense (four-goal beatings, three-goal losses) faces a Kiel side that just demolished Köln 5-2, but KSC's midfield has enough grit to frustrate. Missing M. Broschinski hurts depth up front, though.\n\nKey storylines:\n\n- **Holstein Kiel's attack** has found rhythm with back-to-back high-scoring wins at home — can they maintain that intensity on the road?\n- **Karlsruher SC's home record** is their lifeline; expect them to sit deep and hope for set-piece chaos or a counter.\n- **J. Meffert and M. Wanitzek** anchor the midfield battle — controlling that zone could decide possession flow.\n\nExpected lineups:\n\n- **Karlsruher SC**: H. Bernat, D. Ofli, M. Franke, C. Kobald, R. P. Pedrosa, K. Wiethaup, M. Wanitzek, S. Väänänen, N. Eichinger, S. Fukuda, J. Ponente\n- **Holstein Kiel**: T. Weiner, H. Sekine, I. Nekić, S. Schonlau, N. Madsen, J. Meffert, J. Therkelsen, G. Balzi, A. Kaprálik, P. Harres, S. Skrzybski\n\nPrediction:\n\n**1–1 draw.** Kiel edges the form sheet, but Karlsruhe's stubborn home setup neutralizes the visitors' firepower just enough.",
       "ai_pred": {
         "res": "A",
-        "ph": 35.7,
+        "ph": 35.6,
         "pd": 26.2,
-        "pa": 38.1,
+        "pa": 38.2,
         "xhg": 1.61,
-        "xag": 1.48,
+        "xag": 1.49,
         "o25": 58.4,
-        "btts": 62.5,
+        "btts": 62.0,
         "c95": 55.4,
         "score": "1-1",
         "conf": 0.38
@@ -1168,8 +1142,8 @@ var FOOTYFIXTURES = {
       "event_id": 602741,
       "round": 14,
       "btts": {
-        "yes": 1.52,
-        "no": 2.4
+        "yes": 1.53,
+        "no": 2.37
       },
       "ou": {
         "o15": 1.19,
@@ -1184,6 +1158,11 @@ var FOOTYFIXTURES = {
         "h": 3,
         "a": 1
       },
+      "funfacts": [
+        "When playing at home, Nuremberg have not lost to Bochum in their last 4 encounters.",
+        "Mohamed Ali Zoma is Nuremberg's top scorer with 7 goals. Philipp Hofmann has scored 6 times for Bochum.",
+        "Alexios Kalogeropoulos has more yellow cards (4) than any other player at Nuremberg. Tom Meyer has collected 5 for Bochum."
+      ],
       "ai_preview": "**Nürnberg's looking to bounce back at home, but Bochum's got that hot-hand vibe** — the visitors have won three of their last five and won't roll over easy. 🔥\n\nNürnberg dropped two at home recently (losses to Braunschweig and Heidenheim), so they're hungry for three points on their own turf. Bochum, meanwhile, has been cruising with wins over Darmstadt and a solid run, though they just got humbled by St. Pauli.\n\nKey storylines:\n\n- **P. Scobel** leads the Nürnberg attack and needs service from the midfield trio of **J. Fernández**, **C. Y. Moustfa**, and **J. Justvan** to break down a stubborn Bochum backline.\n\n- **P. Hofmann** spearheads Bochum's counter-threat, backed by **B. Taz** and **G. Holtmann** in the creatives — they thrive on transition chances.\n\n- Nürnberg's missing **M. A. Zoma** (dislocated shoulder) and others, which thins squad depth; Bochum relatively healthier.\n\nExpected lineups:\n\n- **1. FC Nürnberg**: J. Reichert, E. Porstner, A. Kalogeropoulos, F. Otto, T. Janisch, A. Markhiev, J. Fernández, C. Y. Moustfa, J. Justvan, R. Ghrieb, P. Scobel\n\n- **VfL Bochum 1848**: T. Horn, M. Wittek, K. Mets, M. Steinwender, S. Klaiber, M. Pannewig, T. Meyer, G. Holtmann, B. Taz, C. Rasmussen, P. Hofmann\n\nPrediction:\n\n**1-1 draw** — a tight, cagey affair where both sides cancel each other out at the max.",
       "ai_pred": {
         "res": "H",
@@ -1192,9 +1171,9 @@ var FOOTYFIXTURES = {
         "pa": 29.3,
         "xhg": 1.71,
         "xag": 1.26,
-        "o25": 57.5,
-        "btts": 60.9,
-        "c95": 55.8,
+        "o25": 57.2,
+        "btts": 60.4,
+        "c95": 55.7,
         "score": "1-1",
         "conf": 0.45
       }
@@ -1207,23 +1186,23 @@ var FOOTYFIXTURES = {
       "home": "Hannover",
       "away": "Hertha",
       "odds": {
-        "h": 2.76,
-        "d": 3.56,
+        "h": 2.79,
+        "d": 3.53,
         "a": 2.25
       },
       "event_id": 602746,
       "round": 14,
       "btts": {
         "yes": 1.46,
-        "no": 2.56
+        "no": 2.57
       },
       "ou": {
-        "o15": 1.15,
-        "u15": 4.98,
-        "o25": 1.54,
-        "u25": 2.36,
-        "o35": 2.27,
-        "u35": 1.59
+        "o15": 1.16,
+        "u15": 4.91,
+        "o25": 1.57,
+        "u25": 2.3,
+        "o35": 2.36,
+        "u35": 1.56
       },
       "venue": "Heinz-von-Heiden-Arena",
       "inj": {
@@ -1233,14 +1212,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Hannover's on a tear, but Hertha's here to spoil the party.** 🔥 Two sides in flying form collide in what could be a cagey affair — Hannover's won four of five, Hertha's matched that resilience despite that Bayern shellacking.\n\nHannover are the hot hand at home, racking up 6-1 and 2-1 wins recently. Hertha aren't here to roll over though — they dismantled Karlsruhe and Cottbus with 4-0 thrashings. This one smells like a tactical chess match.\n\nKey storylines:\n\n- **Hannover's attack** vs Hertha's young defensive line — W. Taibi and B. Källman will hunt crosses into the box all night\n- **Hertha's midfield trio** of J. Brekalo, P. Seguin, and O. Adewumi need to control tempo and disrupt Hannover's rhythm\n- Both teams missing key personnel — Hannover without B. Pichler and K. Steinmann — leveling the field slightly\n\nExpected lineups:\n\n- **Hannover 96**: L. Weinkauf, J. Hugonet, B. Tomiak, M. Hartel, B. Allgeier, H. Chakroun, W. Taibi, B. Källman\n- **Hertha BSC**: M. Gersbeck, L. Gechter, N. Kolbe, M. Pedersen, J. Brekalo, P. Seguin, K. Sessa, J. D. Þórsteinsson\n\nPrediction:\n\n**1-1 draw.** Hannover's attack keeps coming, Hertha holds firm and nicks one on the counter — classic Saturday night standoff.",
       "ai_pred": {
         "res": "A",
-        "ph": 33.3,
-        "pd": 25.8,
+        "ph": 33.0,
+        "pd": 26.1,
         "pa": 40.9,
         "xhg": 1.63,
         "xag": 1.38,
-        "o25": 60.3,
-        "btts": 63.1,
-        "c95": 58.5,
+        "o25": 59.3,
+        "btts": 63.2,
+        "c95": 58.6,
         "score": "1-1",
         "conf": 0.41
       }
@@ -1253,9 +1232,9 @@ var FOOTYFIXTURES = {
       "home": "Darmstadt",
       "away": "Braunschweig",
       "odds": {
-        "h": 2.34,
-        "d": 3.48,
-        "a": 2.7
+        "h": 2.36,
+        "d": 3.49,
+        "a": 2.67
       },
       "event_id": 602743,
       "round": 14,
@@ -1268,7 +1247,7 @@ var FOOTYFIXTURES = {
         "u15": 4.22,
         "o25": 1.65,
         "u25": 2.13,
-        "o35": 2.62,
+        "o35": 2.64,
         "u35": 1.45
       },
       "venue": "Merck-Stadion am Böllenfalltor",
@@ -1279,14 +1258,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Darmstadt host Braunschweig in a classic 2. Bundesliga grind** — two mid-table sides looking to build momentum before the winter break. 🔴⚪\n\nDarmstadt mixed recent form (2W-1D-2L) with an impressive away win over M'gladbach sandwiched between losses. Braunschweig's tougher stretch (1W-2D-2L) includes a 4-1 hammering at Paderborn, though they bounced back to nick Nürnberg. Head-to-head is dead even over 16 games — this one's a coin flip.\n\nKey storylines:\n\n- **Darmstadt's home fortress vs. Braunschweig's away wobbles** — the hosts have shown teeth at the Böllenfalltor, while Braunschweig's road record looks shaky\n- **Injury rotation crunch** — Darmstadt without **Marseiler** (ACL) and two other unknowns; Braunschweig missing **Jäkel** and **d. Benedetto** to ligament trouble\n- **Midfield chess match** — **Flick** and **Marie** anchor Braunschweig's engine, while Darmstadt lean on **Akiyama** and **Klefisch** to control pace\n\nExpected lineups:\n\n- **Darmstadt 98**: M. Schuhen, R. Petretta, Y. Lührs, A. Vukotić, W. Mikelbrencis, N. Weißhaupt, K. Klefisch, H. Akiyama, M. Bader, M. Smit, M. Richter\n- **Eintracht Braunschweig**: R. Hoffmann, F. D. M. Sanchez, K. Ehlers, L. Frenkert, M. Aydın, F. Flick, M. Marie, Y. Sturm, R. Heußer, A. Opoku, J. Urbich\n\nPrediction:\n\n**1-1** — both sides settle for a point. Neither has the firepower or fitness edge to break through cleanly.",
       "ai_pred": {
         "res": "H",
-        "ph": 39.4,
-        "pd": 26.5,
-        "pa": 34.1,
+        "ph": 39.1,
+        "pd": 26.4,
+        "pa": 34.5,
         "xhg": 1.69,
         "xag": 1.19,
         "o25": 56.2,
         "btts": 60.6,
-        "c95": 59.1,
+        "c95": 59.0,
         "score": "1-1",
         "conf": 0.39
       }
@@ -1300,8 +1279,8 @@ var FOOTYFIXTURES = {
       "away": "Heidenheim",
       "odds": {
         "h": 2.1,
-        "d": 3.59,
-        "a": 3.01
+        "d": 3.6,
+        "a": 3.04
       },
       "event_id": 602745,
       "round": 14,
@@ -1311,11 +1290,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.88,
-        "o25": 1.53,
-        "u25": 2.39,
+        "u15": 4.91,
+        "o25": 1.52,
+        "u25": 2.41,
         "o35": 2.31,
-        "u35": 1.57
+        "u35": 1.58
       },
       "venue": "Millerntor-Stadion",
       "inj": {
@@ -1325,14 +1304,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**St. Pauli host Heidenheim in a clash where recent form is properly messy on both sides** — neither team's rolling, but the Millerntor crowd might just tip the scales. 🔴⚫\n\nSt. Pauli's bounced between wins and hammerings (beat Bochum 2-0, then got torn apart 1-4 by Magdeburg), while Heidenheim are stuck in stalemate mode with two draws in their last five. The head-to-head is basically a coin flip over 22 games, so expect tight, tactical stuff.\n\nKey storylines:\n\n- **A.Ceesay and Y. Niang** will need to spark St. Pauli's attack; Bochum looked vulnerable to them two weeks ago\n- **Heidenheim are down key defenders** with Föhrenbach, Kerber, and Dähne all out — that back line is stretched thin\n- **Home advantage in December** could be the difference; St. Pauli's tough to break down at Millerntor when firing\n\nExpected lineups:\n\n- **FC St. Pauli**: Voll, Oppie, Smith, Nemeth, Pyrka, Rasmussen, Fujita, Metcalfe, Ritzka, Ceesay, Niang\n- **1. FC Heidenheim**: Feller, Heule, Mainka, Siersleben, Mhamdi, Hennrich, Schöppner, Niehues, Conteh, Zivzivadze, Kaufmann\n\nPrediction: **1-1**. Both sides are fragile right now — a draw feels honest.",
       "ai_pred": {
         "res": "H",
-        "ph": 43.8,
-        "pd": 25.6,
-        "pa": 30.6,
-        "xhg": 1.61,
+        "ph": 44.0,
+        "pd": 25.7,
+        "pa": 30.4,
+        "xhg": 1.6,
         "xag": 1.31,
-        "o25": 60.7,
+        "o25": 61.0,
         "btts": 63.2,
-        "c95": 58.7,
+        "c95": 58.8,
         "score": "1-1",
         "conf": 0.44
       }
@@ -1346,22 +1325,22 @@ var FOOTYFIXTURES = {
       "away": "Magdeburg",
       "odds": {
         "h": 1.73,
-        "d": 4.01,
-        "a": 3.9
+        "d": 4.02,
+        "a": 3.87
       },
       "event_id": 602748,
       "round": 14,
       "btts": {
-        "yes": 1.4,
-        "no": 2.77
+        "yes": 1.41,
+        "no": 2.72
       },
       "ou": {
-        "o15": 1.11,
-        "u15": 5.83,
+        "o15": 1.12,
+        "u15": 5.82,
         "o25": 1.42,
-        "u25": 2.72,
-        "o35": 2.04,
-        "u35": 1.74
+        "u25": 2.71,
+        "o35": 2.06,
+        "u35": 1.72
       },
       "venue": "Volkswagen Arena",
       "inj": {
@@ -1372,12 +1351,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 53.3,
-        "pd": 23.0,
-        "pa": 23.7,
+        "pd": 22.9,
+        "pa": 23.8,
         "xhg": 1.82,
         "xag": 1.51,
-        "o25": 65.6,
-        "btts": 66.0,
+        "o25": 65.5,
+        "btts": 65.5,
         "c95": 57.5,
         "score": "1-1",
         "conf": 0.53
@@ -1448,7 +1427,7 @@ var FOOTYFIXTURES = {
       "league": "Bundesliga 2",
       "date": "12/12/2026",
       "time": "19:30",
-      "home": "SG Dynamo Dresden",
+      "home": "Dresden",
       "away": "Cottbus",
       "odds": null,
       "event_id": 602754,
@@ -1627,9 +1606,9 @@ var FOOTYFIXTURES = {
       "home": "Sheffield United",
       "away": "West Ham",
       "odds": {
-        "h": 2.95,
-        "d": 3.33,
-        "a": 2.29
+        "h": 2.9,
+        "d": 3.32,
+        "a": 2.34
       },
       "event_id": 214198,
       "round": 19,
@@ -1661,10 +1640,10 @@ var FOOTYFIXTURES = {
         "ph": 31.5,
         "pd": 27.9,
         "pa": 40.6,
-        "xhg": 1.66,
+        "xhg": 1.67,
         "xag": 1.26,
         "o25": 49.8,
-        "btts": 55.2,
+        "btts": 55.3,
         "c95": 57.2,
         "score": "1-1",
         "conf": 0.41
@@ -1686,22 +1665,27 @@ var FOOTYFIXTURES = {
       "round": 19,
       "btts": {
         "yes": 1.54,
-        "no": 2.32
+        "no": 2.34
       },
       "ou": {
         "o15": 1.2,
-        "u15": 4.08,
+        "u15": 4.06,
         "o25": 1.68,
         "u25": 2.09,
-        "o35": 2.69,
+        "o35": 2.71,
         "u35": 1.41
       },
       "venue": "Toughsheet Community Stadium",
       "derby": true,
       "inj": {
         "h": 5,
-        "a": 4
+        "a": 5
       },
+      "funfacts": [
+        "Blackburn's away record this season: 2-4-3.",
+        "Sam Dalby is Bolton's top scorer with 7 goals. Andri Gudjohnsen has scored 11 times for Blackburn.",
+        "Joshua Sheehan has more yellow cards (4) than any other player at Bolton. Sam Morsy has collected 5 for Blackburn."
+      ],
       "ai_preview": "**A Lancashire derby stalemate looms** — Blackburn arrive in decent form but Bolton have home advantage and the recent head-to-head edge. 🏴󐁧󐁢󐁥󐁮󐁧󐁿\n\nBolton's mix of wins and losses has them scrappy but competitive at home, while Rovers have strung together three straight wins. Both teams know each other well after a balanced 36-game history, so expect a cagey affair with few clear-cut chances.\n\nKey storylines:\n\n- **Blackburn's attack** vs **Bolton's patched-up backline** — Rovers have defensive stability but Wanderers are missing key defenders E. Toal and others to injury, forcing the likes of L. Brunt and A. Famewo to step up\n- **Midfield battle** will define the match — **S. Morsy** and **M. Baradji** anchor Blackburn's control, while **X. Simons** and **J. Sheehan** anchor Bolton's press\n- **Goal-scoring form** favors neither — Rovers' clinical 1-0 wins show defensive tightness, but Bolton just hammered Birmingham 4-2 at home\n\nExpected lineups:\n\n- **Bolton Wanderers**: G. Bazunu, M. Conway, L. Brunt, A. Famewo, G. Larrazabal, J. Sheehan, X. Simons, T. Gale, R. Rodrigues, K. Dong, S. Dalby\n- **Blackburn Rovers**: A. Pears, H. Pickering, K. Montgomery, H. Carter, R. Alebiousu, S. Morsy, M. Baradji, O. Afolayan, T. Cantwell, J. Fevrier, A. Guðjohnsen\n\nPrediction: **Bolton Wanderers 1-1 Blackburn Rovers**. Stalemate feels right — both have enough defensive solidity to hold the line.",
       "ai_pred": {
         "res": "H",
@@ -1711,8 +1695,8 @@ var FOOTYFIXTURES = {
         "xhg": 1.66,
         "xag": 1.17,
         "o25": 55.3,
-        "btts": 59.6,
-        "c95": 57.6,
+        "btts": 59.8,
+        "c95": 57.4,
         "score": "1-1",
         "conf": 0.41
       },
@@ -1776,14 +1760,14 @@ var FOOTYFIXTURES = {
       "home": "Bristol City",
       "away": "Swansea",
       "odds": {
-        "h": 2.56,
+        "h": 2.62,
         "d": 3.37,
-        "a": 2.58
+        "a": 2.53
       },
       "event_id": 214191,
       "round": 19,
       "btts": {
-        "yes": 1.66,
+        "yes": 1.67,
         "no": 2.09
       },
       "ou": {
@@ -1791,7 +1775,7 @@ var FOOTYFIXTURES = {
         "u15": 3.52,
         "o25": 1.85,
         "u25": 1.88,
-        "o35": 3.09,
+        "o35": 3.1,
         "u35": 1.32
       },
       "venue": "Ashton Gate",
@@ -1799,19 +1783,24 @@ var FOOTYFIXTURES = {
         "h": 3,
         "a": 3
       },
+      "funfacts": [
+        "Bristol City haven't won in their last 5 games.",
+        "Swansea's away record this season: 4-0-5.",
+        "Scott Twine is Bristol City's top scorer with 5 goals. Joseph Opoku has scored 5 times for Swansea."
+      ],
       "ai_preview": "**Bristol City's stumbling form meets Swansea's patchy away record** — neither team's exactly firing, which makes this a proper coin flip at Ashton Gate. 🏟️\n\nCity are winless in five and desperately need a spark, while Swansea have shown they can turn up (hello, 3-0 dismantling of Cardiff) but struggle on the road. The head-to-head is dead even over two years, so there's no clear edge here.\n\nKey storylines:\n\n- **Bristol City** need to find a rhythm offensively with S. Twine and S. Bell, but L. McNally's absence in defense could be costly\n- **Swansea's** C. Burgess remains sidelined, putting pressure on the back line to hold firm away from home\n- Midfield battle between J. Knight and J. Fulton could decide the tempo — whoever controls possession wins the battle\n\nExpected lineups:\n\n- **Bristol City**: B. Collins, C. Pring, R. Dickie, R. Atkinson, G. Tanner, J. Knight, A. Randell, S. Bell, S. Twine, J. Wallace, D. Ballard\n- **Swansea City**: L. Vigouroux, J. Tymon, B. Cabango, S. Welsh, F. Lissah, M. Stamenić, J. Fulton, S. Eustaquio, J. Opoku, R. Stewart, E. Just\n\nPrediction:\n\n**1-1 draw** — both teams too frail to break the deadlock, though City's home advantage keeps them slight favorites to nick it.",
       "ai_pred": {
-        "res": "H",
-        "ph": 36.3,
+        "res": "A",
+        "ph": 35.5,
         "pd": 27.6,
-        "pa": 36.1,
+        "pa": 36.8,
         "xhg": 1.4,
         "xag": 1.28,
         "o25": 50.4,
-        "btts": 55.5,
+        "btts": 55.4,
         "c95": 54.0,
         "score": "1-1",
-        "conf": 0.36
+        "conf": 0.37
       }
     },
     {
@@ -1824,20 +1813,20 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.23,
         "d": 6.1,
-        "a": 10.19
+        "a": 10.24
       },
       "event_id": 214195,
       "round": 19,
       "btts": {
         "yes": 1.84,
-        "no": 1.85
+        "no": 1.87
       },
       "ou": {
         "o15": 1.11,
-        "u15": 5.55,
+        "u15": 5.54,
         "o25": 1.42,
-        "u25": 2.66,
-        "o35": 2.09,
+        "u25": 2.65,
+        "o35": 2.11,
         "u35": 1.67
       },
       "venue": "Riverside",
@@ -1845,16 +1834,21 @@ var FOOTYFIXTURES = {
         "h": 0,
         "a": 6
       },
+      "funfacts": [
+        "When playing at home, Middlesbrough have not lost to Derby in their last 6 encounters.",
+        "Middlesbrough's home record this season: 7-2-0.",
+        "Derby's away record this season: 1-2-6."
+      ],
       "ai_preview": "**Boro are rolling at home, and Derby arrive in freefall** — this is a mismatch waiting to happen at the Riverside. 🔴\n\nMiddlesbrough's won their last two at Ashton Gate and Swansea, while **Derby have mustered just one win in five and are without five key defenders through injury**. That's a recipe for a long Saturday afternoon in the northeast.\n\nKey storylines:\n\n- **Middlesbrough's midfield control** via McGree and Morris should dominate a Derby side stretched thin at the back\n- **Derby's injury crisis in defense** — Taylor, Forsyth, Murkin, Langås all sidelined, forcing unfamiliar combinations against an in-form attack\n- **Conway and Cozier-Duberry's pace** could feast on a compromised back line missing its usual anchors\n\nExpected lineups:\n\n- **Middlesbrough**: Vítek, Borges, Malanda, Phillips, Brittain, Morris, McGree, Berhalter, Peart-Harris, Cozier-Duberry, Conway\n- **Derby County**: Zetterström, Duffy, Sanderson, Robinson, Nyambe, Clark, Ozoh, Hedges, Bilbija, Ward, Morris\n\nPrediction:\n\n**Middlesbrough 2-0 Derby County**\n\nBoro lean hard into their home form; Derby's threadbare defense will crack under sustained pressure.",
       "ai_pred": {
         "res": "H",
-        "ph": 75.6,
-        "pd": 15.2,
+        "ph": 75.7,
+        "pd": 15.3,
         "pa": 9.1,
         "xhg": 1.99,
         "xag": 0.89,
         "o25": 64.6,
-        "btts": 50.2,
+        "btts": 50.5,
         "c95": 57.5,
         "score": "2-0",
         "conf": 0.76
@@ -1875,12 +1869,12 @@ var FOOTYFIXTURES = {
       "event_id": 214200,
       "round": 19,
       "btts": {
-        "yes": 1.62,
-        "no": 2.16
+        "yes": 1.63,
+        "no": 2.17
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.7,
+        "u15": 3.69,
         "o25": 1.79,
         "u25": 1.95,
         "o35": 2.94,
@@ -1892,6 +1886,11 @@ var FOOTYFIXTURES = {
         "h": 3,
         "a": 3
       },
+      "funfacts": [
+        "Watford haven't won in their last 4 games.",
+        "Watford haven't won any of their last 3 games against Millwall.",
+        "Amin Nabizada is Watford's top scorer with 3 goals. Lyndon Dykes has scored 4 times for Millwall."
+      ],
       "ai_preview": "**Watford's form is dodgy, but Millwall's is absolutely dire** — five straight losses is a rough look, even at the Championship level. 🔴\n\nWatford have at least picked up some draws lately and play at home; Millwall are missing key defenders and haven't won in forever. This feels like it should be a Watford W, except the data whispers otherwise.\n\nKey storylines:\n\n- **Millwall's injury crisis** in defense (Marschall, Leonard, Crama all out) leaves them stretched at the back\n- **Watford's home-ground edge** with a solid H2H record — 11 wins in 23 meetings — plus the attacking threat of **Boadu** and **Payero**\n- **Millwall's resilience despite form** — they're somehow generating decent expected goals despite losing five straight, suggesting a potential turnaround\n\nExpected lineups:\n\n- **Watford**: Ravaglia, Pollock, Biakolo, Mlačić, Traore, Diatta, Kayembe, Kyprianou, Payero, Bravo, Boadu\n- **Millwall**: Crocombe, Sturge, Taylor, Cooper, Osei-Tutu, Metcalfe, Mazou-Sacko, Lisbie, Cundle, Neghli, Dykes\n\nPrediction:\n\n**1-1 draw**. Watford should control it at home, but Millwall's xG (1.4) and their stubborn streak suggest they'll scrape out a point despite the injury drama. Classic Championship grit.",
       "ai_pred": {
         "res": "A",
@@ -1901,8 +1900,8 @@ var FOOTYFIXTURES = {
         "xhg": 1.18,
         "xag": 1.36,
         "o25": 51.8,
-        "btts": 56.6,
-        "c95": 55.9,
+        "btts": 56.5,
+        "c95": 55.8,
         "score": "1-1",
         "conf": 0.4
       }
@@ -1923,21 +1922,26 @@ var FOOTYFIXTURES = {
       "round": 19,
       "btts": {
         "yes": 1.48,
-        "no": 2.49
+        "no": 2.48
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.27,
+        "u15": 5.23,
         "o25": 1.46,
         "u25": 2.54,
-        "o35": 2.16,
-        "u35": 1.63
+        "o35": 2.17,
+        "u35": 1.62
       },
       "venue": "Cardiff City Stadium",
       "inj": {
-        "h": 2,
+        "h": 4,
         "a": 0
       },
+      "funfacts": [
+        "Lincoln haven't won in their last 6 games.",
+        "Cardiff's home record this season: 4-4-1.",
+        "Jack Moylan is Cardiff's top scorer with 10 goals. Mikkel Ladefoged has scored 3 times for Lincoln."
+      ],
       "ai_preview": "**Cardiff's in trouble, but Lincoln's even worse** — the Bluebirds get a home fixture they desperately need, facing a Imps side that's genuinely struggling. 🔴\n\nCardiff have dropped points badly lately (three losses in five), but at least they've got a draw mixed in. Lincoln, meanwhile, are on a nightmare run with just one point from their last five and a brutal goal difference to match. Neither team's setting the world alight, but home turf matters.\n\nKey storylines:\n\n- **Cardiff's attack needs answers** — O. Tanner and I. Davies have to find the back of the net after some truly grim scorelines of late\n- **Lincoln's defensive woes** — S. Bradley and D. Oyegoke will be tested hard; conceding four to Charlton is unacceptable\n- **H2H says Lincoln have edges** — but form flatters no one here; this is a coin flip wrapped in mediocrity\n\nExpected lineups:\n\n- **Cardiff City**: N. Trott, J. Bagan, W. T. Fish, D. Lawlor, K. Bielik, A. Robertson, J. Moylan, O. Tanner, I. Davies, C. Robinson\n- **Lincoln City**: G. Wickens, A. Reach, D. Elerewe, S. Bradley, D. Oyegoke, A. Coubiș, Y. Konak, D. Jefferies, T. Bayliss, R. Hackett-Fairchild, B. House\n\nPrediction:\n\n**Cardiff City 1–1 Lincoln City**. Neither side has the confidence or firepower to pull clear; a draw feels honest here. 📊",
       "ai_pred": {
         "res": "H",
@@ -1991,15 +1995,15 @@ var FOOTYFIXTURES = {
       "event_id": 214194,
       "round": 19,
       "btts": {
-        "yes": 1.74,
-        "no": 1.97
+        "yes": 1.75,
+        "no": 1.96
       },
       "ou": {
         "o15": 1.27,
         "u15": 3.43,
         "o25": 1.89,
         "u25": 1.84,
-        "o35": 3.19,
+        "o35": 3.2,
         "u35": 1.3
       },
       "venue": "The Valley",
@@ -2007,16 +2011,21 @@ var FOOTYFIXTURES = {
         "h": 1,
         "a": 2
       },
+      "funfacts": [
+        "Tyreece Campbell is Charlton's top scorer with 5 goals. August Priske has scored 8 times for Birmingham.",
+        "During the last 18 meetings with Charlton playing at home, Charlton have won 9 times, there have been 5 draws while Birmingham have won 4 times. The goal difference is 20-14 in favour of Charlton.",
+        "Last season's matches: 1-0 (Charlton at home) and 1-1 (Birmingham at home)."
+      ],
       "ai_preview": "**Charlton host Birmingham in a battle of inconsistency**, and frankly, neither side's form screams confidence right now. 🔴\n\nCharlton's blown hot and cold — they stuffed Lincoln 4-0 but got turned over by Wolves and Blackburn. Birmingham's slightly steadier (3W in five), yet they've also leaked goals to Bolton and Stoke. This one feels like a **coin flip between two sides with shaky defensive records**.\n\nKey storylines:\n\n- **Charlton's midfield engine** hinges on C. Coventry and O. Skipp controlling tempo against Birmingham's T. Iwata and J. Solís\n- **Birmingham's attacking threat** through J. Stansfield and L. Millar will test a Charlton backline missing C. Sichenje to injury\n- **Head-to-head history is dead even** (9-9-7 over 25 meetings), so there's literally no edge in past results\n\nExpected lineups:\n\n- **Charlton Athletic**: A. Okonkwo, A. Bell, B. Koumetio, T. Bindon, D. McNamara, C. Coventry, T. Campbell, S. Carey, O. Skipp, J. Rankin-Costello, C. Kelman\n- **Birmingham City**: R. Allsop, A. Cochrane, P. Neumann, C. Klarer, B. Osayi-Samuel, T. Iwata, J. Solís, L. Millar, J. Stansfield, P. Roberts, A. Priske\n\nPrediction:\n\n**1-1 draw**. Expected goals slightly favor Birmingham, but Charlton at home tend to scrap — this feels like one neither side wants to lose more than they want to win.",
       "ai_pred": {
         "res": "A",
-        "ph": 24.3,
+        "ph": 24.0,
         "pd": 26.7,
-        "pa": 49.0,
+        "pa": 49.2,
         "xhg": 1.23,
         "xag": 1.4,
         "o25": 49.3,
-        "btts": 52.9,
+        "btts": 52.8,
         "c95": 53.7,
         "score": "1-1",
         "conf": 0.49
@@ -2038,31 +2047,36 @@ var FOOTYFIXTURES = {
       "round": 19,
       "btts": {
         "yes": 1.7,
-        "no": 2.03
+        "no": 2.02
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.74,
+        "u15": 3.73,
         "o25": 1.77,
-        "u25": 1.97,
-        "o35": 2.9,
+        "u25": 1.96,
+        "o35": 2.92,
         "u35": 1.36
       },
       "venue": "Carrow Road",
       "inj": {
-        "h": 1,
+        "h": 2,
         "a": 6
       },
+      "funfacts": [
+        "Wrexham's away record this season: 2-4-3.",
+        "Jose Cordoba has more yellow cards (4) than any other player at Norwich. Dominic Hyam has collected 4 for Wrexham.",
+        "A year ago, Norwich were number 23 in the table with 13 points. Now they are number 12 with 26 points."
+      ],
       "ai_preview": "**Norwich's resurgence meets Wrexham's resilience** — both teams riding identical **3W-2D streaks**, and this feels like a classic Championship cagey affair where neither side gives an inch. 🎯\n\nNorwich have found their groove at Carrow Road with back-to-back draws, while Wrexham are stretched thin defensively with five players out. The hosts should have the edge in midfield control, but Wrexham's stubborn shape and counter-threat keeps this tight.\n\nKey storylines:\n\n- **Norwich's midfield dominance** — Wright and Maghoma anchoring possession against a Wrexham side missing key bodies upfront\n- **Wrexham's injury crisis** — O'Hare, Windass, Broadhead, Smith, and Revan all sidelined; asking questions of their attacking depth\n- **Draw specialists clash** — Both teams are comfortable sharing points; expect a measured, tactical battle\n\nExpected lineups:\n\n- **Norwich City**: Grimshaw, Chrisene, McConville, Darling, Stacey, Wright, Maghoma, Musaba, Slimane, Brooks, Kvistgaarden\n- **Wrexham**: Patterson, Ekomie, Worrall, Doyle, Kaboré, Whiteman, O'Brien, Rathbone, Thomason, Moore, Imray\n\nPrediction:\n\n**1-1 draw** — both teams too wary to push for a winner, Norwich edges possession but Wrexham's shape holds firm.",
       "ai_pred": {
         "res": "H",
-        "ph": 52.6,
+        "ph": 52.8,
         "pd": 25.1,
-        "pa": 22.4,
+        "pa": 22.1,
         "xhg": 1.6,
         "xag": 1.25,
-        "o25": 53.0,
-        "btts": 54.5,
+        "o25": 52.6,
+        "btts": 54.4,
         "c95": 49.1,
         "score": "1-1",
         "conf": 0.53
@@ -2111,7 +2125,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.33,
-        "u15": 3.04,
+        "u15": 3.05,
         "o25": 2.06,
         "u25": 1.7,
         "o35": 3.65,
@@ -2119,22 +2133,27 @@ var FOOTYFIXTURES = {
       },
       "venue": "Fratton Park",
       "inj": {
-        "h": 6,
+        "h": 10,
         "a": 4
       },
+      "funfacts": [
+        "Terry Devlin is Portsmouth's top scorer with 4 goals. Isaac Price has scored 7 times for West Bromwich.",
+        "Ebou Adams has more yellow cards (6) than any other player at Portsmouth. Rabby Nzingoula has collected 5 for West Bromwich.",
+        "A year ago, Portsmouth were number 22 in the table with 17 points. Now they are number 13 with 26 points."
+      ],
       "ai_preview": "**West Brom's rolling form hits a tricky away test**, but their three-win streak gives them the edge at Fratton Park. Portsmouth are patchy at home—mixing wins with losses—while **the Baggies have barely put a foot wrong lately**. 🔵\n\nPortsmouth's injury list is getting nasty (Bishop, Swift, Anderson all out), which limits their attacking creativity. West Brom, despite missing Price and Galves, have momentum and solidity.\n\nKey storylines:\n\n- **Portsmouth's depth under strain** with five key players sidelined, forcing reliance on fringe options like Segecic and Kamara\n- **West Brom's defensive foundation** (Mepham, Campbell, Styles) holding firm through their unbeaten run\n- **H2H intrigue**: these sides are split nearly even over ten meetings, so nothing's given away\n\nExpected lineups:\n\n- **Portsmouth**: N. Schmid, Z. Swanson, M. Dia, R. Poole, T. Devlin, I. Mohamed, E. Adams, R. K.-McQueen\n- **West Bromwich Albion**: M. O'Leary, C. Styles, C. Mepham, G. Campbell, B. Pereira, F. Myhre, J. Molumby, J. Morgan\n\nPrediction:\n\n**1-1 draw**. West Brom edge it on form and health, but Portsmouth's home support and desperation for a result could nick a point. Coin flip between a stalemate and a narrow Baggies win. 🔄",
       "ai_pred": {
         "res": "A",
-        "ph": 30.0,
+        "ph": 29.8,
         "pd": 28.6,
         "pa": 41.5,
         "xhg": 1.25,
-        "xag": 1.32,
+        "xag": 1.33,
         "o25": 45.3,
-        "btts": 51.4,
-        "c95": 52.4,
+        "btts": 51.3,
+        "c95": 52.3,
         "score": "1-1",
-        "conf": 0.41
+        "conf": 0.42
       }
     },
     {
@@ -2145,22 +2164,22 @@ var FOOTYFIXTURES = {
       "home": "Stoke",
       "away": "QPR",
       "odds": {
-        "h": 2.43,
-        "d": 3.26,
-        "a": 2.82
+        "h": 2.44,
+        "d": 3.21,
+        "a": 2.84
       },
       "event_id": 214199,
       "round": 19,
       "btts": {
-        "yes": 1.77,
+        "yes": 1.76,
         "no": 1.94
       },
       "ou": {
-        "o15": 1.31,
-        "u15": 3.15,
-        "o25": 2.03,
-        "u25": 1.72,
-        "o35": 3.54,
+        "o15": 1.32,
+        "u15": 3.12,
+        "o25": 2.05,
+        "u25": 1.71,
+        "o35": 3.58,
         "u35": 1.25
       },
       "venue": "bet365 Stadium",
@@ -2171,14 +2190,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Stoke's on a roll, but QPR aren't here to roll over** — the hosts bring four wins in five to the bet365 Stadium, while the R's show up with the ultimate spoiler's blueprint: draws for days. 🔥\n\nStoke look sharp on home turf and have the form edge, but QPR's draw-heavy form (3 draws in their last 5) makes them a stubborn opponent. With key absences on both sides — **Ampah** and **Soumaré** out for Stoke, **Mbengue** and **Dunne** sidelined for QPR — this feels like a game where momentum meets defensive solidity.\n\nKey storylines:\n\n- **Stoke's attacking rhythm** vs a QPR defense that leans draw: can **Hirst** and **Manhoef** find space or will the visitors pack the box again?\n- **Graham** and **Wilmot** anchor Stoke's backline in a 3-4-3 shape designed to suffocate wide channels where QPR's fullbacks might hurt\n- QPR's **Kamara** and **Vale** midfield pairing has grinding credentials — expect tidy, possession-based pressure rather than fireworks\n\nExpected lineups:\n\n- **Stoke City**: V. Johansson, B. Wilmot, L. Graham, B. Lawal, B. Johnson, L. Bombino, J. McGlynn, E. Galbraith, B. Jun-Ho, G. Hirst, M. Manhoef\n- **Queens Park Rangers**: P. Charles, B. Kemper, R. Edwards, J. Clarke-Salter, K. Adamson, H. Vale, G. Kamara, J. Varane, P. Smyth, R. Kone, R. Kolli\n\nPrediction:\n\n**1-1** — Stoke edge the balance but QPR's draw DNA holds firm at the bet365. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 38.4,
-        "pd": 28.6,
-        "pa": 33.1,
+        "ph": 38.2,
+        "pd": 29.0,
+        "pa": 32.8,
         "xhg": 1.35,
         "xag": 1.19,
-        "o25": 45.8,
-        "btts": 52.2,
-        "c95": 51.0,
+        "o25": 45.6,
+        "btts": 52.3,
+        "c95": 51.1,
         "score": "1-1",
         "conf": 0.38
       }
@@ -2191,8 +2210,8 @@ var FOOTYFIXTURES = {
       "home": "Wolves",
       "away": "Southampton",
       "odds": {
-        "h": 1.82,
-        "d": 3.73,
+        "h": 1.81,
+        "d": 3.74,
         "a": 3.93
       },
       "event_id": 214201,
@@ -2205,25 +2224,30 @@ var FOOTYFIXTURES = {
         "o15": 1.21,
         "u15": 3.93,
         "o25": 1.71,
-        "u25": 2.05,
+        "u25": 2.04,
         "o35": 2.74,
         "u35": 1.4
       },
       "venue": "Molineux Stadium",
       "inj": {
-        "h": 1,
-        "a": 0
+        "h": 3,
+        "a": 1
       },
+      "funfacts": [
+        "Southampton haven't won any of their last 7 games against Wolverhampton.",
+        "When playing at home, Wolverhampton have not lost to Southampton in their last 3 encounters.",
+        "Wolverhampton's home record this season: 6-2-1."
+      ],
       "ai_preview": "**Wolves host Saints in a Championship clash that screams \"cagey affair\"** — both sides have solid defensive chops and neither's exactly on a rampage right now. 🔍\n\nWolves are the slight favorites after three wins in their last five, though they've also drawn twice and are missing **R. Jiménez** to a knee injury. Southampton have won two of their last five but also ate a loss to Sheffield United, so they're the less consistent outfit here.\n\nKey storylines:\n\n- **Wolverhampton's home form vs Southampton's away inconsistency** — Wolves are 12-4-2 up in the h2h over 18 games, a serious edge at Molineux\n- **R. Jiménez absence** — Wolves will lean harder on **A. Armstrong** and **B. Traoré** in attack without their striker\n- **Ward-Prowse and Downes midfield battle** — Southampton's creative pair need to weather Wolves' press or this gets ugly fast\n\nExpected lineups:\n\n- **Wolverhampton**: J. Sá, H. Bueno, L. Krejčí, Y. Mosquera, K. Trippier, André, M. Munetsi, R. Saïd, F. López, B. Traoré, A. Armstrong\n- **Southampton**: D. Peretz, R. Manning, J. Stephens, K. Schlotterbeck, J. Bree, J. Ward-Prowse, F. Downes, L. Scienza, F. Azaz, T. Fellows, L. Dobbin\n\nPrediction:\n\n**1-1 draw** — expected goals are dead even and Wolves' missing Jiménez means they won't quite break through, but Saints lack the firepower to nick all three away.",
       "ai_pred": {
         "res": "H",
-        "ph": 51.3,
-        "pd": 25.0,
-        "pa": 23.8,
+        "ph": 51.4,
+        "pd": 24.9,
+        "pa": 23.7,
         "xhg": 1.35,
         "xag": 1.3,
-        "o25": 54.2,
-        "btts": 55.9,
+        "o25": 54.1,
+        "btts": 56.1,
         "c95": 56.5,
         "score": "1-1",
         "conf": 0.51
@@ -2238,21 +2262,21 @@ var FOOTYFIXTURES = {
       "away": "Preston",
       "odds": {
         "h": 1.66,
-        "d": 3.99,
-        "a": 4.51
+        "d": 3.98,
+        "a": 4.53
       },
       "event_id": 214192,
       "round": 19,
       "btts": {
-        "yes": 1.63,
-        "no": 2.17
+        "yes": 1.62,
+        "no": 2.18
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.31,
+        "u15": 4.3,
         "o25": 1.64,
         "u25": 2.2,
-        "o35": 2.57,
+        "o35": 2.58,
         "u35": 1.46
       },
       "venue": "Turf Moor",
@@ -2263,13 +2287,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Burnley at home with injuries brewing on both sides** — this is the kind of gritty Championship dust-up where form matters less than who keeps it tight. 🏟️\n\nBurnley are patchy (1W-2D-2L lately) but have the home advantage and a solid H2H record. Preston arrive in better rhythm (2W-2D-1L) off a thumping of Cardiff, though they're missing three bodies in defense.\n\nKey storylines:\n\n- **Burnley's midfield grip**: R. Hatate and J. Laurent will need to control the tempo against Preston's stretched backline, especially with D. Satpayev and H. Mejbri sidelined.\n- **Preston's counter threat**: J. Erabi and S. Mills can punish on the break if Burnley get too adventurous; L. Nicholls will be tested early.\n- **Set-piece edge**: Both teams missing defensive depth — expect aerial pressure to play a role.\n\nExpected lineups:\n\n- **Burnley**: G. Coudert, L. Pires, I. Júlio, H. Ekdal, K. Walker, R. Hatate, J. Laurent, L. Ramazani, A. Ramsey, M. Edwards, A. Hountondji\n- **Preston North End**: L. Nicholls, A. Vukčević, A. Hughes, J. Storey, O. Offiah, A. Devine, J. Thompson, L. Leroy, D. Burgzorg, J. Erabi, S. Mills\n\nPrediction:\n\n**Burnley 1–1 Preston North End**. Cagey, balanced affair — Burnley edge it on chances but Preston's visitors' resilience forces a draw.",
       "ai_pred": {
         "res": "H",
-        "ph": 56.0,
-        "pd": 23.3,
-        "pa": 20.6,
+        "ph": 56.1,
+        "pd": 23.4,
+        "pa": 20.5,
         "xhg": 1.53,
         "xag": 1.2,
         "o25": 57.0,
-        "btts": 56.8,
+        "btts": 57.0,
         "c95": 58.4,
         "score": "1-1",
         "conf": 0.56
@@ -2291,8 +2315,8 @@ var FOOTYFIXTURES = {
       "round": 20,
       "venue": "Ewood Park",
       "inj": {
-        "h": 4,
-        "a": 1
+        "h": 5,
+        "a": 2
       },
       "ai_pred": {
         "res": "H",
@@ -2358,7 +2382,7 @@ var FOOTYFIXTURES = {
       "venue": "Loftus Road Stadium",
       "inj": {
         "h": 2,
-        "a": 1
+        "a": 3
       },
       "ai_pred": {
         "res": "H",
@@ -2519,7 +2543,7 @@ var FOOTYFIXTURES = {
       "venue": "The Hawthorns",
       "inj": {
         "h": 4,
-        "a": 2
+        "a": 4
       },
       "ai_pred": {
         "res": "H",
@@ -3168,44 +3192,34 @@ var FOOTYFIXTURES = {
       "home": "Telstar",
       "away": "Groningen",
       "odds": {
-        "h": 2.92,
-        "d": 3.72,
-        "a": 2.17
+        "h": 3.02,
+        "d": 3.69,
+        "a": 2.15
       },
       "event_id": 210931,
       "round": 15,
       "btts": {
-        "yes": 1.44,
-        "no": 2.61
+        "yes": 1.46,
+        "no": 2.56
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 5.2,
-        "o25": 1.49,
-        "u25": 2.48,
-        "o35": 2.2,
-        "u35": 1.62
+        "o15": 1.15,
+        "u15": 4.96,
+        "o25": 1.53,
+        "u25": 2.4,
+        "o35": 2.28,
+        "u35": 1.58
       },
       "venue": "BUKO Stadion",
-      "inj": {
-        "h": 0,
-        "a": 1
-      },
-      "funfacts": [
-        "Groningen haven't won in their last 7 games.",
-        "Tyrone Owusu is Telstar's top scorer with 5 goals. Thom Van Bergen has scored 10 times for Groningen.",
-        "Abdelnour Soualhia has more yellow cards (3) than any other player at Telstar. David Van der Werff has collected 3 for Groningen."
-      ],
-      "ai_preview": "**Telstar's looking to snap a rough run, but Groningen's defensive struggles are equally dire.** Both sides are limping into this one, and the vibes say \"cautious mess\" rather than fireworks. 🔥\n\nTelstar have won just once in five, though they did grab a draw against Fortuna Sittard mid-run. Groningen are even worse — zero wins in their last five, with heavy losses to Heerenveen and AZ showing they can leak goals on any given night.\n\nKey storylines:\n\n- **Telstar's attack vs Groningen's leaky defence** — the visitors have conceded 3+ in two of their last three, and Telstar will fancy pressing that weakness\n- **Set-piece battles matter** — with neither team clicking in open play, dead-ball situations could decide this\n- **H2H edge to Groningen** — they won both recent meetings, so they come in with mental confidence despite the form\n\nExpected lineups:\n\n- **SC Telstar**: R. Koeman Jr, M. Peersman, A. Soualhia, S. Valk, G. Alders, N. Rossen, I. Ahmed, T. Owusu, P. Brouwer, A. Martha, N. Þórisson\n- **FC Groningen**: E. Vaessen, W. Prins, T. Blokzijl, M. Csinger, J. Schreuders, T. d. Jonge, P. Clement, J. Ondrejka, B. Darri Willumsson, D. v. d. Werff, T. v. Bergen\n\nPrediction:\n\n**Draw 1-1.** Both defences are shaky enough that a goal each feels likely, but neither outfit has the cutting edge to impose a win. Coin flip vibe, slight lean to Groningen's historical edge.",
       "ai_pred": {
         "res": "A",
-        "ph": 32.0,
+        "ph": 31.8,
         "pd": 25.1,
-        "pa": 42.9,
+        "pa": 43.1,
         "xhg": 1.73,
         "xag": 1.73,
         "o25": 62.6,
-        "btts": 64.4,
+        "btts": 64.1,
         "c95": 52.6,
         "score": "1-1",
         "conf": 0.43
@@ -3239,96 +3253,50 @@ var FOOTYFIXTURES = {
       "league": "Eredivisie",
       "date": "05/12/2026",
       "time": "15:30",
-      "home": "Willem II Tilburg",
+      "home": "Willem II",
       "away": "Feyenoord",
       "odds": {
-        "h": 11.54,
-        "d": 7.39,
+        "h": 11.65,
+        "d": 7.47,
         "a": 1.19
       },
       "event_id": 210933,
       "round": 15,
       "btts": {
-        "yes": 1.75,
-        "no": 1.96
+        "yes": 1.77,
+        "no": 1.95
       },
       "ou": {
         "o15": 1.07,
-        "u15": 7.14,
+        "u15": 7.24,
         "o25": 1.3,
-        "u25": 3.26,
-        "o35": 1.81,
-        "u35": 1.91
+        "u25": 3.27,
+        "o35": 1.8,
+        "u35": 1.93
       },
       "venue": "Koning Willem II Stadion",
       "inj": {
-        "h": 1,
-        "a": 1
+        "h": 4,
+        "a": 2
       },
+      "funfacts": [
+        "Feyenoord haven't won in their last 8 games.",
+        "Willem II's home record this season: 0-2-4.",
+        "Devin Haen is Willem II's top scorer with 4 goals. Anis Hadj Moussa has scored 7 times for Feyenoord."
+      ],
       "ai_preview": "**Willem II hosting a Feyenoord side in freefall** — this feels like a classic trap game, but the visitors have just enough firepower to nick it. 🔴\n\nWillem II are stuck in neutral (2D, 3L in five), while Feyenoord are genuinely struggling (1D, 4L in five). That said, Tilburg's home record and attacking depth might not be enough to punish a rattled Rotterdam outfit looking to salvage their season.\n\nKey storylines:\n\n- **Feyenoord's injury crisis**: J. Moder out means midfield depth takes a hit, but **G. Zechiël** and crew will need to scrape a win anyway\n- **Willem II chasing momentum**: Two draws in their last three suggest defensive solidity; **D. Haen** up top must convert chances\n- **Head-to-head weight**: Feyenoord dominate this fixture (44 wins to 12), though recent form is a leveler ⚽\n\nExpected lineups:\n\n- **Willem II Tilburg**: M. Delanghe, N. Tjoe-A-On, M. Dekker, F. Stam, H. ter Avest, C. Twigt, T. Vilhena, V. van Crooij, U. v. Aalst, J. Slory, D. Haen\n- **Feyenoord**: T. Ernst, J. López, M. Mármol, T. Watanabe, G. Read, C. Vanhoutte, G. Zechiël, L. Valente, O. Targhalline, N. Ferri, A. Hadj Moussa\n\nPrediction:\n\n**1-2 Feyenoord**. Tilburg's solidity keeps it tight, but Feyenoord's xG edge (2.4 to 1.1) and pedigree edge out the hosts.",
       "ai_pred": {
         "res": "A",
-        "ph": 8.2,
-        "pd": 12.7,
-        "pa": 79.1,
+        "ph": 8.1,
+        "pd": 12.6,
+        "pa": 79.3,
         "xhg": 1.11,
         "xag": 2.43,
-        "o25": 71.2,
-        "btts": 53.4,
+        "o25": 71.3,
+        "btts": 53.0,
         "c95": 46.5,
         "score": "1-2",
         "conf": 0.79
-      },
-      "api_h2h": {
-        "n": 66,
-        "w": 12,
-        "d": 10,
-        "l": 44,
-        "m": [
-          [
-            "18/01/2025",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "10/08/2024",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "02/04/2022",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "15/08/2021",
-            1,
-            0,
-            4,
-            "L"
-          ],
-          [
-            "14/02/2021",
-            0,
-            5,
-            0,
-            "L"
-          ],
-          [
-            "04/10/2020",
-            1,
-            1,
-            4,
-            "L"
-          ]
-        ],
-        "ag": 3.27
       }
     },
     {
@@ -3339,7 +3307,7 @@ var FOOTYFIXTURES = {
       "home": "Sparta Rotterdam",
       "away": "Nijmegen",
       "odds": {
-        "h": 3.07,
+        "h": 3.08,
         "d": 3.86,
         "a": 2.04
       },
@@ -3353,25 +3321,25 @@ var FOOTYFIXTURES = {
         "o15": 1.1,
         "u15": 5.99,
         "o25": 1.4,
-        "u25": 2.77,
-        "o35": 2.0,
+        "u25": 2.78,
+        "o35": 1.99,
         "u35": 1.75
       },
       "venue": "Het Kasteel",
       "inj": {
         "h": 2,
-        "a": 2
+        "a": 3
       },
       "ai_preview": "**Sparta's misfiring at home meets NEC's inconsistent road record** — this one screams cagey and tight, with neither side exactly oozing confidence. 🏟️\n\nSparta have been a mess lately (1W-3L in their last five), including that embarrassing 1-5 hammering vs AZ, though they did hold Cambuur to a 2-2 draw. NEC are the form team on paper (3W in five), but crucially they've looked shaky away from home and lost to Twente most recently.\n\nKey storylines:\n\n- **Sparta need to arrest their home form collapse** — only one win in five is relegation-zone territory, and Het Kasteel hasn't been a fortress\n- **NEC's road woes could bite them despite recent wins** — traveling to Rotterdam is a different beast than beating Rennes at home\n- **Monteiro and Thomas** will be NEC's creative hub, with **van Cruijsen** tasked to disrupt from Sparta's midfield\n\nExpected lineups:\n\n- **Sparta Rotterdam**: Bednarek, Kuipers, Young, Martins Indi, Martes, Hatenboer, Baas, Babadi, van Cruijsen, Van Bergen, Zonneveld\n- **NEC Nijmegen**: Crettaz, Kaplan, Storm, Sandler, Fonville, Nejašmić, Bischoff, Monteiro, Thomas, Chery, Lebreton\n\nPrediction:\n\n**1-1 draw**. Both sides are flaky enough right now that a stalemate feels like the path of least resistance.",
       "ai_pred": {
         "res": "A",
-        "ph": 30.3,
+        "ph": 30.2,
         "pd": 24.1,
         "pa": 45.6,
         "xhg": 1.7,
         "xag": 1.79,
         "o25": 66.5,
-        "btts": 67.3,
+        "btts": 67.4,
         "c95": 48.4,
         "score": "1-1",
         "conf": 0.46
@@ -3385,7 +3353,7 @@ var FOOTYFIXTURES = {
       "home": "AZ Alkmaar",
       "away": "PSV Eindhoven",
       "odds": {
-        "h": 2.75,
+        "h": 2.73,
         "d": 3.84,
         "a": 2.23
       },
@@ -3393,15 +3361,15 @@ var FOOTYFIXTURES = {
       "round": 15,
       "btts": {
         "yes": 1.32,
-        "no": 3.12
+        "no": 3.16
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.59,
+        "u15": 6.69,
         "o25": 1.36,
-        "u25": 2.97,
+        "u25": 2.98,
         "o35": 1.89,
-        "u35": 1.83
+        "u35": 1.84
       },
       "venue": "AFAS Stadion",
       "inj": {
@@ -3411,13 +3379,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**PSV rolling into Alkmaar with serious pedigree, but AZ's been on a ridiculous run at home.** This is shaping up as a proper Eredivisie clash between two sides playing very different vibes right now. 🔥\n\nAZ have won 3 of their last 5 and demolished Sparta Rotterdam 5-1 at home, while PSV's domestic form is mixed — they beat NEC 4-1 but just got spanked 1-5 by Real Madrid midweek. Home advantage is real in this one.\n\nKey storylines:\n\n- **AZ's attacking depth** vs a PSV defense without **J. Schouten** (ACL) means the hosts can press high and hit on the break all night\n- **C. Stengs** and **R. Daal** running the AZ midfield against **K. Sano** and **G. Til** in a battle for tempo control\n- PSV's historical dominance (38 wins in 57 H2Hs) gives them edge on paper, but AZ's home form says different\n\nExpected lineups:\n\n- **AZ Alkmaar**: J. De Busser, M. Chávez, W. Hoedt, W. Goes, D. Kasius, P. Koopmeiners, D. Kwakman, R. Daal, C. Stengs, A. Oufkir, B. Kovács\n- **PSV Eindhoven**: M. Kovář, S. Dest, A. Obispo, Y. Gasiorowski, L. Geertruida, K. Sano, G. Til, R. van Bommel, S. Mijnans, E. Bajraktarević, F. Kostić\n\nPrediction:\n\n**1-1 draw** — both sides cancel each other out; AZ's firepower meets PSV's experience in a stalemate.",
       "ai_pred": {
         "res": "A",
-        "ph": 33.9,
-        "pd": 24.3,
-        "pa": 41.8,
+        "ph": 34.1,
+        "pd": 24.2,
+        "pa": 41.7,
         "xhg": 1.84,
         "xag": 1.81,
-        "o25": 68.6,
-        "btts": 69.8,
+        "o25": 68.7,
+        "btts": 70.1,
         "c95": 51.2,
         "score": "1-1",
         "conf": 0.42
@@ -3439,17 +3407,21 @@ var FOOTYFIXTURES = {
       "round": 15,
       "btts": {
         "yes": 1.54,
-        "no": 2.28
+        "no": 2.3
       },
       "ou": {
-        "o15": 1.19,
-        "u15": 4.16,
+        "o15": 1.2,
+        "u15": 4.2,
         "o25": 1.66,
         "u25": 2.14,
-        "o35": 2.59,
+        "o35": 2.6,
         "u35": 1.44
       },
       "venue": "Fortuna Sittard Stadion",
+      "inj": {
+        "h": 1,
+        "a": 0
+      },
       "ai_preview": "**Fortuna Sittard are the slight favorites here**, but don't sleep on PEC Zwolle's grinding consistency — this feels like a cagey Eredivisie scrap waiting to happen. 🔥\n\nFortuna are 2W-2D-1L lately with some ups and downs at home, while Zwolle haven't lost in five (2W-3D) but keep grinding out draws. The head-to-head slightly favors Zwolle historically (8-6-2), but form trends tighter than a Dutch bicycle lock.\n\nKey storylines:\n\n- **Fortuna's attack** leans on É. Michut and M. Ihattaren to unlock a stubborn Zwolle backline anchored by N. Viergever\n- **PEC's midfield** (R. Thomas, T. Sommer) needs to control tempo and feed S. v. Hooijdonk on the break\n- Both sides are draw-prone — expect defensive shape and missed chances\n\nExpected lineups:\n\n- **Fortuna Sittard**: M. Branderhorst, J. Hubner, I. Pinto, R. Guth, S. Van Ottele, J. Dahlhaus, S. 't Zand, P. Brittijn, É. Michut, M. Ihattaren, L. Zeefuik\n- **PEC Zwolle**: J. Schendelaar, D. v. d. Haar, N. Viergever, S. Graves, O. Aertssen, R. Thomas, T. Sommer, I. Cissoko, T. Oosting, D. Mbayo, S. v. Hooijdonk\n\nPrediction:\n\n**1-1**. Fortuna edge it on the day, but Zwolle's draw habit bites — both sides cancel each other out.",
       "ai_pred": {
         "res": "H",
@@ -3459,7 +3431,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.7,
         "xag": 1.37,
         "o25": 56.4,
-        "btts": 59.6,
+        "btts": 59.8,
         "c95": 54.0,
         "score": "1-1",
         "conf": 0.44
@@ -3552,7 +3524,7 @@ var FOOTYFIXTURES = {
         "xag": 1.27,
         "o25": 71.2,
         "btts": 61.1,
-        "c95": 53.4,
+        "c95": 53.5,
         "score": "2-1",
         "conf": 0.71
       }
@@ -3611,19 +3583,19 @@ var FOOTYFIXTURES = {
       "home": "Den Haag",
       "away": "Excelsior",
       "odds": {
-        "h": 2.36,
+        "h": 2.35,
         "d": 3.53,
-        "a": 2.77
+        "a": 2.78
       },
       "event_id": 210925,
       "round": 15,
       "btts": {
-        "yes": 1.51,
-        "no": 2.42
+        "yes": 1.52,
+        "no": 2.38
       },
       "ou": {
         "o15": 1.2,
-        "u15": 4.22,
+        "u15": 4.23,
         "o25": 1.66,
         "u25": 2.19,
         "o35": 2.55,
@@ -3633,13 +3605,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**ADO's looking to bounce back at home, but Excelsior's quietly building form** — these two are right in the thick of a messy midtable scrap, and neither can afford a slip. 🔴\n\nADO have been yo-yo inconsistent (beat Sparta 3-1, then got hammered 0-3 by Ajax), while Excelsior just shocked Feyenoord 3-2 away but can't string together wins. Head-to-head tells the story: ADO's got the edge historically, winning 9 of the last 20.\n\nKey storylines:\n\n- **ADO's home record vs Excelsior's road form** — the visitors have wobbled lately (0-1 to Go Ahead), so the Bingoal should count\n- **Excelsior's attack is live right now** — especially after dismantling Feyenoord; **van Gassel** will need a sharp day in net\n- **ADO need a statement** — another loss and the pressure mounts; **Rottier** and **Hawkins** up front have to deliver\n\nExpected lineups:\n\n- **ADO Den Haag**: K. Nikièma, Y. Eduardo, P. Mulder, M. Hokke, O. Raterink, J. Kilo, M. Waem, N. Thomas, M. Šín, J. Hawkins, E. Rottier\n- **Excelsior**: S. van Gassel, K. Bos, J. Plug, C. Widell, E. d. S. Moreira, R. Meissen, I. Yegoian, L. Hartjes, Á. O. Thorsteinsson, M. Domínguez, A. Sliti\n\nPrediction:\n\n**1-1 draw**. Both sides have enough juice to threaten, but neither can seal it — a cagey, tit-for-tat afternoon that'll leave both camps wanting more. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 39.7,
+        "ph": 39.8,
         "pd": 26.5,
-        "pa": 33.8,
+        "pa": 33.7,
         "xhg": 1.62,
         "xag": 1.66,
         "o25": 57.2,
-        "btts": 61.6,
+        "btts": 61.1,
         "c95": 46.3,
         "score": "1-1",
         "conf": 0.4
@@ -3784,7 +3756,7 @@ var FOOTYFIXTURES = {
       "league": "Eredivisie",
       "date": "13/12/2026",
       "time": "13:30",
-      "home": "Willem II Tilburg",
+      "home": "Willem II",
       "away": "Den Haag",
       "odds": null,
       "event_id": 210942,
@@ -3872,7 +3844,7 @@ var FOOTYFIXTURES = {
       "date": "18/12/2026",
       "time": "19:00",
       "home": "Telstar",
-      "away": "Willem II Tilburg",
+      "away": "Willem II",
       "odds": null,
       "event_id": 210951,
       "round": 17,
@@ -3909,23 +3881,23 @@ var FOOTYFIXTURES = {
       "home": "Alaves",
       "away": "Espanol",
       "odds": {
-        "h": 1.94,
-        "d": 3.4,
-        "a": 3.99
+        "h": 1.95,
+        "d": 3.37,
+        "a": 4.03
       },
       "event_id": 215662,
       "round": 15,
       "btts": {
-        "yes": 1.87,
-        "no": 1.85
+        "yes": 1.92,
+        "no": 1.82
       },
       "ou": {
-        "o15": 1.35,
-        "u15": 3.08,
-        "o25": 2.1,
-        "u25": 1.71,
-        "o35": 3.66,
-        "u35": 1.25
+        "o15": 1.36,
+        "u15": 3.03,
+        "o25": 2.14,
+        "u25": 1.69,
+        "o35": 3.75,
+        "u35": 1.24
       },
       "venue": "Estadio de Mendizorroza",
       "inj": {
@@ -3940,13 +3912,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Alavés are absolutely rolling right now**, sitting on four wins from their last five and fresh off a shock victory at the Bernabéu. Espanyol, meanwhile, are grinding out results but showing real vulnerability — two blank draws mixed with a narrow win isn't exactly a recipe for crashing a party. 🔥\n\nAlavés have the momentum and home advantage, but Espanyol's defensive shape (two injuries aside) keeps them scrappy. The form gap is real, yet Espanyol rarely get blown out.\n\nKey storylines:\n\n- **Alavés' attacking buzz**: They're scoring freely with **Martínez** and **Díaz** looking sharp in that front pair.\n- **Espanyol's draw default**: They've gone 0-0 twice in four games — solid defense but blunt offense, especially without **González**.\n- **Injury pile-up at Alavés**: Missing four players including **Benavídez** and **Garcés** is a chunk, but the XI still looks potent.\n\nExpected lineups:\n\n- **Deportivo Alavés**: Sivera, Tenaglia, Koski, Valentini, Rebbach, Á. Pérez, P. Ibáñez, Blanco, Suárez, Martínez, Díaz\n- **Espanyol**: Fortuno, Cabrera, Hilali, Riedel, J. Á. López, P. Lozano, Expósito, R. Fernández, Hernández, Zaragoza, A. S. Vargas\n\nPrediction:\n\n**1-1 draw**. Alavés edge it on form and setup, but Espanyol's stubborn rearguard will hold firm.",
       "ai_pred": {
         "res": "H",
-        "ph": 48.6,
-        "pd": 27.7,
+        "ph": 48.5,
+        "pd": 27.8,
         "pa": 23.7,
         "xhg": 1.61,
         "xag": 1.02,
-        "o25": 45.1,
-        "btts": 49.9,
+        "o25": 45.2,
+        "btts": 49.3,
         "c95": 50.1,
         "score": "1-1",
         "conf": 0.49
@@ -3960,23 +3932,23 @@ var FOOTYFIXTURES = {
       "home": "Santander",
       "away": "La Coruna",
       "odds": {
-        "h": 2.3,
+        "h": 2.31,
         "d": 3.69,
-        "a": 2.81
+        "a": 2.79
       },
       "event_id": 215667,
       "round": 15,
       "btts": {
         "yes": 1.42,
-        "no": 2.68
+        "no": 2.69
       },
       "ou": {
         "o15": 1.14,
-        "u15": 5.14,
+        "u15": 5.11,
         "o25": 1.5,
-        "u25": 2.51,
-        "o35": 2.24,
-        "u35": 1.62
+        "u25": 2.49,
+        "o35": 2.25,
+        "u35": 1.61
       },
       "venue": "El Sardinero",
       "inj": {
@@ -3986,13 +3958,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Real Racing Club's looking to keep the momentum rolling at home**, but **Depor's got the H2H edge** and they're no pushovers — this could be a cagey affair. 🔴\n\nRacing are clicking (3 wins in their last 5), though they've shipped goals aplenty. Depor are streaky and just took a shellacking from Barca, but they've got history on their side in this fixture — 18 wins to Racing's 12 in the last 40.\n\nKey storylines:\n\n- **S. Canales and I. Martín** will need to orchestrate Racing's attacking play with key defenders **A. Mantilla and A. Martín sidelined**\n- **P. Aubameyang leads Depor's charge** in a high-octane 4-2-3-1 setup that can punish on the counter\n- Racing's home record vs Depor's ability to stay compact — a classic cagey duel brewing 🎯\n\nExpected lineups:\n\n- **Real Racing Club**: J. Agirrezabala, P. Ramón, J. Belocian, J. Salinas, I. Vicente, I. Martín, S. Canales, A. Villalibre, Y. Zabiri\n- **Deportivo de A Coruña**: L. Román, J. M. Giménez, M. Loureiro, B. Ede, M. Soriano, L. Cruz, B. Nsongo, Y. Hernández, P. Aubameyang\n\nPrediction:\n\n**1-1 draw**. Racing edge slightly, but Depor's resilience and historical pedigree in this matchup point to a stalemate.",
       "ai_pred": {
         "res": "H",
-        "ph": 40.9,
+        "ph": 40.8,
         "pd": 25.5,
-        "pa": 33.5,
+        "pa": 33.7,
         "xhg": 1.83,
         "xag": 1.51,
-        "o25": 62.6,
-        "btts": 65.0,
+        "o25": 62.5,
+        "btts": 65.1,
         "c95": 60.6,
         "score": "1-1",
         "conf": 0.41
@@ -4006,9 +3978,9 @@ var FOOTYFIXTURES = {
       "home": "Vallecano",
       "away": "Levante",
       "odds": {
-        "h": 1.79,
+        "h": 1.78,
         "d": 3.78,
-        "a": 4.2
+        "a": 4.21
       },
       "event_id": 215666,
       "round": 15,
@@ -4018,10 +3990,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.21,
-        "u15": 4.08,
+        "u15": 4.06,
         "o25": 1.71,
-        "u25": 2.1,
-        "o35": 2.72,
+        "u25": 2.09,
+        "o35": 2.73,
         "u35": 1.42
       },
       "venue": "Estadio de Vallecas",
@@ -4029,6 +4001,11 @@ var FOOTYFIXTURES = {
         "h": 3,
         "a": 3
       },
+      "funfacts": [
+        "Levante's away record this season: 0-4-3.",
+        "Sergio Camello is Vallecano's top scorer with 7 goals. Brugue has scored 5 times for Levante.",
+        "During the last 14 meetings with Vallecano playing at home, Vallecano have won 6 times, there have been 4 draws while Levante have won 4 times. The goal difference is 22-16 in favour of Vallecano."
+      ],
       "ai_preview": "**Rayo hits Levante at the Vallecas fortress, but injuries and form wobbles make this a proper scrap.** 🔴 Both sides have injury woes and inconsistency written all over their last five — think tightly contested, goals at a premium.\n\nRayo have won two of their last three but shipped four to Europa; Levante are limping along at 1W-2D-2L and just took a 3-1 hammering at home. The head-to-head is dead even (9-9-6), so there's zero historical edge here.\n\nKey storylines:\n\n- **Rayo's defensive absences** (Batalla, Felipe, Camello out) versus **Levante's shaky backline** — both defenses are stretched thin\n- **Alemão and Nteka leading Rayo's attack** against a Levante side that's been bleeding goals lately\n- Home advantage at Vallecas often matters, but Levante's traveling form is dreadful\n\nExpected lineups:\n\n- **Rayo Vallecano**: E. Audero, M. Sadick, F. Lejeune, A. Pedrosa, A. Rațiu, U. López, P. I. Ciss, J. de Frutos, Á. García, Alemão, R. Nteka\n- **Levante UD**: M. Ryan, I. Ndukwe, A. Mandi, N. Pérez, Adri, J. A. Olasagasti, D. Requena, H. Sotelo, T. Fernández, E. Eyong, I. Romero\n\nPrediction:\n\n**1-1 draw.** Rayo edges it on paper, but both offenses lack rhythm — expect stalemate at Vallecas. ⚽",
       "ai_pred": {
         "res": "H",
@@ -4037,9 +4014,9 @@ var FOOTYFIXTURES = {
         "pa": 22.3,
         "xhg": 1.74,
         "xag": 1.2,
-        "o25": 55.1,
+        "o25": 55.0,
         "btts": 56.1,
-        "c95": 52.0,
+        "c95": 51.9,
         "score": "1-1",
         "conf": 0.53
       }
@@ -4052,21 +4029,21 @@ var FOOTYFIXTURES = {
       "home": "Villarreal",
       "away": "Sociedad",
       "odds": {
-        "h": 1.75,
-        "d": 4.21,
-        "a": 3.95
+        "h": 1.76,
+        "d": 4.19,
+        "a": 3.93
       },
       "event_id": 215669,
       "round": 15,
       "btts": {
-        "yes": 1.4,
-        "no": 2.75
+        "yes": 1.39,
+        "no": 2.77
       },
       "ou": {
         "o15": 1.1,
-        "u15": 6.27,
-        "o25": 1.38,
-        "u25": 2.89,
+        "u15": 6.24,
+        "o25": 1.39,
+        "u25": 2.88,
         "o35": 1.97,
         "u35": 1.8
       },
@@ -4078,14 +4055,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Villarreal are rolling, Real Sociedad are stumbling** — this is the kind of fixture where form matters big time. 🔥\n\nThe Yellow Submarine just won four of their last five, while Sociedad have managed just one win in the same stretch. Villarreal's home record and recent attacking spark give them the edge, but injuries on both sides could shuffle the script.\n\nKey storylines:\n\n- **Villarreal's firepower** without Diatta, Akhomach, and Saliba means the attack relies on fresh legs like Mikautadze and Oluwaseyi\n- **Real Sociedad's defensive issues** — they've conceded 8 goals in their last two league games and face a Villarreal side that's clicking\n- **Remiro under pressure** — the Sociedad keeper has had a rough patch and faces another test at the Ceramica\n\nExpected lineups:\n\n- **Villarreal**: Gulácsi, Mouriño, L. Costa, Navarro, Foyth, Buchanan, Macia, Gueye, El Jmili, Oluwaseyi, Mikautadze\n- **Real Sociedad**: Remiro, J. Martin, Sarr, Gómez, Zubeldia, Gorrotxategi, Sučić, Soler, Guedes, Oyarzabal, Óskarsson\n\nPrediction:\n\n**1-1 draw** — Villarreal should control this but Sociedad will scrape a point away from home.",
       "ai_pred": {
         "res": "H",
-        "ph": 53.9,
-        "pd": 22.3,
-        "pa": 23.8,
+        "ph": 53.5,
+        "pd": 22.5,
+        "pa": 24.0,
         "xhg": 1.98,
         "xag": 1.31,
-        "o25": 67.4,
-        "btts": 65.7,
-        "c95": 57.6,
+        "o25": 67.2,
+        "btts": 66.0,
+        "c95": 57.5,
         "score": "1-1",
         "conf": 0.54
       }
@@ -4098,9 +4075,9 @@ var FOOTYFIXTURES = {
       "home": "Barcelona",
       "away": "Celta",
       "odds": {
-        "h": 1.14,
-        "d": 8.97,
-        "a": 13.82
+        "h": 1.15,
+        "d": 8.88,
+        "a": 13.72
       },
       "event_id": 215663,
       "round": 15,
@@ -4109,12 +4086,12 @@ var FOOTYFIXTURES = {
         "no": 2.01
       },
       "ou": {
-        "o15": 1.04,
-        "u15": 9.3,
-        "o25": 1.22,
-        "u25": 3.99,
-        "o35": 1.58,
-        "u35": 2.28
+        "o15": 1.05,
+        "u15": 9.21,
+        "o25": 1.23,
+        "u25": 3.91,
+        "o35": 1.6,
+        "u35": 2.26
       },
       "venue": "Spotify Camp Nou",
       "inj": {
@@ -4124,16 +4101,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Barcelona in total beast mode right now** — five straight wins, cruising into this one against a Celta side that's limped to 1W in their last five. This should be a coronation. ⚽\n\nBarça's offensive firepower is relentless: **Raphinha**, **Lamine Yamal**, and **Gavi Jesus** are clicking in attack, while Celta can't find rhythm to save their lives. Even with **de Jong** sidelined, the midfield stays sharp. Celta's leaky backline isn't built to weather this storm.\n\nKey storylines:\n\n- **Raphinha** and the Barça wingers should have a field day against a Celta defense missing defensive cover\n- Barcelona's **midfield three** (Pedri, Yamal, and company) controlling tempo and cutting passing lanes\n- **Gavi Jesus** looking to extend his hot streak in a lopsided matchup\n\nExpected lineups:\n\n- **FC Barcelona**: J. García, G. Martín, P. Cubarsí, J. Cancelo, E. García, Pedri, L. Yamal, Raphinha, A. Gordon, K. Adeyemi, G. Jesus\n- **Celta Vigo**: I. Radu, M. Alonso, Y. Lago, S. Cáceres, S. Carreira, J. Rodríguez, H. Burcio, A. Febas\n\nPrediction:\n\n**Barcelona 2-0 Celta**\n\nExpect a clinical Barça performance at the Camp Nou — Celta won't have the answers. 🔵🔴",
       "ai_pred": {
         "res": "H",
-        "ph": 82.6,
-        "pd": 10.5,
-        "pa": 6.8,
+        "ph": 82.4,
+        "pd": 10.7,
+        "pa": 6.9,
         "xhg": 2.54,
         "xag": 0.91,
-        "o25": 76.0,
+        "o25": 75.5,
         "btts": 53.8,
         "c95": 45.6,
         "score": "2-0",
-        "conf": 0.83
+        "conf": 0.82
       }
     },
     {
@@ -4177,7 +4154,7 @@ var FOOTYFIXTURES = {
         "xag": 1.2,
         "o25": 45.8,
         "btts": 51.8,
-        "c95": 42.0,
+        "c95": 41.9,
         "score": "1-1",
         "conf": 0.45
       }
@@ -4190,23 +4167,23 @@ var FOOTYFIXTURES = {
       "home": "Ath Bilbao",
       "away": "Real Madrid",
       "odds": {
-        "h": 4.9,
-        "d": 4.44,
-        "a": 1.57
+        "h": 5.04,
+        "d": 4.49,
+        "a": 1.55
       },
       "event_id": 215660,
       "round": 15,
       "btts": {
-        "yes": 1.51,
-        "no": 2.43
+        "yes": 1.52,
+        "no": 2.4
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 5.25,
+        "o15": 1.13,
+        "u15": 5.3,
         "o25": 1.47,
-        "u25": 2.62,
+        "u25": 2.64,
         "o35": 2.19,
-        "u35": 1.67
+        "u35": 1.68
       },
       "venue": "San Mamés",
       "inj": {
@@ -4216,16 +4193,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**San Mamés is about to get spicy** — Athletic Club in hot form at home, but Real Madrid's looking almost untouchable. This could get messy. ⚡\n\nAthletic are riding three wins in five and have serious bite in front of their own crowd. Real Madrid, though, just steamrolled PSV 5-1 and sit comfortably atop La Liga form. The visitors' depth crisis (Endrick, Rodrygo, Alexander-Arnold all out) gives Bilbao a sniff, but Mbappé and Vinícius Jr. are still terrifying.\n\nKey storylines:\n\n- **I. Williams** and **Athletic's attack** hungry to punish a wounded Real Madrid at home\n- **Mbappé and Vinícius Jr.** spearheading a Madrid side that's barely put a foot wrong lately\n- Injuries pile up for both sides, but Real Madrid's star power should weather the storm\n\nExpected lineups:\n\n- **Athletic Club**: U. Simón, Y. Berchiche, A. Laporte, A. Paredes, B. Prados, B. Gerenabarrena, Á. Berenguer, P. Canales, R. Navarro, I. Williams\n- **Real Madrid**: T. Courtois, M. Cucurella, D. Huijsen, A. Rüdiger, F. Valverde, J. Bellingham, B. Silva, Vinícius Jr., A. Güler, Y. Diomande, K. Mbappé\n\nPrediction:\n\n**1-1 draw**. Madrid's the edge, but Athletic's home advantage and form make this a proper battle—neither side will roll over.",
       "ai_pred": {
         "res": "A",
-        "ph": 19.1,
-        "pd": 21.1,
-        "pa": 59.7,
+        "ph": 18.6,
+        "pd": 20.9,
+        "pa": 60.5,
         "xhg": 1.34,
         "xag": 1.66,
-        "o25": 63.7,
-        "btts": 61.3,
+        "o25": 63.8,
+        "btts": 60.9,
         "c95": 53.6,
         "score": "1-1",
-        "conf": 0.6
+        "conf": 0.61
       }
     },
     {
@@ -4257,7 +4234,7 @@ var FOOTYFIXTURES = {
       "venue": "Coliseum Alfonso Pérez",
       "inj": {
         "h": 3,
-        "a": 3
+        "a": 4
       },
       "ai_preview": "**Getafe's rebuild meets Valencia's hot streak in a collision of opposite trajectories.** One side's desperate to find the net after five matches without a win; the other's humming along with three victories in their last five. 🔴\n\nGetafe are genuinely struggling — four losses and a draw across their last five outings have them scrapping for form at the Coliseum. Valencia, by contrast, are clicking: three wins in their last five games signal genuine momentum, though missing key players like D. López and U. Sadiq stings.\n\nKey storylines:\n\n- **E. Ünal** and **M. Satriano** need to finally unlock Getafe's attack after a drought that's lasted far too long\n- **Valencia's midfield balance** (Pepelu and R. Sato) faces a stern test against **O. Mangala** and **R. Terrats** in the middle\n- **A. Danjuma** and **L. Rioja** will probe Getafe's shaky flanks relentlessly\n\nExpected lineups:\n\n- **Getafe**: D. Soria, N. Gudelj, Djené, A. García, S. Boselli, O. Mangala, R. Terrats, F. Serrano, A. Risco, M. Satriano, E. Ünal\n- **Valencia**: S. Dimitrievski, J. L. Gayà, C. Tárrega, J. De Haas, P. Maffeo, R. Sato, Pepelu, J. Guerra, L. Rioja, A. Danjuma, H. Duro\n\nPrediction:\n\n**1-1 Draw.** Valencia edge the stats but Getafe's desperation at home keeps it level. 🤝",
       "ai_pred": {
@@ -4265,7 +4242,7 @@ var FOOTYFIXTURES = {
         "ph": 38.8,
         "pd": 31.7,
         "pa": 29.4,
-        "xhg": 1.14,
+        "xhg": 1.15,
         "xag": 1.18,
         "o25": 34.9,
         "btts": 44.7,
@@ -4311,7 +4288,7 @@ var FOOTYFIXTURES = {
         "ph": 57.9,
         "pd": 22.1,
         "pa": 20.0,
-        "xhg": 1.78,
+        "xhg": 1.79,
         "xag": 1.19,
         "o25": 61.9,
         "btts": 59.8,
@@ -4349,7 +4326,7 @@ var FOOTYFIXTURES = {
       "venue": "Ramón Sánchez Pizjuán",
       "inj": {
         "h": 3,
-        "a": 3
+        "a": 4
       },
       "ai_pred": {
         "res": "H",
@@ -4697,22 +4674,22 @@ var FOOTYFIXTURES = {
       "home": "Sociedad B",
       "away": "Leganes",
       "odds": {
-        "h": 2.2,
-        "d": 3.35,
-        "a": 2.98
+        "h": 2.22,
+        "d": 3.34,
+        "a": 2.91
       },
       "event_id": 214951,
       "round": 17,
       "btts": {
-        "yes": 1.58,
-        "no": 2.24
+        "yes": 1.59,
+        "no": 2.23
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.93,
+        "u15": 3.95,
         "o25": 1.75,
-        "u25": 2.06,
-        "o35": 2.8,
+        "u25": 2.05,
+        "o35": 2.81,
         "u35": 1.41
       },
       "venue": "Estadio Ciudad Deportiva Zubieta",
@@ -4720,19 +4697,24 @@ var FOOTYFIXTURES = {
         "h": 1,
         "a": 1
       },
+      "funfacts": [
+        "Real Sociedad B haven't won in their last 4 games.",
+        "When playing at home, Real Sociedad B have not lost to Leganes in their last 3 encounters.",
+        "Real Sociedad B's home record this season: 1-2-5."
+      ],
       "ai_preview": "**Real Sociedad B's looking to bounce back at home, but Leganés are in serious form** — this Segunda División clash has all the makings of a cagey, tight affair. 🔥\n\nSociedad B have stumbled lately (1W from their last 5), but Leganés are rolling with three wins in five and barely broke a sweat in a goalless stalemate last time out. The home side need to tighten up defensively after conceding three to Cádiz; Leganés' missing **Á. Morata** (muscle injury) could blunt their attacking edge.\n\nKey storylines:\n\n- **Real Sociedad B's shaky defense** vs a clinical Leganés side that just beat FC Andorra 3-1\n- **Head-to-head edge tilts Sociedad's way** (2 wins in the last four meetings), but form suggests otherwise\n- Home pressure in San Sebastian — **I. Olasagasti** and the backline must hold firm against **Á. Millán** and company\n\nExpected lineups:\n\n- **Real Sociedad B**: L. Olasagasti, J. Balda, I. Calderon, I. Ropero, J. Garro, A. Marchal, T. Carbonell, I. Aguirre\n- **Leganés**: L. Zidane, E. Franquesa, Marvel, I. Miquel, Á. Tejero, I. Gharbi, D. Rodríguez, M. Atienza\n\nPrediction:\n\n**1-1 draw**. Sociedad B scrape a point at home, but neither side quite has the cutting edge to separate.",
       "ai_pred": {
         "res": "H",
-        "ph": 41.8,
+        "ph": 41.2,
         "pd": 27.4,
-        "pa": 30.8,
+        "pa": 31.4,
         "xhg": 1.56,
         "xag": 1.29,
-        "o25": 54.0,
-        "btts": 58.4,
+        "o25": 53.9,
+        "btts": 58.1,
         "c95": 51.5,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.41
       }
     },
     {
@@ -4743,22 +4725,22 @@ var FOOTYFIXTURES = {
       "home": "Sabadell",
       "away": "Eibar",
       "odds": {
-        "h": 2.3,
-        "d": 3.11,
-        "a": 2.96
+        "h": 2.45,
+        "d": 3.1,
+        "a": 2.78
       },
       "event_id": 214946,
       "round": 17,
       "btts": {
-        "yes": 1.84,
+        "yes": 1.85,
         "no": 1.86
       },
       "ou": {
         "o15": 1.38,
         "u15": 2.87,
-        "o25": 2.17,
-        "u25": 1.67,
-        "o35": 3.89,
+        "o25": 2.19,
+        "u25": 1.66,
+        "o35": 3.98,
         "u35": 1.23
       },
       "venue": "Nova Creu Alta",
@@ -4766,19 +4748,24 @@ var FOOTYFIXTURES = {
         "h": 2,
         "a": 1
       },
+      "funfacts": [
+        "Sabadell's home record this season: 3-4-0.",
+        "Eibar's away record this season: 4-0-3.",
+        "Oscar Sanz Naval has more yellow cards (8) than any other player at Sabadell. Adu Ares has collected 7 for Eibar."
+      ],
       "ai_preview": "**Sabadell host Eibar in a classic Segunda División scrap** — both sides are inconsistent enough to keep things tight, but the home crowd at Nova Creu Alta gives the locals a real edge. 🔴\n\nSabadell are sitting on mixed form (1W 2D 2L) but have been defensively solid in recent outings, while Eibar just dropped 3 at home to UE Sant Andreu and look vulnerable on the road. The H2H is completely even: 1-1 split in their last two meetings.\n\nKey storylines:\n\n- **Sabadell's missing Gioacchini** (cruciate ligament injury) means attacking depth is thin, but **Pons** and **Valles** will carry the load up front\n- **Eibar's road woes** are real — they got hammered 0-3 away to Sant Andreu last time out and struggle consistency on away turf\n- **Home advantage matters here** — Sabadell's defensive shape (4-4-2) is well-drilled with **Fornés** and **González** holding the line\n\nExpected lineups:\n\n- **CE Sabadell**: Fuoli, Fornés, González, Bonaldo, Baena, Ripoll, Naval, Pons, Priego, Valles, Obolskiy\n- **Eibar**: Magunagoitia, Bernat, Arbilla, Nolaskoain, Rodríguez, Madariaga, Guruzeta, Martón, Garrido, Bautista, Gift\n\nPrediction:\n\n**1-1 draw** — expected goals are perfectly balanced, both defenses tighten up on the road, and this feels like a point apiece for the stalemate merchants. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 39.7,
-        "pd": 29.4,
-        "pa": 30.9,
+        "ph": 37.4,
+        "pd": 29.6,
+        "pa": 33.0,
         "xhg": 1.07,
         "xag": 1.07,
-        "o25": 43.1,
-        "btts": 49.8,
+        "o25": 42.8,
+        "btts": 49.6,
         "c95": 49.8,
         "score": "1-1",
-        "conf": 0.4
+        "conf": 0.37
       },
       "api_h2h": {
         "n": 2,
@@ -4833,7 +4820,7 @@ var FOOTYFIXTURES = {
       "venue": "Estadi de la FAF",
       "inj": {
         "h": 2,
-        "a": 3
+        "a": 4
       },
       "ai_preview": "**FC Andorra host Real Oviedo in a classic Segunda División grind** — both teams are stuck in the mud with 1W-1D-3L over five, and somebody's gotta find their footing. 🏟️\n\nAndorra have the head-to-head edge and play at home, but they're missing defensive cover with **Akman** and **Owono** out. Oviedo are equally ragged, shipping goals left and right, though **Escandell** between the sticks will need to stay sharp.\n\nKey storylines:\n\n- **FC Andorra** at home have won 3 of the last 4 H2H clashes — history is on their side, but form is fragile\n- Both sides are leaking chances; this could be a low-block slog where set pieces matter\n- **Real Oviedo** have three key players injured (**Ramos**, **Calvo**, **Sáenz**), thinning an already stretched squad\n\nExpected lineups:\n\n- **FC Andorra**: López, Carrique, Spatz, Alonso, Alende, Doménech, Schneider, Molina, Sidibe, L. D. León, H. Lopez\n- **Real Oviedo**: Escandell, S. Rodríguez, Domínguez, Costas, Jiménez, Goti, Lachhab, Ișfan, E. Pérez, Pedrola, Jacobo González\n\nPrediction:\n\n**1-1 draw.** Andorra should edge it on the balance of things, but Oviedo's defensive injuries leave them battle-ready rather than sharp — a stalemate feels right. ⚪",
       "ai_pred": {
@@ -4845,7 +4832,7 @@ var FOOTYFIXTURES = {
         "xag": 1.24,
         "o25": 49.0,
         "btts": 53.9,
-        "c95": 50.1,
+        "c95": 50.0,
         "score": "1-1",
         "conf": 0.44
       }
@@ -4858,22 +4845,22 @@ var FOOTYFIXTURES = {
       "home": "Tenerife",
       "away": "Eldense",
       "odds": {
-        "h": 2.06,
-        "d": 3.04,
-        "a": 3.54
+        "h": 2.07,
+        "d": 3.05,
+        "a": 3.53
       },
       "event_id": 214945,
       "round": 17,
       "btts": {
-        "yes": 2.0,
+        "yes": 1.99,
         "no": 1.74
       },
       "ou": {
         "o15": 1.41,
-        "u15": 2.83,
-        "o25": 2.36,
-        "u25": 1.57,
-        "o35": 4.06,
+        "u15": 2.81,
+        "o25": 2.35,
+        "u25": 1.58,
+        "o35": 4.14,
         "u35": 1.22
       },
       "venue": "Heliodoro Rodríguez López",
@@ -4884,13 +4871,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Tenerife host Eldense in a rematch of their thrilling encounter just weeks ago** — and this time, the Islanders are hunting revenge on home turf. 🏝️\n\nTenerife have been hot (3W in their last five), though they did get hammered 4-0 at Albacete recently. Eldense are wobblier — just 2W from five games and leaking goals on the road. The head-to-head is locked at 2-2 across four meetings, so there's genuine parity here.\n\nKey storylines:\n\n- **Tenerife's home form vs Eldense's away struggles** — the Islanders are clicking at Heliodoro Rodríguez López, while visitors have won only once on the road this stretch\n- **Eldense missing J. Clemente to suspension** — a yellow-card ban weakens their midfield depth when they need stability most\n- **Both teams' attacking flair** — Tenerife's C. Gomis and E. Gallego pair against Eldense's Fidel and M. Nieto could make this a tense, open affair\n\nExpected lineups:\n\n- **CD Tenerife**: D. Martín, D. R. Ramos, A. Landázuri, N. Viereck, C. Álvarez, N. Gil, F. Assis, J. Álvarez, G. Valentín, E. Gallego, C. Gomis\n- **CD Eldense**: R. Vila, J. Larios, F. Smand, Á. Serradell, A. Ibarrondo, W. R. Marín, M. Bustillo, J. Smith, Fidel, M. Nieto, M. Carmona\n\nPrediction:\n\n**Tenerife lean**, though a **1-1 draw** feels likeliest. Eldense's resilience away from home shouldn't be underestimated. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 44.3,
+        "ph": 44.1,
         "pd": 30.0,
-        "pa": 25.8,
+        "pa": 25.9,
         "xhg": 1.55,
         "xag": 1.06,
-        "o25": 40.4,
-        "btts": 47.0,
+        "o25": 40.6,
+        "btts": 47.1,
         "c95": 48.7,
         "score": "1-1",
         "conf": 0.44
@@ -4917,8 +4904,8 @@ var FOOTYFIXTURES = {
       "ou": {
         "o15": 1.25,
         "u15": 3.75,
-        "o25": 1.8,
-        "u25": 2.0,
+        "o25": 1.85,
+        "u25": 1.95,
         "o35": 3.0,
         "u35": 1.36
       },
@@ -4935,7 +4922,7 @@ var FOOTYFIXTURES = {
         "pa": 53.9,
         "xhg": 1.41,
         "xag": 1.31,
-        "o25": 52.5,
+        "o25": 51.3,
         "btts": 53.7,
         "c95": 51.0,
         "score": "1-1",
@@ -4950,9 +4937,9 @@ var FOOTYFIXTURES = {
       "home": "Castellon",
       "away": "Almeria",
       "odds": {
-        "h": 1.7,
-        "d": 3.71,
-        "a": 4.31
+        "h": 1.69,
+        "d": 3.72,
+        "a": 4.36
       },
       "event_id": 214944,
       "round": 17,
@@ -4962,11 +4949,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.43,
-        "o25": 1.6,
-        "u25": 2.28,
-        "o35": 2.47,
-        "u35": 1.51
+        "u15": 4.34,
+        "o25": 1.63,
+        "u25": 2.24,
+        "o35": 2.51,
+        "u35": 1.49
       },
       "venue": "Estadio Municipal Castalia",
       "inj": {
@@ -4976,12 +4963,12 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Castellón's flying high, but Almería won't roll over easy** — these two are separated by just one point in the table, and the head-to-head is basically a coin flip over the last eight meetings. 🔥\n\nCastellón have been sensational with three wins in their last five, though that 0-0 stalemate at Mallorca shows they can get bogged down. Almería lost to Granada last time out, snapping a four-game winning streak, so they'll be hungry to bounce back at Castalia.\n\nKey storylines:\n\n- **Castellón's attack** vs Almería's shaky defence — the hosts ripped Cultural Leonesa 4-0 and hit Granada for three recently\n- **Almería's midfield balance** — Q. Junyent and S. Džodić need to shield and thread through for a side missing N. Melamed\n- **Castellón's wings exposed** — without F. Brignani and F. Castillo, the flank depth is thinner, giving Almería's full-backs room to run\n\nExpected lineups:\n\n- **CD Castellón**: R. Matthys, L. Alcázar, A. Sienra, J. Mellot, M. Orozco, D. Barri, Á. Martín, P. Santiago, A. Jakobsen, I. Suero\n- **Almería**: A. Fernández, M. Luna, F. Bonini, J. Pulido, Á. Muñoz, Q. Junyent, S. Džodić, B. Cipenga, S. Arribas, J. Muñoz, M. d. l. Fuente\n\nPrediction:\n\n**1-1 draw** — Castellón edge it on form but Almería have the character to nick a point away from home. Classic Segunda División scrap. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 54.0,
+        "ph": 54.3,
         "pd": 24.7,
-        "pa": 21.3,
+        "pa": 21.0,
         "xhg": 1.9,
         "xag": 1.12,
-        "o25": 58.7,
+        "o25": 57.8,
         "btts": 58.4,
         "c95": 50.0,
         "score": "1-1",
@@ -4993,26 +4980,26 @@ var FOOTYFIXTURES = {
       "league": "La Liga 2",
       "date": "06/12/2026",
       "time": "17:30",
-      "home": "AD Ceuta",
+      "home": "Ceuta",
       "away": "Albacete",
       "odds": {
-        "h": 2.42,
-        "d": 3.37,
-        "a": 2.62
+        "h": 2.53,
+        "d": 3.36,
+        "a": 2.53
       },
       "event_id": 214942,
       "round": 17,
       "btts": {
-        "yes": 1.56,
-        "no": 2.27
+        "yes": 1.58,
+        "no": 2.26
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.94,
-        "o25": 1.74,
-        "u25": 2.08,
-        "o35": 2.72,
-        "u35": 1.43
+        "u15": 3.9,
+        "o25": 1.75,
+        "u25": 2.06,
+        "o35": 2.76,
+        "u35": 1.42
       },
       "venue": "Estadio Municipal Alfonso Murube",
       "inj": {
@@ -5022,16 +5009,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Ceuta are desperate for anything, and Albacete are rolling** — this is a classic mismatch on paper, but the numbers suggest it's closer than the vibes. 🔥\n\nCeuta are winless in five and bleeding goals at home, while Albacete have won four of their last five with a ridiculous 4-0 demolition of Tenerife. The form gap screams visitor dominance, yet the model sees a stalemate.\n\nKey storylines:\n\n- **AD Ceuta** need to tighten up defensively; they've shipped 8 goals in three home games and can't afford another collapse\n- **Albacete's** attack is in beast mode (4-0, 2-1 recent wins), but road form and missing **A. Puertas** could dull the edge slightly\n- **Head-to-head favor Ceuta** (1 win, 1 draw vs Albacete in last two) — history offers a glimmer of hope for the hosts\n\nExpected lineups:\n\n- **AD Ceuta**: G. Vallejo, Carlos, J. Matos, A. Caparrós, Á. Petxa, K. Zalazar, M. Illescas, Y. Bodiger, C. Teguia, O. Sadik, E. Sevikyan\n- **Albacete Balompié**: D. Mariño, C. Neva, J. Vallejo, L. López, L. Aguado, V. Valverde, A. Pacheco, S. Ortuño, J. Corpas, Higinio, A. Rubio\n\nPrediction:\n\n**1-1 draw** leans **AD Ceuta** (or at minimum they don't lose). Albacete will create chances but Ceuta's desperation at home could nick a point.",
       "ai_pred": {
         "res": "H",
-        "ph": 37.9,
-        "pd": 27.2,
-        "pa": 35.0,
+        "ph": 36.3,
+        "pd": 27.4,
+        "pa": 36.3,
         "xhg": 1.32,
         "xag": 1.61,
-        "o25": 54.5,
-        "btts": 59.0,
+        "o25": 54.1,
+        "btts": 58.7,
         "c95": 55.0,
         "score": "1-1",
-        "conf": 0.38
+        "conf": 0.36
       },
       "api_h2h": {
         "n": 2,
@@ -5065,21 +5052,21 @@ var FOOTYFIXTURES = {
       "home": "Sp Gijon",
       "away": "Granada",
       "odds": {
-        "h": 2.2,
+        "h": 2.24,
         "d": 3.17,
-        "a": 3.1
+        "a": 3.05
       },
       "event_id": 214952,
       "round": 17,
       "btts": {
-        "yes": 1.77,
-        "no": 1.94
+        "yes": 1.76,
+        "no": 1.95
       },
       "ou": {
         "o15": 1.33,
-        "u15": 3.14,
+        "u15": 3.15,
         "o25": 2.04,
-        "u25": 1.76,
+        "u25": 1.75,
         "o35": 3.4,
         "u35": 1.29
       },
@@ -5091,16 +5078,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Sporting host Granada in a Segunda División showdown where form tells two wildly different stories.** El Molinón hosts a struggling home side facing a Granada team riding high on four straight wins. 🔥\n\nSporting have been a mess at home — one win in five with consecutive defeats to Las Palmas and Almería. Granada, meanwhile, have been relentless on the road and at home, dismantling Ceuta 3-1 last time out. This is a classic mismatch in momentum, except the head-to-head suggests these two always find a way to cancel each other out.\n\nKey storylines:\n\n- **Sporting desperately need a result at El Molinón** to stop the bleeding, but their attack has sputtered (three blanks in the last four)\n- **Granada's defensive discipline**, with absences forcing changes in their back line, could be a chink against Sporting's direct 4-4-2\n- **Historical parity** — Sporting hold a slight edge in H2H (13 wins to 11), but draws are common; expect a tactical battle\n\nExpected lineups:\n\n- **Sporting Gijón**: R. Yáñez, P. García, J. Sáenz, A. Cuenca, G. Rosas, G. Campos, Á. Corredera, I. Martín, N. Iosifov, A. Sarco, J. Otero\n- **Granada**: A. Flores, B. Diallo, M. L. Maroto, J. Flores, S. Lopez, G. Gumbau, P. Alemañ, K. Bamba, S. Rodelas, J. Pascual, J. M. Arnáiz\n\nPrediction:\n\n**1-1 draw.** Sporting scrape a point at home; Granada's form gets tested but holds firm.",
       "ai_pred": {
         "res": "H",
-        "ph": 41.6,
+        "ph": 41.0,
         "pd": 28.9,
-        "pa": 29.5,
+        "pa": 30.1,
         "xhg": 1.47,
         "xag": 1.24,
-        "o25": 46.5,
-        "btts": 52.4,
+        "o25": 46.4,
+        "btts": 52.7,
         "c95": 46.4,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.41
       }
     },
     {
@@ -5125,7 +5112,7 @@ var FOOTYFIXTURES = {
         "o15": 1.23,
         "u15": 3.92,
         "o25": 1.73,
-        "u25": 2.09,
+        "u25": 2.08,
         "o35": 2.7,
         "u35": 1.43
       },
@@ -5142,7 +5129,7 @@ var FOOTYFIXTURES = {
         "pa": 21.1,
         "xhg": 1.74,
         "xag": 1.06,
-        "o25": 54.6,
+        "o25": 54.5,
         "btts": 55.7,
         "c95": 44.3,
         "score": "1-1",
@@ -5154,11 +5141,11 @@ var FOOTYFIXTURES = {
       "league": "La Liga 2",
       "date": "07/12/2026",
       "time": "15:15",
-      "home": "Burgos Club de Fútbol",
+      "home": "Burgos",
       "away": "Cadiz",
       "odds": {
         "h": 1.78,
-        "d": 3.43,
+        "d": 3.41,
         "a": 4.18
       },
       "event_id": 214943,
@@ -5169,7 +5156,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.33,
-        "u15": 3.19,
+        "u15": 3.18,
         "o25": 2.04,
         "u25": 1.76,
         "o35": 3.49,
@@ -5182,8 +5169,8 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 51.4,
-        "pd": 26.7,
+        "ph": 51.3,
+        "pd": 26.8,
         "pa": 21.9,
         "xhg": 1.6,
         "xag": 1.0,
@@ -5192,57 +5179,6 @@ var FOOTYFIXTURES = {
         "c95": 48.5,
         "score": "1-1",
         "conf": 0.51
-      },
-      "api_h2h": {
-        "n": 6,
-        "w": 2,
-        "d": 3,
-        "l": 1,
-        "m": [
-          [
-            "14/02/2026",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "20/10/2025",
-            0,
-            1,
-            3,
-            "W"
-          ],
-          [
-            "19/04/2025",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "19/12/2024",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "23/04/1978",
-            0,
-            4,
-            0,
-            "L"
-          ],
-          [
-            "01/01/1978",
-            1,
-            2,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 3.17
       }
     },
     {
@@ -5434,7 +5370,7 @@ var FOOTYFIXTURES = {
       "date": "12/12/2026",
       "time": "13:00",
       "home": "Leganes",
-      "away": "AD Ceuta",
+      "away": "Ceuta",
       "odds": null,
       "event_id": 214960,
       "round": 18,
@@ -5652,7 +5588,7 @@ var FOOTYFIXTURES = {
       "date": "13/12/2026",
       "time": "17:30",
       "home": "Mallorca",
-      "away": "Burgos Club de Fútbol",
+      "away": "Burgos",
       "odds": null,
       "event_id": 214961,
       "round": 18,
@@ -5752,19 +5688,24 @@ var FOOTYFIXTURES = {
         "h": 1,
         "a": 0
       },
+      "funfacts": [
+        "When playing at home, Peterborough have not lost to Oxford United in their last 6 encounters.",
+        "Oxford United haven't lost in their last 5 games.",
+        "Peterborough have played 4 home matches in a row without winning."
+      ],
       "ai_preview": "**Peterborough are struggling badly, and Oxford are flying — but this screams a cagey stalemate.** 🔒 The Posh have won just one of their last five, while Oxford's on a run, yet the head-to-head tells you these sides know each other well and rarely blow each other away.\n\nPeterborough desperately need a result to stop the rot, but they're leaking goals at home. Oxford will fancy their chances on the road given their form, though they've drawn twice already this season and both teams' xG numbers sit bang next to each other — a recipe for a low-key affair.\n\nKey storylines:\n\n- **Peterborough's form crisis** vs an Oxford side that's found their feet — the pressure's on the hosts to snap a four-loss skid\n- **Defensive solidity** will be key with both teams set up narrow in midfield; **C. Brannagan** and **B. Shofowoke** shape the tempo\n- **H. Leonard** and **A. Emakhu** will be the main creative outlets, but neither side looks loaded for fireworks\n\nExpected lineups:\n\n- **Peterborough United**: A. Bass, H. Mills, S. Hughes, T. O'Connor, C. Johnston, B. Shofowoke, L. Kelly, O. Edwards, E. Williams, H. Leonard, D. Ormerod\n- **Oxford United**: J. Cumming, C. Brown, C. Brannagan, M. Helik, J. Currie, K. Andrews, T. Goodrham, S. Dembélé, M. Missanga, M. Harris, A. Emakhu\n\nPrediction:\n\n**1-1 draw** — both teams too organized to break through, too nervous to push hard.",
       "ai_pred": {
         "res": "A",
-        "ph": 35.9,
-        "pd": 26.3,
-        "pa": 37.8,
+        "ph": 34.9,
+        "pd": 26.1,
+        "pa": 39.0,
         "xhg": 1.52,
         "xag": 1.4,
         "o25": 60.5,
-        "btts": 62.4,
+        "btts": 62.7,
         "c95": 57.8,
         "score": "1-1",
-        "conf": 0.38
+        "conf": 0.39
       },
       "api_h2h": {
         "n": 19,
@@ -6277,6 +6218,11 @@ var FOOTYFIXTURES = {
         "u35": 1.38
       },
       "venue": "Prenton Park",
+      "funfacts": [
+        "Tranmere haven't won any of their last 3 games against Salford.",
+        "Tranmere's home record this season: 4-3-1.",
+        "Tranmere have won 3 home matches in a row."
+      ],
       "ai_preview": "**Tranmere's hot streak meets Salford's wobble** in a battle where form tells two completely different stories. 🔥 The hosts are firing (3 wins in five), but the visitors won't roll over—this screams **coin flip energy**.\n\nTranmere are clicking right now with back-to-back wins, while Salford have dropped points in three of their last four. That said, the head-to-head is dead even at 4-4-4, so history suggests there's little between them when the chips are down.\n\nKey storylines:\n\n- **Tranmere's attacking thrust** led by T. Ince, C. Whitaker and Z. Okoro will test a Salford backline that's been leaky lately\n\n- **Salford's resilience**: despite the recent dip, M. Langstaff and L. Molyneux can sniff out goals on their day\n\n- **W. Vaulks and T. Conlon** anchor Tranmere's midfield battle against B. Sarpong-Wiredu and T. Allen's work rate\n\nExpected lineups:\n\n- **Tranmere Rovers**: L. McGee, J. Slater, B. Faulkner, G. Nevett, J. Senior, W. Vaulks, T. Conlon, C. Whitaker, T. Ince, Z. Okoro, J. Ironside\n\n- **Salford City**: W. Norris, L. Garbutt, D. Scarr, W. Aimson, B. Sarpong-Wiredu, T. Allen, E. Bonds, K. Cesay, A. Odoh, M. Langstaff, L. Molyneux\n\nPrediction:\n\n**1–1 draw**. Tranmere will pepper the box, Salford will nick a point and nick away smiling. Classic Saturday afternoon stalemate energy.",
       "ai_pred": {
         "res": "A",
@@ -6287,7 +6233,7 @@ var FOOTYFIXTURES = {
         "xag": 1.49,
         "o25": 52.7,
         "btts": 56.8,
-        "c95": 54.7,
+        "c95": 54.6,
         "score": "1-1",
         "conf": 0.42
       }
@@ -6319,19 +6265,24 @@ var FOOTYFIXTURES = {
         "u35": 1.54
       },
       "venue": "Bescot Stadium",
+      "funfacts": [
+        "When playing at home, Walsall have not lost to Crawley in their last 6 encounters.",
+        "During the last 10 meetings with Walsall playing at home, Walsall have won 4 times, there have been 4 draws while Crawley have won 2 times. The goal difference is 17-11 in favour of Walsall.",
+        "Crawley's last away win against Walsall was in 2019."
+      ],
       "ai_preview": "**Walsall are the sharper outfit here**, bouncing between wins and draws while Crawley's mid-table wobble continues. This feels like a classic League Two tussle — not sexy, but decisive.\n\nWalsall's form is solid (2W 2D in last five) and they've got attacking teeth; Crawley are leaking chances and haven't scored in three straight. The head-to-head is cagey (10 draws in 19), but Walsall edge the matchup on recent momentum.\n\nKey storylines:\n\n- **Walsall's attacking press** vs **Crawley's shaky defence** — the hosts smell blood after that 3-0 hammering of Northampton\n- **A. Dallas and I. Moore** will need to stay compact; Crawley's **K. Gordon and G. D. Biase** haven't clicked upfront\n- **V. Mannone** (Crawley) faces a Walsall side that creates width through **E. Ahui** and **M. Hancock** down the flanks\n\nExpected lineups:\n\n- **Walsall**: J. Ward, J. Connolly, D. Skura, M. Hancock, E. Ahui, R. Smith, I. Moore, A. Pressley, C. Crew, T. Sodje, A. Dallas\n- **Crawley Town**: V. Mannone, J. Russell, C. Barker, P. Farquharson, A. Odimayo, J. Arthurs, K. Jennings, D. Orsi-Dadomo, D. Morgan, K. Gordon, G. D. Biase\n\nPrediction:\n\n**Walsall 1-0 Crawley Town.** Walsall sneak a narrow win; Crawley stay toothless.",
       "ai_pred": {
         "res": "H",
-        "ph": 57.9,
-        "pd": 22.7,
-        "pa": 19.4,
+        "ph": 59.4,
+        "pd": 22.2,
+        "pa": 18.4,
         "xhg": 1.81,
         "xag": 0.9,
-        "o25": 59.3,
-        "btts": 57.6,
-        "c95": 56.8,
+        "o25": 60.0,
+        "btts": 57.5,
+        "c95": 56.7,
         "score": "1-0",
-        "conf": 0.58
+        "conf": 0.59
       }
     },
     {
@@ -6751,21 +6702,21 @@ var FOOTYFIXTURES = {
       "home": "Toulouse",
       "away": "Paris SG",
       "odds": {
-        "h": 6.13,
-        "d": 4.94,
-        "a": 1.44
+        "h": 6.52,
+        "d": 5.06,
+        "a": 1.41
       },
       "event_id": 210552,
       "round": 13,
       "btts": {
         "yes": 1.54,
-        "no": 2.34
+        "no": 2.35
       },
       "ou": {
-        "o15": 1.1,
-        "u15": 5.98,
+        "o15": 1.09,
+        "u15": 6.27,
         "o25": 1.39,
-        "u25": 2.85,
+        "u25": 2.87,
         "o35": 1.99,
         "u35": 1.78
       },
@@ -6777,16 +6728,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**PSG rock up to Toulouse with a full-strength midfield, but the hosts are in a genuinely tight groove** — this feels like a potential banana skin for the Parisians. 🔴\n\nToulouse's bouncing between silky wins and stalemates (2W-2D in their last five), while PSG continue their cruise despite injuries to key defenders. That H2H though: **43 wins to 16** tells you everything about the usual power imbalance, yet Toulouse aren't here to roll over.\n\nKey storylines:\n\n- **PSG's midfield** (Zaïre-Emery, Vitinha, Ruiz) should control tempo, but Toulouse's energy through **Cásseres Jr.** and **Jørgensen** could disrupt\n- Toulouse missing **Messali** up front leaves attack duties to **Tengstedt** and **Russell Rowe** — untested against elite defences\n- PSG's backline stretched thin by absences; **Pacho and Zabarnyi** will get tested by **Dønnum's** pace on the wing\n\nExpected lineups:\n\n- **Toulouse**: G. Restes, C. Tapé, M. McKenzie, S. Koumbassa, N. Sigur, S. Oppong, C. Cásseres Jr., T. Jørgensen, A. Dønnum, C. Tengstedt, J. Russell Rowe\n- **Paris Saint-Germain**: M. Safonov, L. Hernández, W. Pacho, I. Zabarnyi, A. Hakimi, W. Zaïre-Emery, Vitinha, F. Ruiz, M. Godts, F. Torres, M. Akliouche\n\nPrediction:\n\n**1-1 draw** — PSG's class shows but Toulouse's grit snatches a point. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 15.4,
-        "pd": 19.1,
-        "pa": 65.4,
+        "ph": 14.5,
+        "pd": 18.6,
+        "pa": 66.9,
         "xhg": 1.22,
         "xag": 2.0,
-        "o25": 66.9,
-        "btts": 60.1,
+        "o25": 67.0,
+        "btts": 60.2,
         "c95": 42.7,
         "score": "1-1",
-        "conf": 0.65
+        "conf": 0.67
       }
     },
     {
@@ -6797,9 +6748,9 @@ var FOOTYFIXTURES = {
       "home": "Lille",
       "away": "Auxerre",
       "odds": {
-        "h": 1.5,
-        "d": 4.22,
-        "a": 6.35
+        "h": 1.48,
+        "d": 4.31,
+        "a": 6.45
       },
       "event_id": 210546,
       "round": 13,
@@ -6809,10 +6760,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.25,
-        "u15": 3.71,
-        "o25": 1.83,
-        "u25": 1.94,
-        "o35": 2.99,
+        "u15": 3.74,
+        "o25": 1.81,
+        "u25": 1.96,
+        "o35": 2.97,
         "u35": 1.36
       },
       "venue": "Decathlon Arena - Stade Pierre Mauroy",
@@ -6820,19 +6771,24 @@ var FOOTYFIXTURES = {
         "h": 3,
         "a": 7
       },
+      "funfacts": [
+        "Auxerre haven't won in their last 5 games.",
+        "Last season's matches: 0-2 (Lille at home) and 3-4 (Auxerre at home).",
+        "During the last 22 meetings with Lille playing at home, Lille have won 7 times, there have been 8 draws while Auxerre have won 7 times."
+      ],
       "ai_preview": "**Lille's got the home-court edge, but Auxerre are built different in this fixture** — the visitor's historical form here is genuinely wild. 🔥\n\nLille are mixed bag lately: beat Bayern, lost to Lyon, dropped points to Le Mans. Auxerre are struggling hard — just one draw in their last five and leaky on the road. That said, **the H2H tells a story**: Auxerre have won 31 of these clashes and drawn 16, so they're not exactly intimidated by Pierre Mauroy.\n\nKey storylines:\n\n- **Lille's injury crisis is real** — Igamane and Santos both out with ACL damage, forcing rotation across the XI\n- **Auxerre's defensive backline in shambles** — five bodies missing including Tuanzebe (suspension) and Dioussé (ACL), which explains their recent collapse\n- **Home form vs. historic road comfort** — Lille should dominate possession, but Auxerre's proven pedigree in this matchup could spoil the party\n\nExpected lineups:\n\n- **LOSC Lille**: Özer, Perraud, Ngoy, Ribeiro, Goffi, Bentaleb, André, Mukau, Haraldsson, Diaoune, Bakwa\n- **AJ Auxerre**: Nardi, Oppegård, Akpa, Makosso, Senaya, Faivre, Ahamada, Danois, Mandengue, Archer, Lascary\n\nPrediction:\n\n**1-1** — Lille create more but Auxerre nick a draw; it's very on-brand for this fixture.",
       "ai_pred": {
         "res": "H",
-        "ph": 62.8,
-        "pd": 22.3,
-        "pa": 14.8,
+        "ph": 63.6,
+        "pd": 21.8,
+        "pa": 14.6,
         "xhg": 1.7,
         "xag": 0.96,
-        "o25": 51.4,
+        "o25": 51.9,
         "btts": 48.6,
         "c95": 46.5,
         "score": "1-1",
-        "conf": 0.63
+        "conf": 0.64
       }
     },
     {
@@ -6845,7 +6801,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.33,
         "d": 5.38,
-        "a": 8.03
+        "a": 8.02
       },
       "event_id": 210549,
       "round": 13,
@@ -6855,10 +6811,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.31,
-        "o25": 1.45,
-        "u25": 2.63,
-        "o35": 2.17,
+        "u15": 5.36,
+        "o25": 1.44,
+        "u25": 2.64,
+        "o35": 2.16,
         "u35": 1.65
       },
       "venue": "Stade Bollaert-Delelis",
@@ -6869,12 +6825,12 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Lens are ready to feast on a Le Havre side in absolute freefall.** The hosts have won just once in five while the visitors are winless in five straight — this is basically a layup. 🔥\n\nLens showed life with that 5-2 romp over Angers despite the Leipzig loss, while Havre can't buy a goal (1-3, 1-3, 0-2 across their last three). The expected-goals gap is brutal: **2.3 to 1.0 heavily favors the home side.**\n\nKey storylines:\n\n- **Lens's attack, led by Thauvin and Sima, will probe a Havre backline missing key bodies** to suspension and injury\n- **Havre's toothless offense** (1 goal in 5) faces a Lens team clicking at home\n- **RC Lens's midfield engine** (Cuisance, Haidara) should control possession and tempo\n\nExpected lineups:\n\n- **RC Lens**: Risser, Todibo, Baidoo, Udol, Titraoui, Abdulhamid, Haidara, Cuisance, Thauvin, Sima, Skóraś\n- **Le Havre**: Bodart, Touba, Ouziad, Seko, Ndiaye, Jelert, Ebonog, Richardson, Mizuta, Maja, Fofana\n\nPrediction:\n\n**RC Lens 2–1 Le Havre.** Lens's edge in firepower and form should be enough to break down a struggling visitor, though Havre will scrap for one on the counter.",
       "ai_pred": {
         "res": "H",
-        "ph": 70.7,
+        "ph": 70.8,
         "pd": 17.5,
-        "pa": 11.8,
-        "xhg": 2.28,
+        "pa": 11.7,
+        "xhg": 2.27,
         "xag": 1.03,
-        "o25": 64.4,
+        "o25": 64.6,
         "btts": 54.1,
         "c95": 49.4,
         "score": "2-1",
@@ -6890,18 +6846,18 @@ var FOOTYFIXTURES = {
       "away": "Angers",
       "odds": {
         "h": 1.26,
-        "d": 5.92,
-        "a": 10.12
+        "d": 5.93,
+        "a": 10.08
       },
       "event_id": 210545,
       "round": 13,
       "btts": {
-        "yes": 1.88,
+        "yes": 1.89,
         "no": 1.83
       },
       "ou": {
-        "o15": 1.13,
-        "u15": 5.21,
+        "o15": 1.14,
+        "u15": 5.17,
         "o25": 1.48,
         "u25": 2.55,
         "o35": 2.21,
@@ -6921,8 +6877,8 @@ var FOOTYFIXTURES = {
         "xhg": 2.25,
         "xag": 0.92,
         "o25": 63.1,
-        "btts": 49.7,
-        "c95": 48.0,
+        "btts": 49.6,
+        "c95": 47.9,
         "score": "2-0",
         "conf": 0.75
       }
@@ -6935,7 +6891,7 @@ var FOOTYFIXTURES = {
       "home": "Paris FC",
       "away": "Le Mans",
       "odds": {
-        "h": 1.44,
+        "h": 1.45,
         "d": 4.58,
         "a": 6.43
       },
@@ -6947,7 +6903,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.46,
+        "u15": 4.45,
         "o25": 1.59,
         "u25": 2.28,
         "o35": 2.47,
@@ -6961,14 +6917,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Paris FC's hot streak meets Le Mans' grit in a clash that's closer than the form guide suggests.** Neither side is a pushover right now — PFC are flying at home, but Le Mans have scrapped wins against Lille and Marseille. 🔥\n\nParis FC are on a **3W in 5 run** with that 4-0 demolition of Angers, while Le Mans sit **2W 2D** and refuse to get pushed around. PFC's missing N. Sangui (thigh), and Le Mans are without **four players** — A. Bourabaa, D. Sidibé, M. Rossignol, and T. Eyoum — which thins out their depth significantly.\n\nKey storylines:\n\n- **Paris FC's home form** at Stade Jean Bouin has been electric; can they convert that into another three points?\n- **Le Mans' defensive resolve** will be tested by an in-form PFC attack led by L. Sinayoko and I. Kebbal\n- **Le Mans' absences** (four out) could expose a backline built for a 3-1-4-2 shape\n\nExpected lineups:\n\n- **Paris FC**: K. Trapp, Otávio, D. Coppola, S. S. Chergui, H. Traoré, M. López, P. Lees Melou, L. Koleosho, P. Pagis, I. Kebbal, L. Sinayoko\n- **Le Mans**: N. Kocik, Y. Larouci, S. Yohou, H. Voyer, R. Bamba, A. Lauray, L. Bretelle, J. Vercruysse, L. Calodat, L. Mafouta\n\nPrediction:\n\n**Paris FC 1–1 Le Mans** — PFC edge it on expected goals, but Le Mans' injury list and stout defense keep this tight. 📌",
       "ai_pred": {
         "res": "H",
-        "ph": 65.0,
+        "ph": 64.8,
         "pd": 20.5,
         "pa": 14.6,
         "xhg": 1.63,
         "xag": 1.33,
-        "o25": 58.5,
+        "o25": 58.8,
         "btts": 53.9,
-        "c95": 42.6,
+        "c95": 42.7,
         "score": "1-1",
         "conf": 0.65
       },
@@ -6998,7 +6954,7 @@ var FOOTYFIXTURES = {
       "away": "Lorient",
       "odds": {
         "h": 2.05,
-        "d": 3.37,
+        "d": 3.36,
         "a": 3.56
       },
       "event_id": 210550,
@@ -7011,8 +6967,8 @@ var FOOTYFIXTURES = {
         "o15": 1.31,
         "u15": 3.27,
         "o25": 1.98,
-        "u25": 1.8,
-        "o35": 3.37,
+        "u25": 1.79,
+        "o35": 3.38,
         "u35": 1.29
       },
       "venue": "Stade de la Meinau",
@@ -7025,12 +6981,12 @@ var FOOTYFIXTURES = {
         "res": "H",
         "ph": 45.8,
         "pd": 27.9,
-        "pa": 26.4,
+        "pa": 26.3,
         "xhg": 1.61,
         "xag": 1.34,
-        "o25": 48.0,
+        "o25": 47.9,
         "btts": 53.0,
-        "c95": 43.2,
+        "c95": 43.1,
         "score": "1-1",
         "conf": 0.46
       }
@@ -7076,7 +7032,7 @@ var FOOTYFIXTURES = {
         "xag": 1.35,
         "o25": 51.0,
         "btts": 54.8,
-        "c95": 50.0,
+        "c95": 49.9,
         "score": "1-1",
         "conf": 0.48
       }
@@ -7384,9 +7340,9 @@ var FOOTYFIXTURES = {
       "home": "Annecy",
       "away": "Laval",
       "odds": {
-        "h": 2.16,
-        "d": 3.32,
-        "a": 3.04
+        "h": 2.23,
+        "d": 3.29,
+        "a": 2.98
       },
       "event_id": 580587,
       "round": 14,
@@ -7396,10 +7352,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.81,
-        "o25": 1.82,
+        "u15": 3.78,
+        "o25": 1.83,
         "u25": 1.96,
-        "o35": 3.05,
+        "o35": 3.06,
         "u35": 1.35
       },
       "venue": "Parc des Sports",
@@ -7431,23 +7387,23 @@ var FOOTYFIXTURES = {
       "home": "Boulogne",
       "away": "Pau FC",
       "odds": {
-        "h": 2.24,
-        "d": 3.13,
-        "a": 3.02
+        "h": 2.27,
+        "d": 3.04,
+        "a": 3.09
       },
       "event_id": 580594,
       "round": 14,
       "btts": {
-        "yes": 1.9,
-        "no": 1.82
+        "yes": 1.94,
+        "no": 1.78
       },
       "ou": {
-        "o15": 1.35,
-        "u15": 3.03,
-        "o25": 2.17,
-        "u25": 1.66,
-        "o35": 3.93,
-        "u35": 1.22
+        "o15": 1.39,
+        "u15": 2.87,
+        "o25": 2.31,
+        "u25": 1.59,
+        "o35": 4.24,
+        "u35": 1.2
       },
       "venue": "Stade de la Libération",
       "funfacts": [
@@ -7464,7 +7420,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.33,
         "xag": 1.25,
         "o25": 43.6,
-        "btts": 49.2,
+        "btts": 48.8,
         "c95": 45.0,
         "score": "1-1",
         "conf": 0.41
@@ -7501,22 +7457,22 @@ var FOOTYFIXTURES = {
       "home": "Clermont",
       "away": "Metz",
       "odds": {
-        "h": 2.99,
-        "d": 3.33,
-        "a": 2.18
+        "h": 3.0,
+        "d": 3.28,
+        "a": 2.21
       },
       "event_id": 580588,
       "round": 14,
       "btts": {
-        "yes": 1.64,
+        "yes": 1.63,
         "no": 2.15
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.82,
-        "o25": 1.82,
-        "u25": 1.97,
-        "o35": 2.99,
+        "u15": 3.75,
+        "o25": 1.84,
+        "u25": 1.95,
+        "o35": 3.0,
         "u35": 1.36
       },
       "venue": "Stade Gabriel Montpied",
@@ -7531,11 +7487,11 @@ var FOOTYFIXTURES = {
         "ph": 30.6,
         "pd": 27.5,
         "pa": 41.9,
-        "xhg": 1.5,
+        "xhg": 1.49,
         "xag": 1.26,
         "o25": 52.0,
-        "btts": 56.5,
-        "c95": 51.2,
+        "btts": 56.6,
+        "c95": 51.3,
         "score": "1-1",
         "conf": 0.42
       }
@@ -7548,22 +7504,22 @@ var FOOTYFIXTURES = {
       "home": "Dijon",
       "away": "Sochaux",
       "odds": {
-        "h": 1.84,
-        "d": 3.52,
-        "a": 3.77
+        "h": 1.85,
+        "d": 3.54,
+        "a": 3.76
       },
       "event_id": 580589,
       "round": 14,
       "btts": {
         "yes": 1.65,
-        "no": 2.13
+        "no": 2.12
       },
       "ou": {
         "o15": 1.23,
         "u15": 3.92,
         "o25": 1.75,
-        "u25": 2.03,
-        "o35": 2.89,
+        "u25": 2.04,
+        "o35": 2.9,
         "u35": 1.38
       },
       "venue": "Stade Gaston Gerard",
@@ -7582,7 +7538,7 @@ var FOOTYFIXTURES = {
         "xag": 1.1,
         "o25": 53.6,
         "btts": 56.1,
-        "c95": 49.0,
+        "c95": 49.1,
         "score": "1-1",
         "conf": 0.5
       }
@@ -7595,23 +7551,23 @@ var FOOTYFIXTURES = {
       "home": "Grenoble",
       "away": "Guingamp",
       "odds": {
-        "h": 3.09,
-        "d": 3.33,
-        "a": 2.11
+        "h": 3.44,
+        "d": 3.26,
+        "a": 2.03
       },
       "event_id": 580590,
       "round": 14,
       "btts": {
-        "yes": 1.72,
-        "no": 2.02
+        "yes": 1.77,
+        "no": 1.95
       },
       "ou": {
-        "o15": 1.26,
-        "u15": 3.58,
-        "o25": 1.87,
-        "u25": 1.91,
-        "o35": 3.18,
-        "u35": 1.33
+        "o15": 1.3,
+        "u15": 3.33,
+        "o25": 2.0,
+        "u25": 1.79,
+        "o35": 3.44,
+        "u35": 1.29
       },
       "venue": "Stade des Alpes",
       "funfacts": [
@@ -7628,8 +7584,8 @@ var FOOTYFIXTURES = {
         "xhg": 1.33,
         "xag": 1.3,
         "o25": 50.4,
-        "btts": 53.9,
-        "c95": 46.8,
+        "btts": 53.4,
+        "c95": 46.9,
         "score": "1-1",
         "conf": 0.43
       }
@@ -7649,16 +7605,16 @@ var FOOTYFIXTURES = {
       "event_id": 580591,
       "round": 14,
       "btts": {
-        "yes": 1.7,
-        "no": 2.03
+        "yes": 1.73,
+        "no": 2.0
       },
       "ou": {
         "o15": 1.29,
         "u15": 3.5,
         "o25": 1.95,
         "u25": 1.85,
-        "o35": 3.25,
-        "u35": 1.33
+        "o35": 3.4,
+        "u35": 1.3
       },
       "venue": "Stade de la Mosson",
       "funfacts": [
@@ -7675,7 +7631,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.5,
         "xag": 1.02,
         "o25": 48.6,
-        "btts": 54.0,
+        "btts": 53.3,
         "c95": 50.1,
         "score": "1-1",
         "conf": 0.36
@@ -7689,35 +7645,40 @@ var FOOTYFIXTURES = {
       "home": "Dunkerque",
       "away": "Red Star",
       "odds": {
-        "h": 2.68,
+        "h": 2.7,
         "d": 3.35,
         "a": 2.36
       },
       "event_id": 580595,
       "round": 14,
       "btts": {
-        "yes": 1.56,
-        "no": 2.3
+        "yes": 1.58,
+        "no": 2.27
       },
       "ou": {
         "o15": 1.2,
-        "u15": 4.17,
+        "u15": 4.18,
         "o25": 1.71,
         "u25": 2.09,
-        "o35": 2.68,
+        "o35": 2.69,
         "u35": 1.42
       },
       "venue": "Stade Marcel Tribut",
+      "funfacts": [
+        "When playing at home, Dunkerque have not lost to Red Star in their last 4 encounters.",
+        "A year ago, Red Star were number 2 in the table with 26 points. Now they are number 7 with 20 points.",
+        "Red Star have a winning streak of 3 matches."
+      ],
       "ai_preview": "**Red Star's title credentials get tested on the road** — a heavyweight bounce-in at Dunkerque with both sides hitting form but Red Star the slight edge. 🔴\n\nDunkerque are clicking at home with two straight wins, though that chastening 3-0 loss to Quevilly warns they can still leak goals. Red Star have won three of five and look tighter defensively, but away form is always a wildcard in Ligue 2.\n\nKey storylines:\n\n- **M. Niang and G. Kyeremeh** lead their respective attacks — Dunkerque's talisman up against a Red Star side that's been stingy on the road\n- **Head-to-head form slightly favors Dunkerque** (2 wins, 1 draw, 1 loss), but Red Star's current run is hotter\n- Defensive solidity will decide it — Durivaux and Danger need to keep Dunkerque's front line quiet\n\nExpected lineups:\n\n- **USL Dunkerque**: M. Ramos, F. Abner, O. Sangante, O. Touré, A. Linguet, J. Morel, T. Massock, E. Prutsev, A. Lebeau, G. Robail, M. Niang\n- **Red Star FC**: G. Poussin, M. Huard, D. Durivaux, B. Danger, T. Magnin, I. Halifa, S. Renel, D. Durand, S. Khaoui, G. Kyeremeh, J. Ikanga\n\nPrediction:\n\n**1-1 draw**. Red Star edge it on current momentum, but Dunkerque at home are threat enough to nick a point. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 34.1,
+        "ph": 33.9,
         "pd": 27.3,
-        "pa": 38.7,
-        "xhg": 1.52,
+        "pa": 38.8,
+        "xhg": 1.53,
         "xag": 1.31,
         "o25": 54.9,
-        "btts": 59.2,
+        "btts": 58.6,
         "c95": 45.5,
         "score": "1-1",
         "conf": 0.39
@@ -7731,9 +7692,9 @@ var FOOTYFIXTURES = {
       "home": "St Etienne",
       "away": "Nancy",
       "odds": {
-        "h": 1.67,
+        "h": 1.7,
         "d": 3.3,
-        "a": 4.5
+        "a": 4.33
       },
       "event_id": 580593,
       "round": 14,
@@ -7753,16 +7714,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Saint-Étienne hosting Nancy in a Ligue 2 clash where both teams are absolutely rolling** — but expect a cagey affair rather than a goal fest. 🔥\n\nLes Verts are 4-1 in their last five, including that demolition of Villefranche (5-0). Nancy aren't far behind at 4-1-1 themselves, so this is a heavyweight matchup between two in-form squads. Home advantage at Stade Geoffroy Guichard hasn't been everything either — Saint-Étienne know Nancy can trouble them.\n\nKey storylines:\n\n- **Saint-Étienne's** attacking depth — Breum, Boakye, and Duffus all capable of hurting Nancy's backline\n- **Nancy's** solidity on the road (4W from last five) means they won't roll over despite being away from home\n- Both teams play 4-2-3-1 and sit deep; expect a midfield battle between Csongvai/Ferreira and Gélin/Kébé\n\nExpected lineups:\n\n- **Saint-Étienne**: Ndiaye, Old, Bernauer, Cardinal, Pedro, Csongvai, Ferreira, Ballo, Breum, Boakye, Duffus\n- **Nancy**: Basilio, Ndenbe, Nahounou, Fernandez, Tacafred, Gélin, Kébé, Raheriniaina, Bouabdelli, Ba, Housni\n\nPrediction:\n\n**1-1 draw** — both defenses hold firm, one goal each. It's a slight lean to Saint-Étienne's edge at home, but Nancy's form says they'll grab a point.",
       "ai_pred": {
         "res": "H",
-        "ph": 53.3,
+        "ph": 52.4,
         "pd": 27.0,
-        "pa": 19.8,
+        "pa": 20.6,
         "xhg": 1.78,
         "xag": 1.19,
         "o25": 49.1,
         "btts": 50.6,
-        "c95": 46.1,
+        "c95": 46.2,
         "score": "1-1",
-        "conf": 0.53
+        "conf": 0.52
       },
       "api_h2h": {
         "n": 55,
@@ -8070,23 +8031,23 @@ var FOOTYFIXTURES = {
       "home": "Wealdstone",
       "away": "Woking",
       "odds": {
-        "h": 2.28,
+        "h": 2.27,
         "d": 3.4,
-        "a": 2.7
+        "a": 2.71
       },
       "event_id": 588340,
       "round": 21,
       "btts": {
-        "yes": 1.52,
-        "no": 2.35
+        "yes": 1.53,
+        "no": 2.34
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.44,
+        "u15": 4.45,
         "o25": 1.64,
         "u25": 2.16,
-        "o35": 2.54,
-        "u35": 1.46
+        "o35": 2.55,
+        "u35": 1.47
       },
       "venue": "St Georges Stadium",
       "derby": true,
@@ -8098,13 +8059,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Wealdstone host Woking in a Friday night National League clash** where both sides are hunting consistency after patchy recent form. 🏟️\n\nWealdstone's blown hot and cold — thumped 4-0 at home over Hornchurch but then battered 4-0 away at Altrincham. Woking are in similar turmoil: they've nabbed wins but just took a 5-0 hammering at Halifax. **Neither team screams confidence**, which usually means a cagey affair.\n\nKey storylines:\n\n- **Wealdstone's home form is the story** — they can turn it on at St Georges Stadium, as that 4-0 rout of Hornchurch showed, but they're fragile on the road\n- **Woking's defensive wobbles** continue; conceding five to Halifax is a red flag heading to London\n- **Head-to-head leans Wealdstone's way** (5 wins to 4 in the last 12), which matters in a tight fixture\n\nExpected lineups:\n\n- **Wealdstone**: D. Baptiste, J. Newton, A. F. Clarke, C. McAvoy, D. Conroy, J. Wells-Morrison, M. Oni, A. Kaunda, R. Maher, F. Okenabirhie, L. Norris\n- **Woking**: C. Ross, S. Ogie, R. Syla, T. Akinola, J. Putman, H. Sohna, L. Dulson, J. Kelly, M. Ward, A. O'Brien\n\nPrediction:\n\n**1-1 draw**. Both defenses are shaky enough that a goal looks likely, but neither has the cutting edge right now to settle it. Edge to the home side, but expect stalemate. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 39.8,
+        "ph": 39.9,
         "pd": 26.7,
-        "pa": 33.6,
+        "pa": 33.4,
         "xhg": 1.63,
-        "xag": 1.55,
+        "xag": 1.56,
         "o25": 57.0,
-        "btts": 60.7,
+        "btts": 60.5,
         "c95": 50.2,
         "score": "1-1",
         "conf": 0.4
@@ -8118,7 +8079,7 @@ var FOOTYFIXTURES = {
       "home": "Gateshead",
       "away": "Hornchurch",
       "odds": {
-        "h": 3.17,
+        "h": 3.16,
         "d": 3.39,
         "a": 2.03
       },
@@ -8130,24 +8091,29 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.92,
-        "o25": 1.72,
-        "u25": 2.01,
-        "o35": 2.83,
-        "u35": 1.37
+        "u15": 4.01,
+        "o25": 1.73,
+        "u25": 2.03,
+        "o35": 2.84,
+        "u35": 1.38
       },
       "venue": "Gateshead International Stadium",
+      "funfacts": [
+        "Gateshead's home record this season: 1-1-6.",
+        "Hornchurch's away record this season: 2-0-8.",
+        "Jordy Hiwula-Mayifuila is Gateshead's top scorer with 4 goals. Joe Kizzi has scored 3 times for Hornchurch."
+      ],
       "ai_preview": "**Gateshead's dodgy form meets a Hornchurch side finding their feet** — this is a classic banana skin scenario where the visitors might just nick something. 🎯\n\nGateshead are spiraling with just one win in five, while Hornchurch have won two of their last three and look sharper going forward. The hosts will fancy it at home, but they're leaking chances and discipline on the road.\n\nKey storylines:\n\n- **Gateshead's shaky backline** (Ferguson, Williams, Robinson all tested) faces a Hornchurch attack that's been clicking — Balanta and Walker are the ones to watch\n- **Pegrum and Massey** orchestrating from midfield for Hornchurch could dominate possession and tempo against Bowen and John\n- **Spellman and Hiwula** will need space to hurt Hornchurch, but the visitors' 3-5-2 is compact and disciplined\n\nExpected lineups:\n\n- **Gateshead**: Jameson, Ferguson, Williams, Robinson, Lavery, Bowen, John, Hiwula, Chapman, Spellman, Chadwick\n- **Hornchurch**: Nasta, Wraight, Dallison, L. Edwards, Weston, Rowe, Massey, Pegrum, Balanta, Walker, Hearn\n\nPrediction:\n\n**1-1 draw** — Hornchurch's resilience edges out Gateshead's desperation; both sides cancel each other out in a tight affair. ⚽",
       "ai_pred": {
         "res": "A",
-        "ph": 28.6,
+        "ph": 28.7,
         "pd": 26.7,
-        "pa": 44.7,
+        "pa": 44.6,
         "xhg": 1.35,
         "xag": 1.5,
-        "o25": 53.9,
+        "o25": 54.0,
         "btts": 57.6,
-        "c95": 49.9,
+        "c95": 49.8,
         "score": "1-1",
         "conf": 0.45
       }
@@ -8179,6 +8145,11 @@ var FOOTYFIXTURES = {
         "u35": 1.66
       },
       "venue": "Recreation Ground",
+      "funfacts": [
+        "Tristan Abrahams is Aldershot's top scorer with 5 goals. Kyle McAllister has scored 5 times for Forest Green.",
+        "Michael George Stickland has more yellow cards (6) than any other player at Aldershot. Jayden Clarke has collected 5 for Forest Green.",
+        "A year ago, Aldershot were number 23 in the table with 13 points. Now they are number 13 with 27 points."
+      ],
       "ai_preview": "**Aldershot's patchy form meets a Forest Green side that's equally all over the map** — this one smells like a cagey stalemate at the Rec. 🏟️\n\nAldershot have won twice in five but can't seem to build momentum (1-4 drubbing vs Boreham Wood still stings). Forest Green, meanwhile, nabbed a 3-1 win over Tamworth but got embarrassed 0-2 at home by Southend, so they're no more reliable.\n\nKey storylines:\n\n- **N. Hayes and E. Ross** will be key to keeping this tight — both keepers will likely see action as neither team is firing consistently\n- Midfield battle between **D. Odusanya and T. Campbell** could decide the tempo; whoever controls possession wins the narrative\n- **W. Grigg** up top for Forest Green has to convert chances if they come — his side has leaked 3 goals in recent losses\n\nExpected lineups:\n\n- **Aldershot Town**: N. Hayes, O. Harfield, J. Matton, M. Stickland, M. Efete, J. Borgnis, D. Odusanya, A. Lewis, B. Peart, T. Abrahams, Tuma\n- **Forest Green Rovers**: E. Ross, T. McIntyre, F. Mabete, K. Ajayi, T. Pemberton, T. Campbell, O. Ewing, J. Clarke, N. Haughton, K. McAllister, W. Grigg\n\nPrediction:\n\n**1-1 draw** — both teams are fragile enough that neither pulls away, but organized enough to hold a point. Coin flip outcome, really.",
       "ai_pred": {
         "res": "A",
@@ -8188,8 +8159,8 @@ var FOOTYFIXTURES = {
         "xhg": 1.56,
         "xag": 1.59,
         "o25": 64.6,
-        "btts": 64.6,
-        "c95": 56.4,
+        "btts": 64.5,
+        "c95": 56.5,
         "score": "1-1",
         "conf": 0.51
       }
@@ -8221,6 +8192,11 @@ var FOOTYFIXTURES = {
         "u35": 1.5
       },
       "venue": "Damson Park",
+      "funfacts": [
+        "Solihull's home record this season: 3-0-7.",
+        "Jacob Wakeling is Solihull's top scorer with 6 goals. Aaron Blair has scored 9 times for Eastleigh.",
+        "Tyrell Warren has more yellow cards (7) than any other player at Solihull. Temi Eweka has collected 5 for Eastleigh."
+      ],
       "ai_preview": "**Solihull Moors host Eastleigh in a battle of two mid-table sides looking to find some consistency.** Both clubs are blowing hot and cold — Moors on a decent run, Spurs struggling to stack wins — so this feels wide open. 🔥\n\nSolihull have won 3 of their last 5, but those two losses (both away, both ugly) show they're beatable. Eastleigh won't roll over, though — they took down Tamworth 3-1 recently and have enough in them to nick something at Damson Park.\n\nKey storylines:\n\n- **Solihull's home form vs Eastleigh's road travels** — Moors have bite at Damson, but Eastleigh aren't a pushover anywhere\n- **B. Wodskou and J. Sbarra** leading Solihull's attack after some misfires on the road\n- **O. Hawkins** spearheading Eastleigh's threat alongside **A. Blair** in a compact 4-2-3-1 shape\n\nExpected lineups:\n\n- **Solihull Moors**: N. Ford, A. Whitmore, T. French, C. Pinnington, O. Rutherford, J. Andrews, S. High, F. Hoti, J. Wakeling, B. Wodskou, J. Sbarra\n- **Eastleigh**: J. Jeffries, R. Johnson, I. Bakare, T. Dobson-Ventura, J. Caprice, J. Cousins, H. Sidwell, M. Dickov, J. Williams, A. Blair, O. Hawkins\n\nPrediction:\n\n**1-1 draw** — Moors get the edge at home but can't quite break through; Eastleigh scrap for a point and earn it. 🤝",
       "ai_pred": {
         "res": "H",
@@ -8230,7 +8206,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.75,
         "xag": 1.45,
         "o25": 59.4,
-        "btts": 59.4,
+        "btts": 59.6,
         "c95": 50.0,
         "score": "1-1",
         "conf": 0.53
@@ -8263,6 +8239,10 @@ var FOOTYFIXTURES = {
         "u35": 1.6
       },
       "venue": "Roots Hall",
+      "funfacts": [
+        "Leon Chambers-Parillon is Southend's top scorer with 8 goals. Will McGowan has scored 6 times for Harrogate.",
+        "A year ago, Southend were number 7 in the table with 35 points. Now they are number 3 with 38 points."
+      ],
       "ai_preview": "**Southend's on a roll at Roots Hall, and Harrogate's traveling on the back of a bruising away loss.** This feels like a home-team momentum play. 🔵\n\nSouthend have won three of their last five and look dangerous in attack. Harrogate wobbled at Worthing but bounced back with that demolition of Altrincham at home — so they're not dead in the water, just inconsistent on the road.\n\nKey storylines:\n\n- **Southend's forward line** (Kamara, Cardwell, Omochere) has been clinical lately, especially away from home where they've strung together back-to-back wins\n- **Harrogate's away form** is shaky; the visit to Worthing ended 1-2 and they'll need to tighten up defensively against a sharp home side\n- **Head-to-head split** means neither team can claim an edge — both have a win apiece, so it's wide open\n\nExpected lineups:\n\n- **Southend United**: J. Sims, K. Mcadam, D. Cox, A. Palmer, V. Daley Campbell, A. Hartigan, D. Oldaker, P. Omochere, L. Chambers-Parillon, S. Kamara, H. Cardwell\n- **Harrogate Town**: L. Hutchinson, E. Bristow, A. Baptiste, S. Dreyer, L. Cass, M. Craig, G. Thomson, M. Williams, B. Dolaghan, C. McGuckin, E. Taylor\n\nPrediction:\n\n**Southend United 2–1 Harrogate Town**. Home side edges it with better form and the Roots Hall cushion.",
       "ai_pred": {
         "res": "H",
@@ -8272,8 +8252,8 @@ var FOOTYFIXTURES = {
         "xhg": 2.28,
         "xag": 1.15,
         "o25": 62.0,
-        "btts": 63.1,
-        "c95": 52.1,
+        "btts": 63.5,
+        "c95": 52.2,
         "score": "2-1",
         "conf": 0.43
       },
@@ -8328,6 +8308,11 @@ var FOOTYFIXTURES = {
         "u35": 1.53
       },
       "venue": "The Lamb Ground",
+      "funfacts": [
+        "Altrincham's away record this season: 4-0-6.",
+        "Kieren Donnelly is Tamworth's top scorer with 8 goals. Lucas Weaver has scored 6 times for Altrincham.",
+        "A year ago, Altrincham were number 15 in the table with 23 points. Now they are number 9 with 32 points."
+      ],
       "ai_preview": "**Tamworth host struggling Altrincham in a toss-up that feels destined for stalemate** — both sides are misfiring in front of goal, and the head-to-head screams equilibrium. 🎯\n\nTamworth have won just once in five but scraped past Carlisle at home; Altrincham are marginally steadier (1W-2D-2L) but can't string wins together. This one has all the hallmarks of a cagey, low-scoring affair on a Saturday afternoon.\n\nKey storylines:\n\n- **Tamworth's attack** needs to click after back-to-back defeats at The Lamb, with **D. Creaney** carrying the goal threat\n- **Altrincham's shape in a 3-4-2-1** gives them defensive solidity, but **K. Dennis** and **M. Kosylo** haven't found rhythm in tandem\n- **H. Isted** (Altrincham keeper) vs **R. Lovett** (Tamworth) — a save-heavy day likely for both\n\nExpected lineups:\n\n- **Tamworth**: R. Lovett, H. Carson, J. Rye, T. Handley, O. Dyson, M. Roberts, T. Kurtaran, J. Hutchinson, T. McGlinchey, K. Donnelly, D. Creaney\n- **Altrincham FC**: H. Isted, E. Jones, J. Southern-Cooper, S. Barnes, L. Banks, R. L. White, J. Hinchy, T. Crawford, M. Kosylo, K. Dennis, S. Taylor\n\nPrediction:\n\n**1-1 draw**. Neither side has the clinical edge to break the deadlock; a point feels fair for both.",
       "ai_pred": {
         "res": "H",
@@ -8337,8 +8322,8 @@ var FOOTYFIXTURES = {
         "xhg": 1.73,
         "xag": 1.57,
         "o25": 60.1,
-        "btts": 63.5,
-        "c95": 52.4,
+        "btts": 63.6,
+        "c95": 52.5,
         "score": "1-1",
         "conf": 0.39
       }
@@ -8370,15 +8355,20 @@ var FOOTYFIXTURES = {
         "u35": 1.67
       },
       "venue": "Bibby Financial Services Stadium",
+      "funfacts": [
+        "Razzaq Coleman De Graft is Worthing's top scorer with 7 goals. Thomas Cursons has scored 7 times for Boston.",
+        "Joe Cook has more yellow cards (5) than any other player at Worthing. Sai Sachdev has collected 5 for Boston.",
+        "A year ago, Boston were number 16 in the table with 21 points. Now they are number 22 with 18 points."
+      ],
       "ai_preview": "**Worthing's looking to punish a Boston side in freefall** — the Pilgrims have won just one of their last five and shipped goals for fun at home. 🔴\n\nWorthing aren't exactly firing on all cylinders either (1W 2D 2L), but they've shown enough grit to grind out results, most recently a 2-1 win over Harrogate. Boston's defensive woes at the Bibby Financial Services Stadium are hard to ignore—three straight home losses with barely a goal to show for it.\n\nKey storylines:\n\n- **Boston's home misery vs Worthing's road resilience**: The Pilgrims have conceded in every recent fixture at home; Worthing have snatched draws and wins on the road.\n- **Midfield battle**: **J. Grimes** and **G. Holohan** will need to shield Boston's backline, but **R. Aguiar** and **J. Wadham** can disrupt that play.\n- **Clinical finishing**: Worthing's strikeforce of **D. Johnson-Fisher** and **J. Young** face a Boston keeper in **L. Chadwick** who's had little protection.\n\nExpected lineups:\n\n- **Worthing FC**: T. Seymour, C. Adjetey-Brew, J. Moore, J. Cook, R. Aguiar, J. Wadham, C. Kendall, R. d. Graft, J. Young, D. Johnson-Fisher\n- **Boston United**: L. Chadwick, L. Shipley, N. Canavan, J. Rooney, J. Grimes, G. Holohan, O. Bostock, C. McBride, J. Holmes, L. John-Lewis\n\nPrediction: **Worthing 2–1 Boston**. Home edge in a tight one. 👊",
       "ai_pred": {
         "res": "H",
-        "ph": 49.5,
-        "pd": 24.2,
-        "pa": 26.3,
+        "ph": 50.1,
+        "pd": 24.0,
+        "pa": 25.9,
         "xhg": 2.1,
         "xag": 1.34,
-        "o25": 64.2,
+        "o25": 64.3,
         "btts": 65.1,
         "c95": 58.4,
         "score": "2-1",
@@ -8412,6 +8402,11 @@ var FOOTYFIXTURES = {
         "u35": 1.48
       },
       "venue": "Huish Park",
+      "funfacts": [
+        "Hartlepool's away record this season: 3-0-7.",
+        "Johl Powell is Yeovil's top scorer with 8 goals. Will Harris has scored 7 times for Hartlepool.",
+        "A year ago, Hartlepool were number 9 in the table with 30 points. Now they are number 18 with 22 points."
+      ],
       "ai_preview": "**Yeovil's hosting Hartlepool in a classic National League scrap**, and the vibes are genuinely level—both clubs rocking identical 2W-1D-2L form over five. 🔥\n\nYeovil just hammered Eastleigh 3-1 on the road and followed up with a bonkers 3-2 win at home, so the attacking juice is definitely there. Hartlepool's tightened up with a shutout at Solihull and a win at Gateshead, but they just got humbled 1-2 at home by Southend. Neither team's exactly firing on all cylinders.\n\nKey storylines:\n\n- **Yeovil's high-octane attack** (back-to-back multi-goal wins) up against Hartlepool's defensive solidity when it clicks\n- **Hartlepool's away form** holds the key—they've got the head-to-head edge historically but struggle on the road lately\n- Home advantage for **Yeovil** at Huish Park usually counts, though this matchup feels genuinely competitive\n\nExpected lineups:\n\n- **Yeovil Town**: M. Gould, S. Naylor, H. Muller, J. Kingdon, A. Davies, R. Jones, Z. Westbrooke, B. McGavin, C. Lennon, J. Daly, J. Powell\n- **Hartlepool United**: N. Fisher, M. Clark, L. Gibson, M. Kouogun, J. Nolan, B. Ilunga, C. Deeming, N. Sheron, J. Hunter, C. Popov, L. Charman\n\nPrediction:\n\n**1-1 draw** — both teams too evenly matched and carrying enough defensive nous to keep this tight. Expect scrappy, end-to-end stuff.",
       "ai_pred": {
         "res": "H",
@@ -8421,7 +8416,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.87,
         "xag": 1.26,
         "o25": 58.7,
-        "btts": 60.8,
+        "btts": 61.0,
         "c95": 51.3,
         "score": "1-1",
         "conf": 0.46
@@ -8960,22 +8955,22 @@ var FOOTYFIXTURES = {
       "home": "Chelsea",
       "away": "Liverpool",
       "odds": {
-        "h": 3.24,
-        "d": 3.8,
-        "a": 2.05
+        "h": 3.23,
+        "d": 3.79,
+        "a": 2.04
       },
       "event_id": 209668,
       "round": 14,
       "btts": {
         "yes": 1.43,
-        "no": 2.65
+        "no": 2.66
       },
       "ou": {
         "o15": 1.13,
         "u15": 5.21,
         "o25": 1.48,
-        "u25": 2.56,
-        "o35": 2.19,
+        "u25": 2.55,
+        "o35": 2.2,
         "u35": 1.64
       },
       "venue": "Stamford Bridge",
@@ -8983,16 +8978,21 @@ var FOOTYFIXTURES = {
         "h": 4,
         "a": 4
       },
+      "funfacts": [
+        "When playing at home, Chelsea have not lost to Liverpool in their last 5 encounters.",
+        "Liverpool's away record this season: 4-2-0.",
+        "A year ago, Chelsea were number 3 in the table with 24 points. Now they are number 8 with 19 points."
+      ],
       "ai_preview": "**Liverpool roll into Stamford Bridge looking genuinely sharp, while Chelsea are stuck in that familiar wobble.** This one's got proper edge written all over it. 🔴\n\nChelsea have won just two of their last five, and they're missing **Pedro, Hato, Lacroix, and James** — a pretty brutal injury list. Meanwhile **Liverpool** are on a four-win streak and only dropped points once in five games. The xG model loves parity here, though, so don't sleep on a cagey affair.\n\nKey storylines:\n\n- **Acheampong and Henderson** anchoring Chelsea's midfield against a Liverpool side that's been crisp on the ball all month\n- **Van Dijk and Kerkez** will have their hands full with **Neto and Palmer**, two of Chelsea's most dangerous attacking outlets right now\n- Both squads missing key players, but **Liverpool's depth looks fresher** — could be the difference in a tight 90 minutes\n\nExpected lineups:\n\n- **Chelsea**: E. Martínez, P. Chavarría, L. Colwill, W. Fofana, J. Acheampong, J. Henderson, M. Caicedo, C. Palmer, M. Rogers, P. Neto, D. Welbeck\n- **Liverpool FC**: Alisson, J. Jacquet, V. van Dijk, M. Kerkez, R. Araújo, A. Mac Allister, F. Wirtz, B. Barcola, D. Szoboszlai, A. Isak, R. Ngumoha\n\nPrediction:\n\n**1-1 draw** — Liverpool edge the momentum but Chelsea scrappiness keeps them level.",
       "ai_pred": {
         "res": "A",
         "ph": 29.1,
-        "pd": 24.9,
+        "pd": 24.8,
         "pa": 46.1,
         "xhg": 1.52,
         "xag": 1.54,
-        "o25": 63.1,
-        "btts": 64.3,
+        "o25": 63.0,
+        "btts": 64.4,
         "c95": 54.0,
         "score": "1-1",
         "conf": 0.46
@@ -9007,8 +9007,8 @@ var FOOTYFIXTURES = {
       "away": "Crystal Palace",
       "odds": {
         "h": 1.67,
-        "d": 4.1,
-        "a": 4.63
+        "d": 4.09,
+        "a": 4.64
       },
       "event_id": 209665,
       "round": 14,
@@ -9018,7 +9018,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.7,
+        "u15": 4.72,
         "o25": 1.56,
         "u25": 2.35,
         "o35": 2.38,
@@ -9029,17 +9029,22 @@ var FOOTYFIXTURES = {
         "h": 2,
         "a": 3
       },
+      "funfacts": [
+        "Aston Villa's home record this season: 2-3-2.",
+        "Nicolas Jackson is Aston Villa's top scorer with 6 goals. Jorgen Strand Larsen has scored 3 times for Crystal Palace.",
+        "Matty Cash has more yellow cards (6) than any other player at Aston Villa. Yeremy Pino has collected 5 for Crystal Palace."
+      ],
       "ai_preview": "**Villa Park's hosting a tricky midtable clash**, but Aston Villa come in with far better form heading into the weekend. 🔴\n\nVilla are clicking at home after beating Everton, though they've been leaky lately (draws with Ipswich, loss to Galatasaray). Palace are spiraling—just one win in five and three defeats in their last four. Both squads are injury-hit, but Villa's depth gives them the edge.\n\nKey storylines:\n\n- **Aston Villa's attacking thrust** vs a Palace defence missing Disasi and Riad—the absence of key bodies at the back is a real problem for Oliver Glaston's crew\n- **McGinn and Kamara holding midfield** for Villa while Palace lean on Wharton and Mitchell to break up play\n- **Jackson up top for Villa** needs to punish Palace's soft backline; Larsen leads the Crystal Palace line with little support around him\n\nExpected lineups:\n\n- **Aston Villa**: Suzuki, Maatsen, Lindelöf, Torres, Cash, Kamara, Manzambi, Garnacho, Buendía, McGinn, Jackson\n- **Crystal Palace**: Henderson, Chilwell, Richards, Canvot, Pino, Mitchell, Kamada, Wharton, McNeil, Larsen, Mingueza\n\nPrediction:\n\n**1-1 draw**. Villa dominate but Palace's defensive solidity keeps it tight—classic trap-game energy at Villa Park.",
       "ai_pred": {
         "res": "H",
-        "ph": 56.6,
-        "pd": 22.9,
-        "pa": 20.5,
+        "ph": 56.5,
+        "pd": 23.1,
+        "pa": 20.3,
         "xhg": 1.67,
         "xag": 1.25,
         "o25": 59.8,
         "btts": 58.8,
-        "c95": 50.4,
+        "c95": 50.5,
         "score": "1-1",
         "conf": 0.57
       }
@@ -9054,7 +9059,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.39,
         "d": 4.91,
-        "a": 7.39
+        "a": 7.38
       },
       "event_id": 209666,
       "round": 14,
@@ -9064,27 +9069,32 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.45,
+        "u15": 4.42,
         "o25": 1.6,
-        "u25": 2.27,
-        "o35": 2.48,
-        "u35": 1.5
+        "u25": 2.26,
+        "o35": 2.5,
+        "u35": 1.49
       },
       "venue": "Vitality Stadium",
       "inj": {
         "h": 3,
         "a": 7
       },
+      "funfacts": [
+        "A year ago, Bournemouth were number 11 in the table with 19 points. Now they are number 5 with 22 points.",
+        "Bournemouth haven't lost in their last 12 games.",
+        "Bournemouth haven't lost in any of their last 7 home matches."
+      ],
       "ai_preview": "**Bournemouth are flying, Hull are hanging on** — the Cherries' four-win streak meets a Premiere League basement side just trying to survive. 🔥\n\nBournemouth have barely put a foot wrong recently, though that last stalemate vs Brighton showed they can be held. Hull's defensive five-back shape has nicked some results (Crystal Palace scalp!) but injuries are piling up fast.\n\nKey storylines:\n\n- **Bournemouth's attacking depth** — Evanilson and Á. Rodriguez leading the charge while the midfield hums behind them\n- **Hull's injury crisis** — Matazo, Morita, Butland, Gelhardt, Targett all out; this is a skeleton crew at Vitality\n- **Set-piece chaos** — both sides have shown they can be vulnerable from open play; corners could decide it\n\nExpected lineups:\n\n- **Bournemouth**: Đ. Petrović, A. Silva, J. Hill, A. Truffert, A. Smith, R. Christie, M. Tavernier, Evanilson, T. Adams, Á. Rodriguez, B. Doak\n- **Hull City**: K. Tzolakis, S. Ajayi, J. Egan, N. Mendy, R. Giles, M. Belloumi, E. Stroud, R. Slater, L. Gourna-Douath, B. Norton-Cuffy, O. McBurnie\n\nPrediction:\n\n**Bournemouth 1–1 Hull City**. Home edge tips toward the Cherries, but Hull's compact shape and desperation might salvage a point. 📋",
       "ai_pred": {
         "res": "H",
-        "ph": 68.2,
-        "pd": 19.1,
-        "pa": 12.7,
+        "ph": 68.0,
+        "pd": 19.2,
+        "pa": 12.8,
         "xhg": 1.93,
         "xag": 1.06,
-        "o25": 58.6,
-        "btts": 51.5,
+        "o25": 58.4,
+        "btts": 51.4,
         "c95": 51.5,
         "score": "1-1",
         "conf": 0.68
@@ -9149,8 +9159,8 @@ var FOOTYFIXTURES = {
         "o15": 1.2,
         "u15": 4.18,
         "o25": 1.67,
-        "u25": 2.15,
-        "o35": 2.67,
+        "u25": 2.14,
+        "o35": 2.68,
         "u35": 1.43
       },
       "venue": "Elland Road",
@@ -9158,15 +9168,20 @@ var FOOTYFIXTURES = {
         "h": 2,
         "a": 0
       },
+      "funfacts": [
+        "Ipswich haven't won in their last 7 games.",
+        "When playing at home, Leeds United have not lost to Ipswich in their last 4 encounters.",
+        "Leeds United's home record this season: 3-3-0."
+      ],
       "ai_preview": "**Leeds are flying at home, but Ipswich are desperate to stop the bleeding** — the hosts have won three of their last five and demolished Chelsea just recently, while Town have mustered just two draws in their last five. 🔥\n\nLeeds' attack is purring with **D. Calvert-Lewin** and **B. Aaronson** leading the charge, but Ipswich aren't coming to roll over. The visitors grabbed a point at Aston Villa and have history here, with an 11-11 record against Leeds over the last 30 meetings.\n\nKey storylines:\n\n- **Leeds' home form vs Ipswich's fragility** — the hosts are on a 3-1-1 tear at Elland Road, while Town have lost three of five away and at home alike\n- **Calvert-Lewin and Aaronson pressing high** against a leaky Ipswich backline that surrendered at Spurs and Coventry\n- **Leeds missing Bogle to suspension**, so depth in defence will be tested early\n\nExpected lineups:\n\n- **Leeds United**: J. Trafford, T. Muharemović, J. Justin, N. Elvedi, G. Gudmundsson, E. Ampadu, A. Tanaka, D. Calvert-Lewin, B. Aaronson\n- **Ipswich Town**: C. Walton, D. O'Shea, I. Diop, C. Kipré, D. Furlong, A. Ouattara, J. Enciso, L. Davis, D. Maeda\n\nPrediction:\n\n**1-1 draw**. Leeds edge the xG and territory, but Ipswich's resilience and set-piece threat keep them honest in a cagey affair. 📺",
       "ai_pred": {
         "res": "H",
         "ph": 64.8,
-        "pd": 20.9,
+        "pd": 20.8,
         "pa": 14.3,
         "xhg": 1.83,
         "xag": 1.22,
-        "o25": 56.4,
+        "o25": 56.3,
         "btts": 51.4,
         "c95": 44.6,
         "score": "1-1",
@@ -9240,13 +9255,13 @@ var FOOTYFIXTURES = {
       "round": 14,
       "btts": {
         "yes": 1.55,
-        "no": 2.3
+        "no": 2.33
       },
       "ou": {
-        "o15": 1.12,
-        "u15": 5.42,
+        "o15": 1.13,
+        "u15": 5.38,
         "o25": 1.46,
-        "u25": 2.59,
+        "u25": 2.6,
         "o35": 2.16,
         "u35": 1.65
       },
@@ -9255,19 +9270,24 @@ var FOOTYFIXTURES = {
         "h": 4,
         "a": 4
       },
+      "funfacts": [
+        "Manchester United haven't won in their last 5 games.",
+        "Harry Maguire has more yellow cards (5) than any other player at Manchester United. Caleb Yirenkyi has collected 3 for Coventry.",
+        "A year ago, Manchester United were number 7 in the table with 21 points. Now they are number 19 with 8 points."
+      ],
       "ai_preview": "**Manchester United's form is a mess**, but they're **heavy favorites at home** against a scrappy Coventry side that's finally found some rhythm. 🔴\n\nUnited are winless in five—hammered 4-0 by Brentford, drawing with Sporting—while Coventry have won three of their last five. That said, the **Old Trafford factor and head-to-head dominance (16 wins in 19)** is a lot of history to overcome for the Midlands outfit.\n\nKey storylines:\n\n- **Manchester United's injury crisis** is brutal: Rashford, Ugarte, Šeško, and Maguire all out. Bruno Fernandes will need to carry the creative load again.\n- **Coventry's attack is clicking**, with three wins in five showing they can be dangerous—Gboho and Tchaouna offer pace on the wings.\n- **Defensive solidity under pressure**: United's backline has been leaky; Coventry are compact but can be undone on the break.\n\nExpected lineups:\n\n- **Manchester United**: Lammens, Cunha, Yoro, Martínez, Dalot, Tielemans, Mainoo, Diallo, Fernandes, Mbeumo, Zirkzee\n- **Coventry City**: Rushworth, Bidwell, Pinnock, B. Thomas, v. Ewijk, Rudoni, Sakamoto, Thomas-Asante, Grimes, Tchaouna, Gboho\n\nPrediction:\n\n**1-1 Draw**. Expected Goals are virtually level, and while United have the pedigree, their injury woes and poor form suggest they'll struggle to break down a Coventry side playing with confidence. Coin flip, but expect a stalemate. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 62.9,
-        "pd": 20.4,
-        "pa": 16.7,
+        "ph": 62.4,
+        "pd": 20.5,
+        "pa": 17.1,
         "xhg": 1.65,
         "xag": 1.63,
         "o25": 63.9,
-        "btts": 59.9,
+        "btts": 60.2,
         "c95": 44.6,
         "score": "1-1",
-        "conf": 0.63
+        "conf": 0.62
       },
       "api_h2h": {
         "n": 19,
@@ -9329,15 +9349,15 @@ var FOOTYFIXTURES = {
       "home": "Nott'm Forest",
       "away": "Brighton",
       "odds": {
-        "h": 2.8,
-        "d": 3.39,
-        "a": 2.46
+        "h": 2.84,
+        "d": 3.38,
+        "a": 2.44
       },
       "event_id": 209673,
       "round": 14,
       "btts": {
         "yes": 1.62,
-        "no": 2.17
+        "no": 2.18
       },
       "ou": {
         "o15": 1.25,
@@ -9355,16 +9375,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Nottingham Forest host Brighton in a cagey affair**, with both sides banged up but riding identical form lines — two wins, a draw, and two losses apiece over their last five. 🔴\n\nForest come in without **Domínguez** and **Savona**, while Brighton are absolutely ravaged: **Mitoma**, **Dunk**, **O'Riley**, and **Boscagli** all out or suspended. Neither team can afford to drop points, but neither looks sharp enough to blow anyone away.\n\nKey storylines:\n\n- **Murillo** and **Jair** will anchor Forest's three-man defense against a Brighton side missing key defenders and leaning on **Vušković** and **Svoboda**\n- **L. Delap** and **Gibbs-White** are Forest's creative thrust; expect them to probe Brighton's makeshift backline early\n- Brighton's midfield engine of **Groß**, **Ayari**, and **Osman** must control tempo without their attacking weapons — a tall order on the road\n\nExpected lineups:\n\n- **Nottingham Forest**: Sels, Williams, Murillo, Jair, Aina, McAtee, Muñoz, Schlager, Ndoye, Delap, Gibbs-White\n- **Brighton & Hove Albion**: Verbruggen, De Cuyper, Svoboda, Vušković, Costinha, Groß, Ayari, Osman, Rutter, Azeez, Kostoulas\n\nPrediction:\n\n**1-1 draw**. Both teams too stretched to break through; a scrappy stalemate feels inevitable.",
       "ai_pred": {
         "res": "A",
-        "ph": 33.7,
-        "pd": 27.9,
-        "pa": 38.4,
+        "ph": 33.3,
+        "pd": 28.0,
+        "pa": 38.7,
         "xhg": 1.22,
         "xag": 1.45,
         "o25": 51.7,
-        "btts": 56.9,
-        "c95": 46.7,
+        "btts": 57.0,
+        "c95": 46.6,
         "score": "1-1",
-        "conf": 0.38
+        "conf": 0.39
       }
     },
     {
@@ -9375,23 +9395,23 @@ var FOOTYFIXTURES = {
       "home": "Brentford",
       "away": "Man City",
       "odds": {
-        "h": 3.27,
+        "h": 3.28,
         "d": 3.84,
-        "a": 2.02
+        "a": 2.01
       },
       "event_id": 209667,
       "round": 14,
       "btts": {
         "yes": 1.46,
-        "no": 2.56
+        "no": 2.57
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.96,
+        "u15": 4.99,
         "o25": 1.51,
-        "u25": 2.45,
+        "u25": 2.46,
         "o35": 2.26,
-        "u35": 1.6
+        "u35": 1.59
       },
       "venue": "Brentford Community Stadium",
       "inj": {
@@ -9401,13 +9421,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Brentford's flying high, but City's the class act here** — the Bees have won three of their last five and absolutely demolished United at their place, yet Manchester City still owns this fixture convincingly on paper. 🔥\n\nBrentford are buzzing form-wise, fresh off that 4-0 demolition of Manchester United. City, though, are wobbling a touch with one win and three draws in their last five — including back-to-back 2-2 stalemates. The head-to-head tells the real story: City have won 8 of the last 11, but Brentford's proven they can nick something here.\n\nKey storylines:\n\n- **Brentford's missing defensive spine** with Hickey, Collins, and Wilson out; van den Berg and Ajer hold the line against **Haaland** and company\n- **City's draw streak** — Foden and Ndiaye need to break through a Bees side that's tightened up defensively\n- **Brentford's pace on the counter** via Anthony and Schade could hurt a City side not firing on all cylinders\n\nExpected lineups:\n\n- **Brentford**: Kelleher, Lewis-Potter, Ajer, van den Berg, Kayode, Janelt, Sangare, Anthony, Damsgaard, Ouattara, Schade\n- **Manchester City**: Donnarumma, Gvardiol, Khusanov, Guéhi, Nunes, Anderson, Fernández, Doku, Foden, Ndiaye, Haaland\n\nPrediction:\n\n**1-1 draw** — City edges it on chances but Brentford's grit and injury-hit City's setup spell stalemate. Classic cup-tie energy on the King Power— wait, wrong ground. Classic London fortress stuff.",
       "ai_pred": {
         "res": "A",
-        "ph": 28.8,
+        "ph": 28.7,
         "pd": 24.5,
-        "pa": 46.7,
+        "pa": 46.8,
         "xhg": 1.37,
         "xag": 1.61,
-        "o25": 61.6,
-        "btts": 63.1,
+        "o25": 61.7,
+        "btts": 63.2,
         "c95": 48.9,
         "score": "1-1",
         "conf": 0.47
@@ -9597,7 +9617,7 @@ var FOOTYFIXTURES = {
         "xag": 1.54,
         "o25": 50.3,
         "btts": 54.4,
-        "c95": 48.5,
+        "c95": 48.4,
         "score": "1-1",
         "conf": 0.48
       }
@@ -9932,25 +9952,25 @@ var FOOTYFIXTURES = {
       "date": "04/12/2026",
       "time": "20:15",
       "home": "Sp Lisbon",
-      "away": "CS Marítimo",
+      "away": "Maritimo",
       "odds": {
-        "h": 1.14,
-        "d": 7.97,
-        "a": 15.41
+        "h": 1.15,
+        "d": 7.67,
+        "a": 15.28
       },
       "event_id": 215590,
       "round": 13,
       "btts": {
-        "yes": 2.23,
-        "no": 1.6
+        "yes": 2.26,
+        "no": 1.58
       },
       "ou": {
-        "o15": 1.11,
-        "u15": 5.82,
-        "o25": 1.43,
-        "u25": 2.68,
-        "o35": 2.1,
-        "u35": 1.68
+        "o15": 1.12,
+        "u15": 5.49,
+        "o25": 1.45,
+        "u25": 2.61,
+        "o35": 2.17,
+        "u35": 1.64
       },
       "venue": "Estádio José Alvalade",
       "inj": {
@@ -9960,67 +9980,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Sporting's looking to bounce back at home, and Marítimo are gift-wrapping the opportunity.** 🎁 After that Porto stinger, the Lions need a statement win—and facing a side on a four-game losing streak? This writes itself.\n\nSporting are **3W 1D 1L** over five and coming off a demolition of Desportiva Serra; Marítimo are **0W 1D 4L** and leaking goals by the bucket. The head-to-head tells the whole story—Sporting own this fixture 25-7 historically.\n\nKey storylines:\n\n- **Sporting's attack** needs to find the net after the Porto embarrassment; F. Ioannidis and N. Irankunda lead the charge at the Alvalade\n- **Marítimo's backline** stretched thin without R. Guzzo (suspension) and R. Correia (suspension), leaving P. Henrique and G. Szalai exposed\n- **Home fortress vibes**: Sporting thrashed Desportiva Serra 4-0 here last time out; expect more of that energy\n\nExpected lineups:\n\n- **Sporting CP**: Kaique, M. Zekri, M. Araújo, G. Inácio, I. Fresneda, S. Altimira, I. Doumbia, L. J. Suárez, S. Andersen, N. Irankunda, F. Ioannidis\n- **CS Marítimo**: F. Vieites, P. Henrique, G. Szalai, R. Fernandes, I. Julião, R. Andrade, V. Danilović, M. Tejón, M. Dominguez, B. Limbombe, A. Butzke\n\nPrediction:\n\n**Sporting CP 2-0 CS Marítimo** 🟢 The Lions have too much firepower and too many structural holes in Marítimo's defense to blow this one.",
       "ai_pred": {
         "res": "H",
-        "ph": 82.2,
-        "pd": 11.7,
+        "ph": 81.6,
+        "pd": 12.2,
         "pa": 6.1,
         "xhg": 1.98,
         "xag": 0.83,
-        "o25": 64.6,
-        "btts": 42.3,
+        "o25": 63.7,
+        "btts": 41.9,
         "c95": 39.3,
         "score": "2-0",
         "conf": 0.82
-      },
-      "api_h2h": {
-        "n": 39,
-        "w": 25,
-        "d": 7,
-        "l": 7,
-        "m": [
-          [
-            "27/10/2026",
-            1,
-            2,
-            1,
-            "W"
-          ],
-          [
-            "13/05/2023",
-            1,
-            2,
-            1,
-            "W"
-          ],
-          [
-            "08/01/2023",
-            0,
-            1,
-            0,
-            "L"
-          ],
-          [
-            "13/12/2022",
-            1,
-            5,
-            0,
-            "W"
-          ],
-          [
-            "26/02/2022",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "24/09/2021",
-            1,
-            1,
-            0,
-            "W"
-          ]
-        ],
-        "ag": 2.72
       }
     },
     {
@@ -10031,42 +10000,47 @@ var FOOTYFIXTURES = {
       "home": "Nacional",
       "away": "Benfica",
       "odds": {
-        "h": 13.3,
-        "d": 7.93,
-        "a": 1.14
+        "h": 13.7,
+        "d": 8.06,
+        "a": 1.13
       },
       "event_id": 215582,
       "round": 13,
       "btts": {
-        "yes": 2.03,
-        "no": 1.68
+        "yes": 2.05,
+        "no": 1.67
       },
       "ou": {
         "o15": 1.09,
-        "u15": 6.37,
+        "u15": 6.42,
         "o25": 1.35,
-        "u25": 2.94,
-        "o35": 1.91,
-        "u35": 1.77
+        "u25": 2.96,
+        "o35": 1.9,
+        "u35": 1.78
       },
       "venue": "Estádio da Madeira",
       "inj": {
         "h": 1,
         "a": 1
       },
+      "funfacts": [
+        "Nacional haven't won any of their last 5 games against SL Benfica.",
+        "Williams Kokolo has more yellow cards (3) than any other player at Nacional. Tomas Araujo has collected 4 for SL Benfica.",
+        "SL Benfica have a winning streak of 5 matches in Liga Portugal."
+      ],
       "ai_preview": "**Benfica roll into Madeira looking to keep the pressure on** — a 24-7 record in the head-to-head is basically a cheat code, and Nacional's midtable grind just doesn't stack up. 🔴\n\nNacional have stolen three wins in their last five and play tidy at home, but Benfica are on a **four-win streak** (minus one hiccup in Europe). The Eagles' firepower and experience in this fixture is just too much.\n\nKey storylines:\n\n- **Benfica's relentless attack** vs Nacional's solid defensive shape — xG gap tells the story: 2.0 to 0.8\n- **Nacional missing F. Soares** (broken ankle) means creativity takes a hit on the flanks\n- **Head-to-head weight**: Benfica have won 24 of the last 31; this is their domain\n\nExpected lineups:\n\n- **CD Nacional**: R. B. Marin, W. Kokolo, Zé Vitor, F. Gonçalves, Wesley Gasolina, C. Labidi, M. Baeza, Matheus Dias, M. Song\n- **Benfica**: A. Trubin, T. Araújo, A. Bah, C. Lenglet, S. Dahl, J. Palhinha, V. Pavlidis, G. Sudakov, J. Durán\n\nPrediction:\n\n**Benfica 2–0 CD Nacional**. Eagles sweep the island without breaking a sweat.",
       "ai_pred": {
         "res": "A",
-        "ph": 7.0,
-        "pd": 11.7,
-        "pa": 81.3,
+        "ph": 6.8,
+        "pd": 11.5,
+        "pa": 81.8,
         "xhg": 0.84,
         "xag": 2.03,
-        "o25": 67.9,
-        "btts": 45.6,
+        "o25": 68.0,
+        "btts": 45.4,
         "c95": 53.7,
         "score": "0-2",
-        "conf": 0.81
+        "conf": 0.82
       }
     },
     {
@@ -10077,22 +10051,22 @@ var FOOTYFIXTURES = {
       "home": "Santa Clara",
       "away": "Porto",
       "odds": {
-        "h": 7.37,
+        "h": 7.36,
         "d": 4.2,
         "a": 1.42
       },
       "event_id": 215588,
       "round": 13,
       "btts": {
-        "yes": 2.08,
+        "yes": 2.09,
         "no": 1.66
       },
       "ou": {
         "o15": 1.28,
-        "u15": 3.37,
+        "u15": 3.38,
         "o25": 1.91,
         "u25": 1.84,
-        "o35": 3.27,
+        "o35": 3.29,
         "u35": 1.3
       },
       "venue": "Estadio de São Miguel",
@@ -10103,9 +10077,9 @@ var FOOTYFIXTURES = {
       "ai_preview": "**FC Porto rolls into Ponta Delgada as an absolute steamroller** — 4 wins in their last 5, and the H2H record tells you everything you need to know. 🔵⚪\n\nSanta Clara have shown some fight with back-to-back wins, but Porto's ruthless form makes this a heavy ask on the road. Porto just dismantled Sporting CP 2-0 at home and held their own in Europe vs Feyenoord — they're peaking.\n\nKey storylines:\n\n- **Brenner and Pepê** in a straight-up talent mismatch; Porto's wide threats will hunt Santa Clara's flanks\n- Santa Clara's last home win came weeks ago; Porto have won 17 of their last 20 meetings\n- **Porto's midfield dominance** with G. Veiga and V. Froholdt could suffocate Santa Clara's creative outlets\n\nExpected lineups:\n\n- **Santa Clara**: L. França, G. Romão, P. Pacheco, E. Fernandes, L. Soares, P. Ferreira, T. Ribeiro, J. Tavares, L. Fernando, V. Lopes, Brenner\n- **FC Porto**: D. Costa, Z. Sanusi, J. Kiwior, J. Bednarek, A. Costa, G. Veiga, V. Froholdt, P. Rosario, B. Sainz, S. Aghehowa, Pepê\n\nPrediction: **0-1 FC Porto**. Porto's machine rolls on. 🎯",
       "ai_pred": {
         "res": "A",
-        "ph": 12.5,
+        "ph": 12.6,
         "pd": 22.1,
-        "pa": 65.4,
+        "pa": 65.3,
         "xhg": 0.85,
         "xag": 1.36,
         "o25": 48.5,
@@ -10123,22 +10097,22 @@ var FOOTYFIXTURES = {
       "home": "Sp Braga",
       "away": "Arouca",
       "odds": {
-        "h": 1.54,
-        "d": 3.94,
-        "a": 5.71
+        "h": 1.55,
+        "d": 3.92,
+        "a": 5.62
       },
       "event_id": 215589,
       "round": 13,
       "btts": {
-        "yes": 1.92,
-        "no": 1.78
+        "yes": 1.93,
+        "no": 1.79
       },
       "ou": {
         "o15": 1.27,
         "u15": 3.47,
-        "o25": 1.89,
-        "u25": 1.86,
-        "o35": 3.15,
+        "o25": 1.9,
+        "u25": 1.85,
+        "o35": 3.17,
         "u35": 1.31
       },
       "venue": "Estádio Municipal de Braga",
@@ -10149,14 +10123,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Braga's on a tear and Arouca is struggling to find their feet.** This should be a pretty straightforward home win for the Minho side, who've dropped points just twice in their last five and demolished Kuopios 4-0 at home. 🔴\n\nArouca have been dodgy lately—only two wins in five and that includes a blank against Rio Ave. Braga's dominance in the head-to-head (13 wins from 19) tells you everything you need to know about where the power lies here.\n\nKey storylines:\n\n- **Sporting Braga** riding a wave of form with three wins in their last five, including a clinical shutout away to Vitória SC\n- **Arouca's shaky defense** has conceded in three of their last four matches, and Braga's attack should punish that relentlessly\n- Braga missing **D. Travassos** through suspension, but the XI still bristles with attacking quality\n\nExpected lineups:\n\n- **Sporting Braga**: B. Fontes, G. Lagerbielke, A. L. Barišić, B. Arrey-Mbi, S. Barcia, J. Moutinho, V. Gómez, P. Víctor, G. Martínez, R. Horta, F. Navarro\n- **FC Arouca**: I. de Arruabarrena, O. Lebedenko, J. Fontán, J. Sánchez, T. Esgaio, T. Fukui, E. v. Ee, N. Djouahra, P. Gozálbez, A. Trezza, I. Barbero\n\nPrediction:\n\n**Sporting Braga 1–0 FC Arouca**\n\nBraga's the clear favorite here—solid form, home advantage, and Arouca just don't have the cutting edge to stay competitive. 💪",
       "ai_pred": {
         "res": "H",
-        "ph": 60.2,
-        "pd": 23.5,
-        "pa": 16.2,
+        "ph": 59.8,
+        "pd": 23.7,
+        "pa": 16.5,
         "xhg": 1.73,
         "xag": 0.84,
-        "o25": 49.5,
+        "o25": 49.2,
         "btts": 48.1,
-        "c95": 44.9,
+        "c95": 44.8,
         "score": "1-0",
         "conf": 0.6
       }
@@ -10166,12 +10140,12 @@ var FOOTYFIXTURES = {
       "league": "Primeira Liga",
       "date": "06/12/2026",
       "time": "15:30",
-      "home": "CF Estrela Amadora",
+      "home": "Estrela",
       "away": "Gil Vicente",
       "odds": {
-        "h": 2.7,
+        "h": 2.75,
         "d": 3.22,
-        "a": 2.52
+        "a": 2.48
       },
       "event_id": 215583,
       "round": 13,
@@ -10195,9 +10169,9 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Gil Vicente roll into this one on a tear, but Estrela at home won't roll over** — form tells two very different stories, and that's exactly why this could go either way. 🔥\n\nEstrela are struggling (1W in 5), while Gil Vicente have won three of their last four. But the head-to-head is tight: draws dominate, and home soil often matters in Portugal. This one's shaping up as a proper scrap.\n\nKey storylines:\n\n- **Gil Vicente's attack is clicking** — four goals against Estoril and three past Olhanense show they're in ruthless form right now\n- **Estrela need to tighten up at the back** — conceding three to Benfica and losing three of five is a worry, but **L. Linck** in goal will need a sharp day\n- **B. Souza's suspension** hurts Estrela's midfield depth, giving Gil Vicente a potential edge in controlling the tempo\n\nExpected lineups:\n\n- **CF Estrela Amadora**: L. Linck, R. Soares, Luan Patrick, S. Leković, M. Scholze, L. Zvonarek, S. Serra, I. Stoica, E. Doué, A. Marcus, L. Antonetti\n- **Gil Vicente**: Lucão, D. Moreira, J. Buatu, M. Elimbi Gilbert, J. Silva, D. Prioste, A. Lausen, R. Esgaio, S. García, Murilo, W. d. S. França\n\nPrediction:\n\n**1-1 draw** — Gil Vicente's form gives them an edge, but Estrela's home fortress and the tight head-to-head history suggest a stalemate is very much in play.",
       "ai_pred": {
         "res": "A",
-        "ph": 34.4,
+        "ph": 33.8,
         "pd": 28.8,
-        "pa": 36.8,
+        "pa": 37.4,
         "xhg": 1.15,
         "xag": 1.36,
         "o25": 46.4,
@@ -10205,57 +10179,6 @@ var FOOTYFIXTURES = {
         "c95": 45.1,
         "score": "1-1",
         "conf": 0.37
-      },
-      "api_h2h": {
-        "n": 6,
-        "w": 1,
-        "d": 3,
-        "l": 2,
-        "m": [
-          [
-            "08/03/2026",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "04/10/2025",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "07/03/2025",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "05/10/2024",
-            0,
-            3,
-            0,
-            "L"
-          ],
-          [
-            "18/05/2024",
-            1,
-            1,
-            0,
-            "W"
-          ],
-          [
-            "14/01/2024",
-            0,
-            1,
-            1,
-            "D"
-          ]
-        ],
-        "ag": 2.33
       }
     },
     {
@@ -10267,8 +10190,8 @@ var FOOTYFIXTURES = {
       "away": "Casa Pia",
       "odds": {
         "h": 2.19,
-        "d": 3.27,
-        "a": 3.18
+        "d": 3.28,
+        "a": 3.16
       },
       "event_id": 215587,
       "round": 13,
@@ -10293,8 +10216,8 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 42.4,
-        "pd": 28.4,
-        "pa": 29.2,
+        "pd": 28.3,
+        "pa": 29.4,
         "xhg": 1.21,
         "xag": 1.1,
         "o25": 46.2,
@@ -10591,63 +10514,12 @@ var FOOTYFIXTURES = {
       "league": "Primeira Liga",
       "date": "12/12/2026",
       "time": "18:00",
-      "home": "CS Marítimo",
+      "home": "Maritimo",
       "away": "Rio Ave",
       "odds": null,
       "event_id": 215593,
       "round": 14,
-      "venue": "Estadio do Maritimo",
-      "api_h2h": {
-        "n": 30,
-        "w": 11,
-        "d": 11,
-        "l": 8,
-        "m": [
-          [
-            "07/05/2023",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "23/12/2022",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "01/12/2022",
-            1,
-            0,
-            1,
-            "L"
-          ],
-          [
-            "21/04/2021",
-            1,
-            1,
-            0,
-            "W"
-          ],
-          [
-            "28/12/2020",
-            0,
-            1,
-            3,
-            "W"
-          ],
-          [
-            "13/07/2020",
-            1,
-            0,
-            0,
-            "D"
-          ]
-        ],
-        "ag": 1.8
-      }
+      "venue": "Estadio do Maritimo"
     },
     {
       "div": "P1",
@@ -10726,62 +10598,11 @@ var FOOTYFIXTURES = {
       "date": "13/12/2026",
       "time": "20:30",
       "home": "Porto",
-      "away": "CF Estrela Amadora",
+      "away": "Estrela",
       "odds": null,
       "event_id": 215596,
       "round": 14,
-      "venue": "Estádio do Dragão",
-      "api_h2h": {
-        "n": 10,
-        "w": 8,
-        "d": 1,
-        "l": 1,
-        "m": [
-          [
-            "26/04/2026",
-            0,
-            1,
-            2,
-            "W"
-          ],
-          [
-            "15/12/2025",
-            1,
-            3,
-            1,
-            "W"
-          ],
-          [
-            "26/04/2025",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "16/12/2024",
-            1,
-            2,
-            0,
-            "W"
-          ],
-          [
-            "17/02/2024",
-            1,
-            2,
-            0,
-            "W"
-          ],
-          [
-            "15/09/2023",
-            0,
-            0,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 3.3
-      }
+      "venue": "Estádio do Dragão"
     },
     {
       "div": "P1",
@@ -10826,6 +10647,11 @@ var FOOTYFIXTURES = {
         "h": 7,
         "a": 1
       },
+      "funfacts": [
+        "When playing at home, Aberdeen have not lost to Dundee United in their last 7 encounters.",
+        "Aremu Afeez has more yellow cards (4) than any other player at Aberdeen. Daniel Bennie has collected 2 for Dundee United.",
+        "During the last 47 meetings with Aberdeen playing at home, Aberdeen have won 24 times, there have been 12 draws while Dundee United have won 11 times. The goal difference is 77-54 in favour of Aberdeen."
+      ],
       "ai_preview": "**Aberdeen's season is a rollercoaster, but they catch Dundee United at exactly the right moment.** One team's finding form; the other just got battered 7-2 at home. 🔴\n\nAberdeen bounced back with a clean sheet vs Dundee FC after getting hammered by Hearts, while United are reeling from a genuinely horrific night at St. Johnstone. The head-to-head is tight as anything — 17 wins apiece over 45 meetings — so this reads as a proper derby scrap.\n\nKey storylines:\n\n- **K. Nisbet and L. Smith** will be tasked with punishing a Dundee United defence that's genuinely leaking goals right now\n- **Z. Sapsford and J. Randall** need to spark something creative for United, but Aberdeen's injuries to key defenders could leave gaps to exploit\n- Aberdeen's missing **C. Cadden and C. Ronan** among others, so there's vulnerability in the spine despite recent resilience\n\nExpected lineups:\n\n- **Aberdeen**: M. Müller, N. Guinness-Walker, J. Milne, G. Molloy, N. Devlin, A. Briedl, B. Lyons, A. Afeez, H. Mahou, K. Nisbet, L. Smith\n- **Dundee United**: J. Walton, K. Ciubotaru, M. Forbes, B. Esselink, J. Rawlins, Z. Iqbal, L. Cameron, D. Tait, Z. Sapsford, J. Randall, M. Merghem\n\nPrediction:\n\n**Aberdeen 1–1 Dundee United**\n\nBoth teams scrappy enough to cancel each other out, though Aberdeen's the slight favourite to nick it. 🤝",
       "ai_pred": {
         "res": "H",
@@ -10834,9 +10660,9 @@ var FOOTYFIXTURES = {
         "pa": 33.0,
         "xhg": 1.55,
         "xag": 1.47,
-        "o25": 61.6,
-        "btts": 63.7,
-        "c95": 62.3,
+        "o25": 61.3,
+        "btts": 64.3,
+        "c95": 62.4,
         "score": "1-1",
         "conf": 0.42
       }
@@ -10872,11 +10698,16 @@ var FOOTYFIXTURES = {
         "h": 3,
         "a": 3
       },
+      "funfacts": [
+        "When playing at home, Celtic have not lost to St. Johnstone in their last 17 encounters.",
+        "Celtic's home record this season: 6-1-1.",
+        "Kasper Waarst Hogh is Celtic's top scorer with 3 goals. Josh Fowler has scored 3 times for St. Johnstone."
+      ],
       "ai_preview": "**Celtic's on a tear, and St. Johnstone are wobbling** — this feels like the kind of Saturday fixture where the gap between first and bottom shows up in real time. 🔴\n\nCeltic's bouncing back nicely after that Hearts slip-up, rattling off wins against Dundee and Torreense. St. Johnstone, meanwhile, have been all over the place — hammering Dundee United one week, getting battered by St. Mirren the next. The head-to-head tells you everything: Celtic dominate this fixture like it's part of the furniture.\n\nKey storylines:\n\n- **Celtic's attacking depth** with Jota, Nygren, and Hyun-Jun firing should expose St. Johnstone's creaky back line\n- **St. Johnstone missing three** (Gullan, Boyes, Álvarez) means lean pickings in the final third — J. Fowler and T. Steven need to do heavy lifting\n- **C. McGregor and A. Oxlade-Chamberlain** controlling the midfield could be the difference between a comfortable win and something tighter\n\nExpected lineups:\n\n- **Celtic**: S. Johnstone, K. Tierney, L. Scales, C. Carter-Vickers, C. Donovan, C. McGregor, A. Oxlade-Chamberlain, Jota, B. Nygren, Y. Hyun-Jun, C. Durán\n- **St. Johnstone**: T. Steward, E. Alić, C. Diabate, B. Mikulić, D. Finlayson, J. Cotterill, J. Holt, S. Stanton, J. Campbell, T. Steven, J. Fowler\n\nPrediction:\n\n**Celtic 2–0 St. Johnstone**. Celtic have the edge in every department and should cruise past a depleted Perth side. ✅",
       "ai_pred": {
         "res": "H",
-        "ph": 78.6,
-        "pd": 13.2,
+        "ph": 78.7,
+        "pd": 13.1,
         "pa": 8.2,
         "xhg": 2.61,
         "xag": 1.0,
@@ -10918,19 +10749,24 @@ var FOOTYFIXTURES = {
         "h": 4,
         "a": 5
       },
+      "funfacts": [
+        "When playing at home, Dundee FC have not lost to Falkirk in their last 3 encounters.",
+        "Dundee FC have lost 5 matches in a row.",
+        "Dundee FC have a losing streak of 5 matches in Premiership."
+      ],
       "ai_preview": "**Dundee's in freefall, but Falkirk won't have it easy** — a winless streak meets a hot streak in what could be the ultimate momentum clash. 🔴\n\nDundee have dropped five straight (and look it), while Falkirk are buzzing with back-to-back wins. That said, the head-to-head is dead even, and both teams are carrying injury headaches that'll shape how this plays out.\n\nKey storylines:\n\n- **Dundee's defensive woes** — O. Goodman and the back line have been pummeled; can they hold firm against in-form attackers?\n- **Falkirk's attacking depth** — B. Parkinson and E. Ross will probe a leaky rearguard, but missing A. Nesbitt, A. Doherty, and B. Spencer limits their intensity\n- **Midfield control battle** — A. Forrest and E. Hamilton vs F. Barbrook and B. Krauhaus; whoever dictates tempo sets the tone\n\nExpected lineups:\n\n- **Dundee FC**: O. Goodman, I. Samuels, R. Astley, O. Bevan, D. Wright, A. Forrest, E. Hamilton, C. Jones, J. Wright, A. Hay, B. Fink\n- **Falkirk FC**: S. Bain, D. Melniks, L. Henderson, L. Neilson, J. McMillan, F. Barbrook, B. Krauhaus, E. Ross, O. Eames, B. Parkinson, J. Murrell\n\nPrediction: **1-1 draw**, slight edge to Falkirk to avoid defeat but Dundee's desperation could nick a point. ⚽",
       "ai_pred": {
         "res": "A",
-        "ph": 33.9,
-        "pd": 26.7,
-        "pa": 39.5,
+        "ph": 33.0,
+        "pd": 26.4,
+        "pa": 40.5,
         "xhg": 1.48,
         "xag": 1.63,
-        "o25": 55.8,
-        "btts": 59.3,
+        "o25": 55.0,
+        "btts": 59.7,
         "c95": 55.4,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.41
       }
     },
     {
@@ -10964,17 +10800,22 @@ var FOOTYFIXTURES = {
         "h": 3,
         "a": 1
       },
+      "funfacts": [
+        "When playing at home, Motherwell have not lost to Kilmarnock in their last 10 encounters.",
+        "During the last 56 meetings with Motherwell playing at home, Motherwell have won 24 times, there have been 15 draws while Kilmarnock have won 17 times. The goal difference is 75-53 in favour of Motherwell.",
+        "Kilmarnock's last away win against Motherwell was in 2020."
+      ],
       "ai_preview": "**Motherwell looking to build momentum at home, but Kilmarnock's defensive frailties make this a proper coin-flip affair.** 🏴󠁧󠁢󠁳󠁣󠁴󠁿 Both sides are chasing consistency in a packed Scottish Premiership.\n\nMotherwell's resurgence is real — back-to-back wins against Hibernian and their solid defensive base give them the edge, though missing **D. Williams** stings. **Kilmarnock** are limping after three defeats in five, but they found their feet with that 4-1 demolition of St. Mirren; now they need to repeat that ruthlessness.\n\nKey storylines:\n\n- **Motherwell's midfield** (**J. Hodge** and **L. Fadinger**) must control tempo against a vulnerable **Kilmarnock** backline bleeding goals\n\n- **T. John-Jules** leads a Kilmarnock attack that can punish mistakes on the counter if Motherwell's flanks get stretched\n\n- Both keepers will be busy: **Motherwell** at 2.0 xG and **Kilmarnock** at 1.2 xG suggests chances galore\n\nExpected lineups:\n\n- **Motherwell**: A. Paulsen, E. Longelo, M. Moormann, J. Girdwood-Reich, T. Sparrow, J. Hodge, L. Fadinger, R. Charles-Cook, A. Lowry, T. Maswanhise, S. Palmer-Houlden\n\n- **Kilmarnock**: N. Mantl, M. Schjonning-Larsen, G. Stanger, C. McCarthy, J. Brandon, T. Lowery, A. Tshibola, G. Kiltie, E. Ring, T. John-Jules, J. Hugill\n\nPrediction:\n\n**1-1 draw** — Motherwell's form edges it, but Kilmarnock's unpredictability and Motherwell's injury depth suggest a stalemate is the most likely result.",
       "ai_pred": {
         "res": "H",
         "ph": 51.5,
-        "pd": 23.8,
+        "pd": 23.9,
         "pa": 24.6,
         "xhg": 1.98,
         "xag": 1.2,
         "o25": 62.1,
-        "btts": 62.5,
-        "c95": 55.4,
+        "btts": 62.7,
+        "c95": 55.5,
         "score": "1-1",
         "conf": 0.52
       }
@@ -10987,23 +10828,23 @@ var FOOTYFIXTURES = {
       "home": "St Mirren",
       "away": "Hearts",
       "odds": {
-        "h": 4.28,
-        "d": 4.08,
+        "h": 4.27,
+        "d": 4.1,
         "a": 1.68
       },
       "event_id": 211206,
       "round": 17,
       "btts": {
-        "yes": 1.53,
-        "no": 2.34
+        "yes": 1.52,
+        "no": 2.39
       },
       "ou": {
         "o15": 1.14,
-        "u15": 5.12,
-        "o25": 1.49,
-        "u25": 2.52,
-        "o35": 2.26,
-        "u35": 1.61
+        "u15": 5.17,
+        "o25": 1.5,
+        "u25": 2.48,
+        "o35": 2.27,
+        "u35": 1.6
       },
       "venue": "St. Mirren Park",
       "inj": {
@@ -11014,12 +10855,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 21.8,
-        "pd": 22.8,
-        "pa": 55.4,
-        "xhg": 1.32,
+        "pd": 22.7,
+        "pa": 55.5,
+        "xhg": 1.33,
         "xag": 1.72,
-        "o25": 62.6,
-        "btts": 60.2,
+        "o25": 62.1,
+        "btts": 60.8,
         "c95": 55.5,
         "score": "1-1",
         "conf": 0.55
@@ -11126,23 +10967,23 @@ var FOOTYFIXTURES = {
       "home": "Bologna",
       "away": "Roma",
       "odds": {
-        "h": 4.59,
-        "d": 3.89,
-        "a": 1.71
+        "h": 4.58,
+        "d": 3.72,
+        "a": 1.75
       },
       "event_id": 210188,
       "round": 14,
       "btts": {
-        "yes": 1.74,
-        "no": 2.0
+        "yes": 1.73,
+        "no": 2.01
       },
       "ou": {
-        "o15": 1.23,
-        "u15": 3.9,
-        "o25": 1.73,
-        "u25": 2.07,
-        "o35": 2.79,
-        "u35": 1.4
+        "o15": 1.24,
+        "u15": 3.78,
+        "o25": 1.8,
+        "u25": 1.98,
+        "o35": 2.91,
+        "u35": 1.37
       },
       "venue": "Renato Dall'Ara",
       "inj": {
@@ -11157,16 +10998,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Roma's on a tear, Bologna's quietly pesky** — the Giallorossi steamroll into the Dall'Ara on a 3-game win streak, but the Rossoblu are unbeaten in five and absolutely know how to frustrate. 🔴\n\nRoma's big-game energy (5-1 demolition of Parma, 4-0 over Monza) versus Bologna's gritty, defensive solidity — classic clash of styles. Both teams are missing key pieces on the flanks, which could crimp the usual wing-play flow.\n\nKey storylines:\n\n- **D. Malen** and **M. Soulé** will need to work around Bologna's compact shape; Roma's midfield needs **B. Cristante** and **Wesley** running circles\n- **F. Bernardeschi** and **N. Cambiaghi** orchestrate Bologna's press — can they unsettle the Roma buildup?\n- Injuries to **E. Holm** (Bologna) and **D. Rensch** (Roma) thin out defensive depth on the wings\n\nExpected lineups:\n\n- **Bologna**: Skorupski, Casale, Theate, Miranda, Pobega, Ferguson, Zortea, Cambiaghi, Bernardeschi, Piccoli\n- **AS Roma**: Vásquez, Hermoso, Ndicka, Balerdi, Molina, Cristante, Wesley, Mora, Soulé, Castro, Malen\n\nPrediction:\n\n**1-1 draw**. Roma edges in raw firepower, but Bologna's resilience and Bologna's home comfort should nick them a point.",
       "ai_pred": {
         "res": "A",
-        "ph": 20.4,
-        "pd": 24.1,
-        "pa": 55.4,
+        "ph": 20.6,
+        "pd": 25.4,
+        "pa": 54.0,
         "xhg": 1.22,
         "xag": 1.62,
-        "o25": 54.2,
-        "btts": 53.4,
+        "o25": 52.4,
+        "btts": 53.9,
         "c95": 48.8,
         "score": "1-1",
-        "conf": 0.55
+        "conf": 0.54
       }
     },
     {
@@ -11177,21 +11018,21 @@ var FOOTYFIXTURES = {
       "home": "Monza",
       "away": "Como",
       "odds": {
-        "h": 7.09,
-        "d": 4.82,
+        "h": 7.03,
+        "d": 4.85,
         "a": 1.4
       },
       "event_id": 210194,
       "round": 14,
       "btts": {
         "yes": 1.66,
-        "no": 2.11
+        "no": 2.12
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 5.19,
-        "o25": 1.49,
-        "u25": 2.52,
+        "o15": 1.13,
+        "u15": 5.25,
+        "o25": 1.48,
+        "u25": 2.54,
         "o35": 2.21,
         "u35": 1.63
       },
@@ -11201,16 +11042,20 @@ var FOOTYFIXTURES = {
         "h": 1,
         "a": 4
       },
+      "funfacts": [
+        "Gustavo Varela is Monza's top scorer with 11 goals. Anastasios Douvikas has scored 7 times for Como.",
+        "During the last 8 meetings with Monza playing at home, Monza have won 2 times, there have been 2 draws while Como have won 4 times. The goal difference is 14-10 in favour of Como."
+      ],
       "ai_preview": "**Monza's looking vulnerable, and Como's quietly become a problem.** The home side just got hammered 4-0 by Roma but bounced back with that 3-0 demolition of Fiorentina — classic Serie A chaos. Como, though? They're on a **three-win run** and even beat Juventus at home. This could get messy. 🔥\n\nMonza's form is all over the map — one day a shutout, the next you're conceding four. Como's missing a bunch (five players out), but they're rolling and that matters more right now.\n\nKey storylines:\n\n- **E. Zeballos** and **J. Robinson** need to create magic in attack for Monza, who've been wildly inconsistent upfront\n- **Como's depth is tested** with half the squad sidelined, but their last three wins prove they're not leaning on star power\n- Head-to-head is basically split (3-3-2 to Monza), so there's no clear edge in familiarity here\n\nExpected lineups:\n\n- **Monza**: Törnqvist, Mangas, Kouadio, Goglichidze, Bakoune, Foe Ondoa, Colombo, Akinsanmiro, Robinson, Varela, Zeballos\n- **Como**: Butez, Ramón, Couto, Kempf, Kaiki, Da Cunha, Paz, Douvikas, Perrone, Liberali, Fustini\n\nPrediction: **1-1 draw**. Como edge it slightly on current momentum, but Monza at home will scrap for a point.",
       "ai_pred": {
         "res": "A",
-        "ph": 13.3,
-        "pd": 19.5,
-        "pa": 67.2,
+        "ph": 13.2,
+        "pd": 19.7,
+        "pa": 67.1,
         "xhg": 1.21,
         "xag": 1.62,
         "o25": 62.7,
-        "btts": 55.9,
+        "btts": 56.0,
         "c95": 45.4,
         "score": "1-1",
         "conf": 0.67
@@ -11225,21 +11070,21 @@ var FOOTYFIXTURES = {
       "away": "Inter",
       "odds": {
         "h": 5.17,
-        "d": 5.11,
+        "d": 5.1,
         "a": 1.49
       },
       "event_id": 210190,
       "round": 14,
       "btts": {
         "yes": 1.33,
-        "no": 3.06
+        "no": 3.08
       },
       "ou": {
         "o15": 1.05,
-        "u15": 8.8,
+        "u15": 8.72,
         "o25": 1.23,
-        "u25": 3.86,
-        "o35": 1.61,
+        "u25": 3.84,
+        "o35": 1.62,
         "u35": 2.23
       },
       "venue": "Stadio Benito Stirpe",
@@ -11255,8 +11100,8 @@ var FOOTYFIXTURES = {
         "pa": 63.3,
         "xhg": 1.47,
         "xag": 1.75,
-        "o25": 75.1,
-        "btts": 68.8,
+        "o25": 75.0,
+        "btts": 69.0,
         "c95": 58.5,
         "score": "1-1",
         "conf": 0.63
@@ -11323,20 +11168,20 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.33,
         "d": 5.31,
-        "a": 8.4
+        "a": 8.37
       },
       "event_id": 210195,
       "round": 14,
       "btts": {
-        "yes": 1.87,
-        "no": 1.84
+        "yes": 1.86,
+        "no": 1.86
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.68,
+        "u15": 4.66,
         "o25": 1.55,
         "u25": 2.37,
-        "o35": 2.38,
+        "o35": 2.39,
         "u35": 1.54
       },
       "venue": "Stadio Diego Armando Maradona",
@@ -11349,11 +11194,11 @@ var FOOTYFIXTURES = {
         "res": "H",
         "ph": 71.0,
         "pd": 17.8,
-        "pa": 11.2,
+        "pa": 11.3,
         "xhg": 1.93,
         "xag": 0.83,
         "o25": 60.0,
-        "btts": 49.6,
+        "btts": 49.9,
         "c95": 52.8,
         "score": "1-0",
         "conf": 0.71
@@ -11538,7 +11383,7 @@ var FOOTYFIXTURES = {
         "xag": 0.82,
         "o25": 61.4,
         "btts": 44.8,
-        "c95": 46.9,
+        "c95": 46.8,
         "score": "2-0",
         "conf": 0.78
       }
@@ -11572,7 +11417,7 @@ var FOOTYFIXTURES = {
       "venue": "Stadio Pierluigi Penzo",
       "inj": {
         "h": 5,
-        "a": 2
+        "a": 3
       },
       "ai_pred": {
         "res": "H",
@@ -11910,23 +11755,23 @@ var FOOTYFIXTURES = {
       "home": "Pisa",
       "away": "Sampdoria",
       "odds": {
-        "h": 1.81,
-        "d": 3.47,
-        "a": 4.13
+        "h": 1.92,
+        "d": 3.37,
+        "a": 3.88
       },
       "event_id": 605747,
       "round": 15,
       "btts": {
-        "yes": 1.78,
-        "no": 1.94
+        "yes": 1.76,
+        "no": 1.96
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.43,
-        "o25": 1.89,
+        "u15": 3.4,
+        "o25": 1.91,
         "u25": 1.84,
-        "o35": 3.17,
-        "u35": 1.31
+        "o35": 3.2,
+        "u35": 1.3
       },
       "venue": "Arena Garibaldi-Romeo Anconetani",
       "inj": {
@@ -11941,16 +11786,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Sampdoria roll into Pisa on a heater, but the hosts have the home edge and a stubborn defensive setup.** This one's shaping up as a proper midtable scrap. 🔥\n\nSampdoria are flying — four wins in their last five — while Pisa have wobbled recently (1W 2D 2L). That said, Pisa's defensive shape at home is tight, and Sampdoria will be without **F. Delli Carri** due to suspension, which dents their depth.\n\nKey storylines:\n\n- **Sampdoria's attack** looking to extend their streak against a **Pisa** outfit that's been leaky on the road but solid at home\n- **M. Léris** and **F. Pittarello** spearheading Pisa's counter-threat in a 3-4-2-1 that invites space on the wings\n- Sampdoria's **A. Makoumbou** and **T. Lauritsen** must navigate a crowded midfield without full squad depth\n\nExpected lineups:\n\n- **Pisa**: A. Confente, A. Primasso, S. Moreo, A. Calabresi, F. Loyola, O. Correia, G. Leone, E. Rao, F. Pittarello, M. Léris\n- **Sampdoria**: A. Krastev, B. Meijer, S. Gartenmann, L. Ravanelli, S. Esposito, O. Abildgaard, L. Henderson, T. Begić, T. Lauritsen, A. Makoumbou\n\nPrediction:\n\n**1-1 draw**. Pisa edge the slight lean here — home crowd + defensive structure make them hard to break, but Sampdoria's form is too spicy to pick a full three points. Coin flip that could go either way. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 51.0,
-        "pd": 26.6,
-        "pa": 22.4,
+        "ph": 48.4,
+        "pd": 27.6,
+        "pa": 24.0,
         "xhg": 1.5,
         "xag": 1.12,
-        "o25": 49.4,
-        "btts": 52.1,
+        "o25": 49.0,
+        "btts": 52.6,
         "c95": 51.1,
         "score": "1-1",
-        "conf": 0.51
+        "conf": 0.48
       }
     },
     {
@@ -11961,38 +11806,43 @@ var FOOTYFIXTURES = {
       "home": "Cesena",
       "away": "Carrarese",
       "odds": {
-        "h": 2.4,
-        "d": 3.03,
-        "a": 3.06
+        "h": 2.35,
+        "d": 3.04,
+        "a": 3.13
       },
       "event_id": 605740,
       "round": 15,
       "btts": {
-        "yes": 1.74,
+        "yes": 1.75,
         "no": 1.97
       },
       "ou": {
         "o15": 1.3,
-        "u15": 3.2,
+        "u15": 3.18,
         "o25": 2.02,
-        "u25": 1.71,
-        "o35": 3.45,
+        "u25": 1.7,
+        "o35": 3.46,
         "u35": 1.26
       },
       "venue": "Orogel Stadium-Dino Manuzzi",
+      "funfacts": [
+        "When playing at home, Cesena have not lost to Carrarese in their last 3 encounters.",
+        "Cesena's home record this season: 3-4-0.",
+        "Cristian Shpendi is Cesena's top scorer with 12 goals. Tommaso Rubino has scored 4 times for Carrarese."
+      ],
       "ai_preview": "**Cesena's rolling; Carrarese coming to spoil** — the hosts are on a **3W-2D tear** while the visitors have found their feet with **3 wins in their last 5**, so expect a cagey affair at the Orogel. 🔴\n\nCesena's looking slick in attack after that **5-1 demolition of Ascoli**, but Carrarese showed serious grit defensively in back-to-back shutouts vs Vicenza and Entella. Head-to-head leans Cesena's way, but these sides know how to grind.\n\nKey storylines:\n\n- **Cesena's offensive firepower** vs a Carrarese defense that's tightened up recently\n- **C. Shpendi** up top for the hosts will be key to breaking down a compact visiting shape\n- **G. Marconi** and **F. Abiuso** leading Carrarese's counter-threat on the road\n\nExpected lineups:\n\n- **Cesena**: A. Siano, G. Frabotta, M. Mangraviti, M. Ilić, A. Ciofi, J. Gelli, R. Pagano, D. Bisoli, A. Fiori, C. Shpendi, L. D'Andrea\n- **Carrarese**: S. Pizzignacco, F. Oliana, F. Ruggeri, F. Reale, J. Rouhi, C. Dagba, N. Schiavi, M. Braunöder, G. Parlanti, F. Abiuso, G. Marconi\n\nPrediction:\n\n**1-1 draw**. Cesena edges it on form, but Carrarese's defensive solidity keeps them honest — a tense, tight match that'll likely stay level. 🎯",
       "ai_pred": {
         "res": "H",
-        "ph": 38.7,
-        "pd": 30.7,
-        "pa": 30.6,
+        "ph": 39.6,
+        "pd": 30.6,
+        "pa": 29.8,
         "xhg": 1.43,
         "xag": 1.13,
-        "o25": 46.1,
-        "btts": 52.9,
-        "c95": 51.7,
+        "o25": 45.8,
+        "btts": 52.8,
+        "c95": 51.6,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.4
       }
     },
     {
@@ -12003,22 +11853,22 @@ var FOOTYFIXTURES = {
       "home": "Mantova",
       "away": "Ascoli",
       "odds": {
-        "h": 2.0,
+        "h": 1.99,
         "d": 3.58,
-        "a": 3.29
+        "a": 3.31
       },
       "event_id": 605744,
       "round": 15,
       "btts": {
         "yes": 1.55,
-        "no": 2.29
+        "no": 2.31
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.19,
+        "u15": 4.24,
         "o25": 1.64,
         "u25": 2.16,
-        "o35": 2.61,
+        "o35": 2.62,
         "u35": 1.43
       },
       "venue": "Stadio Danilo Martelli",
@@ -12026,16 +11876,19 @@ var FOOTYFIXTURES = {
         "h": 0,
         "a": 3
       },
+      "funfacts": [
+        "A year ago, Mantova were number 15 in the table with 14 points. Now they are number 3 with 25 points."
+      ],
       "ai_preview": "**Mantova's flying, Ascoli's all over the place** — one team's clicking at home, the other's a chaos gremlin on the road. 🔥\n\nMantova have won their last two, steamrolling Südtirol and Arezzo with 5 goals combined. Ascoli, meanwhile, are streaky as hell: beat Entella convincingly, then got absolutely spanked 1-5 by Cesena. The head-to-head's been cagey — just two draws and two Ascoli wins across their last four meetings.\n\nKey storylines:\n\n- **Mantova's attack** looking sharp with Bragantini and Spinaccè combining well in the final third\n- **Ascoli's defensive fragility** — missing both Guiebre and Rizzo to suspension leaves the backline threadbare\n- Home advantage matters: Mantova's fortress mentality vs. a travelling side that struggles away\n\nExpected lineups:\n\n- **Mantova**: Bardi, Tomašević, Castellini, Benaissa-Yahia, Radaelli, Cella, Kouda, Trimboli, Ilie, Spinaccè, Bragantini\n- **Ascoli**: Vitale, Curado, Gattoni, Nicoletti, D'Uffizi, Silipo, Damiani, Corradini, Milanese, Brunori, Gori\n\nPrediction:\n\n**1-1 draw**. Mantova shade it at home, but Ascoli's just stubborn enough — and Mantova fragile enough — to nick a point. Coin flip energy.",
       "ai_pred": {
         "res": "H",
-        "ph": 46.1,
-        "pd": 25.8,
-        "pa": 28.1,
+        "ph": 46.3,
+        "pd": 25.7,
+        "pa": 28.0,
         "xhg": 1.36,
         "xag": 1.46,
         "o25": 56.6,
-        "btts": 59.2,
+        "btts": 59.4,
         "c95": 48.6,
         "score": "1-1",
         "conf": 0.46
@@ -12087,8 +11940,8 @@ var FOOTYFIXTURES = {
       "away": "Arezzo",
       "odds": {
         "h": 1.39,
-        "d": 4.46,
-        "a": 6.99
+        "d": 4.48,
+        "a": 7.04
       },
       "event_id": 605745,
       "round": 15,
@@ -12098,10 +11951,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.95,
+        "u15": 3.98,
         "o25": 1.71,
-        "u25": 2.06,
-        "o35": 2.75,
+        "u25": 2.05,
+        "o35": 2.77,
         "u35": 1.39
       },
       "venue": "Alberto Braglia",
@@ -12109,16 +11962,21 @@ var FOOTYFIXTURES = {
         "h": 2,
         "a": 1
       },
+      "funfacts": [
+        "When playing at home, Modena have not lost to Arezzo in their last 4 encounters.",
+        "Arezzo's away record this season: 3-0-4.",
+        "Modena haven't lost in their last 7 games."
+      ],
       "ai_preview": "**Modena's on a roll and Arezzo's looking shaky** — this is a classic form vs. form collision in Serie B, and the Canaries have all the momentum. 🔥\n\nModena are unbeaten in five (3W, 2D) with back-to-back home wins, while Arezzo are sputtering at 1W from their last five and just got hammered 3-0 by Mantova. Missing **Sersanti** and **Manquant** stings, but the squad's clicking anyway.\n\nKey storylines:\n\n- **Modena's home fortress** holding firm against a leaky Arezzo backline that's conceded in three of five\n- **G. Ambrosino and A. Belotti** leading the charge for a Modena side that's scored 6 goals in their last three at home\n- **Arezzo desperately needing points** after two straight defeats to avoid sliding further back in the table\n\nExpected lineups:\n\n- **Modena**: L. Chichizola, B. Nieling, S. Nador, F. Folino, P. Azzi, A. Imputato, S. Santoro, A. Bianco, G. Brugman, G. Ambrosino, A. Belotti\n- **Arezzo**: A. Nunziante, A. Renzi, M. Coppolaro, M. Gilli, S. Righetti, A. Ioniță, M. Sala, E. Shaka Mawuli, G. Iaccarino, K. Leone, C. Tavernelli\n\nPrediction:\n\n**1-1 draw** — Modena's the edge but Arezzo will nick a road point with a defensive setup. Classic Serie B chaos.",
       "ai_pred": {
         "res": "H",
         "ph": 66.2,
         "pd": 20.7,
-        "pa": 13.2,
+        "pa": 13.1,
         "xhg": 1.48,
         "xag": 1.06,
-        "o25": 54.2,
-        "btts": 48.9,
+        "o25": 54.1,
+        "btts": 48.6,
         "c95": 44.9,
         "score": "1-1",
         "conf": 0.66
@@ -12155,23 +12013,23 @@ var FOOTYFIXTURES = {
       "home": "Padova",
       "away": "Vicenza",
       "odds": {
-        "h": 2.3,
-        "d": 3.2,
-        "a": 2.99
+        "h": 2.31,
+        "d": 3.19,
+        "a": 2.97
       },
       "event_id": 605746,
       "round": 15,
       "btts": {
-        "yes": 1.71,
-        "no": 2.02
+        "yes": 1.7,
+        "no": 2.04
       },
       "ou": {
-        "o15": 1.27,
+        "o15": 1.28,
         "u15": 3.38,
-        "o25": 1.95,
+        "o25": 1.96,
         "u25": 1.79,
-        "o35": 3.28,
-        "u35": 1.29
+        "o35": 3.32,
+        "u35": 1.28
       },
       "venue": "Stadio Comunale Euganeo",
       "derby": true,
@@ -12179,16 +12037,21 @@ var FOOTYFIXTURES = {
         "h": 2,
         "a": 1
       },
+      "funfacts": [
+        "L.R. Vicenza haven't won in their last 6 games.",
+        "Padova haven't won in their last 5 games.",
+        "Gabriele Artistico is Padova's top scorer with 3 goals. Tommaso Corazza has scored 3 times for L.R. Vicenza."
+      ],
       "ai_preview": "**Padova host Vicenza in a drab Serie B clash where neither side can find their rhythm.** Both teams are stuck in neutral — Padova winless in five, Vicenza even worse — so expect a scrappy, low-reward affair. 🏳️\n\nPadova's got the head-to-head edge and home turf working in their favor, but form is brutal on both ends. Vicenza can't buy a win and are missing **F. Tsadjout**, while Padova have lost key bodies too (**G. Artistico**, **N. Galazzi**). Nobody's firing.\n\nKey storylines:\n\n- **Padova's** home record should count for something against a Vicenza side that's leaked goals lately\n- **L. Moro** and **A. Seghetti** need to finally click for Padova's attack after the recent Modena humbling\n- Vicenza's **M. Valoti** and **S. Merkaj** have to generate something in the final third to avoid a third straight loss\n\nExpected lineups:\n\n- **Padova**: A. Sorrentino, C. Pastina, A. Dellavalle, M. Lovato, L. Carissoni, A. Capelli, M. Pompetti, E. Zuelli, L. Moro, A. Seghetti\n- **L.R. Vicenza**: R. Gagno, N. Brighenti, A. Papetti, T. Sandon, R. Marchizza, L. Caferri, M. Carraro, A. Bellemo, M. Valoti, N. Rauti\n\nPrediction: **1-1.** Padova shade it, but neither side has enough juice to break through. ⚽",
       "ai_pred": {
         "res": "H",
         "ph": 40.2,
-        "pd": 29.0,
-        "pa": 30.8,
+        "pd": 28.9,
+        "pa": 30.9,
         "xhg": 1.28,
         "xag": 1.4,
-        "o25": 48.0,
-        "btts": 54.1,
+        "o25": 47.9,
+        "btts": 54.4,
         "c95": 51.7,
         "score": "1-1",
         "conf": 0.4
@@ -12279,13 +12142,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**A clash of misfits at the Menti** — both sides are limping through Serie B with identical 1W-1D-3L form, so whoever steadies the ship first grabs all three. 🔥\n\nJuve Stabia's been leaky at home (three defeats in five), while Benevento oscillates wildly between obliterating Empoli 5-0 and getting picked apart by Palermo 0-3. The head-to-head leans Benevento's way (3 wins, 4 draws), and they'll fancy a road point here.\n\nKey storylines:\n\n- **Benevento's attack** (D. Okereke, A. Siatounis) will test a **Juve Stabia defence** hamstrung by suspensions (M. Bellich, T. Battistella out).\n- **F. Maistro** and **C. Pierobon** must control the midfield tempo for Stabia to avoid another home meltdown.\n- Both teams are desperate to string wins together — this smells like a cagey, low-scoring affair.\n\nExpected lineups:\n\n- **Juve Stabia**: A. Vuković, T. Douglas, D. Bettella, M. Baldi, T. Maggioni, F. Maistro, C. Pierobon, S. Fernandes\n- **Benevento**: G. Vannucchi, P. Beruatto, S. Scognamillo, P. Saio, E. Pierozzi, C. Kouan, L. Cherubini, D. Okereke\n\nPrediction:\n\n**1-1 draw**. Stabia will scrap hard at home but lacks the fluidity to break through; Benevento has enough craft to nick a point away. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 29.7,
-        "pd": 28.0,
-        "pa": 42.3,
+        "ph": 29.5,
+        "pd": 28.1,
+        "pa": 42.4,
         "xhg": 1.18,
         "xag": 1.44,
         "o25": 49.7,
-        "btts": 54.5,
+        "btts": 54.7,
         "c95": 47.1,
         "score": "1-1",
         "conf": 0.42
@@ -12347,57 +12210,11 @@ var FOOTYFIXTURES = {
       "league": "Serie B",
       "date": "06/12/2026",
       "time": "14:00",
-      "home": "Cremonese",
-      "away": "Catanzaro",
-      "odds": {
-        "h": 1.72,
-        "d": 3.62,
-        "a": 4.33
-      },
-      "event_id": 605741,
-      "round": 15,
-      "btts": {
-        "yes": 1.71,
-        "no": 2.04
-      },
-      "ou": {
-        "o15": 1.22,
-        "u15": 3.9,
-        "o25": 1.8,
-        "u25": 1.98,
-        "o35": 2.87,
-        "u35": 1.37
-      },
-      "venue": "Stadio Giovanni Zini",
-      "inj": {
-        "h": 1,
-        "a": 2
-      },
-      "ai_preview": "**Cremonese host Catanzaro in a classic Serie B clash where home advantage could be the deciding factor** — the Grigiorossi are rolling, but the visitors have serious teeth this season. 🔥\n\nCremona's won three of their last five and look sharp at the Zini, while Catanzaro's matching that W-D-L record with some impressive away wins. Head-to-head tells the story though: **Cremonese own this fixture**, unbeaten in six meetings. That said, Catanzaro won't roll over — they just hammered Palermo 3-1.\n\nKey storylines:\n\n- **Cremonese's home fortress** vs a Catanzaro team that travels well and has only one loss on the road this season\n- **Bonazzoli and Nasti** leading the Grigiorossi attack against a backline missing Frosinini to suspension\n- **Petriccione's midfield control** for the visitors — he'll need to disrupt Cremonese's rhythm early\n\nExpected lineups:\n\n- **Cremonese**: Fulignati, Baschirotto, Luperto, Bianchetti, Nasti, Bonazzoli, Grassi, Vandeputte\n- **Catanzaro**: Pigliacelli, Imperiale, Antonini, Petriccione, Iemmello, Alesi, Dorval\n\nPrediction:\n\n**1-1 draw** — both sides have enough firepower to hurt each other, and Cremonese's home dominance cancels out the Grigiorossi's natural + ELO edge. Classic stalemate brewing. ⚡",
-      "ai_pred": {
-        "res": "H",
-        "ph": 53.4,
-        "pd": 25.4,
-        "pa": 21.2,
-        "xhg": 1.56,
-        "xag": 1.29,
-        "o25": 52.4,
-        "btts": 54.5,
-        "c95": 49.2,
-        "score": "1-1",
-        "conf": 0.53
-      }
-    },
-    {
-      "div": "I2",
-      "league": "Serie B",
-      "date": "06/12/2026",
-      "time": "14:00",
-      "home": "US Avellino 1912",
+      "home": "Avellino",
       "away": "Sudtirol",
       "odds": {
-        "h": 1.79,
-        "d": 3.46,
+        "h": 1.8,
+        "d": 3.45,
         "a": 4.11
       },
       "event_id": 605748,
@@ -12409,7 +12226,7 @@ var FOOTYFIXTURES = {
       "ou": {
         "o15": 1.26,
         "u15": 3.52,
-        "o25": 1.88,
+        "o25": 1.89,
         "u25": 1.89,
         "o35": 3.18,
         "u35": 1.32
@@ -12422,12 +12239,12 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Avellino's looking to keep the heat on at home, but Südtirol's ready to spoil the party.** 🔥\n\nThe hosts are **3W-1D in their last five** and absolutely demolished Mantova 4-1 at the Partenio not long ago. Meanwhile, Südtirol's been all over the map — one win in five matches, and they're shipping goals (dropped four to Palermo last time out). That said, Avellino have **won both H2H clashes** against them, so there's history here.\n\nKey storylines:\n\n- **Avellino's midfield engine**: Cancellotti and Missori anchoring the tempo while the attacking trio of Russo, Cheddira, and Palumbo look to run riot\n- **Südtirol's defensive fragility**: Missing Bjarkason and Tait, the visitors are leaky at the back — they'll need Plizzari sharp and their back three (Davi, Giorgini, Stivanello) locked in\n- **Home fortress vibes**: The Partenio has been a fortress for Avellino this season; Südtirol rarely get results on the road\n\nExpected lineups:\n\n- **US Avellino 1912**: Martinelli, Enrici, Izzo, Venturi, Di Bitonto, Cancellotti, Missori, Moruzzi, Palumbo, Russo, Cheddira\n- **Südtirol**: Plizzari, Davi, Giorgini, Stivanello, Molina, Tronchin, Rispoli, Vasić, Okoro, Burnete, Lopes\n\nPrediction: **1-1**. This one feels destined for a deadlock — Avellino's slight edge at home gets blunted by Südtirol's defensive resolve under pressure.",
       "ai_pred": {
         "res": "H",
-        "ph": 51.2,
-        "pd": 26.5,
-        "pa": 22.3,
+        "ph": 51.0,
+        "pd": 26.6,
+        "pa": 22.4,
         "xhg": 1.58,
         "xag": 0.96,
-        "o25": 50.0,
+        "o25": 49.8,
         "btts": 52.4,
         "c95": 43.1,
         "score": "1-1",
@@ -12461,13 +12278,59 @@ var FOOTYFIXTURES = {
       "div": "I2",
       "league": "Serie B",
       "date": "06/12/2026",
+      "time": "14:00",
+      "home": "Cremonese",
+      "away": "Catanzaro",
+      "odds": {
+        "h": 1.73,
+        "d": 3.61,
+        "a": 4.37
+      },
+      "event_id": 605741,
+      "round": 15,
+      "btts": {
+        "yes": 1.71,
+        "no": 2.04
+      },
+      "ou": {
+        "o15": 1.22,
+        "u15": 3.9,
+        "o25": 1.8,
+        "u25": 1.99,
+        "o35": 2.87,
+        "u35": 1.37
+      },
+      "venue": "Stadio Giovanni Zini",
+      "inj": {
+        "h": 1,
+        "a": 2
+      },
+      "ai_preview": "**Cremonese host Catanzaro in a classic Serie B clash where home advantage could be the deciding factor** — the Grigiorossi are rolling, but the visitors have serious teeth this season. 🔥\n\nCremona's won three of their last five and look sharp at the Zini, while Catanzaro's matching that W-D-L record with some impressive away wins. Head-to-head tells the story though: **Cremonese own this fixture**, unbeaten in six meetings. That said, Catanzaro won't roll over — they just hammered Palermo 3-1.\n\nKey storylines:\n\n- **Cremonese's home fortress** vs a Catanzaro team that travels well and has only one loss on the road this season\n- **Bonazzoli and Nasti** leading the Grigiorossi attack against a backline missing Frosinini to suspension\n- **Petriccione's midfield control** for the visitors — he'll need to disrupt Cremonese's rhythm early\n\nExpected lineups:\n\n- **Cremonese**: Fulignati, Baschirotto, Luperto, Bianchetti, Nasti, Bonazzoli, Grassi, Vandeputte\n- **Catanzaro**: Pigliacelli, Imperiale, Antonini, Petriccione, Iemmello, Alesi, Dorval\n\nPrediction:\n\n**1-1 draw** — both sides have enough firepower to hurt each other, and Cremonese's home dominance cancels out the Grigiorossi's natural + ELO edge. Classic stalemate brewing. ⚡",
+      "ai_pred": {
+        "res": "H",
+        "ph": 53.3,
+        "pd": 25.6,
+        "pa": 21.1,
+        "xhg": 1.56,
+        "xag": 1.29,
+        "o25": 52.6,
+        "btts": 54.5,
+        "c95": 49.3,
+        "score": "1-1",
+        "conf": 0.53
+      }
+    },
+    {
+      "div": "I2",
+      "league": "Serie B",
+      "date": "06/12/2026",
       "time": "16:15",
       "home": "Verona",
       "away": "Palermo",
       "odds": {
         "h": 2.21,
-        "d": 3.42,
-        "a": 2.94
+        "d": 3.39,
+        "a": 2.95
       },
       "event_id": 605742,
       "round": 15,
@@ -12477,11 +12340,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.2,
-        "u15": 4.09,
+        "u15": 4.07,
         "o25": 1.72,
         "u25": 2.07,
-        "o35": 2.73,
-        "u35": 1.41
+        "o35": 2.75,
+        "u35": 1.4
       },
       "venue": "Stadio Marcantonio Bentegodi",
       "inj": {
@@ -12491,9 +12354,9 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Hellas at home, Palermo flying high — but this screams stalemate.** 🏟️ The Rosanero are red-hot (3 wins in their last 5), yet Verona's fortress at the Bentegodi and their defensive shape make this a classic clash of momentum vs. solidity.\n\nPalermo's attack has been ruthless — smashing Benevento 3-0 and Südtirol 4-1 — but they'll meet a team that's tightened up at home and hasn't dropped easy points. Verona's mix of grit and experience leans on **Zappa**, **Le Borgne**, and **Iannoni** to control the midfield, while Palermo's creative hub through **Segre** and **Vavassori** will probe for openings.\n\nKey storylines:\n\n- **Palermo's attack vs. Verona's backline** — can the Rosanero's firepower overcome a disciplined home defense?\n- **Midfield control** — **Iannoni** and **Le Borgne** anchor Verona; they'll battle **Segre** and **Vavassori** for possession\n- **Missing pieces** — Palermo without **Pierozzi** (dislocated shoulder) forces a defensive rethink, while Verona's injury situation stays minor\n\nExpected lineups:\n\n- **Hellas Verona**: S. Perilli, M. Frese, A. Edmundsson, T. Slotsager, G. Zappa, E. Iannoni, A. Le Borgne, D. Mosquera, A. Bernede, K. Sezonienko, A. Sarr\n- **Palermo**: M. Perin, T. Augello, P. Ceccaroni, P. Peda, T. Cassandro, F. Ranocchia, J. Segre, D. Vavassori, A. Palumbo, J. Pohjanpalo, D. Johnsen\n\nPrediction:\n\n**1-1.** Both teams too canny to lose, too hungry to surrender the full spoils — classic Serie B chess match. ♟️",
       "ai_pred": {
         "res": "H",
-        "ph": 41.7,
-        "pd": 27.0,
-        "pa": 31.4,
+        "ph": 41.6,
+        "pd": 27.2,
+        "pa": 31.2,
         "xhg": 1.18,
         "xag": 1.6,
         "o25": 54.5,
@@ -12562,9 +12425,9 @@ var FOOTYFIXTURES = {
       "home": "Virtus Entella",
       "away": "Empoli",
       "odds": {
-        "h": 2.04,
-        "d": 3.24,
-        "a": 3.4
+        "h": 2.07,
+        "d": 3.23,
+        "a": 3.38
       },
       "event_id": 605749,
       "round": 15,
@@ -12577,7 +12440,7 @@ var FOOTYFIXTURES = {
         "u15": 3.25,
         "o25": 2.0,
         "u25": 1.78,
-        "o35": 3.44,
+        "o35": 3.45,
         "u35": 1.27
       },
       "venue": "Stadio Comunale di Chiavari",
@@ -12588,16 +12451,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Virtus Entella hosts Empoli in a classic Serie B grind** — one team desperate to find consistency, the other stuck in the draw trap. 🎯\n\nEntella's form is brutal (1W-4L), but they've got the head-to-head edge and play at home. Empoli are drawing everything (3D in five) and just got thumped 0-5 by Benevento, so there's real fragility here.\n\nKey storylines:\n\n- **Virtus Entella** need a win badly to climb out of the basement; expect them to press early and use their home crowd\n- **Empoli's** defensive solidity (despite the Benevento disaster) will test whether Entella can break through — **L. Magnino** absence leaves them short at the back\n- **F. Mezzoni** and **G. Yepes** will battle for midfield control in what could be a cagey, low-scoring affair\n\nExpected lineups:\n\n- **Virtus Entella**: F. Del Frate, A. Tiritiello, M. Alborghetti, I. Marconi, S. Di Mario, L. Vignali, F. Mezzoni, A. Franzoni, N. Squizzato, L. Cuppone, B. Guiu\n- **Empoli**: J. Seghetti, N. Corrado, C. Cauz, G. Indragoli, K. Zedadka, M. Curto, G. Yepes, E. Saporiti, F. Bandinelli, S. Shpendi, B. Popov\n\nPrediction:\n\n**1-1 draw**. Entella push hard at home but can't break the deadlock; Empoli nick a point to keep the draw streak alive. Classic stalemate energy. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 44.9,
-        "pd": 28.2,
-        "pa": 26.9,
+        "ph": 44.4,
+        "pd": 28.4,
+        "pa": 27.2,
         "xhg": 1.62,
         "xag": 0.94,
         "o25": 47.1,
         "btts": 52.5,
         "c95": 47.2,
         "score": "1-1",
-        "conf": 0.45
+        "conf": 0.44
       }
     },
     {
@@ -12608,9 +12471,9 @@ var FOOTYFIXTURES = {
       "home": "Benevento",
       "away": "Padova",
       "odds": {
-        "h": 1.73,
-        "d": 3.58,
-        "a": 4.59
+        "h": 1.71,
+        "d": 3.6,
+        "a": 4.69
       },
       "event_id": 605752,
       "round": 16,
@@ -12867,7 +12730,11 @@ var FOOTYFIXTURES = {
       "time": "16:15",
       "home": "Ascoli",
       "away": "Juve Stabia",
-      "odds": null,
+      "odds": {
+        "h": 1.96,
+        "d": 3.35,
+        "a": 3.81
+      },
       "event_id": 605751,
       "round": 16,
       "venue": "Cino e Lillo Del Duca",
@@ -12947,9 +12814,25 @@ var FOOTYFIXTURES = {
       "time": "18:30",
       "home": "Sampdoria",
       "away": "Modena",
-      "odds": null,
+      "odds": {
+        "h": 2.87,
+        "d": 3.17,
+        "a": 2.36
+      },
       "event_id": 605759,
       "round": 16,
+      "btts": {
+        "yes": 1.67,
+        "no": 2.09
+      },
+      "ou": {
+        "o15": 1.22,
+        "u15": 3.5,
+        "o25": 1.83,
+        "u25": 1.91,
+        "o35": 2.92,
+        "u35": 1.31
+      },
       "venue": "Luigi Ferraris",
       "inj": {
         "h": 3,
@@ -12975,7 +12858,7 @@ var FOOTYFIXTURES = {
       "date": "09/12/2026",
       "time": "18:00",
       "home": "Verona",
-      "away": "US Avellino 1912",
+      "away": "Avellino",
       "odds": null,
       "event_id": 605756,
       "round": 16,
@@ -13533,7 +13416,7 @@ var FOOTYFIXTURES = {
       "league": "Serie B",
       "date": "13/12/2026",
       "time": "16:15",
-      "home": "US Avellino 1912",
+      "home": "Avellino",
       "away": "Empoli",
       "odds": null,
       "event_id": 605768,
@@ -13621,7 +13504,7 @@ var FOOTYFIXTURES = {
       "date": "06/12/2026",
       "time": "13:00",
       "home": "Kalamata",
-      "away": "APO Levadiakos",
+      "away": "Levadeiakos",
       "odds": {
         "h": 2.32,
         "d": 3.13,
@@ -13683,7 +13566,7 @@ var FOOTYFIXTURES = {
       "date": "06/12/2026",
       "time": "14:00",
       "home": "Asteras Tripolis",
-      "away": "AE Kifisia",
+      "away": "Kifisia",
       "odds": {
         "h": 2.25,
         "d": 3.08,
@@ -13717,57 +13600,6 @@ var FOOTYFIXTURES = {
         "c95": 46.1,
         "score": "1-1",
         "conf": 0.41
-      },
-      "api_h2h": {
-        "n": 7,
-        "w": 1,
-        "d": 5,
-        "l": 1,
-        "m": [
-          [
-            "16/05/2026",
-            1,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "18/04/2026",
-            0,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "13/12/2025",
-            0,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "19/10/2025",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "06/04/2024",
-            1,
-            1,
-            2,
-            "L"
-          ],
-          [
-            "28/02/2024",
-            1,
-            3,
-            3,
-            "D"
-          ]
-        ],
-        "ag": 2.43
       }
     },
     {
@@ -13779,8 +13611,8 @@ var FOOTYFIXTURES = {
       "away": "Aris",
       "odds": {
         "h": 1.36,
-        "d": 4.66,
-        "a": 6.72
+        "d": 4.63,
+        "a": 6.77
       },
       "event_id": 219829,
       "round": 13,
@@ -13790,7 +13622,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.47,
+        "u15": 4.44,
         "o25": 1.61,
         "u25": 2.25,
         "o35": 2.47,
@@ -13805,8 +13637,8 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 66.9,
-        "pd": 19.5,
-        "pa": 13.5,
+        "pd": 19.7,
+        "pa": 13.4,
         "xhg": 1.8,
         "xag": 0.89,
         "o25": 57.9,
@@ -13825,18 +13657,22 @@ var FOOTYFIXTURES = {
       "away": "Iraklis",
       "odds": {
         "h": 1.92,
-        "d": 3.31,
-        "a": 3.71
+        "d": 3.3,
+        "a": 3.72
       },
       "event_id": 219825,
       "round": 13,
       "btts": {
-        "yes": 1.8,
-        "no": 1.95
+        "yes": 1.78,
+        "no": 1.94
       },
       "ou": {
-        "o25": 2.0,
-        "u25": 1.8
+        "o15": 1.29,
+        "u15": 3.26,
+        "o25": 1.99,
+        "u25": 1.79,
+        "o35": 3.48,
+        "u35": 1.26
       },
       "venue": "Theodoros Vardinogiannis Stadium",
       "inj": {
@@ -13960,8 +13796,8 @@ var FOOTYFIXTURES = {
       "league": "Super League Greece",
       "date": "07/12/2026",
       "time": "17:00",
-      "home": "GFS Panetolikos",
-      "away": "APS Atromitos Athinon",
+      "home": "Panetolikos",
+      "away": "Atromitos",
       "odds": {
         "h": 3.26,
         "d": 3.18,
@@ -13998,57 +13834,6 @@ var FOOTYFIXTURES = {
         "c95": 40.4,
         "score": "1-1",
         "conf": 0.43
-      },
-      "api_h2h": {
-        "n": 35,
-        "w": 10,
-        "d": 11,
-        "l": 14,
-        "m": [
-          [
-            "09/05/2026",
-            0,
-            1,
-            2,
-            "W"
-          ],
-          [
-            "04/04/2026",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "28/02/2026",
-            0,
-            1,
-            0,
-            "L"
-          ],
-          [
-            "23/08/2025",
-            1,
-            0,
-            2,
-            "L"
-          ],
-          [
-            "02/02/2025",
-            1,
-            0,
-            1,
-            "L"
-          ],
-          [
-            "19/10/2024",
-            0,
-            0,
-            2,
-            "W"
-          ]
-        ],
-        "ag": 2.34
       }
     },
     {
@@ -14057,7 +13842,7 @@ var FOOTYFIXTURES = {
       "date": "12/12/2026",
       "time": "15:00",
       "home": "Kalamata",
-      "away": "GFS Panetolikos",
+      "away": "Panetolikos",
       "odds": null,
       "event_id": 219836,
       "round": 14,
@@ -14147,126 +13932,24 @@ var FOOTYFIXTURES = {
       "league": "Super League Greece",
       "date": "12/12/2026",
       "time": "17:30",
-      "home": "APO Levadiakos",
+      "home": "Levadeiakos",
       "away": "Asteras Tripolis",
       "odds": null,
       "event_id": 219832,
       "round": 14,
-      "venue": "Levadias Stadium",
-      "api_h2h": {
-        "n": 30,
-        "w": 10,
-        "d": 9,
-        "l": 11,
-        "m": [
-          [
-            "24/10/2026",
-            0,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "01/02/2026",
-            1,
-            3,
-            1,
-            "W"
-          ],
-          [
-            "07/12/2025",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "19/01/2025",
-            1,
-            1,
-            2,
-            "L"
-          ],
-          [
-            "28/09/2024",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "08/04/2023",
-            0,
-            0,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 1.77
-      }
+      "venue": "Levadias Stadium"
     },
     {
       "div": "G1",
       "league": "Super League Greece",
       "date": "13/12/2026",
       "time": "15:00",
-      "home": "APS Atromitos Athinon",
+      "home": "Atromitos",
       "away": "Olympiakos",
       "odds": null,
       "event_id": 219833,
       "round": 14,
-      "venue": "Peristeri Stadium",
-      "api_h2h": {
-        "n": 41,
-        "w": 5,
-        "d": 5,
-        "l": 31,
-        "m": [
-          [
-            "22/08/2026",
-            0,
-            1,
-            0,
-            "L"
-          ],
-          [
-            "10/01/2026",
-            1,
-            0,
-            2,
-            "L"
-          ],
-          [
-            "22/11/2025",
-            0,
-            3,
-            0,
-            "L"
-          ],
-          [
-            "19/01/2025",
-            1,
-            1,
-            2,
-            "L"
-          ],
-          [
-            "29/09/2024",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "21/12/2023",
-            1,
-            0,
-            0,
-            "D"
-          ]
-        ],
-        "ag": 2.27
-      }
+      "venue": "Peristeri Stadium"
     },
     {
       "div": "G1",
@@ -14297,126 +13980,24 @@ var FOOTYFIXTURES = {
       "league": "Super League Greece",
       "date": "14/12/2026",
       "time": "17:00",
-      "home": "AE Kifisia",
+      "home": "Kifisia",
       "away": "OFI Crete",
       "odds": null,
       "event_id": 219830,
       "round": 14,
-      "venue": "Apostolos Nikolaidis Stadium",
-      "api_h2h": {
-        "n": 6,
-        "w": 2,
-        "d": 3,
-        "l": 1,
-        "m": [
-          [
-            "06/09/2026",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "15/02/2026",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "28/09/2025",
-            0,
-            1,
-            3,
-            "W"
-          ],
-          [
-            "16/03/2024",
-            1,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "04/02/2024",
-            0,
-            1,
-            2,
-            "W"
-          ],
-          [
-            "22/10/2023",
-            1,
-            0,
-            0,
-            "D"
-          ]
-        ],
-        "ag": 2.17
-      }
+      "venue": "Apostolos Nikolaidis Stadium"
     },
     {
       "div": "G1",
       "league": "Super League Greece",
       "date": "16/12/2026",
       "time": "17:00",
-      "home": "APS Atromitos Athinon",
+      "home": "Atromitos",
       "away": "AEK",
       "odds": null,
       "event_id": 649916,
       "round": 7,
-      "venue": "Peristeri Stadium",
-      "api_h2h": {
-        "n": 38,
-        "w": 7,
-        "d": 9,
-        "l": 22,
-        "m": [
-          [
-            "15/03/2026",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "07/12/2025",
-            0,
-            4,
-            1,
-            "L"
-          ],
-          [
-            "15/02/2025",
-            0,
-            2,
-            1,
-            "L"
-          ],
-          [
-            "03/11/2024",
-            1,
-            0,
-            1,
-            "L"
-          ],
-          [
-            "21/01/2024",
-            1,
-            0,
-            5,
-            "L"
-          ],
-          [
-            "28/09/2023",
-            0,
-            2,
-            1,
-            "L"
-          ]
-        ],
-        "ag": 2.16
-      }
+      "venue": "Peristeri Stadium"
     },
     {
       "div": "T1",
@@ -14426,9 +14007,9 @@ var FOOTYFIXTURES = {
       "home": "Galatasaray",
       "away": "Rizespor",
       "odds": {
-        "h": 1.36,
-        "d": 5.29,
-        "a": 6.73
+        "h": 1.41,
+        "d": 4.97,
+        "a": 6.1
       },
       "event_id": 216068,
       "round": 14,
@@ -14438,17 +14019,13 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.09,
-        "u15": 6.6,
-        "o25": 1.36,
-        "u25": 2.99,
-        "o35": 1.91,
-        "u35": 1.84
+        "u15": 6.28,
+        "o25": 1.38,
+        "u25": 2.84,
+        "o35": 1.98,
+        "u35": 1.77
       },
       "venue": "Rams Park Stadyumu",
-      "inj": {
-        "h": 3,
-        "a": 2
-      },
       "funfacts": [
         "Rizespor haven't won any of their last 8 games against Galatasaray.",
         "When playing at home, Galatasaray have not lost to Rizespor in their last 4 encounters.",
@@ -14457,16 +14034,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Galatasaray host Rizespor in a clash where the hosts' attacking depth is seriously tested.** Both sides arrive on identical form — 4W 1D in their last five — but Gala's injury list (Osimhen, Leão, Sallai) is a genuine headache. 🔴\n\nGalatasaray have demolished Rizespor historically (33 wins in 46 meetings), yet the visitors aren't coming to roll over. Rizespor have won four of their last five and travel as genuine opponents, not fodder.\n\nKey storylines:\n\n- **Galatasaray's attacking creativity** will lean heavily on **Dries Mertens** and **Kerem Aktürkoğlu** without their star absentees\n- **Rizespor's compact setup** under pressure: can they steal a result at the Rams Park like they've done against stronger sides recently?\n- **Torreira and Batrakov** in midfield need to control the tempo for Gala; if Rizespor get space to counter, it's danger\n\nExpected lineups:\n\n- **Galatasaray**: U. Çakır, D. Sánchez, I. Jakobs, A. Bardakcı, E. Elmalı, L. Torreira, A. Batrakov, D. Gül, B. A. Yılmaz, M. B. Luş, Y. Akgün\n- **Çaykur Rizespor**: Y. Fofana, M. Pala, Q. Laci, A. Mocsi, Z. Ariss, I. Olawoyin, T. Antalyalı, A. Mebude, A. Kutucu, M. Diakité, A. Sowe\n\nPrediction:\n\n**1-1** — Galatasaray hold the edge but Rizespor's resilience grabs a point.",
       "ai_pred": {
         "res": "H",
-        "ph": 68.6,
-        "pd": 17.6,
-        "pa": 13.8,
-        "xhg": 2.07,
+        "ph": 66.0,
+        "pd": 18.7,
+        "pa": 15.3,
+        "xhg": 2.08,
         "xag": 1.06,
-        "o25": 68.3,
-        "btts": 60.2,
-        "c95": 46.4,
+        "o25": 66.9,
+        "btts": 60.3,
+        "c95": 46.5,
         "score": "1-1",
-        "conf": 0.69
+        "conf": 0.66
       }
     },
     {
@@ -14478,26 +14055,26 @@ var FOOTYFIXTURES = {
       "away": "Gaziantep",
       "odds": {
         "h": 1.9,
-        "d": 3.52,
-        "a": 3.8
+        "d": 3.54,
+        "a": 3.78
       },
       "event_id": 216071,
       "round": 14,
       "btts": {
-        "yes": 1.68,
-        "no": 2.05
+        "yes": 1.69,
+        "no": 2.06
       },
       "ou": {
         "o15": 1.25,
-        "u15": 3.61,
+        "u15": 3.62,
         "o25": 1.82,
-        "u25": 1.93,
-        "o35": 2.96,
+        "u25": 1.94,
+        "o35": 2.97,
         "u35": 1.35
       },
       "venue": "Medas Konya Büyüksehir Belediyesi Stadium",
       "inj": {
-        "h": 1,
+        "h": 2,
         "a": 3
       },
       "funfacts": [
@@ -14509,8 +14086,8 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 49.0,
-        "pd": 26.5,
-        "pa": 24.5,
+        "pd": 26.3,
+        "pa": 24.6,
         "xhg": 1.5,
         "xag": 1.21,
         "o25": 51.5,
@@ -14529,21 +14106,21 @@ var FOOTYFIXTURES = {
       "away": "Alanyaspor",
       "odds": {
         "h": 1.51,
-        "d": 4.13,
-        "a": 5.75
+        "d": 4.14,
+        "a": 5.77
       },
       "event_id": 216064,
       "round": 14,
       "btts": {
-        "yes": 1.82,
-        "no": 1.87
+        "yes": 1.83,
+        "no": 1.89
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.78,
-        "o25": 1.77,
-        "u25": 1.99,
-        "o35": 2.84,
+        "u15": 3.79,
+        "o25": 1.75,
+        "u25": 2.0,
+        "o35": 2.83,
         "u35": 1.37
       },
       "venue": "Diyarbakir Stadium",
@@ -14551,16 +14128,21 @@ var FOOTYFIXTURES = {
         "h": 1,
         "a": 0
       },
+      "funfacts": [
+        "Amed's home record this season: 6-0-1.",
+        "A year ago, Alanyaspor were number 8 in the table with 15 points. Now they are number 14 with 12 points.",
+        "Alanyaspor have a losing streak of 6 matches in Super Lig."
+      ],
       "ai_preview": "**Amedspor's rolling at home and Alanyaspor is in freefall** — this feels like a mismatch in the making. 🔴\n\nAmedspor have won three of their last five and are finding their rhythm; Alanyaspor, meanwhile, have dropped four of five and look genuinely fragile. The hosts should have the upper hand here, especially with the backing of Diyarbakir Stadium.\n\nKey storylines:\n\n- **Amedspor's attack** needs to stay sharp — **R. Lutin** and **E. Krasniqi** have been clicking lately\n- **Alanyaspor's defense** is leaky and **H. Ui-Jo** will need to do heavy lifting up front with limited support\n- Home advantage at the Diyarbakir Stadium could be the difference in a lopsided contest\n\nExpected lineups:\n\n- **Amedspor**: A. Lafont, U. Meraş, D. Bates, M. Yeşil, A. T. Bülbül, D. Saba, R. Raveloson, G. Orban, R. Lutin, E. Krasniqi, S. Ballet\n- **Alanyaspor**: P. Victor, B. Özyurt, F. Aliti, N. Lima, F. Hadergjonaj, R. Pereira Duarte, B. A. Gezek, İ. Kaya, Maestro, H. Ui-Jo, I. Cédric\n\nPrediction:\n\n**Amedspor 2-0 Alanyaspor**\n\nHosts lean on form and home turf to put a struggling Alanyaspor side to bed early.",
       "ai_pred": {
         "res": "H",
-        "ph": 61.4,
+        "ph": 61.5,
         "pd": 22.4,
         "pa": 16.1,
         "xhg": 2.09,
         "xag": 0.85,
-        "o25": 53.1,
-        "btts": 50.7,
+        "o25": 53.5,
+        "btts": 50.8,
         "c95": 44.8,
         "score": "2-0",
         "conf": 0.61
@@ -14590,41 +14172,46 @@ var FOOTYFIXTURES = {
       "home": "Buyuksehyr",
       "away": "Fenerbahce",
       "odds": {
-        "h": 3.45,
+        "h": 3.44,
         "d": 3.94,
         "a": 1.89
       },
       "event_id": 216065,
       "round": 14,
       "btts": {
-        "yes": 1.42,
+        "yes": 1.43,
         "no": 2.62
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.35,
+        "u15": 5.42,
         "o25": 1.46,
-        "u25": 2.56,
+        "u25": 2.57,
         "o35": 2.13,
         "u35": 1.65
       },
       "venue": "Basaksehir Fatih Terim Stadium",
       "derby": true,
       "inj": {
-        "h": 1,
+        "h": 4,
         "a": 3
       },
+      "funfacts": [
+        "Eldor Shomurodov is Basaksehir's top scorer with 9 goals. Mason Greenwood has scored 8 times for Fenerbahce.",
+        "A year ago, Basaksehir were number 13 in the table with 13 points. Now they are number 6 with 23 points.",
+        "Fenerbahce haven't lost in their last 5 games."
+      ],
       "ai_preview": "**Başakşehir's red-hot form crashes headlong into Fenerbahçe's wall of star power.** Both sides are firing right now, but this Istanbul derby feels like a classic immovable-object-meets-unstoppable-force setup. 🔥\n\nBaşakşehir have won four of their last five with clinical finishing, while Fenerbahçe's elite roster (think **Lukaku**, **Greenwood**, **Muriqi**) are unbeaten in their last five and sitting pretty. The H2H leans heavy toward Fener's favor over the cycle, but Başakşehir at home in this form? They're not rolling over.\n\nKey storylines:\n\n- **Başakşehir's attacking rhythm** has been relentless — Skov Olsen and company will test a Fenerbahçe backline that's missing key bodies to injury\n- **Fenerbahçe's firepower in transition** could be lethal against a Başakşehir side that leaves space; **Lukaku and Greenwood** need just half a chance\n- Başakşehir down **Y. Sarı** to injury, while Fener are missing **Oosterwolde, Asensio, and Aké** — both squads feeling the squeeze\n\nExpected lineups:\n\n- **Başakşehir FK**: M. Şengezer, C. Operi, E. Bayram, O. Ba, A. Skov Olsen, D. Selke, I. Brnić\n- **Fenerbahçe**: Ederson, M. Škriniar, N. Semedo, R. Lukaku, M. Greenwood, K. Aktürkoğlu\n\nPrediction:\n\n**1-1 draw.** Both teams too sharp to lose, neither quite clinical enough to break through — a cagey, tense affair typical of these high-stakes Istanbul clashes.",
       "ai_pred": {
         "res": "A",
-        "ph": 27.0,
-        "pd": 23.7,
+        "ph": 27.1,
+        "pd": 23.6,
         "pa": 49.3,
         "xhg": 1.46,
         "xag": 1.52,
-        "o25": 63.3,
-        "btts": 64.2,
-        "c95": 50.3,
+        "o25": 63.4,
+        "btts": 64.0,
+        "c95": 50.4,
         "score": "1-1",
         "conf": 0.49
       }
@@ -14878,8 +14465,8 @@ var FOOTYFIXTURES = {
       "away": "Corum",
       "odds": {
         "h": 1.41,
-        "d": 4.85,
-        "a": 6.38
+        "d": 4.82,
+        "a": 6.39
       },
       "event_id": 216072,
       "round": 14,
@@ -14889,11 +14476,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.46,
+        "u15": 5.52,
         "o25": 1.42,
-        "u25": 2.75,
-        "o35": 2.08,
-        "u35": 1.74
+        "u25": 2.76,
+        "o35": 2.09,
+        "u35": 1.73
       },
       "venue": "Papara Park",
       "inj": {
