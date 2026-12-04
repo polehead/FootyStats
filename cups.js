@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-03T15:41:12Z",
+  "updated": "2026-12-04T10:58:51Z",
   "competitions": [
     "FA Cup",
     "Carabao Cup",
@@ -105,11 +105,6 @@ var FOOTYCUPS = {
       "event_id": 649358,
       "round": 27,
       "round_name": "Quarterfinals",
-      "venue": "Etihad Stadium",
-      "inj": {
-        "h": 2,
-        "a": 0
-      },
       "api_h2h": {
         "n": 2,
         "w": 1,
@@ -150,11 +145,6 @@ var FOOTYCUPS = {
       "event_id": 649360,
       "round": 27,
       "round_name": "Quarterfinals",
-      "venue": "Selhurst Park",
-      "inj": {
-        "h": 2,
-        "a": 9
-      },
       "api_h2h": {
         "n": 14,
         "w": 5,
@@ -222,12 +212,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 649359,
       "round": 27,
-      "round_name": "Quarterfinals",
-      "venue": "Anfield",
-      "inj": {
-        "h": 4,
-        "a": 3
-      }
+      "round_name": "Quarterfinals"
     },
     {
       "div": "ENL",
@@ -245,11 +230,6 @@ var FOOTYCUPS = {
       "event_id": 649768,
       "round": 27,
       "round_name": "Quarterfinals",
-      "venue": "Highbury Stadium",
-      "inj": {
-        "h": 0,
-        "a": 2
-      },
       "api_h2h": {
         "n": 2,
         "w": 0,
@@ -275,377 +255,6 @@ var FOOTYCUPS = {
       }
     },
     {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "03/12/2026",
-      "time": "18:00",
-      "home": "CD Atlético Paso",
-      "away": "Sevilla",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 8.89,
-        "d": 6.11,
-        "a": 1.25
-      },
-      "event_id": 655555,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.77,
-        "no": 1.94
-      },
-      "ou": {
-        "o15": 1.09,
-        "u15": 5.92,
-        "o25": 1.41,
-        "u25": 2.71,
-        "o35": 2.08,
-        "u35": 1.7
-      },
-      "venue": "Estadio Municipal de El Paso",
-      "inj": {
-        "h": 0,
-        "a": 2
-      },
-      "funfacts": [
-        "Paso haven't lost in any of their last 5 home matches."
-      ],
-      "ai_preview": "**Sevilla rolls into the Copa del Rey second round as heavy favorites**, but don't sleep on CD Atlético Paso's recent form — they've won two of their last five and know how to scrappy their way through a cup tie. 🏆\n\nThe visitors are dealing with injury headaches (J. Á. Carmona and Miguel Sierra both sidelined), which could affect defensive stability. Paso are peaking at home though — that 3-1 demolition of Córdoba shows bite when it matters.\n\nKey storylines:\n\n- **Sevilla's depth vs Paso's grit**: Even without Carmona and Sierra, the Andalusians field a far superior XI; Paso need to stay compact and capitalize on set pieces.\n- **L. Stassin's movement**: The Sevilla forward is a natural finisher and should feast on space if Paso's midfield gets overrun.\n- **Home intensity**: Paso thrive at their own ground — expect them to press early and frustrate Sevilla's buildup play.\n\nExpected lineups:\n\n- **CD Atlético Paso**: E. Loscos, C. Barreda, Nili, I. Munoz, J. Borao, F. G. Rodriguez, G. Roque, E. Castano, F. Rivera, I. Villoslada, A. Perera\n- **Sevilla**: O. Vlachodimos, G. Suazo, K. Salas, A. Castrin, J. Iglesias, Y. Fofana, L. Agoumé, F. Correia, J. Guridi, R. Vargas, L. Stassin\n\nPrediction:\n\n**Sevilla win**, but Paso's home fortress keeps it tight enough to hurt.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 10.2,
-        "pd": 15.7,
-        "pa": 74.1,
-        "o25": 65.7,
-        "btts": 52.7,
-        "conf": 0.74
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "03/12/2026",
-      "time": "18:00",
-      "home": "Real Ávila CF",
-      "away": "Getafe",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 5.83,
-        "d": 4.0,
-        "a": 1.51
-      },
-      "event_id": 655556,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.93,
-        "no": 1.8
-      },
-      "ou": {
-        "o15": 1.26,
-        "u15": 3.5,
-        "o25": 1.87,
-        "u25": 1.89,
-        "o35": 2.93,
-        "u35": 1.35
-      },
-      "venue": "Estadio Adolfo Suarez",
-      "inj": {
-        "h": 0,
-        "a": 5
-      },
-      "funfacts": [
-        "Getafe have lost 4 matches in a row."
-      ],
-      "ai_preview": "**Real Ávila's rolling hot, but Getafe's desperate for a Cup statement.** This is the classic mismatch — a resurgent fourth-tier side against a stumbling La Liga outfit that *needs* to show up. 🔥\n\nReal Ávila have won four of five, including a demolition of Pozuelo, while Getafe are spiraling (four losses in five). But here's the thing: Getafe will field a proper squad, even with **Abqar, Carvajal, and Boselli** sidelined. The gulf in quality usually shows.\n\nKey storylines:\n\n- **Real Ávila's attack** has fire — Sarr and Ndiaye linking up — but Getafe's defense (even short-handed) is a different beast\n- Getafe need this result *badly*; a stumble here would be catastrophic for morale\n- **Soria and the Getafe backline** can't afford another mare after the Atlético drubbing\n\nExpected lineups:\n\n- **Real Ávila CF**: Á. Cortés, F. Díaz, J. d. Amo, K. Fall, A. Molina, Safrai, B. Aniekan, D. Gonzalez, G. Castrillejo, M. Sarr, M. Ndiaye\n- **Getafe**: D. Soria, J. Mojica, Djené, N. Gudelj, A. García, M. Martín, R. Terrats, F. Serrano, K. Femenía, M. Satriano, B. Mayoral\n\nPrediction:\n\n**Getafe 2–1 Real Ávila.** Real Ávila will battle hard, but Getafe's depth edges it — a tighter affair than expected, but the La Liga side finds a way.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 16.5,
-        "pd": 24.2,
-        "pa": 59.3,
-        "o25": 49.1,
-        "btts": 48.7,
-        "conf": 0.59
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "03/12/2026",
-      "time": "20:00",
-      "home": "Amorebieta",
-      "away": "Osasuna",
-      "home_tier": 3,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 6.22,
-        "d": 4.51,
-        "a": 1.43
-      },
-      "event_id": 655558,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.73,
-        "no": 2.0
-      },
-      "ou": {
-        "o15": 1.17,
-        "u15": 4.5,
-        "o25": 1.59,
-        "u25": 2.23,
-        "o35": 2.51,
-        "u35": 1.49
-      },
-      "venue": "Campo Municipal Nuevo Urritxe",
-      "inj": {
-        "h": 0,
-        "a": 2
-      },
-      "funfacts": [
-        "Amorebieta haven't lost in any of their last 5 home matches."
-      ],
-      "ai_preview": "**Osasuna rolls into Vitoria with a sharper edge** — the visitors are cruising form-wise, while SD Amorebieta are inconsistent and hungry for the upset. 📺\n\nAmorebieta grabbed a tidy win over Logroñés but got hammered at home by Aurrerá De Vitoria; meanwhile Osasuna keep churning out results (2W 2D 1L across their last five), mixing draws with Valencia and Athletic Club alongside a clean-sheet win over Málaga. This is very much a Segunda División outfit hosting a La Liga side in a cup tie.\n\nKey storylines:\n\n- **Osasuna's missing trio** — A. Bretones, A. Fernández, and R. Yeboah all out — could force rotation headaches\n- **Home edge vs experience gap** — Amorebieta need magic from **J. Luis** and **G. Agirre** to rattle a slick Osasuna midfield anchored by **L. Torró** and **J. Moncayola**\n- **Attack vs defense** — Osasuna's expected goals (2.0) dwarf Amorebieta's (1.2); **R. Moro** and **A. Budimir** are the visitors' creative threat\n\nExpected lineups:\n\n- **SD Amorebieta**: J. Altamira, A. Intxausti, J. Muguruza, E. Diaz, A. Hernaiz, T. Ajuriagoikoa, E. Morán, J. Luis\n- **Osasuna**: S. Herrera, D. Rico, E. Boyomo, A. Catena, V. Rosier, L. Torró, J. Moncayola, R. Moro\n\nPrediction:\n\n**1-1** — Amorebieta scraps hard at home and nabs a draw, forcing extra time or penalties. Classic cup chaos.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 14.9,
-        "pd": 20.5,
-        "pa": 64.6,
-        "xhg": 1.28,
-        "xag": 1.99,
-        "o25": 58.6,
-        "btts": 54.2,
-        "score": "1-1",
-        "conf": 0.65
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "03/12/2026",
-      "time": "20:00",
-      "home": "CD Coria",
-      "away": "Malaga",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 3.71,
-        "d": 3.67,
-        "a": 1.84
-      },
-      "event_id": 655559,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.69,
-        "no": 2.05
-      },
-      "ou": {
-        "o15": 1.24,
-        "u15": 3.7,
-        "o25": 1.79,
-        "u25": 1.99,
-        "o35": 2.95,
-        "u35": 1.36
-      },
-      "venue": "Estadio La Isla",
-      "inj": {
-        "h": 0,
-        "a": 4
-      },
-      "funfacts": [
-        "Malaga have lost 3 matches in a row."
-      ],
-      "ai_preview": "**Málaga rolls into Coria's modest stadium as a LaLiga side, but form says otherwise.** The visitors are in freefall while the locals are flying — this cup tie has classic trap-game energy written all over it. 🏆\n\nCD Coria are the story here: **4 wins in their last 5**, including a demolition of Betis Deportivo (4-3 away). Málaga, meanwhile, have won just once in their past five and lost to Athletic and Osasuna. The gap between these squads on paper is huge, but Coria's confidence is intoxicating.\n\nKey storylines:\n\n- **CD Coria's attacking momentum** — D. Morcillo and A. Arcos have been clinical in the forward line, riding a wave of wins\n- **Málaga's injury crisis** — A. Ochoa, F. Calero, J. Lobete, and R. Garrido all out; depth will be tested early\n- **Cup tie unpredictability** — form matters less than hunger, and Coria have shown they can score freely\n\nExpected lineups:\n\n- **CD Coria**: A. Alonso, R. Núñez, Á. Blanco, I. León, M. L. Acros, A. Toper, S. Gómez, J. Tapia, A. Moreno, A. Arcos, D. Morcillo\n- **Málaga CF**: A. Herrero, J. Salinas, Á. Recio, E. Galilea, C. Puga, R. Enríquez, P. Martínez, C. Dotor, D. Lorenzo, D. Larrubia, A. Niño\n\nPrediction:\n\nMálaga's class should prevail despite the stumble, but expect a scare. **Slight edge to Málaga** in a tighter contest than the league tables suggest. ⚪",
-      "ai_pred": {
-        "res": "A",
-        "ph": 24.8,
-        "pd": 25.1,
-        "pa": 50.1,
-        "o25": 52.6,
-        "btts": 54.8,
-        "conf": 0.5
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "03/12/2026",
-      "time": "20:00",
-      "home": "Real Jaén",
-      "away": "Valencia",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 4.3,
-        "d": 3.88,
-        "a": 1.7
-      },
-      "event_id": 655557,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.66,
-        "no": 2.11
-      },
-      "ou": {
-        "o15": 1.19,
-        "u15": 4.38,
-        "o25": 1.68,
-        "u25": 2.12,
-        "o35": 2.56,
-        "u35": 1.46
-      },
-      "venue": "Nuevo Estadio de La Victoria",
-      "inj": {
-        "h": 0,
-        "a": 3
-      },
-      "funfacts": [
-        "Valencia have lost none of their last 5 away matches.",
-        "Valencia have a winning streak of 3 matches away from home."
-      ],
-      "ai_preview": "**Real Jaén are on fire, but Valencia's class should muscle through here.** 🔥 This is peak Copa del Rey chaos — a third-tier side that's won four of their last five taking on a LaLiga outfit looking to shake off rust.\n\nJaén's form is genuinely scary right now, three straight away wins and a 2-1 gutsy result. Valencia, though, haven't lost in five and just buried UE Tavernes 6-0 — they know how to flip a switch in the cup. Missing **D. López** and **S. Canós** hurts, but the depth is there.\n\nKey storylines:\n\n- **Real Jaén's** relentless road form meets **Valencia's** superior pedigree in a classic David-and-Goliath tie\n- **A. Danjuma** and **L. Rioja** vs a scrappy Jaén backline that's held up surprisingly well this run\n- Jaén's midfield engine **Adri** and **F. Gallego** trying to disrupt **Pepelu** and **R. Sato** at the base\n\nExpected lineups:\n\n- **Real Jaén**: J. Morillas, M. Martos, M. Cabello, J. Moyano, D. Serrano, Adri, F. Gallego, A. Caballero\n- **Valencia**: S. Dimitrievski, J. L. Gayà, P. Maffeo, I. Córdoba, D. Foulquier, R. Sato, Pepelu, L. Rioja\n\nPrediction:\n\n**Valencia 2–0 Real Jaén**\n\nValencia's class eventually shows; Jaén runs out of gas against superior attacking talent.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 21.6,
-        "pd": 23.9,
-        "pa": 54.5,
-        "o25": 55.8,
-        "btts": 56.4,
-        "conf": 0.55
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "03/12/2026",
-      "time": "20:00",
-      "home": "Zaragoza",
-      "away": "Burgos",
-      "home_tier": 3,
-      "away_tier": 2,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "La Liga 2",
-      "odds": {
-        "h": 2.43,
-        "d": 3.2,
-        "a": 2.77
-      },
-      "event_id": 655560,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.83,
-        "no": 1.88
-      },
-      "ou": {
-        "o15": 1.36,
-        "u15": 2.95,
-        "o25": 2.12,
-        "u25": 1.68,
-        "o35": 3.81,
-        "u35": 1.23
-      },
-      "venue": "Ibercaja Estadio",
-      "inj": {
-        "h": 0,
-        "a": 3
-      },
-      "funfacts": [
-        "Zaragoza haven't lost in their last 14 games.",
-        "Zaragoza haven't lost in any of their last 6 home matches.",
-        "Zaragoza's last home win against Burgos was in 2021."
-      ],
-      "ai_preview": "**Zaragoza's Cup run just got spicy** — the visitors have momentum for days, but this road test could flip the script. 🔥\n\nZaragoza waltzed through their last five with four wins, including a 4-0 demolition of Tudelano. Burgos, though? Choppy waters. Two losses in their last three, and they're leaking goals (shipped three to Eibar, three to Leganés). That said, the head-to-head is dead even over 20 games, so respect the history.\n\nKey storylines:\n\n- **Zaragoza's attack** looks lethal right now — L. Torres and J. Delgado have been clinical and need to stay ruthless on foreign turf.\n- **Burgos defending without D. González** (thigh injury) is a real concern against a side that's found the net with ease.\n- **Cup chaos is real** — these segunda división clashes always throw curveballs, and Burgos proved at home they can nick a goal (1-0 over Albacete).\n\nExpected lineups:\n\n- **Real Zaragoza**: A. Peña, H. Pinilla, Y. Saidu, J. Gabilondo, M. Cuenca, D. Monzón, T. Lucas, J. Tobajas\n- **Burgos Club de Fútbol**: A. Cantero, B. Martínez, O. Luengo, S. d. Cerro, Á. Lizancos, J. Llabrés, U. Vencedor, P. Galdames\n\nPrediction:\n\n**Zaragoza 1–2 Burgos** — the visitors grab a shock away win. Burgos' xG is higher here, and without González, they'll ride a counter-attacking edge. Zaragoza's form is scary, but Cup football rewards the bold. 📍",
-      "ai_pred": {
-        "res": "H",
-        "ph": 37.9,
-        "pd": 28.8,
-        "pa": 33.3,
-        "xhg": 1.15,
-        "xag": 2.11,
-        "o25": 45.2,
-        "btts": 51.4,
-        "score": "1-2",
-        "conf": 0.38
-      }
-    },
-    {
-      "div": "ITC",
-      "league": "Coppa Italia",
-      "is_cup": true,
-      "date": "03/12/2026",
-      "time": "20:00",
-      "home": "Juventus",
-      "away": "Sassuolo",
-      "home_tier": 1,
-      "away_tier": 1,
-      "home_tier_label": "Serie A",
-      "away_tier_label": "Serie A",
-      "odds": {
-        "h": 1.29,
-        "d": 5.4,
-        "a": 8.6
-      },
-      "event_id": 602294,
-      "round": 5,
-      "round_name": "Round of 16",
-      "btts": {
-        "yes": 1.8,
-        "no": 1.92
-      },
-      "ou": {
-        "o15": 1.15,
-        "u15": 5.12,
-        "o25": 1.52,
-        "u25": 2.46,
-        "o35": 2.27,
-        "u35": 1.58
-      },
-      "venue": "Allianz Stadium",
-      "inj": {
-        "h": 10,
-        "a": 3
-      },
-      "funfacts": [
-        "Sassuolo haven't won in their last 9 games.",
-        "When playing at home, Juventus have not lost to Sassuolo in their last 4 encounters.",
-        "Juventus haven't lost in their last 5 games."
-      ],
-      "ai_preview": "**Juventus are heavy favorites to roll through this one** — they're the Serie A titans, Sassuolo are in absolute freefall, and the Coppa Italia's fifth round is basically a training match for the big dogs. 🎯\n\nJuve's bouncing back from that shocking 0-3 loss to Como with two massive wins (4-1, 4-0), while Sassuolo have won zero of their last five and look genuinely lost. This is shaping up as a mismatch.\n\nKey storylines:\n\n- **Juventus's attacking depth** gets another workout with **R. Kolo Muani** and **N. Woltemade** leading the line in a 3-5-2\n- **Sassuolo's leaky defense** faces constant pressure — they've conceded 5 goals in two games and **D. Berardi** will need to carry the creative load upfront\n- Injuries pile up for both sides, but Juve's squad depth lets them absorb losses far better than the visitors\n\nExpected lineups:\n\n- **Juventus**: G. Vicario, Bremer, J. Lucumí, F. Gatti, A. Cambiaso, P. Kalulu, T. Koopmeiners, D. Luiz, P. Sarr, R. Kolo Muani, N. Woltemade\n- **Sassuolo**: A. Murić, J. Doig, D. Ćaleta-Car, J. Idzes, S. Walukiewicz, N. Matić, K. Thorstvedt, D. Bakola, A. Laurienté, D. Berardi, S. Esposito\n\nPrediction:\n\n**Juventus 2-0 Sassuolo**. Home side controls and cruises through without breaking a sweat.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 72.0,
-        "pd": 17.2,
-        "pa": 10.8,
-        "xhg": 2.65,
-        "xag": 0.85,
-        "o25": 62.1,
-        "btts": 50.4,
-        "score": "2-0",
-        "conf": 0.72
-      }
-    },
-    {
       "div": "ITC",
       "league": "Coppa Italia",
       "is_cup": true,
@@ -661,11 +270,6 @@ var FOOTYCUPS = {
       "event_id": 604410,
       "round": 5,
       "round_name": "Round of 16",
-      "venue": "Renato Dall'Ara",
-      "inj": {
-        "h": 4,
-        "a": 1
-      },
       "api_h2h": {
         "n": 22,
         "w": 7,
@@ -733,12 +337,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 604421,
       "round": 5,
-      "round_name": "Round of 16",
-      "venue": "Stadio Diego Armando Maradona",
-      "inj": {
-        "h": 6,
-        "a": 4
-      }
+      "round_name": "Round of 16"
     },
     {
       "div": "FRC",
@@ -755,11 +354,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656593,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 1
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -784,23 +379,6 @@ var FOOTYCUPS = {
       "is_cup": true,
       "date": "20/12/2026",
       "time": "13:00",
-      "home": "Chambly",
-      "away": "SAS Épinal",
-      "home_tier": 3,
-      "away_tier": 4,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "Lower Tier",
-      "odds": null,
-      "event_id": 656597,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
       "home": "Chateaubriant",
       "away": "Brest",
       "home_tier": 4,
@@ -810,11 +388,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656583,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 2
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -831,8 +405,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656594,
       "round": 32,
-      "round_name": "Round of 64",
-      "venue": "Stade Gabriel Montpied"
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -865,6 +438,23 @@ var FOOTYCUPS = {
       "away_tier_label": "Lower Tier",
       "odds": null,
       "event_id": 656590,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "20/12/2026",
+      "time": "13:00",
+      "home": "FC Chambly Oise",
+      "away": "SAS Épinal",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656597,
       "round": 32,
       "round_name": "Round of 64"
     },
@@ -916,11 +506,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656586,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 1
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -954,11 +540,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656589,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 4
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1010,11 +592,6 @@ var FOOTYCUPS = {
       "event_id": 656601,
       "round": 32,
       "round_name": "Round of 64",
-      "venue": "Groupama Stadium",
-      "inj": {
-        "h": 6,
-        "a": 0
-      },
       "api_h2h": {
         "n": 53,
         "w": 31,
@@ -1082,8 +659,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656585,
       "round": 32,
-      "round_name": "Round of 64",
-      "venue": "Stade de la Mosson"
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1100,12 +676,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656578,
       "round": 32,
-      "round_name": "Round of 64",
-      "venue": "Allianz Riviera",
-      "inj": {
-        "h": 3,
-        "a": 2
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1113,17 +684,16 @@ var FOOTYCUPS = {
       "is_cup": true,
       "date": "20/12/2026",
       "time": "13:00",
-      "home": "Nimes",
+      "home": "Nîmes Olympique",
       "away": "AS Cannes",
-      "home_tier": 3,
+      "home_tier": 4,
       "away_tier": 4,
-      "home_tier_label": "Lower Tier (Hist)",
+      "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": null,
       "event_id": 656579,
       "round": 32,
       "round_name": "Round of 64",
-      "venue": "Stade des Costieres",
       "api_h2h": {
         "n": 2,
         "w": 1,
@@ -1163,12 +733,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656602,
       "round": 32,
-      "round_name": "Round of 64",
-      "venue": "Stade Jean Bouin",
-      "inj": {
-        "h": 1,
-        "a": 0
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1186,10 +751,6 @@ var FOOTYCUPS = {
       "event_id": 656607,
       "round": 32,
       "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 6
-      },
       "api_h2h": {
         "n": 4,
         "w": 2,
@@ -1283,11 +844,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656580,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 5
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1304,11 +861,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656595,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 5
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1325,11 +878,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656596,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 3
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1379,11 +928,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656592,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 3
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1400,11 +945,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656582,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 3
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1421,11 +962,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656587,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 5
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1460,10 +997,6 @@ var FOOTYCUPS = {
       "event_id": 656608,
       "round": 32,
       "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 4
-      },
       "api_h2h": {
         "n": 1,
         "w": 0,
@@ -1513,11 +1046,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656598,
       "round": 32,
-      "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 3
-      }
+      "round_name": "Round of 64"
     },
     {
       "div": "FRC",
@@ -1535,10 +1064,6 @@ var FOOTYCUPS = {
       "event_id": 656606,
       "round": 32,
       "round_name": "Round of 64",
-      "inj": {
-        "h": 0,
-        "a": 3
-      },
       "api_h2h": {
         "n": 31,
         "w": 10,
@@ -1603,39 +1128,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 9.11,
-        "d": 5.73,
-        "a": 1.23
-      },
+      "odds": null,
       "event_id": 654266,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.96,
-        "no": 1.77
-      },
-      "ou": {
-        "o15": 1.13,
-        "u15": 5.42,
-        "o25": 1.46,
-        "u25": 2.58,
-        "o35": 2.19,
-        "u35": 1.63
-      },
-      "ai_preview": "**Wimborne's cup dream collides with Bradford's steadying ship** — the non-league heroes are flying at home, but City's mid-table grind just ground out a 3-0 hammering. This one smells like classic FA Cup chaos. ⚽\n\nWimborne are **5 unbeaten at home** with three straight wins, riding pure momentum in front of their crowd. Bradford, by contrast, are stuck in draw-hell (three in their last five) but showed ruthless finishing against Barnsley — they can flip a switch when it matters.\n\nKey storylines:\n\n- **Wimborne's home fortress** vs Bradford's inconsistency: the hosts haven't lost in five and will back themselves to nick this.\n- **Bradford's firepower vs Wimborne's compact shape**: City have the talent to break down a 3-4-1-2, but need to be clinical.\n- **Cup-tie volatility**: draws are flying everywhere — expect a cagey affair with both sides respecting each other.\n\nExpected lineups:\n\n- **Wimborne Town**: C. Plain, S. Roberts, B. Walker, O. Roundell-Price, J. King, S. Yang, C. Wooding, J. Carmichael\n- **Bradford City**: J. McCracken, I. Touray, M. Pennington, A. Baldwin, C. Connolly, A. Sarcevic, N. Powell, K. Morgan\n\nPrediction:\n\n**1-1 draw**. Bradford edge it on balance but won't break down Wimborne's shape — expect a replay.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 10.0,
-        "pd": 15.9,
-        "pa": 74.1,
-        "xhg": 1.44,
-        "xag": 1.06,
-        "o25": 62.9,
-        "btts": 47.7,
-        "score": "1-1",
-        "conf": 0.74
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -1649,40 +1145,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League One",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.2,
-        "d": 3.44,
-        "a": 2.81
-      },
+      "odds": null,
       "event_id": 654269,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.51,
-        "no": 2.43
-      },
-      "ou": {
-        "o15": 1.18,
-        "u15": 4.38,
-        "o25": 1.64,
-        "u25": 2.19,
-        "o35": 2.56,
-        "u35": 1.46
-      },
-      "venue": "Adams Park",
-      "ai_preview": "**A proper local derby scrap in the FA Cup** — these two are practically neighbours, and the Dons have the edge in the head-to-head, but Wycombe's form is ticking along nicely. 🔵\n\nWycombe have drawn twice in their last three, keeping things tight defensively. MK Dons are unbeaten in five but riding a draw streak themselves — this has all the hallmarks of a cagey cup tie that neither side wants to lose.\n\nKey storylines:\n\n- **Wycombe's defensive stability** vs MK Dons' shape: Taylor, Harvie, and Hagelskjær have been solid at the back for the hosts, but Ekpiteta and Campbell know how to organize a backline too\n- **Midfield battle will decide it**: Scowen and Boyd-Munce up against Sanders, Barlaser, and Wintle — expect plenty of grafting\n- **Cup fatigue factor**: Both teams are juggling league form, but Wycombe's slightly better rhythm could matter in tight margins\n\nExpected lineups:\n\n- **Wycombe Wanderers**: Hazard, Harvie, Taylor, Hagelskjær, Grimmer, Scowen, Boyd-Munce, Thomas, Mothersille, Onyedinma, Wareham\n- **Milton Keynes Dons**: Dennis, Campbell, Goode, Ekpiteta, Sanders, Barlaser, Wintle, Wiles, Gilbey, Collins, Silvera\n\nPrediction:\n\n**1-1** — This screams stalemate. Neither side wants to gift the other a cup run, so expect cautious football and a replay.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 41.3,
-        "pd": 26.4,
-        "pa": 32.3,
-        "xhg": 1.92,
-        "xag": 1.79,
-        "o25": 57.9,
-        "btts": 62.1,
-        "score": "1-1",
-        "conf": 0.41
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -1696,40 +1162,10 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 1.45,
-        "d": 4.3,
-        "a": 5.94
-      },
+      "odds": null,
       "event_id": 654198,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.67,
-        "no": 2.09
-      },
-      "ou": {
-        "o15": 1.15,
-        "u15": 4.85,
-        "o25": 1.55,
-        "u25": 2.37,
-        "o35": 2.36,
-        "u35": 1.53
-      },
-      "venue": "SMH Group  Stadium",
-      "ai_preview": "**Chesterfield rolling into the FA Cup second round like they own the place** — five straight wins and a head-to-head record that reads like a one-sided grudge match. 🔵\n\nCheltenham are limping in off three losses in their last five, including a damp 0-3 squib at home to Bristol Rovers. That's the kind of form that gets punished when you walk into a buzzsaw.\n\nKey storylines:\n\n- **Chesterfield's attack is humming** — 4-1 demolition of Shrewsbury and two clean sheets on the road show they're sharp on both ends right now\n- **Cheltenham's away form gets tested** — their sole bright spot was a 3-1 win at Shrewsbury, but consistency is nowhere to be found\n- **Head-to-head weight** — Chesterfield have won 9 of the last 15 between these sides; this feels like it's just continuing the pattern\n\nExpected lineups:\n\n- **Chesterfield**: R. Boot, J. Simpson, R. Hutton, L. Gordon, K. McFadzean, G. McEachran, R. Stirk, L. Marsh, D. Markanday, L. Bonis, F. Bryden\n- **Cheltenham Town**: W. Stanway, P. Sweeney, J. Wilson, S. McWilliams, J. Tomkinson, J. Shipley, B. Stevenson, A. Weimann, C. McCann, J. Evans, K. Otchere\n\nPrediction:\n\n**Chesterfield 2-1 Cheltenham Town**. The Spireites have too much momentum here; expect them to take control early and hold it. ⚫",
-      "ai_pred": {
-        "res": "H",
-        "ph": 62.7,
-        "pd": 21.5,
-        "pa": 15.8,
-        "xhg": 2.62,
-        "xag": 1.34,
-        "o25": 61.2,
-        "btts": 56.5,
-        "score": "2-1",
-        "conf": 0.63
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -1743,40 +1179,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 3.24,
-        "d": 3.5,
-        "a": 1.99
-      },
+      "odds": null,
       "event_id": 654274,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.58,
-        "no": 2.26
-      },
-      "ou": {
-        "o15": 1.19,
-        "u15": 4.18,
-        "o25": 1.68,
-        "u25": 2.13,
-        "o35": 2.65,
-        "u35": 1.42
-      },
-      "venue": "Jobserve Community Stadium",
-      "ai_preview": "**Colchester's cup form looks solid, but Mansfield won't roll over in this FA Cup scrap.** Two teams desperate for a run to shake off mid-tier doldrums.\n\nColchester are clicking in league action (3W in last 5), though those away defeats sting. Mansfield are inconsistent—heavy losses to Stockport and Leicester mixed with draws suggest they're fragile but capable of a scrappy result. The head-to-head is basically a coin flip over 15 games.\n\nKey storylines:\n\n- **Colchester's home form** carries them into this tie as slight favorites on paper, but they've shown vulnerability on the road\n- **Mansfield's defensive solidity** (three-at-the-back) could frustrate Colchester's creative outlets like **H. Anderson** and **B. Lubala**\n- **L. Reed** orchestrating the midfield for Mansfield will be crucial to controlling tempo and limiting Colchester's pace in transition\n\nExpected lineups:\n\n- **Colchester United**: T. Lo-Tutala, J. Tucker, J. Williams, E. Iandolo, R. Hunt, M. Sesay, R. Harvey, B. Lubala, H. Anderson, J. Williams, B. Ihionvien\n- **Mansfield Town**: L. Roberts, A. Oshilaja, R. Sweeney, E. Hewitt, N. Moriah-Welsh, L. Reed, G. Abbott, L. Thompson, R. Oates, M. Smith, T. Roberts\n\nPrediction: **1-1 draw**. Classic FA Cup script—neither side breaks through, replay looms. 🎲",
-      "ai_pred": {
-        "res": "A",
-        "ph": 28.3,
-        "pd": 26.0,
-        "pa": 45.7,
-        "xhg": 1.72,
-        "xag": 1.49,
-        "o25": 56.2,
-        "btts": 59.0,
-        "score": "1-1",
-        "conf": 0.46
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -1790,40 +1196,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 3.08,
-        "d": 3.24,
-        "a": 2.15
-      },
+      "odds": null,
       "event_id": 654199,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.76,
-        "no": 1.98
-      },
-      "ou": {
-        "o15": 1.29,
-        "u15": 3.3,
-        "o25": 1.97,
-        "u25": 1.79,
-        "o35": 3.42,
-        "u35": 1.27
-      },
-      "venue": "St James Park",
-      "ai_preview": "**Exeter's cup pedigree meets Stevenage's grit in a classic lower-league FA Cup scrap.** Both sides have been stuttering lately — mixed results, tight defences — which screams tight contest vibes. 🏆\n\nExeter hold the historical edge big-time (12 wins to Stevenage's 4 in their last 25), but the visitors won't care about that in knockout football. Form-wise, it's a coin flip: both teams are 2W-2D-1L over their last five, so expect intensity over flair.\n\nKey storylines:\n\n- **Exeter's home fortress** will face a Stevenage outfit that's drawn 0-0 twice recently — defensive solidity could be the story\n- **Stevenage's away record** has them tough to break down; expect them to frustrate\n- **Cup football chaos** — anything can happen in 90 minutes when the stakes shift\n\nExpected lineups:\n\n- **Exeter City**: J. Bycroft, J. Taylor, L. Woodhouse, J. Fitzwater, L. Samuel, G. Birch\n- **Stevenage**: T. Setford, S. Earley, C. Piergianni, T. Vancooten, L. James-Wildin, D. Phillips\n\nPrediction:\n\n**1-1 draw** — both teams will cancel each other out in a cagey affair, with Stevenage nicking a point on the road before whatever drama awaits in a replay. ⚽",
-      "ai_pred": {
-        "res": "A",
-        "ph": 29.7,
-        "pd": 28.0,
-        "pa": 42.3,
-        "xhg": 1.38,
-        "xag": 1.22,
-        "o25": 47.6,
-        "btts": 53.5,
-        "score": "1-1",
-        "conf": 0.42
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -1837,40 +1213,10 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 1.85,
-        "d": 3.64,
-        "a": 3.67
-      },
+      "odds": null,
       "event_id": 654267,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.59,
-        "no": 2.25
-      },
-      "ou": {
-        "o15": 1.18,
-        "u15": 4.34,
-        "o25": 1.65,
-        "u25": 2.17,
-        "o35": 2.57,
-        "u35": 1.45
-      },
-      "venue": "Blundell Park",
-      "ai_preview": "**Grimsby's form is smoking hot, Oldham's looking flat** — this FA Cup second round is shaping up as a classic mismatch between a resurgent home side and visitors struggling to find their rhythm. 🔥\n\nGrimsby have won three of their last five and breezed past Colchester and Crewe, while Oldham just took a 5-0 hammering at Rotherham and are sitting on 1W from their last five. The Mariners' momentum is real; Oldham's looking for answers.\n\nKey storylines:\n\n- **Grimsby's attacking tempo** — K. Green, J. Walker, and I. Morgan have been clicking in recent weeks, and Oldham's shaky defence gave up five to Rotherham just recently\n- **Oldham's resilience test** — After that Rotherham drubbing, O. Norburn and T. Pett need to steady the midfield or Grimsby will run rampant\n- **H2H intrigue** — Oldham hold a slight edge in head-to-head (3W vs Grimsby's 1W), but that's cold comfort given current form\n\nExpected lineups:\n\n- **Grimsby Town**: C. Pym, H. Rodgers, M. Kacurri, D. Tharme, C. McJannett, G. D. Turi, M. Shelton, I. Morgan, J. Walker, K. Green, A. Cook\n- **Oldham Athletic**: M. Hudson, M. Monthe, J. Robson, D. Daniels, W. Sutton, T. Pett, O. Norburn, C. Kavanagh, F. Fawunmi, M. Fondop, E. Nevitt\n\nPrediction:\n\n**Grimsby Town 2–1 Oldham Athletic**. The Mariners' hot streak keeps rolling at home.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 49.8,
-        "pd": 25.2,
-        "pa": 25.0,
-        "xhg": 2.13,
-        "xag": 1.4,
-        "o25": 57.4,
-        "btts": 59.0,
-        "score": "2-1",
-        "conf": 0.5
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -1884,40 +1230,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.38,
-        "d": 3.5,
-        "a": 2.55
-      },
+      "odds": null,
       "event_id": 654265,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.46,
-        "no": 2.51
-      },
-      "ou": {
-        "o15": 1.15,
-        "u15": 4.76,
-        "o25": 1.56,
-        "u25": 2.35,
-        "o35": 2.37,
-        "u35": 1.52
-      },
-      "venue": "Vale Park",
-      "ai_preview": "**Port Vale host a red-hot Leyton Orient** in what's shaping up to be a proper FA Cup scrap. 🏆 Vale are clicking after three wins in five, but Orient just rattled off five straight victories — this is a **clash of momentum**.\n\nVale's solid recent form at home (wins vs Crawley and Newport) gives them the edge on paper, though Orient's perfect streak is genuinely menacing. The head-to-head is tight — Vale lead 4-6 overall with four draws mixed in — so expect a cagey affair.\n\nKey storylines:\n\n- **Port Vale's attacking thrust** hinges on **M. Watters** and **O. Hernández** finding space in Vale's 3-5-2 shape\n- **Leyton Orient's defensive solidity** has been the bedrock of their five-win run; **N. Baxter** in goal will face a stern test\n- **Set pieces and transitions** could decide it — both sides favour direct play and neither side is leaking loads of chances\n\nExpected lineups:\n\n- **Port Vale**: M. Maroški, C. Humphreys, C. Hall, G. Byers, B. Garrity, O. Hernández, M. Watters\n- **Leyton Orient**: N. Baxter, J. Morris, W. Forrester, F. Stevens, A. Gilbert, I. E. Mizouni, J. Kabia, D. Scarlett\n\nPrediction:\n\n**1-1 draw** — both sides are compact and in form, so a stalemate feels right. Edge to Vale for home advantage, but Orient's perfect run keeps this honest. 🤝",
-      "ai_pred": {
-        "res": "H",
-        "ph": 38.2,
-        "pd": 26.0,
-        "pa": 35.8,
-        "xhg": 1.69,
-        "xag": 1.58,
-        "o25": 60.2,
-        "btts": 63.0,
-        "score": "1-1",
-        "conf": 0.38
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -1931,40 +1247,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League One",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.58,
-        "d": 3.53,
-        "a": 2.34
-      },
+      "odds": null,
       "event_id": 654270,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.46,
-        "no": 2.58
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.68,
-        "o25": 1.57,
-        "u25": 2.34,
-        "o35": 2.38,
-        "u35": 1.52
-      },
-      "venue": "Select Car Leasing Stadium",
-      "ai_preview": "**Stockport are the smart money here** — the in-form visitor against a Reading side that can't string wins together. 🏆\n\nReading have wobbled lately (2W-3L in five), including a shock home loss to Bromley. Stockport, though, are flying with 4W-1L and have owned this fixture in recent memory (3 wins in the last five H2H). Both teams create chances at similar clip, so a cagey cup tie feels inevitable.\n\nKey storylines:\n\n- **Stockport's form vs Reading's fragility** — the visitors' 4-win streak against a struggling Championship side makes this less of a banana skin than it looks\n- **Defensive solidity** — Stockport's 3-4-3 shape gives them defensive numbers; **L. Bate** and **J. Dacres-Cogley** will be key to shutting down **K. Lisbie** and **P. Lane**\n- **Cup mentality** — Reading need a morale boost; Stockport are hunt mode and won't take their foot off the gas\n\nExpected lineups:\n\n- **Reading**: J. Pereira, P. O'Connor, U. Godwin-Malife, C. Masterson, H. Roberts, L. Wing, A. Rinomhota, R. Williams, K. Lisbie, P. Lane, J. Marriott\n- **Stockport County**: O. Whatmuff, E. O'Connell, E. Pye, M. Jobe, K. Gordon, J. Dacres-Cogley, L. Bate, O. Norwood, J. Diamond, H. Wood, K. Wootton\n\nPrediction:\n\n**1-1 draw** — Stockport's edge in form won't settle it in 90, and both defenses keep things tight. Classic cup fare.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 35.3,
-        "pd": 25.8,
-        "pa": 38.9,
-        "xhg": 1.77,
-        "xag": 1.75,
-        "o25": 60.2,
-        "btts": 63.9,
-        "score": "1-1",
-        "conf": 0.39
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -1978,39 +1264,10 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 2.25,
-        "d": 3.37,
-        "a": 2.85
-      },
+      "odds": null,
       "event_id": 654273,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.59,
-        "no": 2.22
-      },
-      "ou": {
-        "o15": 1.21,
-        "u15": 3.97,
-        "o25": 1.72,
-        "u25": 2.07,
-        "o35": 2.73,
-        "u35": 1.4
-      },
-      "ai_preview": "**Rochdale are the heavy favorites here**, and their recent form suggests they've got every reason to feel confident in this FA Cup clash. 🏆\n\nRochdale's won three of their last five and they're unbeaten at home recently — that's the kind of momentum you want going into a knockout tie. Newport County have been decent (2W-2D from their last four) but they're coming off a loss to Port Vale and haven't quite found that cutting edge.\n\nKey storylines:\n\n- **Rochdale's home advantage** is real — they've dominated this fixture historically with four wins in their last seven meetings\n- **Newport's defensive solidity will be tested** by Rochdale's attacking talent led by **G. Middleton** and **C. Hayes**\n- **J. Wright** in goal for Newport will need to be sharp; Rochdale's expected-goals edge is noticeable\n\nExpected lineups:\n\n- **Rochdale**: N. Ramming, S. Beckwith, K. Wilson, S. Sherring, C. Tasker, H. Gilmour, B. Adeeko, D. Brown, G. Middleton, C. Hayes, S. Waller\n- **Newport County**: J. Wright, L. Jenkins, K. Cameron, C. Brennan, J. Thomas, H. Biggins, Y. Bamba, C. Norman, M. Adu-Poku, G. Garner, K. Etete\n\nPrediction:\n\n**Rochdale 2–1 Newport County**. The hosts' form and home record give them a clear edge here — expect a tense but ultimately comfortable win.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 40.7,
-        "pd": 27.2,
-        "pa": 32.1,
-        "xhg": 2.34,
-        "xag": 1.42,
-        "o25": 55.5,
-        "btts": 58.9,
-        "score": "2-1",
-        "conf": 0.41
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2024,40 +1281,10 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 2.97,
-        "d": 3.34,
-        "a": 2.2
-      },
+      "odds": null,
       "event_id": 654271,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.65,
-        "no": 2.14
-      },
-      "ou": {
-        "o15": 1.24,
-        "u15": 3.7,
-        "o25": 1.82,
-        "u25": 1.93,
-        "o35": 2.92,
-        "u35": 1.35
-      },
-      "venue": "New York Stadium",
-      "ai_preview": "**Bristol Rovers are the pick in this FA Cup second-round clash**, but don't expect a thrashing — both sides are inconsistent and this screams 50-50 energy. 🎲\n\nRotherham's oscillating between blowouts (5-0 up, 0-3 down) while Bristol Rovers are grinding out draws and narrow losses. The Rovers have the head-to-head edge over the last 11 meetings, which matters when form is this patchy.\n\nKey storylines:\n\n- **Bristol Rovers' defensive solidity** vs Rotherham's wild inconsistency — Rovers have been tighter at the back recently\n- **J. Fitzgerald and P. Mullin** leading Rotherham's attack against **B. Young** in net; the Rovers' backline (B. Purrington, T. James) will need focus\n- Cup football often punishes the sloppy — expect a cagey, low-scoring affair rather than fireworks\n\nExpected lineups:\n\n- **Rotherham United**: J. Eyestone, D. Iorfa, K. Ngwenya, H. Douglas, D. Hall, J. Buyabu, J. Austerfield, J. Jellis, J. Fitzgerald, P. Mullin, G. Sebine\n- **Bristol Rovers**: B. Young, B. Purrington, T. James, K. Balmer, A. Kilgour, C. Mola, K. Gough, S. Forde, R. Smallwood, F. Cavegn, E. Harrison\n\nPrediction:\n\n**1-1 draw, edge Bristol Rovers** — Rovers nick a draw on the road and fancy their chances in the replay.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 30.9,
-        "pd": 27.4,
-        "pa": 41.7,
-        "xhg": 1.77,
-        "xag": 1.64,
-        "o25": 52.2,
-        "btts": 57.1,
-        "score": "1-1",
-        "conf": 0.42
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2071,40 +1298,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.24,
-        "d": 3.17,
-        "a": 2.97
-      },
+      "odds": null,
       "event_id": 654272,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.78,
-        "no": 1.95
-      },
-      "ou": {
-        "o15": 1.31,
-        "u15": 3.18,
-        "o25": 2.04,
-        "u25": 1.74,
-        "o35": 3.51,
-        "u35": 1.26
-      },
-      "venue": "Croud Meadow",
-      "ai_preview": "**A cagey cup tie with little separating these two in form and history.** Both sides have wobbled recently, but the head-to-head is tight enough that nothing's given away here. 🏆\n\nShrewsbury's been leaky defensively — three heavy losses in their last five — while Burton sit just slightly steadier with a draw and a shutout win mixed into their own messy spell. This feels like a classic second-round stalemate waiting to happen.\n\nKey storylines:\n\n- **Shrewsbury's back line** under pressure again; will **S. Stubbs** and **W. Boyle** hold firm against Burton's attack?\n- **Burton's inconsistency** mirrored Shrewsbury's own wobbles — both need a cup run to build momentum.\n- Cup football often suits the underdog grind, and both teams have that gritty vibe right now.\n\nExpected lineups:\n\n- **Shrewsbury Town**: W. Brook, S. Stubbs, W. Boyle, J. Ruffels, L. Hoole, T. Sang, K. Berkoe, J. Turner-Cooke, K. Brown, J. Gbode, G. Lloyd\n- **Burton Albion**: C. Addai, R. Rodrigues, J. Sraha, F. Delap, C. Tilt, G. Evans, K. Chauke, C. Webster, C. Vickers, G. Arubi, M. O'Mahony\n\nPrediction:\n\n**1-1 draw** — neither side can find a killer edge, and both will fancy a replay.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 40.6,
-        "pd": 28.7,
-        "pa": 30.7,
-        "xhg": 1.65,
-        "xag": 1.74,
-        "o25": 47.0,
-        "btts": 53.4,
-        "score": "1-1",
-        "conf": 0.41
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2118,40 +1315,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League One",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 2.24,
-        "d": 3.5,
-        "a": 2.74
-      },
+      "odds": null,
       "event_id": 654200,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.47,
-        "no": 2.53
-      },
-      "ou": {
-        "o15": 1.15,
-        "u15": 4.76,
-        "o25": 1.58,
-        "u25": 2.32,
-        "o35": 2.4,
-        "u35": 1.51
-      },
-      "venue": "The Brick Community Stadium",
-      "ai_preview": "**Wigan's resurgence meets Barnsley's nosedive in a classic Cup mismatch.** The Latics are flying high while Barnsley are barely treading water — this feels like a potential ambush waiting to happen. 🏴󐁧󐁢󐁥󐁮󐁧󐁿\n\nWigan have won three of their last five and drawn the other two, sitting pretty on form. Barnsley, meanwhile, have lost four of their last five and look genuinely fragile — only one draw in that run to show for it.\n\nKey storylines:\n\n- **Wigan's midfield control** with Weir and Burrowes will likely dominate possession against a struggling Barnsley outfit\n- **Barnsley's defensive frailty** — conceding three to Bradford and two to Wimbledon suggests C. Slicker will have a busy afternoon\n- **Cup upset potential** — Wigan's H2H edge (6 wins to 2) and current momentum make them heavy favourites, but Costelloe and Hogan need to convert chances\n\nExpected lineups:\n\n- **Wigan Athletic**: J. Whitworth, J. Carragher, F. Burns, C. Barrett, Weir, B. Burrowes, S. Hogan, D. Costelloe, C. Saydee\n- **Barnsley**: C. Slicker, A. Kay, P. Kelly, C. O'Riordan, V. Yoganathan, C. McGeehan, R. Brownlie, M. Kirk, T. Adeyemo\n\nPrediction:\n\n**1-1 draw** — Wigan edges the play but Barnsley nick a scrappy equalizer to escape with a replay.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 40.7,
-        "pd": 26.1,
-        "pa": 33.2,
-        "xhg": 1.97,
-        "xag": 1.53,
-        "o25": 59.9,
-        "btts": 63.3,
-        "score": "1-1",
-        "conf": 0.41
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2165,39 +1332,10 @@ var FOOTYCUPS = {
       "away_tier": 5,
       "home_tier_label": "League Two",
       "away_tier_label": "National League",
-      "odds": {
-        "h": 1.88,
-        "d": 3.8,
-        "a": 3.43
-      },
+      "odds": null,
       "event_id": 654201,
       "round": 2,
       "round_name": "Round 2",
-      "btts": {
-        "yes": 1.41,
-        "no": 2.72
-      },
-      "ou": {
-        "o15": 1.11,
-        "u15": 5.67,
-        "o25": 1.43,
-        "u25": 2.66,
-        "o35": 2.08,
-        "u35": 1.69
-      },
-      "ai_preview": "**York City's holding their form beautifully — Carlisle's red-hot streak collides with an FA Cup battle where history favors the hosts.** 🔴\n\nYork's won 3 of their last 5 and **haven't lost at home in this run**, while Carlisle have found their feet with 4 wins recently. Thing is, the h2h table tells the real story: York dominate this fixture, and they're at the Bootham Crescent where they've looked dangerous.\n\nKey storylines:\n\n- **York's attack** has been clinical — that 4-1 demolition of Shrewsbury shows they can break down defenses when it matters\n- **Carlisle's midfield balance** under pressure: D. Ajiboye and C. Whelan need to control the tempo or York's creativity through A. Hunt and O. Pearce runs wild\n- Home fortress vs visiting momentum — York's unbeaten run at home vs Carlisle's confidence after three straight wins\n\nExpected lineups:\n\n- **York City**: A. McNally, Z. Johnson, H. Boyes, M. Kitching, R. Fallowfield, O. Banks, A. Read, A. Hunt\n- **Carlisle United**: A. Desbois, K. Richardson, B. Nicholson, M. Feeney, R. Linney, D. Ajiboye, C. Whelan, C. Camps\n\nPrediction:\n\n**York City 2–1 Carlisle United**\n\nThe Minstermen's home form and historical edge in this matchup prove decisive. Close but York edge it.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 49.1,
-        "pd": 24.2,
-        "pa": 26.7,
-        "xhg": 2.26,
-        "xag": 1.41,
-        "o25": 65.6,
-        "btts": 65.6,
-        "score": "2-1",
-        "conf": 0.49
-      },
       "api_h2h": {
         "n": 6,
         "w": 3,
@@ -2262,39 +1400,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 11.04,
-        "d": 6.8,
-        "a": 1.17
-      },
+      "odds": null,
       "event_id": 654268,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.78,
-        "no": 1.95
-      },
-      "ou": {
-        "o15": 1.06,
-        "u15": 7.63,
-        "o25": 1.3,
-        "u25": 3.32,
-        "o35": 1.79,
-        "u35": 1.94
-      },
-      "ai_preview": "**Dover's fairy tale run meets the step up in class** — National League form is one thing, but the Foxes have quality Leicester simply can't overlook. 🔥\n\nDover have been unstoppable at home, rattling off four wins in five including a 3-2 thriller vs Dorking. Leicester, meanwhile, stumbled badly at Cambridge but bounced back against Mansfield; this is their chance to end the script decisively.\n\nKey storylines:\n\n- **Dover's home fortress** vs a Leicester side that's found form again after that Cambridge shock\n- Can **A. McCarthy** lead the Leicester attack past a Whites backline that's thrived on set pieces and graft\n- **R. Onu** and **C. Andrews** will need to be clinical — Dover's strikeforce has shown teeth all season\n\nExpected lineups:\n\n- **Dover Athletic**: M. Walker, F. Sesay, H. Beadle, J. Jones, R. Charles-Cook, D. Wilson-Braithwaite, E. Williams, G. Wilkinson, J. Bates, C. Andrews, R. Onu\n- **Leicester City**: F. Ravizzoli, L. Thomas, W. O'Hora, K. Doyle, H. Souttar, W. Alves, L. Page, J. Lundstram, E. R. Jacobsen, S. Braybrooke, A. McCarthy\n\nPrediction:\n\n**Leicester City 2-1 Dover Athletic**. The Foxes have too much craft, but expect a proper battle — Dover won't roll over. 🦊",
-      "ai_pred": {
-        "res": "A",
-        "ph": 8.3,
-        "pd": 13.5,
-        "pa": 78.2,
-        "xhg": 2.33,
-        "xag": 1.43,
-        "o25": 71.8,
-        "btts": 53.5,
-        "score": "2-1",
-        "conf": 0.78
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2308,40 +1417,10 @@ var FOOTYCUPS = {
       "away_tier": 5,
       "home_tier_label": "National League",
       "away_tier_label": "National League",
-      "odds": {
-        "h": 1.79,
-        "d": 3.58,
-        "a": 3.8
-      },
+      "odds": null,
       "event_id": 654275,
       "round": 2,
       "round_name": "Round 2",
-      "btts": {
-        "yes": 1.6,
-        "no": 2.2
-      },
-      "ou": {
-        "o15": 1.19,
-        "u15": 4.18,
-        "o25": 1.67,
-        "u25": 2.15,
-        "o35": 2.62,
-        "u35": 1.44
-      },
-      "venue": "Holker Street",
-      "ai_preview": "**Barrow's cup pedigree meets Kidderminster's midweek grind** — this is a classic mismatch on paper, with the Bluebirds looking to extend their dominant H2H record. 🔵\n\nBarrow are flying in the league (4 wins in 5), but the FA Cup second round always bites. Kidderminster have wobbled recently — a loss to Harrogate sandwiched between draws — yet they've shown they can nick goals on the road (beat Boston 2-0 away).\n\nKey storylines:\n\n- **Barrow's form vs. cup jeopardy** — the visitors have won 7 of the last 13 head-to-heads, but Saturday's 20:00 kick is a potential banana skin\n- **D. Mooney and M. Lane's attacking class** — Barrow's forward line will be key to unlocking a compact **Kidderminster** backline\n- **Set-piece threat** — both sides lean on transitions; R. Hall and **C. Stewart** could trouble Barrow on the break\n\nExpected lineups:\n\n- **Barrow AFC**: B. Winterbottom, T. Latty-Fairweather, X. Benjamin, P. Otegbayo, M. Oakley, I. Marriott, K. Ward, R. Harper, I. Cameron, M. Lane, D. Mooney\n- **Kidderminster Harriers**: J. Wint, A. MacDonald, C. Harries, O. Tipton, B. Crompton, M. Brogan, C. Hargreaves, D. Davis, R. Hall, M. Reindorf, C. Stewart\n\nPrediction:\n\n**1-1 draw** — Barrow edge it on possession and class, but Kidderminster's resilience keeps them honest. Classic cup fare. ⚽",
-      "ai_pred": {
-        "res": "H",
-        "ph": 50.7,
-        "pd": 25.4,
-        "pa": 23.9,
-        "xhg": 1.51,
-        "xag": 1.38,
-        "o25": 56.2,
-        "btts": 57.8,
-        "score": "1-1",
-        "conf": 0.51
-      },
       "api_h2h": {
         "n": 13,
         "w": 7,
@@ -2406,38 +1485,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 4.27,
-        "d": 3.95,
-        "a": 1.64
-      },
+      "odds": null,
       "event_id": 654264,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.62,
-        "no": 2.16
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.57,
-        "o25": 1.59,
-        "u25": 2.29,
-        "o35": 2.46,
-        "u35": 1.49
-      },
-      "ai_pred": {
-        "res": "A",
-        "ph": 21.3,
-        "pd": 23.1,
-        "pa": 55.6,
-        "xhg": 3.21,
-        "xag": 0.84,
-        "o25": 60.0,
-        "btts": 56.8,
-        "score": "3-0",
-        "conf": 0.56
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2451,38 +1502,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "National League",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 4.72,
-        "d": 4.26,
-        "a": 1.53
-      },
+      "odds": null,
       "event_id": 654278,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.42,
-        "no": 2.66
-      },
-      "ou": {
-        "o15": 1.07,
-        "u15": 6.47,
-        "o25": 1.35,
-        "u25": 3.01,
-        "o35": 1.88,
-        "u35": 1.86
-      },
-      "ai_pred": {
-        "res": "A",
-        "ph": 19.4,
-        "pd": 21.3,
-        "pa": 59.3,
-        "xhg": 1.91,
-        "xag": 1.78,
-        "o25": 69.0,
-        "btts": 65.3,
-        "score": "1-1",
-        "conf": 0.59
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2496,39 +1519,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 3.48,
-        "d": 3.65,
-        "a": 1.86
-      },
+      "odds": null,
       "event_id": 654277,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.54,
-        "no": 2.33
-      },
-      "ou": {
-        "o15": 1.15,
-        "u15": 4.65,
-        "o25": 1.58,
-        "u25": 2.29,
-        "o35": 2.43,
-        "u35": 1.49
-      },
-      "venue": "Alexandra Stadium",
-      "ai_pred": {
-        "res": "A",
-        "ph": 27.3,
-        "pd": 25.2,
-        "pa": 47.5,
-        "xhg": 2.01,
-        "xag": 1.69,
-        "o25": 59.2,
-        "btts": 60.6,
-        "score": "1-1",
-        "conf": 0.47
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2542,38 +1536,10 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League Two",
-      "odds": {
-        "h": 6.6,
-        "d": 4.71,
-        "a": 1.36
-      },
+      "odds": null,
       "event_id": 654276,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.61,
-        "no": 2.18
-      },
-      "ou": {
-        "o15": 1.1,
-        "u15": 5.7,
-        "o25": 1.41,
-        "u25": 2.7,
-        "o35": 2.08,
-        "u35": 1.69
-      },
-      "ai_pred": {
-        "res": "A",
-        "ph": 14.0,
-        "pd": 19.4,
-        "pa": 66.6,
-        "xhg": 1.93,
-        "xag": 1.39,
-        "o25": 65.4,
-        "btts": 57.9,
-        "score": "1-1",
-        "conf": 0.67
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "ENC",
@@ -2587,38 +1553,10 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League One",
-      "odds": {
-        "h": 5.95,
-        "d": 4.49,
-        "a": 1.41
-      },
+      "odds": null,
       "event_id": 654197,
       "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.69,
-        "no": 2.06
-      },
-      "ou": {
-        "o15": 1.14,
-        "u15": 4.98,
-        "o25": 1.5,
-        "u25": 2.44,
-        "o35": 2.29,
-        "u35": 1.58
-      },
-      "ai_pred": {
-        "res": "A",
-        "ph": 14.7,
-        "pd": 19.3,
-        "pa": 66.0,
-        "xhg": 2.0,
-        "xag": 1.13,
-        "o25": 61.9,
-        "btts": 53.7,
-        "score": "1-1",
-        "conf": 0.66
-      }
+      "round_name": "Round 2"
     },
     {
       "div": "PTC",
@@ -2643,7 +1581,7 @@ var FOOTYCUPS = {
       "is_cup": true,
       "date": "16/12/2026",
       "time": "18:00",
-      "home": "Maritimo",
+      "home": "CS Marítimo",
       "away": "Lusitânia Lourosa",
       "home_tier": 1,
       "away_tier": 3,
@@ -2653,11 +1591,6 @@ var FOOTYCUPS = {
       "event_id": 655519,
       "round": 5,
       "round_name": "Round 5",
-      "venue": "Estadio do Maritimo",
-      "inj": {
-        "h": 2,
-        "a": 0
-      },
       "api_h2h": {
         "n": 3,
         "w": 2,
@@ -2704,8 +1637,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 655520,
       "round": 5,
-      "round_name": "Round 5",
-      "venue": "Estádio José Alvalade"
+      "round_name": "Round 5"
     },
     {
       "div": "PTC",
@@ -2723,10 +1655,6 @@ var FOOTYCUPS = {
       "event_id": 655586,
       "round": 5,
       "round_name": "Round 5",
-      "inj": {
-        "h": 0,
-        "a": 2
-      },
       "api_h2h": {
         "n": 10,
         "w": 0,
@@ -2794,12 +1722,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 655585,
       "round": 5,
-      "round_name": "Round 5",
-      "venue": "Estádio da Luz",
-      "inj": {
-        "h": 1,
-        "a": 0
-      }
+      "round_name": "Round 5"
     },
     {
       "div": "PTC",
@@ -2808,7 +1731,7 @@ var FOOTYCUPS = {
       "date": "31/12/2026",
       "time": "11:00",
       "home": "Felgueiras",
-      "away": "Estrela",
+      "away": "CF Estrela Amadora",
       "home_tier": 3,
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
@@ -2816,59 +1739,7 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656542,
       "round": 5,
-      "round_name": "Round 5",
-      "inj": {
-        "h": 0,
-        "a": 1
-      }
-    },
-    {
-      "div": "TRC",
-      "league": "Ziraat Turkiye Kupasi",
-      "is_cup": true,
-      "date": "03/12/2026",
-      "time": "17:30",
-      "home": "Goztep",
-      "away": "Erciyes 38 FSK",
-      "home_tier": 1,
-      "away_tier": 3,
-      "home_tier_label": "Super Lig",
-      "away_tier_label": "Lower Tier",
-      "odds": {
-        "h": 1.14,
-        "d": 6.82,
-        "a": 15.42
-      },
-      "event_id": 654157,
-      "round": 4,
-      "round_name": "Round 4",
-      "btts": {
-        "yes": 2.17,
-        "no": 1.63
-      },
-      "ou": {
-        "o15": 1.11,
-        "u15": 5.53,
-        "o25": 1.41,
-        "u25": 2.64,
-        "o35": 1.99,
-        "u35": 1.75
-      },
-      "venue": "Gursel Aksel Stadium",
-      "inj": {
-        "h": 5,
-        "a": 0
-      },
-      "ai_preview": "**Göztepe's cup credentials are on the line against lower-division Erciyes**, and the hosts should be favored to advance. 🏆 Still, three losses in five means there's sharpness to find.\n\nGöztepe's mixing pedigree with inconsistency — they beat Erzurumspor but got turned over at home by Başakşehir. Erciyes arrive unbeaten in two (clean sheets both times), but stepping up in class against a top-flight side is a different animal.\n\nKey storylines:\n\n- **Göztepe's attacking options** like Janderson and Juan need to click early; A. Henrique's injury means less depth up front.\n- **Erciyes' defensive discipline** — they've shipped zero goals in their last pair, but Göztepe's firepower should test that mettle.\n- Cup momentum vs. league pedigree — Erciyes' confidence against the form concern haunting the hosts.\n\nExpected lineups:\n\n- **Göztepe**: A. Özçimen, M. Bokele, R. Akonnor, Rhaldney, N. Miroshi, Juan, Janderson\n- **Erciyes 38 FSK**: K. Yandal, E. Bilir, H. Duman, G. Gençel, M. Tosun, O. Şahin, A. Kılıç\n\nPrediction:\n\nThis leans **Göztepe's way** — league experience and home turf should tell, though Erciyes' shape could make it scrappy.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 81.0,
-        "pd": 13.5,
-        "pa": 5.5,
-        "o25": 65.2,
-        "btts": 43.9,
-        "conf": 0.81
-      }
+      "round_name": "Round 5"
     }
   ],
   "results": [
@@ -24630,11 +23501,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 3,
         "a": 1
-      },
-      "odds": {
-        "h": 1.08,
-        "d": 10.0,
-        "a": 21.11
       }
     },
     {
@@ -24657,12 +23523,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.24,
-        "d": 3.44,
-        "a": 1.97
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643074,
@@ -24684,12 +23545,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.98,
-        "d": 3.8,
-        "a": 1.7
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643069,
@@ -24711,12 +23567,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.62,
-        "d": 3.02,
-        "a": 2.01
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643072,
@@ -24738,12 +23589,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.61,
-        "d": 3.65,
-        "a": 4.8
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643075,
@@ -24751,7 +23597,7 @@ var FOOTYCUPS = {
       "div": "PTC",
       "date": "21/11/2026",
       "round": 4,
-      "home": "Maritimo",
+      "home": "CS Marítimo",
       "away": "Chaves",
       "home_tier": 1,
       "away_tier": 2,
@@ -24773,11 +23619,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 3,
         "a": 2
-      },
-      "odds": {
-        "h": 1.58,
-        "d": 3.67,
-        "a": 5.02
       }
     },
     {
@@ -24800,12 +23641,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": null,
-        "d": 28.25,
-        "a": 46.0
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643067,
@@ -24827,12 +23663,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 2.9,
-        "d": 3.1,
-        "a": 2.25
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643078,
@@ -24854,12 +23685,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 4.7,
-        "d": 4.28,
-        "a": 1.55
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643068,
@@ -24881,12 +23707,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.04,
-        "d": 11.0,
-        "a": 30.5
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643070,
@@ -24908,12 +23729,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.4,
-        "d": 3.66,
-        "a": 1.88
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643079,
@@ -24935,12 +23751,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.55,
-        "d": 3.71,
-        "a": 1.85
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643076,
@@ -24962,12 +23773,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.22,
-        "d": 5.35,
-        "a": 11.05
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643071,
@@ -24975,12 +23781,12 @@ var FOOTYCUPS = {
       "div": "PTC",
       "date": "22/11/2026",
       "round": 4,
-      "home": "Estrela",
-      "away": "Portimonense",
+      "home": "CF Estrela Amadora",
+      "away": "Portimonense SAD",
       "home_tier": 1,
-      "away_tier": 2,
+      "away_tier": 3,
       "home_tier_label": "Primeira Liga",
-      "away_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "Lower Tier",
       "fthg": 1,
       "ftag": 0,
       "ftr": "H",
@@ -24989,12 +23795,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.66,
-        "d": 3.47,
-        "a": 4.74
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 643077,
@@ -25020,11 +23821,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 2,
         "a": 0
-      },
-      "odds": {
-        "h": 1.44,
-        "d": 4.1,
-        "a": 6.04
       }
     },
     {
@@ -25044,15 +23840,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 1,
-      "ac": 6,
-      "tc": 7,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 12.35,
-        "d": 6.81,
-        "a": 1.16
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 4"
     },
     {
       "event_id": 655384,
@@ -25082,11 +23873,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 3
-      },
-      "odds": {
-        "h": 2.32,
-        "d": 3.08,
-        "a": 2.94
       }
     },
     {
@@ -25109,12 +23895,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.89,
-        "d": 3.66,
-        "a": 2.1
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655375,
@@ -25136,12 +23917,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 13.0,
-        "d": 8.0,
-        "a": 1.1
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655386,
@@ -25163,12 +23939,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 5.41,
-        "d": 4.06,
-        "a": 1.53
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655388,
@@ -25212,12 +23983,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 10.9,
-        "d": 8.23,
-        "a": 1.11
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655398,
@@ -25261,12 +24027,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 3.61,
-        "d": 3.24,
-        "a": 1.94
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655405,
@@ -25340,11 +24101,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 5
-      },
-      "odds": {
-        "h": 1.45,
-        "d": 4.15,
-        "a": 6.14
       }
     },
     {
@@ -25433,12 +24189,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 4.12,
-        "d": 4.08,
-        "a": 1.64
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655395,
@@ -25464,11 +24215,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 5
-      },
-      "odds": {
-        "h": 2.29,
-        "d": 3.18,
-        "a": 2.93
       }
     },
     {
@@ -25477,11 +24223,11 @@ var FOOTYCUPS = {
       "div": "FRC",
       "date": "28/11/2026",
       "round": 8,
-      "home": "Nimes",
+      "home": "Nîmes Olympique",
       "away": "Grenoble",
-      "home_tier": 3,
+      "home_tier": 4,
       "away_tier": 2,
-      "home_tier_label": "Lower Tier (Hist)",
+      "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
       "fthg": 1,
       "ftag": 0,
@@ -25491,12 +24237,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 3.1,
-        "d": 3.16,
-        "a": 2.19
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655378,
@@ -25540,12 +24281,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 1.7,
-        "d": 3.46,
-        "a": 4.79
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655392,
@@ -25619,11 +24355,11 @@ var FOOTYCUPS = {
       "div": "FRC",
       "date": "28/11/2026",
       "round": 8,
-      "home": "Chambly",
+      "home": "FC Chambly Oise",
       "away": "Avranches",
-      "home_tier": 3,
+      "home_tier": 4,
       "away_tier": 4,
-      "home_tier_label": "Lower Tier (Hist)",
+      "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "fthg": 1,
       "ftag": 0,
@@ -25633,12 +24369,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.16,
-        "d": 3.4,
-        "a": 2.95
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655416,
@@ -25660,12 +24391,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.51,
-        "d": 3.22,
-        "a": 2.59
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655409,
@@ -25717,11 +24443,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 3
-      },
-      "odds": {
-        "h": 5.75,
-        "d": 4.75,
-        "a": 1.36
       }
     },
     {
@@ -25906,12 +24627,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 1.24,
-        "d": 5.42,
-        "a": 8.41
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655399,
@@ -25955,12 +24671,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.95,
-        "d": 3.65,
-        "a": 2.07
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655396,
@@ -26096,11 +24807,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 1,
         "a": 3
-      },
-      "odds": {
-        "h": 6.34,
-        "d": 4.41,
-        "a": 1.44
       }
     },
     {
@@ -26145,12 +24851,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 8",
-      "odds": {
-        "h": 2.8,
-        "d": 3.19,
-        "a": 2.32
-      }
+      "round_name": "Round 8"
     },
     {
       "event_id": 655371,
@@ -26216,12 +24917,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 17.0,
-        "d": 7.5,
-        "a": 1.12
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654177,
@@ -26243,12 +24939,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.38,
-        "d": 4.93,
-        "a": 6.7
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654178,
@@ -26270,12 +24961,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 2.2,
-        "d": 3.69,
-        "a": 2.69
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654179,
@@ -26297,12 +24983,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.07,
-        "d": 3.95,
-        "a": 1.99
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654174,
@@ -26324,12 +25005,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 2.85,
-        "d": 3.64,
-        "a": 2.07
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654162,
@@ -26351,12 +25027,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.34,
-        "d": 4.84,
-        "a": 6.86
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654160,
@@ -26378,12 +25049,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 7.08,
-        "d": 4.72,
-        "a": 1.34
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 649899,
@@ -26392,7 +25058,7 @@ var FOOTYCUPS = {
       "date": "01/12/2026",
       "round": 5,
       "home": "Stuttgart",
-      "away": "Dresden",
+      "away": "SG Dynamo Dresden",
       "home_tier": 1,
       "away_tier": 2,
       "home_tier_label": "Bundesliga",
@@ -26402,15 +25068,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 1,
       "htag": 1,
-      "hc": 9,
-      "ac": 7,
-      "tc": 16,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.26,
-        "d": 6.31,
-        "a": 8.41
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 649903,
@@ -26429,15 +25090,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 2,
       "htag": 1,
-      "hc": 4,
-      "ac": 9,
-      "tc": 13,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 3.77,
-        "d": 3.87,
-        "a": 1.79
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 654158,
@@ -26459,12 +25115,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 5.07,
-        "d": 4.06,
-        "a": 1.54
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 655533,
@@ -26483,15 +25134,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 0,
       "htag": 0,
-      "hc": 4,
-      "ac": 2,
-      "tc": 6,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 4.04,
-        "d": 3.69,
-        "a": 1.78
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655541,
@@ -26510,15 +25156,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 2,
       "htag": 0,
-      "hc": 8,
-      "ac": 7,
-      "tc": 15,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 6.08,
-        "d": 4.82,
-        "a": 1.42
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655536,
@@ -26540,12 +25181,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 3.76,
-        "d": 3.32,
-        "a": 1.95
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655540,
@@ -26567,12 +25203,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 2.06,
-        "d": 3.49,
-        "a": 3.24
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655542,
@@ -26598,11 +25229,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 1,
         "a": 2
-      },
-      "odds": {
-        "h": 2.45,
-        "d": 3.2,
-        "a": 2.58
       }
     },
     {
@@ -26622,15 +25248,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 3,
       "htag": 1,
-      "hc": 5,
-      "ac": 3,
-      "tc": 8,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.33,
-        "d": 5.51,
-        "a": 6.85
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 649901,
@@ -26649,15 +25270,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 0,
-      "hc": 6,
-      "ac": 3,
-      "tc": 9,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.51,
-        "d": 4.39,
-        "a": 5.42
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 604420,
@@ -26676,15 +25292,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 1,
       "htag": 0,
-      "hc": 5,
-      "ac": 4,
-      "tc": 9,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.2,
-        "d": 6.41,
-        "a": 12.74
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 655534,
@@ -26703,15 +25314,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 1,
       "htag": 1,
-      "hc": 3,
-      "ac": 4,
-      "tc": 7,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 8.77,
-        "d": 5.6,
-        "a": 1.27
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655535,
@@ -26730,15 +25336,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 2,
-      "ac": 6,
-      "tc": 8,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 8.63,
-        "d": 4.76,
-        "a": 1.33
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655537,
@@ -26757,9 +25358,9 @@ var FOOTYCUPS = {
       "ftr": "D",
       "hthg": 1,
       "htag": 2,
-      "hc": 1,
+      "hc": 0,
       "ac": 0,
-      "tc": 1,
+      "tc": 0,
       "round_name": "Round 2",
       "et": {
         "h": 0,
@@ -26768,11 +25369,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 3
-      },
-      "odds": {
-        "h": 4.65,
-        "d": 3.98,
-        "a": 1.62
       }
     },
     {
@@ -26792,15 +25388,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 4,
-      "ac": 3,
-      "tc": 7,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 8.01,
-        "d": 4.91,
-        "a": 1.33
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655539,
@@ -26819,18 +25410,13 @@ var FOOTYCUPS = {
       "ftr": "D",
       "hthg": 1,
       "htag": 3,
-      "hc": 5,
-      "ac": 8,
-      "tc": 13,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
       "round_name": "Round 2",
       "et": {
         "h": 1,
         "a": 0
-      },
-      "odds": {
-        "h": 3.48,
-        "d": 3.58,
-        "a": 1.94
       }
     },
     {
@@ -26857,11 +25443,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 0,
         "a": 2
-      },
-      "odds": {
-        "h": 4.71,
-        "d": 4.11,
-        "a": 1.58
       }
     },
     {
@@ -26884,12 +25465,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.48,
-        "d": 4.23,
-        "a": 5.54
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654168,
@@ -26911,12 +25487,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.87,
-        "d": 3.66,
-        "a": 1.76
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654173,
@@ -26938,12 +25509,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.03,
-        "d": 3.9,
-        "a": 1.91
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654175,
@@ -26965,12 +25531,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.58,
-        "d": 4.14,
-        "a": 4.49
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654176,
@@ -26992,12 +25553,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 2.19,
-        "d": 3.5,
-        "a": 2.78
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654180,
@@ -27023,11 +25579,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 0,
         "a": 1
-      },
-      "odds": {
-        "h": 1.44,
-        "d": 4.43,
-        "a": 5.51
       }
     },
     {
@@ -27050,12 +25601,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.7,
-        "d": 3.78,
-        "a": 4.18
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654155,
@@ -27077,12 +25623,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 5.06,
-        "d": 4.2,
-        "a": 1.48
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654165,
@@ -27104,12 +25645,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.22,
-        "d": 5.93,
-        "a": 9.05
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654171,
@@ -27131,12 +25667,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.43,
-        "d": 4.39,
-        "a": 5.71
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654172,
@@ -27158,12 +25689,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 3.3,
-        "d": 3.85,
-        "a": 1.86
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654170,
@@ -27185,12 +25711,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 4.55,
-        "d": 4.16,
-        "a": 1.56
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654166,
@@ -27212,12 +25733,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.06,
-        "d": 11.84,
-        "a": 25.0
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 649898,
@@ -27236,18 +25752,13 @@ var FOOTYCUPS = {
       "ftr": "D",
       "hthg": 1,
       "htag": 2,
-      "hc": 11,
-      "ac": 10,
-      "tc": 21,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
       "round_name": "Round of 16",
       "et": {
         "h": 1,
         "a": 2
-      },
-      "odds": {
-        "h": 1.94,
-        "d": 3.94,
-        "a": 3.28
       }
     },
     {
@@ -27267,15 +25778,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 6,
-      "ac": 4,
-      "tc": 10,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 4.81,
-        "d": 4.07,
-        "a": 1.59
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 654156,
@@ -27297,12 +25803,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.1,
-        "d": 8.74,
-        "a": 16.85
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 655543,
@@ -27310,7 +25811,7 @@ var FOOTYCUPS = {
       "div": "SPC",
       "date": "02/12/2026",
       "round": 2,
-      "home": "Ceuta",
+      "home": "AD Ceuta",
       "away": "Cadiz",
       "home_tier": 2,
       "away_tier": 2,
@@ -27328,11 +25829,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 0,
         "a": 1
-      },
-      "odds": {
-        "h": 2.53,
-        "d": 3.3,
-        "a": 2.64
       }
     },
     {
@@ -27352,15 +25848,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 2,
       "htag": 3,
-      "hc": 8,
-      "ac": 2,
-      "tc": 10,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 6.39,
-        "d": 4.43,
-        "a": 1.44
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655545,
@@ -27382,12 +25873,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 3.21,
-        "d": 3.47,
-        "a": 2.09
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655547,
@@ -27409,12 +25895,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 1.94,
-        "d": 3.5,
-        "a": 3.55
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655548,
@@ -27440,11 +25921,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 1,
         "a": 0
-      },
-      "odds": {
-        "h": 2.57,
-        "d": 3.27,
-        "a": 2.58
       }
     },
     {
@@ -27471,11 +25947,6 @@ var FOOTYCUPS = {
       "et": {
         "h": 1,
         "a": 0
-      },
-      "odds": {
-        "h": 3.25,
-        "d": 3.39,
-        "a": 2.08
       }
     },
     {
@@ -27498,12 +25969,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 3.85,
-        "d": 3.5,
-        "a": 1.86
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655551,
@@ -27525,12 +25991,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 2.21,
-        "d": 3.01,
-        "a": 3.36
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 655552,
@@ -27552,12 +26013,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 2.26,
-        "d": 3.02,
-        "a": 3.25
-      }
+      "round_name": "Round 2"
     },
     {
       "event_id": 649897,
@@ -27576,15 +26032,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 1,
       "htag": 0,
-      "hc": 4,
-      "ac": 9,
-      "tc": 13,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 3.09,
-        "d": 3.8,
-        "a": 2.04
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 649902,
@@ -27603,15 +26054,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 1,
       "htag": 0,
-      "hc": 2,
-      "ac": 4,
-      "tc": 6,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 3.14,
-        "d": 3.66,
-        "a": 2.06
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 602295,
@@ -27630,15 +26076,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 0,
-      "hc": 11,
-      "ac": 4,
-      "tc": 15,
-      "round_name": "Round of 16",
-      "odds": {
-        "h": 1.18,
-        "d": 7.08,
-        "a": 12.5
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
     },
     {
       "event_id": 655546,
@@ -27668,11 +26109,6 @@ var FOOTYCUPS = {
       "pen": {
         "h": 4,
         "a": 3
-      },
-      "odds": {
-        "h": 4.33,
-        "d": 3.61,
-        "a": 1.75
       }
     },
     {
@@ -27692,15 +26128,10 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 2,
-      "hc": 3,
-      "ac": 8,
-      "tc": 11,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 9.01,
-        "d": 6.05,
-        "a": 1.24
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 655554,
@@ -27719,15 +26150,10 @@ var FOOTYCUPS = {
       "ftr": "H",
       "hthg": 0,
       "htag": 0,
-      "hc": 1,
-      "ac": 9,
-      "tc": 10,
-      "round_name": "Round 2",
-      "odds": {
-        "h": 10.05,
-        "d": 6.42,
-        "a": 1.21
-      }
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     },
     {
       "event_id": 654159,
@@ -27749,12 +26175,7 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 4.06,
-        "d": 4.44,
-        "a": 1.62
-      }
+      "round_name": "Round 4"
     },
     {
       "event_id": 654161,
@@ -27776,12 +26197,205 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 4",
-      "odds": {
-        "h": 1.64,
-        "d": 4.27,
-        "a": 3.97
-      }
+      "round_name": "Round 4"
+    },
+    {
+      "event_id": 654164,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "03/12/2026",
+      "round": 4,
+      "home": "MKE Ankaragücü",
+      "away": "Genclerbirligi",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Super Lig",
+      "fthg": 1,
+      "ftag": 3,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 2,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 4"
+    },
+    {
+      "event_id": 654157,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "03/12/2026",
+      "round": 4,
+      "home": "Goztep",
+      "away": "Erciyes 38 FSK",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "fthg": 3,
+      "ftag": 2,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 4"
+    },
+    {
+      "event_id": 655555,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "03/12/2026",
+      "round": 2,
+      "home": "CD Atlético Paso",
+      "away": "Sevilla",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 1,
+      "ftag": 8,
+      "ftr": "A",
+      "hthg": 1,
+      "htag": 3,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 655556,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "03/12/2026",
+      "round": 2,
+      "home": "Real Ávila CF",
+      "away": "Getafe",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 1,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 602294,
+      "comp": "Coppa Italia",
+      "div": "ITC",
+      "date": "03/12/2026",
+      "round": 5,
+      "home": "Juventus",
+      "away": "Sassuolo",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "Serie A",
+      "fthg": 2,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round of 16"
+    },
+    {
+      "event_id": 655557,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "03/12/2026",
+      "round": 2,
+      "home": "Real Jaén",
+      "away": "Valencia",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 0,
+      "ftag": 2,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 655558,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "03/12/2026",
+      "round": 2,
+      "home": "Amorebieta",
+      "away": "Osasuna",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "La Liga",
+      "fthg": 0,
+      "ftag": 3,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 655559,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "03/12/2026",
+      "round": 2,
+      "home": "CD Coria",
+      "away": "Malaga",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 0,
+      "ftag": 2,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 655560,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "03/12/2026",
+      "round": 2,
+      "home": "Zaragoza",
+      "away": "Burgos Club de Fútbol",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "La Liga 2",
+      "fthg": 5,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 3,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
     }
   ]
 };
