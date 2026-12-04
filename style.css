@@ -2289,7 +2289,6 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  flex-wrap: balance;
   gap: 4px 5px;
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -2297,14 +2296,49 @@ dialog::backdrop {
 
 .fixture-team-meta.home,
 .fixture-team.home .fixture-team-meta {
-  justify-content: flex-end;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
   text-align: right;
 }
 
 .fixture-team-meta.away,
 .fixture-team.away .fixture-team-meta {
+  flex-direction: row;
   justify-content: flex-start;
   text-align: left;
+}
+
+.fixture-meta-row.is-cup .fixture-team-meta {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.fixture-meta-row.is-cup .fixture-team-meta.home {
+  align-items: flex-end;
+}
+
+.fixture-meta-row.is-cup .fixture-team-meta.away {
+  align-items: flex-start;
+}
+
+.fixture-meta-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 5px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.fixture-team-meta.home .fixture-meta-badges {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+
+.fixture-team-meta.away .fixture-meta-badges {
+  flex-direction: row;
+  justify-content: flex-start;
 }
 
 .fixture-stats-hint {
@@ -2313,6 +2347,10 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
   line-height: 1.25;
+  white-space: nowrap;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .fixture-stats-hint strong {
@@ -2366,6 +2404,8 @@ dialog::backdrop {
   border-radius: 3px;
   padding: 1px 4px;
   line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -8237,8 +8277,8 @@ dialog::backdrop {
 }
 
 .fixture-tier-pill {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  vertical-align: middle;
   font-family: var(--font-mono);
   font-size: 0.61rem;
   font-weight: 600;
@@ -8248,7 +8288,11 @@ dialog::backdrop {
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.05);
   color: #9fb0c9;
+  line-height: 1.25;
   white-space: nowrap;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .fixture-tier-pill.cup-tier-1 {

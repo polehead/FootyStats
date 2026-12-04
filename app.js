@@ -7632,11 +7632,23 @@ const FootyTheme = (function () {
       }
     }
     var venueTitle = fix.venue ? String(fix.venue).trim() : "";
-    var homeMetaHtml = homeInjHtml + homeStats + homeRankHtml;
-    var awayMetaHtml = awayRankHtml + awayStats + awayInjHtml;
+    var homeBadgesHtml = homeRankHtml + homeInjHtml;
+    var awayBadgesHtml = awayRankHtml + awayInjHtml;
+    var homeMetaHtml = isCup
+      ? (homeBadgesHtml
+          ? '<div class="fixture-meta-badges">' + homeBadgesHtml + "</div>"
+          : "") + homeStats
+      : homeRankHtml + homeStats + homeInjHtml;
+    var awayMetaHtml = isCup
+      ? (awayBadgesHtml
+          ? '<div class="fixture-meta-badges">' + awayBadgesHtml + "</div>"
+          : "") + awayStats
+      : awayRankHtml + awayStats + awayInjHtml;
     var fixtureMetaRowHtml =
       homeMetaHtml || awayMetaHtml
-        ? '<div class="fixture-meta-row">' +
+        ? '<div class="fixture-meta-row' +
+          (isCup ? " is-cup" : "") +
+          '">' +
           '<div class="fixture-team-meta home">' +
           homeMetaHtml +
           "</div>" +
