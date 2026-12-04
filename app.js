@@ -6436,20 +6436,26 @@ const FootyTheme = (function () {
       `<div class="results-kpi-meta"><span class="kpi-count">${hcHits} ${hcHits === 1 ? "Hit" : "Hits"}</span> / ${hcMatches.length} Qualified</div>` +
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill cyan" style="width:${Math.min(100, Math.max(5, hcPct))}%"></div></div>` +
       `</div>` +
-      // KPI 3: 1st Half Goal Hit Rate (+ 1H O1.5 summary)
-      `<div class="results-kpi-card accent-purple">` +
-      `<div class="results-kpi-label">1st Half Goal Hit Rate</div>` +
-      `<div class="results-kpi-val">${htPct}%</div>` +
-      `<div class="results-kpi-meta"><span class="kpi-count">${htHits} ${htHits === 1 ? "Hit" : "Hits"}</span> / ${htPicks.length} Qualified (≥65%)</div>` +
-      `<div class="results-kpi-submeta" title="Zero-lookahead Over 1.5 First-Half Goals hit rate on ≥45% model picks">1H O1.5 (≥45%): <strong>${htO15Picks.length ? htO15Pct + "%" : "—"}</strong> (${htO15Hits}/${htO15Picks.length})</div>` +
-      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill purple" style="width:${Math.min(100, Math.max(5, htPct))}%"></div></div>` +
-      `</div>` +
-      // KPI 4: 10+ Corners Hit Rate
+      // KPI 3: 10+ Corners Hit Rate
       `<div class="results-kpi-card accent-amber">` +
       `<div class="results-kpi-label">10+ Corners Hit Rate</div>` +
       `<div class="results-kpi-val">${c10Pct}%</div>` +
       `<div class="results-kpi-meta"><span class="kpi-count">${c10Hits} ${c10Hits === 1 ? "Hit" : "Hits"}</span> / ${c10Picks.length} Qualified (≥50%)</div>` +
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill amber" style="width:${Math.min(100, Math.max(5, c10Pct))}%"></div></div>` +
+      `</div>` +
+      // KPI 4: 1st Half Goal Hit Rate
+      `<div class="results-kpi-card accent-purple">` +
+      `<div class="results-kpi-label">1st Half Goal Hit Rate</div>` +
+      `<div class="results-kpi-val">${htPct}%</div>` +
+      `<div class="results-kpi-meta"><span class="kpi-count">${htHits} ${htHits === 1 ? "Hit" : "Hits"}</span> / ${htPicks.length} Qualified (≥65%)</div>` +
+      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill purple" style="width:${Math.min(100, Math.max(5, htPct))}%"></div></div>` +
+      `</div>` +
+      // KPI 5: 1st Half Over 1.5 Goals Hit Rate
+      `<div class="results-kpi-card accent-magenta" title="Zero-lookahead Over 1.5 First-Half Goals hit rate on ≥45% model picks">` +
+      `<div class="results-kpi-label">1st Half Over 1.5 Goals</div>` +
+      `<div class="results-kpi-val">${htO15Picks.length ? htO15Pct + "%" : "—"}</div>` +
+      `<div class="results-kpi-meta"><span class="kpi-count">${htO15Hits} ${htO15Hits === 1 ? "Hit" : "Hits"}</span> / ${htO15Picks.length} Qualified (≥45%)</div>` +
+      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill magenta" style="width:${htO15Picks.length ? Math.min(100, Math.max(5, Number(htO15Pct))) : 0}%"></div></div>` +
       `</div>`;
 
     // Outcome Tabs HTML

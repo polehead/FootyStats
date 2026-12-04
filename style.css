@@ -5434,7 +5434,7 @@ dialog::backdrop {
 /* KPI Grid */
 .results-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin-top: 16px;
 }
@@ -5470,6 +5470,9 @@ dialog::backdrop {
 .results-kpi-card.accent-purple {
   border-top: 2px solid var(--neon-purple);
 }
+.results-kpi-card.accent-magenta {
+  border-top: 2px solid var(--neon-magenta);
+}
 .results-kpi-card.accent-amber {
   border-top: 2px solid var(--neon-yellow);
 }
@@ -5502,6 +5505,9 @@ dialog::backdrop {
 .results-kpi-card.accent-purple .results-kpi-val {
   color: #d896ff;
 }
+.results-kpi-card.accent-magenta .results-kpi-val {
+  color: #ff66ee;
+}
 .results-kpi-card.accent-amber .results-kpi-val {
   color: #f6e076;
 }
@@ -5515,6 +5521,7 @@ dialog::backdrop {
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
+  margin-bottom: 4px;
 }
 
 .results-kpi-meta .kpi-count {
@@ -5540,7 +5547,7 @@ dialog::backdrop {
   background: rgba(255, 255, 255, 0.07);
   border-radius: 99px;
   overflow: hidden;
-  margin-top: 3px;
+  margin-top: auto;
 }
 
 .results-kpi-bar-fill {
@@ -5557,6 +5564,9 @@ dialog::backdrop {
 }
 .results-kpi-bar-fill.purple {
   background: var(--neon-purple);
+}
+.results-kpi-bar-fill.magenta {
+  background: var(--neon-magenta);
 }
 .results-kpi-bar-fill.amber {
   background: var(--neon-yellow);
@@ -6651,9 +6661,28 @@ dialog::backdrop {
 }
 
 /* Responsive Breakpoints & Touch Targets for Results View */
-@media (max-width: 900px) {
+@media (min-width: 681px) and (max-width: 1120px) {
+  .results-kpi-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .results-kpi-grid > .results-kpi-card {
+    grid-column: span 2;
+  }
+
+  .results-kpi-grid > .results-kpi-card:nth-child(4),
+  .results-kpi-grid > .results-kpi-card:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 680px) {
   .results-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .results-kpi-grid > .results-kpi-card:nth-child(5) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -9896,6 +9925,10 @@ dialog::backdrop {
 
 :root[data-theme="light"] .results-kpi-card.accent-purple .results-kpi-val {
   color: var(--neon-purple);
+}
+
+:root[data-theme="light"] .results-kpi-card.accent-magenta .results-kpi-val {
+  color: var(--neon-magenta);
 }
 
 :root[data-theme="light"] .results-kpi-card.accent-amber .results-kpi-val {
