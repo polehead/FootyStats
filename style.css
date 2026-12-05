@@ -64,8 +64,8 @@
 
   --scrollbar-thumb-dark: #00f0ff;
   --scrollbar-track-dark: #0a0e18;
-  --scrollbar-thumb-light: #00738a;
-  --scrollbar-track-light: #e2e9f3;
+  --scrollbar-thumb-light: #8896ab;
+  --scrollbar-track-light: #d6dde8;
   --scrollbar-thumb: var(--scrollbar-thumb-dark);
   --scrollbar-track: var(--scrollbar-track-dark);
 
@@ -96,47 +96,47 @@
   color-scheme: light;
 }
 
-/* Daylight Precision Terminal tokens (explicit Light + no-JS OS Light fallback) */
+/* Nordic Mist Slate tokens (explicit Light + no-JS OS Light fallback) */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg-deep: #eef3f9;
-    --bg-base: #f5f8fc;
-    --bg-raised: #f8fafd;
-    --bg-card: #ffffff;
-    --bg-card-hover: #f3f7fd;
-    --bg-input: #ffffff;
+    --bg-deep: #dde3ec;
+    --bg-base: #e3e8f0;
+    --bg-raised: #e3e8f0;
+    --bg-card: #eef1f6;
+    --bg-card-hover: #f3f6fa;
+    --bg-input: #f7f9fc;
 
-    --neon-cyan: #0e7490;
-    --neon-magenta: #a21caf;
-    --neon-green: #047857;
-    --neon-yellow: #9a5804;
-    --neon-orange: #c2410c;
-    --neon-red: #be123c;
-    --neon-purple: #6d28d9;
+    --neon-cyan: #0c6980;
+    --neon-magenta: #861d8d;
+    --neon-green: #0d6b4f;
+    --neon-yellow: #854d07;
+    --neon-orange: #b54312;
+    --neon-red: #a61b39;
+    --neon-purple: #4338ca;
     --neon-blue: #1d4ed8;
     --neon-blue-dim: rgba(29, 78, 216, 0.09);
-    --neon-blue-border: rgba(29, 78, 216, 0.34);
+    --neon-blue-border: rgba(29, 78, 216, 0.28);
 
     --glow-blue:
-      0 2px 10px rgba(29, 78, 216, 0.22), 0 0 0 1px rgba(29, 78, 216, 0.14);
-    --glow-blue-subtle: 0 1px 6px rgba(29, 78, 216, 0.18);
+      0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(29, 78, 216, 0.2);
+    --glow-blue-subtle: 0 1px 2px rgba(15, 23, 42, 0.08);
     --glow-cyan:
-      0 2px 10px rgba(14, 116, 144, 0.2), 0 0 0 1px rgba(14, 116, 144, 0.14);
+      0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(12, 105, 128, 0.2);
     --glow-magenta:
-      0 2px 10px rgba(162, 28, 175, 0.2), 0 0 0 1px rgba(162, 28, 175, 0.14);
+      0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(134, 29, 141, 0.2);
     --glow-green:
-      0 2px 10px rgba(4, 120, 87, 0.22), 0 0 0 1px rgba(4, 120, 87, 0.14);
+      0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(13, 107, 79, 0.2);
     --glow-yellow:
-      0 2px 10px rgba(154, 88, 4, 0.22), 0 0 0 1px rgba(154, 88, 4, 0.14);
+      0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(133, 77, 7, 0.2);
     --glow-purple:
-      0 2px 12px rgba(109, 40, 217, 0.24), 0 0 0 1px rgba(109, 40, 217, 0.16);
+      0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(67, 56, 202, 0.22);
 
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #5b6b82;
+    --text-primary: #111827;
+    --text-secondary: #3b4758;
+    --text-muted: #4e5b6e;
 
-    --border-subtle: rgba(15, 23, 42, 0.1);
-    --border-neon: rgba(14, 116, 144, 0.28);
+    --border-subtle: rgba(15, 23, 42, 0.11);
+    --border-neon: rgba(12, 105, 128, 0.26);
 
     --scrollbar-thumb: var(--scrollbar-thumb-light);
     --scrollbar-track: var(--scrollbar-track-light);
@@ -144,44 +144,44 @@
 }
 
 :root[data-theme="light"] {
-  --bg-deep: #eef3f9;
-  --bg-base: #f5f8fc;
-  --bg-raised: #f8fafd;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f3f7fd;
-  --bg-input: #ffffff;
+  --bg-deep: #dde3ec;
+  --bg-base: #e3e8f0;
+  --bg-raised: #e3e8f0;
+  --bg-card: #eef1f6;
+  --bg-card-hover: #f3f6fa;
+  --bg-input: #f7f9fc;
 
-  --neon-cyan: #0e7490;
-  --neon-magenta: #a21caf;
-  --neon-green: #047857;
-  --neon-yellow: #9a5804;
-  --neon-orange: #c2410c;
-  --neon-red: #be123c;
-  --neon-purple: #6d28d9;
+  --neon-cyan: #0c6980;
+  --neon-magenta: #861d8d;
+  --neon-green: #0d6b4f;
+  --neon-yellow: #854d07;
+  --neon-orange: #b54312;
+  --neon-red: #a61b39;
+  --neon-purple: #4338ca;
   --neon-blue: #1d4ed8;
   --neon-blue-dim: rgba(29, 78, 216, 0.09);
-  --neon-blue-border: rgba(29, 78, 216, 0.34);
+  --neon-blue-border: rgba(29, 78, 216, 0.28);
 
   --glow-blue:
-    0 2px 10px rgba(29, 78, 216, 0.22), 0 0 0 1px rgba(29, 78, 216, 0.14);
-  --glow-blue-subtle: 0 1px 6px rgba(29, 78, 216, 0.18);
+    0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(29, 78, 216, 0.2);
+  --glow-blue-subtle: 0 1px 2px rgba(15, 23, 42, 0.08);
   --glow-cyan:
-    0 2px 10px rgba(14, 116, 144, 0.2), 0 0 0 1px rgba(14, 116, 144, 0.14);
+    0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(12, 105, 128, 0.2);
   --glow-magenta:
-    0 2px 10px rgba(162, 28, 175, 0.2), 0 0 0 1px rgba(162, 28, 175, 0.14);
+    0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(134, 29, 141, 0.2);
   --glow-green:
-    0 2px 10px rgba(4, 120, 87, 0.22), 0 0 0 1px rgba(4, 120, 87, 0.14);
+    0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(13, 107, 79, 0.2);
   --glow-yellow:
-    0 2px 10px rgba(154, 88, 4, 0.22), 0 0 0 1px rgba(154, 88, 4, 0.14);
+    0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(133, 77, 7, 0.2);
   --glow-purple:
-    0 2px 12px rgba(109, 40, 217, 0.24), 0 0 0 1px rgba(109, 40, 217, 0.16);
+    0 1px 3px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(67, 56, 202, 0.22);
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #5b6b82;
+  --text-primary: #111827;
+  --text-secondary: #3b4758;
+  --text-muted: #4e5b6e;
 
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --border-neon: rgba(14, 116, 144, 0.28);
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-neon: rgba(12, 105, 128, 0.26);
 
   --scrollbar-thumb: var(--scrollbar-thumb-light);
   --scrollbar-track: var(--scrollbar-track-light);
@@ -9342,10 +9342,15 @@ dialog::backdrop {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   24. Daylight Precision Terminal — Light Theme
+   24. Nordic Mist Slate — Light Theme
    ═══════════════════════════════════════════════════════════════════ */
 
-/* 24.0 Zero Glow Blur on Daylight Surfaces */
+/* 24.0 Zero Glow Blur & Crisp ClearType Rendering on Daylight Surfaces */
+:root[data-theme="light"] body {
+  text-rendering: auto;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
 :root[data-theme="light"] .league-header:hover .league-name,
 :root[data-theme="light"] .custom-result-count,
 :root[data-theme="light"] .coupon-payout-amount,
@@ -9357,158 +9362,164 @@ dialog::backdrop {
 :root[data-theme="light"] body::before {
   background:
     radial-gradient(
-      ellipse 80% 50% at 18% 14%,
-      rgba(0, 145, 178, 0.09) 0%,
-      transparent 60%
+      ellipse 70% 42% at 18% 0%,
+      rgba(67, 56, 202, 0.03) 0%,
+      transparent 65%
     ),
     radial-gradient(
-      ellipse 60% 55% at 84% 78%,
-      rgba(124, 58, 237, 0.065) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 52% 45%,
-      rgba(11, 120, 58, 0.045) 0%,
-      transparent 60%
+      ellipse 60% 40% at 86% 0%,
+      rgba(12, 105, 128, 0.025) 0%,
+      transparent 65%
     );
 }
 
 :root[data-theme="light"] .site-header {
-  background: rgba(248, 250, 253, 0.86);
-  border-bottom: 1px solid rgba(0, 115, 138, 0.18);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  background: rgba(238, 241, 246, 0.92);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.11);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
 }
 
 :root[data-theme="light"] .logo {
-  background: linear-gradient(135deg, #00738a 0%, #7520c7 55%, #b80094 100%);
+  background: linear-gradient(135deg, #0c6980 0%, #4338ca 55%, #861d8d 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
 
 :root[data-theme="light"] .tab-btn {
-  background: rgba(255, 255, 255, 0.55);
-  border-color: rgba(15, 23, 42, 0.1);
+  background: transparent;
+  border-color: transparent;
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .tab-btn:hover {
-  background: #ffffff;
+  background: #e3e8f0;
   color: var(--text-primary);
-  border-color: var(--neon-cyan);
+  border-color: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .tab-btn.active {
-  color: #ffffff;
+  color: #f7f9fc;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
 }
 
 :root[data-theme="light"] .tab-btn.active[data-tab="wins"] {
   background: var(--neon-green);
-  color: #ffffff;
+  border-color: var(--neon-green);
+  color: #f7f9fc;
 }
 
 :root[data-theme="light"] .tab-btn.active[data-tab="corners"] {
-  background: linear-gradient(135deg, #eab308, #facc15);
-  color: #0f172a;
+  background: #ebd38c;
+  border-color: rgba(133, 77, 7, 0.32);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  color: #3b1d06;
 }
 
 :root[data-theme="light"] .tab-btn.active[data-tab="custom"] {
   background: var(--neon-orange);
-  box-shadow: 0 2px 10px rgba(192, 63, 8, 0.25);
-  color: #ffffff;
+  border-color: var(--neon-orange);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+  color: #f7f9fc;
 }
 
 :root[data-theme="light"] .tab-btn.active[data-tab="fixtures"],
 :root[data-theme="light"] .tab-btn.active[data-tab="results"] {
   background: var(--neon-purple);
-  color: #ffffff;
+  border-color: var(--neon-purple);
+  color: #f7f9fc;
 }
 
 :root[data-theme="light"] .tab-btn.active[data-tab="cups"] {
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
-  box-shadow: 0 2px 10px rgba(217, 119, 6, 0.28);
-  color: #0f172a;
+  background: #ebd38c;
+  border-color: rgba(133, 77, 7, 0.32);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  color: #3b1d06;
 }
 
 :root[data-theme="light"] .tab-btn:hover[data-tab="cups"]:not(.active) {
-  border-color: #b45309;
-  color: #92400e;
+  border-color: rgba(133, 77, 7, 0.32);
+  color: #7c4405;
 }
 
 :root[data-theme="light"] .tab-btn.active[data-tab="coupon"] {
   background: var(--neon-blue);
-  color: #ffffff;
+  border-color: var(--neon-blue);
+  color: #f7f9fc;
 }
 
 :root[data-theme="light"] .tab-coupon-count,
 :root[data-theme="light"] .tab-custom-count {
-  background: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: rgba(247, 249, 252, 0.22);
+  color: #f7f9fc;
 }
 
 :root[data-theme="light"] .tab-btn:not(.active) .tab-coupon-count {
-  background: rgba(2, 98, 184, 0.12);
+  background: rgba(29, 78, 216, 0.12);
   color: var(--neon-blue);
   box-shadow: none;
 }
 
 :root[data-theme="light"] .tab-btn:not(.active) .tab-custom-count {
-  background: rgba(192, 63, 8, 0.12);
+  background: rgba(181, 67, 18, 0.12);
   color: var(--neon-orange);
   box-shadow: none;
 }
 
 :root[data-theme="light"] .theme-switcher {
-  background: #e9f0f8;
+  background: #d6dde8;
   border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 :root[data-theme="light"] .theme-btn:hover:not(.active) {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(247, 249, 252, 0.6);
 }
 
 :root[data-theme="light"] .theme-btn.active {
-  background: #ffffff;
-  border-color: rgba(0, 115, 138, 0.32);
-  color: var(--neon-cyan);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.13);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.11);
 }
 
 /* 24.2 Search Panel, Filter Bar, Form Controls & Stats KPI Strip */
 :root[data-theme="light"] .field-input,
 :root[data-theme="light"] .field-select,
 :root[data-theme="light"] .score-number-input {
-  background-color: #ffffff;
-  border-color: rgba(15, 23, 42, 0.16);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  background-color: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.17);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 :root[data-theme="light"] .btn-reset:hover {
-  color: #ffffff;
+  color: #f7f9fc;
 }
 
 :root[data-theme="light"] .stat-chip {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 :root[data-theme="light"] .stat-chip-toggle:hover {
-  border-color: rgba(0, 115, 138, 0.35);
+  border-color: rgba(15, 23, 42, 0.22);
 }
 
 :root[data-theme="light"] .stat-kpi-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
-  border-color: rgba(15, 23, 42, 0.09);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 3px 12px rgba(15, 23, 42, 0.05);
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .stat-kpi-card:hover {
-  border-color: rgba(0, 115, 138, 0.3);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  background: #f3f6fa;
+  border-color: rgba(15, 23, 42, 0.2);
+  box-shadow:
+    0 2px 5px rgba(15, 23, 42, 0.07),
+    0 6px 16px rgba(15, 23, 42, 0.07);
 }
 
 :root[data-theme="light"] .stat-kpi-label,
@@ -9523,48 +9534,51 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .stat-kpi-bar {
-  background: rgba(15, 23, 42, 0.09);
+  background: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .filter-bar {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .custom-result-banner {
-  background: rgba(192, 63, 8, 0.07);
-  border-color: rgba(192, 63, 8, 0.25);
+  background: #f5e4d7;
+  border-color: rgba(181, 67, 18, 0.24);
 }
 
 :root[data-theme="light"] .league-teams-toggle-btn {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.12);
-  color: var(--text-secondary);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
 }
 
 :root[data-theme="light"] .league-teams-toggle-btn:hover {
-  background: #f1f6fc;
+  background: #eef4fb;
   color: var(--neon-cyan);
-  border-color: rgba(0, 115, 138, 0.35);
+  border-color: rgba(12, 105, 128, 0.36);
 }
 
 :root[data-theme="light"] .season-tab-btn.active {
-  color: #ffffff;
+  color: #f7f9fc;
 }
 
 /* 24.3 Upcoming Fixtures & Matchup Scoreboard Stage */
 :root[data-theme="light"] .fixtures-league-header,
 :root[data-theme="light"] .analytics-league-header {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f8fd 100%);
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 :root[data-theme="light"] .fixtures-league-header:hover,
 :root[data-theme="light"] .analytics-league-header:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #edf4fc 100%);
-  border-color: rgba(0, 115, 138, 0.28);
+  background: #f3f6fa;
+  border-color: rgba(15, 23, 42, 0.2);
 }
 
 :root[data-theme="light"] .fixtures-league-header .league-name,
@@ -9573,19 +9587,18 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .fixture-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
-  border-color: rgba(15, 23, 42, 0.09);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 4px 16px rgba(15, 23, 42, 0.06),
-    0 1px 2px rgba(15, 23, 42, 0.04);
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.045);
 }
 
 :root[data-theme="light"] .fixture-card:hover {
-  border-color: rgba(0, 115, 138, 0.34);
+  border-color: rgba(15, 23, 42, 0.21);
   box-shadow:
-    inset 0 1px 0 rgba(0, 115, 138, 0.1),
-    0 10px 26px rgba(15, 23, 42, 0.1);
+    0 2px 6px rgba(15, 23, 42, 0.07),
+    0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
 :root[data-theme="light"] .fixture-header,
@@ -9593,11 +9606,11 @@ dialog::backdrop {
 :root[data-theme="light"] .fixture-signals-strip,
 :root[data-theme="light"] .fixture-intel-wrap,
 :root[data-theme="light"] .fixture-intel-body {
-  border-color: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.09);
 }
 
 :root[data-theme="light"] .fixture-meta-divider {
-  background: rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.11);
 }
 
 :root[data-theme="light"] .fixture-date-chip,
@@ -9613,21 +9626,21 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .fixture-tag {
-  color: #475569;
-  background: rgba(15, 23, 42, 0.05);
+  color: var(--text-secondary);
+  background: #e3e8f0;
   border-color: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .fixture-tag.derby {
-  color: #b45309;
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(217, 119, 6, 0.35);
+  color: #7c4405;
+  background: #f3e9d2;
+  border-color: rgba(133, 77, 7, 0.25);
 }
 
 :root[data-theme="light"] .fixture-teams {
-  background: #f1f5fb;
-  border-color: rgba(15, 23, 42, 0.08);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .fixture-team-name,
@@ -9639,65 +9652,66 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .fixture-vs {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.12);
-  color: #475569;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: var(--text-secondary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 :root[data-theme="light"] .fixture-rank-pill {
-  color: #334155;
-  background: #ffffff;
+  color: var(--text-secondary);
+  background: #f7f9fc;
   border-color: rgba(15, 23, 42, 0.14);
 }
 
 :root[data-theme="light"] .fixture-rank-pill.rank-leader {
-  color: #0b783a;
-  background: rgba(11, 120, 58, 0.11);
-  border-color: rgba(11, 120, 58, 0.3);
+  color: #0a5c44;
+  background: #dceee7;
+  border-color: rgba(13, 107, 79, 0.26);
 }
 
 :root[data-theme="light"] .fixture-rank-pill.rank-top {
-  color: #00738a;
-  background: rgba(0, 115, 138, 0.1);
-  border-color: rgba(0, 115, 138, 0.28);
+  color: #105369;
+  background: #d8ecf2;
+  border-color: rgba(12, 105, 128, 0.25);
 }
 
 :root[data-theme="light"] .fixture-rank-pill.rank-bottom {
-  color: #c03f08;
-  background: rgba(192, 63, 8, 0.1);
-  border-color: rgba(192, 63, 8, 0.28);
+  color: #8c2f0c;
+  background: #f5e4d7;
+  border-color: rgba(181, 67, 18, 0.26);
 }
 
 :root[data-theme="light"] .fixture-inj-tag {
-  color: #cf133d;
-  background: rgba(207, 19, 61, 0.09);
-  border-color: rgba(207, 19, 61, 0.26);
+  color: #981b38;
+  background: #f5dfe4;
+  border-color: rgba(166, 27, 57, 0.24);
 }
 
 :root[data-theme="light"] .fixture-market-tile {
-  background: #f4f7fc;
-  border-color: rgba(15, 23, 42, 0.09);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
 }
 
 :root[data-theme="light"] .fixture-market-tile:hover {
-  background: #e9f2fc;
-  border-color: rgba(2, 98, 184, 0.35);
+  background: #eef4fb;
+  border-color: rgba(29, 78, 216, 0.44);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.09);
 }
 
 :root[data-theme="light"] .fixture-market-tile.model-lead {
-  background: linear-gradient(
-    180deg,
-    rgba(117, 32, 199, 0.07) 0%,
-    rgba(244, 247, 252, 0.96) 100%
-  );
-  border-color: rgba(117, 32, 199, 0.28);
+  background: #f0effa;
+  border-color: rgba(67, 56, 202, 0.3);
+  box-shadow: 0 1px 3px rgba(67, 56, 202, 0.09);
 }
 
 :root[data-theme="light"] .fixture-market-tile.active {
-  background: rgba(2, 98, 184, 0.1);
+  background: #dce7fa;
   border-color: var(--neon-blue);
-  box-shadow: 0 2px 10px rgba(2, 98, 184, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(29, 78, 216, 0.22),
+    0 2px 6px rgba(29, 78, 216, 0.14);
 }
 
 :root[data-theme="light"] .fixture-market-tile.active .fmt-prob-row strong {
@@ -9706,31 +9720,27 @@ dialog::backdrop {
 
 :root[data-theme="light"] .fmt-bar,
 :root[data-theme="light"] .fixture-meter-track {
-  background: rgba(15, 23, 42, 0.09);
+  background: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .fixture-meter-cell {
-  background: #f4f7fc;
-  border-color: rgba(15, 23, 42, 0.08);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.085);
 }
 
 :root[data-theme="light"] .fixture-sec-chip {
-  background: #f4f7fc;
-  border-color: rgba(15, 23, 42, 0.1);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.09);
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .fixture-ai-pred {
-  background: linear-gradient(
-    135deg,
-    rgba(117, 32, 199, 0.07) 0%,
-    rgba(0, 115, 138, 0.05) 100%
-  );
-  border-color: rgba(117, 32, 199, 0.22);
+  background: #e8e9f6;
+  border-color: rgba(67, 56, 202, 0.2);
 }
 
 :root[data-theme="light"] .fixture-ai-pred-tbd {
-  background: #f4f7fc;
+  background: #e3e8f0;
   border-color: rgba(15, 23, 42, 0.09);
 }
 
@@ -9751,14 +9761,14 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .fixture-ai-metric {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: rgba(15, 23, 42, 0.1);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.11);
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .fixture-intel-details {
-  background: #f4f7fc;
-  border-color: rgba(15, 23, 42, 0.09);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.095);
 }
 
 :root[data-theme="light"] .fixture-intel-summary {
@@ -9766,163 +9776,165 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .fixture-intel-pill.purple {
-  color: var(--neon-purple);
-  background: rgba(117, 32, 199, 0.1);
-  border-color: rgba(117, 32, 199, 0.25);
+  color: #4829a8;
+  background: #e5e2f8;
+  border-color: rgba(67, 56, 202, 0.24);
 }
 
 :root[data-theme="light"] .fixture-intel-pill.api-src {
-  color: var(--neon-cyan);
-  background: rgba(0, 115, 138, 0.1);
-  border-color: rgba(0, 115, 138, 0.25);
+  color: #105369;
+  background: #d8ecf2;
+  border-color: rgba(12, 105, 128, 0.24);
 }
 
 :root[data-theme="light"] .h2h-table thead th {
   color: var(--text-secondary);
-  border-bottom-color: rgba(15, 23, 42, 0.1);
+  border-bottom-color: rgba(15, 23, 42, 0.11);
 }
 
 :root[data-theme="light"] .h2h-table tbody tr:nth-child(even) {
-  background: rgba(15, 23, 42, 0.03);
+  background: rgba(15, 23, 42, 0.035);
 }
 
 :root[data-theme="light"] .h2h-table td {
-  border-bottom-color: rgba(15, 23, 42, 0.07);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
 }
 
 :root[data-theme="light"] .h2h-ht-nil,
 :root[data-theme="light"] .h2h-c10-sub,
 :root[data-theme="light"] .h2h-venue-pill.is-away,
 :root[data-theme="light"] .fixture-h2h-empty {
-  background: rgba(15, 23, 42, 0.05);
+  background: #e3e8f0;
   border-color: rgba(15, 23, 42, 0.1);
   color: var(--text-secondary);
 }
 
 /* 24.4 Cup Fixtures — Subnav, Tier Pills, Safeguard & Completed Table */
 :root[data-theme="light"] .cup-subnav {
-  background: #e9f0f8;
+  background: #d6dde8;
   border-color: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .cup-subnav-btn[aria-selected="true"] {
-  background: #ffffff;
-  color: #92400e;
-  border-color: rgba(217, 119, 6, 0.35);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  background: #f7f9fc;
+  color: #7c4405;
+  border-color: rgba(133, 77, 7, 0.28);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .cup-subnav-count {
-  background: rgba(15, 23, 42, 0.08);
+  background: rgba(15, 23, 42, 0.09);
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .fixture-tier-pill {
-  background: #ffffff;
+  background: #f7f9fc;
   border-color: rgba(15, 23, 42, 0.14);
-  color: #334155;
+  color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .fixture-tier-pill.cup-tier-1 {
-  color: #92400e;
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(217, 119, 6, 0.34);
+  color: #7c4405;
+  background: #f3e9d2;
+  border-color: rgba(133, 77, 7, 0.25);
 }
 
 :root[data-theme="light"] .fixture-tier-pill.cup-tier-2 {
-  color: #0262b8;
-  background: rgba(2, 98, 184, 0.1);
-  border-color: rgba(2, 98, 184, 0.28);
+  color: #19459e;
+  background: #dce7fa;
+  border-color: rgba(29, 78, 216, 0.24);
 }
 
 :root[data-theme="light"] .fixture-tier-pill.cup-tier-lower {
-  color: #475569;
-  background: rgba(15, 23, 42, 0.06);
-  border-color: rgba(15, 23, 42, 0.14);
+  color: var(--text-secondary);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.12);
 }
 
 :root[data-theme="light"] .fixture-tag.cup-giant-killer {
-  color: #cf133d;
-  background: rgba(207, 19, 61, 0.1);
-  border-color: rgba(207, 19, 61, 0.3);
+  color: #981b38;
+  background: #f5dfe4;
+  border-color: rgba(166, 27, 57, 0.26);
 }
 
 :root[data-theme="light"] .fixture-tag.cup-upset-high {
-  color: #c03f08;
-  background: rgba(192, 63, 8, 0.1);
-  border-color: rgba(192, 63, 8, 0.3);
+  color: #8c2f0c;
+  background: #f5e4d7;
+  border-color: rgba(181, 67, 18, 0.26);
 }
 
 :root[data-theme="light"] .fixture-tag.cup-upset-watch {
-  color: #92400e;
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(217, 119, 6, 0.34);
+  color: #7c4405;
+  background: #f3e9d2;
+  border-color: rgba(133, 77, 7, 0.25);
 }
 
 :root[data-theme="light"] .fixture-tag.cup-tier-prior {
-  color: #7520c7;
-  background: rgba(117, 32, 199, 0.1);
-  border-color: rgba(117, 32, 199, 0.28);
+  color: #4829a8;
+  background: #e5e2f8;
+  border-color: rgba(67, 56, 202, 0.24);
 }
 
 :root[data-theme="light"] .cup-safeguard-strip {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(217, 119, 6, 0.28);
+  background: #f3e9d2;
+  border-color: rgba(133, 77, 7, 0.24);
 }
 
 :root[data-theme="light"] .cup-safeguard-strip.is-high {
-  background: rgba(207, 19, 61, 0.08);
-  border-color: rgba(207, 19, 61, 0.28);
+  background: #f5dfe4;
+  border-color: rgba(166, 27, 57, 0.24);
 }
 
 :root[data-theme="light"] .cup-sg-code {
-  color: #92400e;
+  color: #7c4405;
 }
 
 :root[data-theme="light"] .cup-safeguard-strip.is-high .cup-sg-code,
 :root[data-theme="light"] .cup-safeguard-strip.is-high .cup-sg-risk {
-  color: #cf133d;
+  color: #981b38;
 }
 
 :root[data-theme="light"] .cup-sg-risk {
-  background: rgba(255, 255, 255, 0.78);
-  color: #92400e;
+  background: rgba(247, 249, 252, 0.85);
+  color: #7c4405;
 }
 
 :root[data-theme="light"] .cup-insights-banner {
-  background: linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%);
-  border-color: rgba(217, 119, 6, 0.26);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .cup-insights-title {
-  color: #92400e;
+  color: #7c4405;
 }
 
 :root[data-theme="light"] .cup-insight-box {
-  background: #f1f5fb;
-  border-color: rgba(15, 23, 42, 0.08);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.09);
 }
 
 :root[data-theme="light"] .cup-results-table-wrap {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 :root[data-theme="light"] .cup-results-table thead th {
-  background: #f1f5fb;
+  background: #e3e8f0;
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .cup-results-table tbody tr.cup-res-shock {
-  background: rgba(207, 19, 61, 0.055);
+  background: #f5dfe4;
 }
 
 :root[data-theme="light"] .cup-res-et {
-  color: #92400e;
-  background: rgba(245, 158, 11, 0.16);
-  border: 1px solid rgba(217, 119, 6, 0.3);
+  color: #7c4405;
+  background: #f3e9d2;
+  border: 1px solid rgba(133, 77, 7, 0.25);
 }
 
 /* 24.5 Results & Backtesting Section */
@@ -9932,17 +9944,19 @@ dialog::backdrop {
 :root[data-theme="light"] .result-match-card,
 :root[data-theme="light"] .model-learning-status,
 :root[data-theme="light"] .results-empty-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
-  border-color: rgba(15, 23, 42, 0.09);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 4px 16px rgba(15, 23, 42, 0.05);
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .results-kpi-card:hover,
 :root[data-theme="light"] .result-match-card:hover {
-  border-color: rgba(0, 115, 138, 0.3);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+  border-color: rgba(15, 23, 42, 0.2);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.07),
+    0 8px 20px rgba(15, 23, 42, 0.07);
 }
 
 :root[data-theme="light"] .results-headline h2,
@@ -9972,7 +9986,7 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .results-kpi-card.accent-amber .results-kpi-val {
-  color: #9a5b00;
+  color: #854d07;
 }
 
 :root[data-theme="light"] .results-subtext,
@@ -10000,7 +10014,7 @@ dialog::backdrop {
 
 :root[data-theme="light"] .results-kpi-bar,
 :root[data-theme="light"] .result-prob-bar {
-  background: rgba(15, 23, 42, 0.09);
+  background: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .mls-body,
@@ -10008,7 +10022,7 @@ dialog::backdrop {
 :root[data-theme="light"] .results-filter-bottom,
 :root[data-theme="light"] .result-match-header,
 :root[data-theme="light"] .result-submarkets-strip {
-  border-color: rgba(15, 23, 42, 0.08);
+  border-color: rgba(15, 23, 42, 0.09);
 }
 
 :root[data-theme="light"] .mls-market-card,
@@ -10016,15 +10030,15 @@ dialog::backdrop {
 :root[data-theme="light"] .result-pred-banner,
 :root[data-theme="light"] .result-prob-cell,
 :root[data-theme="light"] .result-sub-item {
-  background: #f1f5fb;
-  border-color: rgba(15, 23, 42, 0.08);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.085);
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .result-score-block {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.13);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 :root[data-theme="light"] .result-prob-cell.selected strong {
@@ -10038,13 +10052,13 @@ dialog::backdrop {
 :root[data-theme="light"] .mls-status-pill.kept,
 :root[data-theme="light"] .mls-league-chip,
 :root[data-theme="light"] .mls-hist-chip {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.12);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.13);
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .results-pill-group {
-  background: #eef3f9;
+  background: #d6dde8;
   border-color: rgba(15, 23, 42, 0.1);
 }
 
@@ -10053,20 +10067,22 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .results-pill-btn:hover {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(247, 249, 252, 0.72);
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .results-pill-btn.active {
   background: var(--neon-cyan);
-  color: #ffffff;
+  color: #f7f9fc;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
 }
 
 :root[data-theme="light"] .results-select,
 :root[data-theme="light"] .results-search-input {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.15);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.17);
   color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 :root[data-theme="light"] .results-search-clear:hover {
@@ -10074,47 +10090,48 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .results-outcome-tab {
-  background: #f1f5fb;
-  border-color: rgba(15, 23, 42, 0.1);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.11);
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .results-outcome-tab:hover {
+  background: #f7f9fc;
   color: var(--text-primary);
   border-color: rgba(15, 23, 42, 0.22);
 }
 
 :root[data-theme="light"] .results-outcome-tab.active {
-  background: #ffffff;
-  border-color: rgba(0, 115, 138, 0.35);
+  background: #f7f9fc;
+  border-color: rgba(12, 105, 128, 0.32);
   color: var(--text-primary);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .results-outcome-tab.miss.active,
 :root[data-theme="light"] .result-verdict-pill.verdict-miss,
 :root[data-theme="light"] .res-sub-badge.miss {
-  color: #cf133d;
+  color: #981b38;
 }
 
 :root[data-theme="light"] .result-highconf-badge {
-  color: #92400e;
-  background: rgba(245, 158, 11, 0.14);
-  border-color: rgba(217, 119, 6, 0.32);
+  color: #7c4405;
+  background: #f3e9d2;
+  border-color: rgba(133, 77, 7, 0.25);
 }
 
 :root[data-theme="light"] .results-switch-season-btn:hover {
-  color: #ffffff;
+  color: #f7f9fc;
 }
 
 /* 24.6 Precision Analytics Cards (Wins 2+, 10+ Corners, Custom) & Tables */
 :root[data-theme="light"] .analytics-controls-bar,
 :root[data-theme="light"] .team-block.team-bento-card.analytics-team-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
-  border-color: rgba(15, 23, 42, 0.09);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 4px 14px rgba(15, 23, 42, 0.05);
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .analytics-controls-label,
@@ -10151,7 +10168,7 @@ dialog::backdrop {
 
 :root[data-theme="light"] .analytics-pill-row,
 :root[data-theme="light"] .tdc-venue-group {
-  background: #eef3f9;
+  background: #d6dde8;
   border-color: rgba(15, 23, 42, 0.1);
 }
 
@@ -10162,29 +10179,35 @@ dialog::backdrop {
 
 :root[data-theme="light"] .analytics-sort-pill:hover,
 :root[data-theme="light"] .tdc-pill:hover {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(247, 249, 252, 0.72);
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .analytics-sort-pill.active,
 :root[data-theme="light"] .tdc-pill.active {
   background: var(--neon-cyan);
-  color: #ffffff;
+  color: #f7f9fc;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
+}
+
+:root[data-theme="light"] .analytics-qual-toggle:hover {
+  color: var(--text-primary);
 }
 
 :root[data-theme="light"] .tdc-qual-btn {
-  background: #f1f5fb;
-  border-color: rgba(15, 23, 42, 0.12);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.16);
   color: var(--text-secondary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 :root[data-theme="light"] .tdc-qual-btn:hover {
   color: var(--text-primary);
-  border-color: rgba(15, 23, 42, 0.24);
+  border-color: rgba(15, 23, 42, 0.25);
 }
 
 :root[data-theme="light"] .aqt-dot {
-  background: rgba(15, 23, 42, 0.25);
+  background: rgba(15, 23, 42, 0.28);
 }
 
 :root[data-theme="light"] .team-bento-card .team-name-header {
@@ -10192,16 +10215,16 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .analytics-team-card .team-name-header.analytics-card-trigger:hover {
-  background: rgba(15, 23, 42, 0.025);
+  background: rgba(15, 23, 42, 0.03);
 }
 
 :root[data-theme="light"] .analytics-team-card.expanded .team-name-header.analytics-card-trigger {
-  background: #f4f7fc;
-  border-bottom-color: rgba(15, 23, 42, 0.08);
+  background: #e3e8f0;
+  border-bottom-color: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .team-expand-toggle {
-  background: #eef3f9;
+  background: #e3e8f0;
   color: var(--text-secondary);
 }
 
@@ -10209,38 +10232,39 @@ dialog::backdrop {
 :root[data-theme="light"] .analytics-meter-cell,
 :root[data-theme="light"] .am-scoreboard,
 :root[data-theme="light"] .tdc-empty-msg {
-  background: #f1f5fb;
-  border-color: rgba(15, 23, 42, 0.08);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.085);
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .analytics-meter-track,
 :root[data-theme="light"] .af-pip.miss {
-  background: rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.11);
 }
 
 :root[data-theme="light"] .analytics-card-footer,
 :root[data-theme="light"] .team-drawer-controls,
 :root[data-theme="light"] .am-corners-bar {
-  border-color: rgba(15, 23, 42, 0.08);
-}
-
-:root[data-theme="light"] .analytics-team-card .team-fixtures-drawer {
-  background: #f5f8fc;
-}
-
-:root[data-theme="light"] .am-card {
-  background: #ffffff;
   border-color: rgba(15, 23, 42, 0.09);
 }
 
+:root[data-theme="light"] .analytics-team-card .team-fixtures-drawer {
+  background: #e3e8f0;
+}
+
+:root[data-theme="light"] .am-card {
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
+}
+
 :root[data-theme="light"] .am-card:hover {
-  border-color: rgba(0, 115, 138, 0.3);
+  background: #f3f6fa;
+  border-color: rgba(15, 23, 42, 0.22);
 }
 
 :root[data-theme="light"] .am-card.am-qual {
-  background: linear-gradient(180deg, rgba(11, 120, 58, 0.06) 0%, #ffffff 100%);
-  border-color: rgba(11, 120, 58, 0.25);
+  background: #e4f2ec;
+  border-color: rgba(13, 107, 79, 0.24);
 }
 
 :root[data-theme="light"] .am-venue-pill.venue-a {
@@ -10248,22 +10272,22 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .match-table tr.qw td {
-  background: rgba(11, 120, 58, 0.07);
+  background: rgba(13, 107, 79, 0.07);
 }
 :root[data-theme="light"] .match-table tr.qw:hover td {
-  background: rgba(11, 120, 58, 0.12);
+  background: rgba(13, 107, 79, 0.12);
 }
 :root[data-theme="light"] .match-table tr.qc td {
-  background: rgba(154, 91, 0, 0.08);
+  background: rgba(133, 77, 7, 0.075);
 }
 :root[data-theme="light"] .match-table tr.qc:hover td {
-  background: rgba(154, 91, 0, 0.13);
+  background: rgba(133, 77, 7, 0.12);
 }
 :root[data-theme="light"] .match-table tr.qcustom td {
-  background: rgba(192, 63, 8, 0.07);
+  background: rgba(181, 67, 18, 0.07);
 }
 :root[data-theme="light"] .match-table tr.qcustom:hover td {
-  background: rgba(192, 63, 8, 0.12);
+  background: rgba(181, 67, 18, 0.12);
 }
 
 /* 24.7 Coupon & Bet Builder, Hot Picks & Mobile Slip Drawer */
@@ -10271,16 +10295,18 @@ dialog::backdrop {
 :root[data-theme="light"] .coupon-matches-column .league-section,
 :root[data-theme="light"] .coupon-card,
 :root[data-theme="light"] .coupon-slip {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
-  border-color: rgba(15, 23, 42, 0.1);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .coupon-matches-column .league-header,
 :root[data-theme="light"] .coupon-card-meta,
 :root[data-theme="light"] .coupon-xg-strip,
 :root[data-theme="light"] .coupon-leg-card {
-  border-color: rgba(15, 23, 42, 0.09);
+  border-color: rgba(15, 23, 42, 0.095);
 }
 
 :root[data-theme="light"] .hot-picks-title {
@@ -10288,63 +10314,67 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .hot-picks-badge {
-  color: #c03f08;
-  background: rgba(192, 63, 8, 0.1);
-  border-color: rgba(192, 63, 8, 0.3);
+  color: #8c2f0c;
+  background: #f5e4d7;
+  border-color: rgba(181, 67, 18, 0.25);
 }
 
 :root[data-theme="light"] .hot-pick-card {
-  background: #ffffff;
-  border-color: rgba(2, 98, 184, 0.22);
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 3px 10px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .hot-pick-recommendation,
 :root[data-theme="light"] .coupon-sub-metrics,
 :root[data-theme="light"] .coupon-acc-summary {
-  background: #f1f5fb;
-  border-color: rgba(15, 23, 42, 0.08);
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.085);
 }
 
 :root[data-theme="light"] .hot-pick-edge-tag,
 :root[data-theme="light"] .outcome-edge-chip {
-  background: rgba(11, 120, 58, 0.11);
-  border-color: rgba(11, 120, 58, 0.32);
-  color: var(--neon-green);
+  background: #dceee7;
+  border-color: rgba(13, 107, 79, 0.26);
+  color: #0a5c44;
   box-shadow: none;
 }
 
 :root[data-theme="light"] .hot-pick-btn {
-  background: linear-gradient(
-    135deg,
-    rgba(2, 98, 184, 0.1),
-    rgba(117, 32, 199, 0.1)
-  );
-  border-color: var(--neon-blue);
-  color: var(--neon-blue);
+  background: #dce7fa;
+  border-color: rgba(29, 78, 216, 0.36);
+  color: #19459e;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 :root[data-theme="light"] .hot-pick-btn:hover,
 :root[data-theme="light"] .hot-pick-btn.active {
   background: var(--neon-blue);
-  color: #ffffff;
-  box-shadow: 0 2px 10px rgba(2, 98, 184, 0.28);
+  border-color: var(--neon-blue);
+  color: #f7f9fc;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.24);
 }
 
 :root[data-theme="light"] .coupon-outcome-btn {
-  background: #f4f7fc;
-  border-color: rgba(15, 23, 42, 0.09);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.07);
 }
 
 :root[data-theme="light"] .coupon-outcome-btn:hover {
-  background: #e9f2fc;
-  border-color: rgba(2, 98, 184, 0.36);
+  background: #eef4fb;
+  border-color: rgba(29, 78, 216, 0.44);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.09);
 }
 
 :root[data-theme="light"] .coupon-outcome-btn.active {
-  background: rgba(2, 98, 184, 0.11);
+  background: #dce7fa;
   border-color: var(--neon-blue);
-  box-shadow: 0 2px 10px rgba(2, 98, 184, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(29, 78, 216, 0.22),
+    0 2px 6px rgba(29, 78, 216, 0.14);
 }
 
 :root[data-theme="light"] .coupon-outcome-btn.active .outcome-prob {
@@ -10353,7 +10383,7 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .sub-metric-divider {
-  color: rgba(15, 23, 42, 0.25);
+  color: rgba(15, 23, 42, 0.24);
 }
 
 :root[data-theme="light"] .coupon-acc-prob-pct {
@@ -10366,7 +10396,7 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .coupon-copy-btn {
-  color: #ffffff;
+  color: #f7f9fc;
 }
 
 :root[data-theme="light"] #coupon-slip-dialog {
@@ -10374,36 +10404,34 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] #coupon-slip-dialog .coupon-slip {
-  background: #ffffff;
-  border-color: rgba(2, 98, 184, 0.25);
-  box-shadow:
-    0 -10px 36px rgba(15, 23, 42, 0.16),
-    0 0 20px rgba(2, 98, 184, 0.1);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.16);
 }
 
 :root[data-theme="light"]
   #coupon-slip-dialog[open]:where(:not([data-closing]))::backdrop {
-  background-color: rgba(15, 23, 42, 0.36);
+  background-color: rgba(15, 23, 42, 0.34);
 }
 
 :root[data-theme="light"] #coupon-slip-dialog .coupon-drawer-handle {
-  background: rgba(15, 23, 42, 0.2);
+  background: rgba(15, 23, 42, 0.22);
 }
 
 :root[data-theme="light"] #coupon-slip-dialog .coupon-slip-close-btn {
-  background: #eef3f9;
+  background: #e3e8f0;
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .coupon-mobile-bar {
-  background: rgba(255, 255, 255, 0.94);
-  border-top-color: rgba(2, 98, 184, 0.22);
-  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.1);
+  background: rgba(238, 241, 246, 0.95);
+  border-top-color: rgba(15, 23, 42, 0.13);
+  box-shadow: 0 -2px 16px rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .coupon-mobile-bar-badge,
 :root[data-theme="light"] .coupon-mobile-bar:hover .coupon-mobile-bar-btn {
-  color: #ffffff;
+  color: #f7f9fc;
 }
 
 /* 24.8 Team Crests, League Logos, PWA Dialogs & Footer */
@@ -10412,49 +10440,49 @@ dialog::backdrop {
 :root[data-theme="light"] .fixture-team-badge,
 :root[data-theme="light"] .fixture-team-crest,
 :root[data-theme="light"] .result-team-logo {
-  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.18));
+  filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.16));
 }
 
 :root[data-theme="light"] .team-badge-fallback,
 :root[data-theme="light"] .team-crest-fallback,
 :root[data-theme="light"] .result-team-badge-fallback,
 :root[data-theme="light"] .result-team-logo-fallback {
-  background: #e9f0f8;
-  border-color: rgba(15, 23, 42, 0.16);
+  background: #d6dde8;
+  border-color: rgba(15, 23, 42, 0.15);
   color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .league-logo {
   border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
 :root[data-theme="light"] #pwa-install-banner,
 :root[data-theme="light"] #pwa-update-banner {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(238, 241, 246, 0.97);
   box-shadow:
-    0 12px 32px rgba(15, 23, 42, 0.14),
-    0 2px 6px rgba(15, 23, 42, 0.06);
+    0 10px 28px rgba(15, 23, 42, 0.14),
+    0 1px 4px rgba(15, 23, 42, 0.07);
 }
 
 :root[data-theme="light"] .pwa-install-btn,
 :root[data-theme="light"] .pwa-update-btn {
-  color: #ffffff;
+  color: #f7f9fc;
 }
 
 :root[data-theme="light"] .site-footer {
-  border-top-color: rgba(15, 23, 42, 0.1);
+  border-top-color: rgba(15, 23, 42, 0.11);
 }
 
-/* 24.9 High-Contrast Value Edges, Mode Accents & Semantic Badges */
+/* 24.9 Harmonized Matte Semantic Badges, Mode Accents & Standouts */
 
-/* Value Edge Badges — AAA Emerald Ink (#065f46) on Crisp Mint (#dcfce7) */
+/* Value Edge Badges — Matte Mint Surface + Rich Emerald Ink */
 :root[data-theme="light"] .fmt-edge,
 :root[data-theme="light"] .hot-pick-edge-tag,
 :root[data-theme="light"] .outcome-edge-chip {
-  color: #065f46;
-  background: #dcfce7;
-  border: 1px solid #16a34a;
+  color: #0a5c44;
+  background: #dceee7;
+  border: 1px solid rgba(13, 107, 79, 0.3);
   font-weight: 700;
   box-shadow: none;
 }
@@ -10463,7 +10491,7 @@ dialog::backdrop {
   color: var(--text-muted);
 }
 
-/* All Remaining Hit / Positive / Emerald Signals (replaces #52ff88 & raw lime rgba) */
+/* Hit / Positive / Emerald Signals */
 :root[data-theme="light"] .fixture-ai-rec-pill,
 :root[data-theme="light"] .h2h-ht-goal,
 :root[data-theme="light"] .mls-badge,
@@ -10476,72 +10504,76 @@ dialog::backdrop {
 :root[data-theme="light"] .score-preview,
 :root[data-theme="light"] .filter-count,
 :root[data-theme="light"] .cup-insights-tag {
-  color: #065f46;
-  background: #dcfce7;
-  border-color: rgba(22, 163, 74, 0.5);
+  color: #0a5c44;
+  background: #dceee7;
+  border-color: rgba(13, 107, 79, 0.26);
   box-shadow: none;
 }
 
 :root[data-theme="light"] .mls-delta.good,
 :root[data-theme="light"] .results-kpi-card.accent-green .results-kpi-val {
-  color: #047857;
+  color: #0d6b4f;
 }
 
 :root[data-theme="light"] .af-pip.hit {
-  background: #16a34a;
+  background: #0d7a59;
   box-shadow: none;
 }
 
 :root[data-theme="light"] .result-prob-cell.is-actual {
-  background: #dcfce7;
-  border-color: rgba(22, 163, 74, 0.55);
-  color: #065f46;
+  background: #dceee7;
+  border-color: rgba(13, 107, 79, 0.3);
+  color: #0a5c44;
 }
 
 :root[data-theme="light"] .result-prob-cell.is-actual strong {
-  color: #065f46;
+  color: #0a5c44;
 }
 
 :root[data-theme="light"] .result-match-card.verdict-hit {
-  border-color: rgba(22, 163, 74, 0.34);
-  border-left: 4px solid #047857;
+  border-color: rgba(15, 23, 42, 0.11);
+  border-left: 3px solid #0d7a59;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 4px 14px rgba(15, 23, 42, 0.06);
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .result-match-card.verdict-hit:hover {
-  border-color: rgba(22, 163, 74, 0.52);
-  border-left-color: #047857;
-  box-shadow: 0 8px 22px rgba(4, 120, 87, 0.12);
+  border-color: rgba(15, 23, 42, 0.2);
+  border-left-color: #0a5c44;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.07),
+    0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
-/* Miss / Crimson Signals */
+/* Miss / Rose Signals */
 :root[data-theme="light"] .result-verdict-pill.verdict-miss,
 :root[data-theme="light"] .res-sub-badge.miss,
 :root[data-theme="light"] .results-outcome-tab.miss.active,
 :root[data-theme="light"] .bl {
-  color: #9f1239;
-  background: #ffe4e6;
-  border-color: rgba(225, 29, 72, 0.42);
+  color: #981b38;
+  background: #f5dfe4;
+  border-color: rgba(166, 27, 57, 0.26);
   box-shadow: none;
 }
 
 :root[data-theme="light"] .result-match-card.verdict-miss {
-  border-color: rgba(225, 29, 72, 0.28);
-  border-left: 4px solid #be123c;
+  border-color: rgba(15, 23, 42, 0.11);
+  border-left: 3px solid #c81e45;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 4px 14px rgba(15, 23, 42, 0.06);
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .result-match-card.verdict-miss:hover {
-  border-color: rgba(225, 29, 72, 0.45);
-  border-left-color: #be123c;
-  box-shadow: 0 8px 22px rgba(190, 18, 60, 0.11);
+  border-color: rgba(15, 23, 42, 0.2);
+  border-left-color: #a61b39;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.07),
+    0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
-/* Ocean Teal / Cyan Signals */
+/* Nordic Teal / Cyan Signals */
 :root[data-theme="light"] .league-badge,
 :root[data-theme="light"] .fixtures-league-header .league-badge,
 :root[data-theme="light"] .analytics-league-header .league-badge,
@@ -10557,118 +10589,114 @@ dialog::backdrop {
 :root[data-theme="light"] .am-venue-pill.venue-h,
 :root[data-theme="light"] .league-logo-fallback,
 :root[data-theme="light"] .atc-crest-fallback {
-  color: #155e75;
-  background: #cffafe;
-  border-color: rgba(14, 116, 144, 0.4);
+  color: #105369;
+  background: #d8ecf2;
+  border-color: rgba(12, 105, 128, 0.24);
   box-shadow: none;
 }
 
 :root[data-theme="light"] .atc-primary-pill.tier-mid {
-  background: #e0f2fe;
-  border-color: rgba(14, 116, 144, 0.35);
+  background: #d8ecf2;
+  border-color: rgba(12, 105, 128, 0.24);
 }
 
 :root[data-theme="light"] .sub-metric-dot.high {
-  background: #0e7490;
+  background: #0c6980;
   box-shadow: none;
 }
 
-/* Royal Cobalt / Blue Signals (Coupon & Bet Builder) */
+/* Sapphire / Cobalt Signals (Coupon & Bet Builder) */
 :root[data-theme="light"] .coupon-headline-pill,
 :root[data-theme="light"] .hot-pick-league,
 :root[data-theme="light"] .coupon-slip-badge,
 :root[data-theme="light"] .coupon-leg-pick-badge,
 :root[data-theme="light"] .coupon-payout-box {
-  color: #1e40af;
-  background: #dbeafe;
-  border-color: rgba(29, 78, 216, 0.36);
+  color: #19459e;
+  background: #dce7fa;
+  border-color: rgba(29, 78, 216, 0.24);
   box-shadow: none;
 }
 
 :root[data-theme="light"] .coupon-hot-picks-section {
-  background: linear-gradient(
-    180deg,
-    rgba(219, 234, 254, 0.45) 0%,
-    rgba(237, 233, 254, 0.35) 100%
-  );
-  border-color: rgba(29, 78, 216, 0.24);
+  background: #e5ebf6;
+  border-color: rgba(29, 78, 216, 0.18);
 }
 
-/* Burnished Amber / Gold Signals */
+/* Matte Amber / Sand Signals */
 :root[data-theme="light"] .bd,
 :root[data-theme="light"] .mls-badge.online,
 :root[data-theme="light"] .result-highconf-badge {
-  color: #92400e;
-  background: #fef3c7;
-  border-color: rgba(217, 119, 6, 0.45);
+  color: #7c4405;
+  background: #f3e9d2;
+  border-color: rgba(133, 77, 7, 0.25);
   box-shadow: none;
 }
 
-/* Terracotta Orange & Fuchsia Signals */
+/* Rust Clay & Plum Orchid Signals */
 :root[data-theme="light"] .qm-o,
 :root[data-theme="light"] .hot-picks-badge {
-  color: #9a3412;
-  background: #ffedd5;
-  border-color: rgba(234, 88, 12, 0.42);
+  color: #8c2f0c;
+  background: #f5e4d7;
+  border-color: rgba(181, 67, 18, 0.25);
 }
 
 :root[data-theme="light"] .ht-score-preview {
-  color: #86198f;
-  background: #fae8ff;
-  border-color: rgba(162, 28, 175, 0.4);
+  color: #7c1a85;
+  background: #f1dff4;
+  border-color: rgba(134, 29, 141, 0.25);
 }
 
 :root[data-theme="light"] .pill-toggle input:checked + .pill-track {
-  background: rgba(162, 28, 175, 0.22);
-  border-color: #a21caf;
+  background: rgba(134, 29, 141, 0.2);
+  border-color: #861d8d;
 }
 
 :root[data-theme="light"] .ht-score-inputs .score-number-input {
-  border-color: rgba(162, 28, 175, 0.38);
+  border-color: rgba(134, 29, 141, 0.3);
 }
 
-/* Royal Violet / Purple Signals */
+/* Nordic Indigo Signals */
 :root[data-theme="light"] .ai-preview-verdict {
-  background: #f5f3ff;
-  border-left-color: #6d28d9;
+  background: #e5e2f8;
+  border-left-color: #4338ca;
 }
 
 :root[data-theme="light"] .sub-metric-dot.high-alt {
-  background: #6d28d9;
+  background: #4338ca;
   box-shadow: none;
 }
 
 :root[data-theme="light"] .fixture-intel-details[open] {
-  border-color: rgba(14, 116, 144, 0.38);
+  border-color: rgba(12, 105, 128, 0.3);
 }
 
 :root[data-theme="light"] .fixture-intel-details.ai-preview[open] {
-  border-color: rgba(109, 40, 217, 0.38);
+  border-color: rgba(67, 56, 202, 0.3);
 }
 
-/* Analytics Mode Accent Overrides (replaces #52ff88 / #ffe857 / #ff944d) */
+/* Analytics Mode Accent Overrides */
 :root[data-theme="light"] .mode-wins {
-  --mode-accent: #047857;
-  --mode-accent-soft: #065f46;
-  --mode-accent-bg: #dcfce7;
-  --mode-accent-border: rgba(22, 163, 74, 0.48);
-  --mode-accent-glow: rgba(4, 120, 87, 0.14);
+  --mode-accent: #0d6b4f;
+  --mode-accent-soft: #0a5c44;
+  --mode-accent-bg: #dceee7;
+  --mode-accent-border: rgba(13, 107, 79, 0.28);
+  --mode-accent-glow: rgba(13, 107, 79, 0.1);
 }
 
 :root[data-theme="light"] .mode-corners {
-  --mode-accent: #9a5804;
-  --mode-accent-soft: #92400e;
-  --mode-accent-bg: #fef3c7;
-  --mode-accent-border: rgba(217, 119, 6, 0.48);
-  --mode-accent-glow: rgba(180, 83, 9, 0.14);
+  --mode-accent: #854d07;
+  --mode-accent-soft: #7c4405;
+  --mode-accent-bg: #f3e9d2;
+  --mode-accent-border: rgba(133, 77, 7, 0.28);
+  --mode-accent-glow: rgba(133, 77, 7, 0.1);
 }
 
 :root[data-theme="light"] .mode-custom {
-  --mode-accent: #c2410c;
-  --mode-accent-soft: #9a3412;
-  --mode-accent-bg: #ffedd5;
-  --mode-accent-border: rgba(234, 88, 12, 0.48);
-  --mode-accent-glow: rgba(194, 65, 12, 0.14);
+  --mode-accent: #b54312;
+  --mode-accent-soft: #8c2f0c;
+  --mode-accent-bg: #f5e4d7;
+  --mode-accent-border: rgba(181, 67, 18, 0.28);
+  --mode-accent-glow: rgba(181, 67, 18, 0.1);
 }
 
 /* Probability Bar Segments & Stats KPI Accent Borders */
@@ -10677,53 +10705,59 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .result-prob-segment.seg-d {
-  background: #6d28d9;
+  background: #4f46e5;
 }
 
 :root[data-theme="light"] .result-prob-segment.seg-a {
-  background: #c2410c;
+  background: #c26a0c;
 }
 
 :root[data-theme="light"] .stat-kpi-card.accent-green {
-  border-color: rgba(22, 163, 74, 0.35);
+  border-color: rgba(15, 23, 42, 0.11);
+  border-top: 2px solid rgba(13, 107, 79, 0.65);
 }
 
 :root[data-theme="light"] .stat-kpi-card.accent-cyan {
-  border-color: rgba(14, 116, 144, 0.35);
+  border-color: rgba(15, 23, 42, 0.11);
+  border-top: 2px solid rgba(12, 105, 128, 0.65);
 }
 
 :root[data-theme="light"] .stat-kpi-card.accent-purple {
-  border-color: rgba(109, 40, 217, 0.35);
+  border-color: rgba(15, 23, 42, 0.11);
+  border-top: 2px solid rgba(67, 56, 202, 0.65);
 }
 
 :root[data-theme="light"] .stat-kpi-card.accent-amber {
-  border-color: rgba(217, 119, 6, 0.38);
+  border-color: rgba(15, 23, 42, 0.11);
+  border-top: 2px solid rgba(133, 77, 7, 0.65);
 }
 
 :root[data-theme="light"] .stat-kpi-card.accent-orange {
-  border-color: rgba(234, 88, 12, 0.35);
+  border-color: rgba(15, 23, 42, 0.11);
+  border-top: 2px solid rgba(181, 67, 18, 0.65);
 }
 
 :root[data-theme="light"] .stat-kpi-card.accent-blue {
-  border-color: rgba(29, 78, 216, 0.35);
+  border-color: rgba(15, 23, 42, 0.11);
+  border-top: 2px solid rgba(29, 78, 216, 0.65);
 }
 
 :root[data-theme="light"] .stat-kpi-toggle:has(input:checked),
 :root[data-theme="light"] .stat-chip-toggle:has(input:checked) {
-  background: #f5f3ff;
-  border-color: rgba(109, 40, 217, 0.42);
+  background: #e5e2f8;
+  border-color: rgba(67, 56, 202, 0.34);
 }
 
 :root[data-theme="light"] .stat-kpi-toggle:has(input:checked) .today-toggle-track,
 :root[data-theme="light"] .stat-chip-toggle input:checked ~ .today-toggle-track {
-  background: #6d28d9;
-  border-color: #6d28d9;
+  background: #4338ca;
+  border-color: #4338ca;
 }
 
 :root[data-theme="light"] .stat-kpi-toggle.coupon-toggle:has(input:checked),
 :root[data-theme="light"] .stat-chip-toggle.coupon-toggle:has(input:checked) {
-  background: #eff6ff;
-  border-color: rgba(29, 78, 216, 0.42);
+  background: #dce7fa;
+  border-color: rgba(29, 78, 216, 0.34);
 }
 
 :root[data-theme="light"] .stat-kpi-toggle.coupon-toggle:has(input:checked) .today-toggle-track,
@@ -10732,24 +10766,17 @@ dialog::backdrop {
   border-color: #1d4ed8;
 }
 
-/* 24.9B Model Standouts (Daylight Precision Light Theme) */
+/* 24.9B Model Standouts (Nordic Mist Slate Light Theme) */
 :root[data-theme="light"] .standouts-section {
-  background:
-    radial-gradient(
-      ellipse 44% 55% at 8% 0%,
-      var(--mode-accent-bg) 0%,
-      transparent 70%
-    ),
-    linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
-  border-color: var(--mode-accent-border);
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 6px 24px rgba(15, 23, 42, 0.06),
-    0 1px 3px rgba(15, 23, 42, 0.04);
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 14px rgba(15, 23, 42, 0.045);
 }
 
 :root[data-theme="light"] .standouts-header {
-  border-bottom-color: rgba(15, 23, 42, 0.08);
+  border-bottom-color: rgba(15, 23, 42, 0.095);
 }
 
 :root[data-theme="light"] .standouts-spark {
@@ -10773,7 +10800,7 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .standouts-venue-group {
-  background: #e9f0f8;
+  background: #d6dde8;
   border-color: rgba(15, 23, 42, 0.1);
 }
 
@@ -10783,81 +10810,78 @@ dialog::backdrop {
 
 :root[data-theme="light"] .so-venue-btn:hover:not(.active) {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(247, 249, 252, 0.7);
 }
 
 :root[data-theme="light"] .so-venue-btn.active {
   background: var(--mode-accent);
-  color: #ffffff;
+  color: #f7f9fc;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16);
 }
 
 :root[data-theme="light"] .standouts-toggle-btn {
-  background: #eef3f9;
-  border-color: rgba(15, 23, 42, 0.12);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.16);
   color: var(--text-secondary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 :root[data-theme="light"] .standouts-toggle-btn:hover {
   color: var(--text-primary);
-  background: #ffffff;
+  background: #eef4fb;
   border-color: var(--mode-accent-border);
 }
 
 :root[data-theme="light"] .so-podium-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f8fd 100%);
+  background: #e3e8f0;
   border-color: rgba(15, 23, 42, 0.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 3px 12px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 :root[data-theme="light"] .so-podium-card.rank-1 {
-  border-color: rgba(217, 119, 6, 0.42);
-  background:
-    radial-gradient(
-      ellipse 85% 60% at 100% 0%,
-      rgba(254, 243, 199, 0.75) 0%,
-      transparent 68%
-    ),
-    linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  border-color: rgba(133, 77, 7, 0.28);
+  background: linear-gradient(180deg, #f3ede0 0%, #e7ebf2 100%);
 }
 
 :root[data-theme="light"] .so-podium-card:hover {
-  border-color: var(--mode-accent);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
+  background: #f3f6fa;
+  border-color: rgba(15, 23, 42, 0.21);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.07),
+    0 6px 16px rgba(15, 23, 42, 0.07);
 }
 
 :root[data-theme="light"] .so-rank-badge.rank-1 {
-  color: #92400e;
-  background: #fef3c7;
-  border-color: #d97706;
+  color: #7c4405;
+  background: #f3e9d2;
+  border-color: rgba(133, 77, 7, 0.3);
 }
 
 :root[data-theme="light"] .so-rank-badge.rank-2 {
-  color: #334155;
-  background: #e2e8f0;
-  border-color: #94a3b8;
+  color: var(--text-secondary);
+  background: #d6dde8;
+  border-color: rgba(15, 23, 42, 0.18);
 }
 
 :root[data-theme="light"] .so-rank-badge.rank-3 {
-  color: #9a3412;
-  background: #ffedd5;
-  border-color: #ea580c;
+  color: #8c2f0c;
+  background: #f5e4d7;
+  border-color: rgba(181, 67, 18, 0.28);
 }
 
 :root[data-theme="light"] .so-podium-crest,
 :root[data-theme="light"] .so-row-crest {
-  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.16));
+  filter: drop-shadow(0 1px 1.5px rgba(15, 23, 42, 0.16));
 }
 
 :root[data-theme="light"] .so-progress-track,
 :root[data-theme="light"] .so-row-bar {
-  background: rgba(15, 23, 42, 0.09);
+  background: rgba(15, 23, 42, 0.1);
 }
 
 :root[data-theme="light"] .so-split-pill {
-  background: #eef3f9;
-  border-color: rgba(15, 23, 42, 0.1);
+  background: #d6dde8;
+  border-color: rgba(15, 23, 42, 0.09);
   color: var(--text-secondary);
 }
 
@@ -10876,14 +10900,14 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .so-row-card {
-  background: #f4f7fc;
+  background: #e3e8f0;
   border-color: rgba(15, 23, 42, 0.09);
 }
 
 :root[data-theme="light"] .so-row-card:hover {
-  background: #ffffff;
-  border-color: var(--mode-accent);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.2);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
 /* 24.10 Forced Colors Mode (Windows High Contrast) */
