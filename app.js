@@ -433,6 +433,201 @@ const FootyTheme = (function () {
   let fFtHome = null; // null = any, number = exact FT home goals
   let fFtAway = null; // null = any, number = exact FT away goals
   let fTodayOnly = false; // filter fixtures to today only
+  let todayGroupBy = (function () {
+    try {
+      const saved = localStorage.getItem("footystats_today_group_by");
+      if (saved === "tier" || saved === "country" || saved === "time") {
+        return saved;
+      }
+    } catch (_) {}
+    return "tier";
+  })();
+  let todaySectionCollapsed = false;
+
+  // ── League Tier Ranking & Country Metadata (Today's Fixtures) ───
+  const FIXTURE_LEAGUE_META = {
+    "Premier League": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 1,
+      country: "England",
+      countryCode: "ENG",
+      countryRank: 1,
+    },
+    "La Liga": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 2,
+      country: "Spain",
+      countryCode: "ESP",
+      countryRank: 2,
+    },
+    Bundesliga: {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 3,
+      country: "Germany",
+      countryCode: "GER",
+      countryRank: 3,
+    },
+    "Serie A": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 4,
+      country: "Italy",
+      countryCode: "ITA",
+      countryRank: 4,
+    },
+    "Ligue 1": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 5,
+      country: "France",
+      countryCode: "FRA",
+      countryRank: 5,
+    },
+    Eredivisie: {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 6,
+      country: "Netherlands",
+      countryCode: "NED",
+      countryRank: 6,
+    },
+    "Primeira Liga": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 7,
+      country: "Portugal",
+      countryCode: "POR",
+      countryRank: 7,
+    },
+    "Belgium First Division A": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 8,
+      country: "Belgium",
+      countryCode: "BEL",
+      countryRank: 8,
+    },
+    "Super Lig": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 9,
+      country: "Turkey",
+      countryCode: "TUR",
+      countryRank: 9,
+    },
+    "Scottish Premiership": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 10,
+      country: "Scotland",
+      countryCode: "SCO",
+      countryRank: 10,
+    },
+    "Super League Greece": {
+      tier: 1,
+      tierLabel: "Tier 1 · Top Flight",
+      rank: 11,
+      country: "Greece",
+      countryCode: "GRE",
+      countryRank: 11,
+    },
+    Championship: {
+      tier: 2,
+      tierLabel: "Tier 2 · Second Division",
+      rank: 12,
+      country: "England",
+      countryCode: "ENG",
+      countryRank: 1,
+    },
+    "La Liga 2": {
+      tier: 2,
+      tierLabel: "Tier 2 · Second Division",
+      rank: 13,
+      country: "Spain",
+      countryCode: "ESP",
+      countryRank: 2,
+    },
+    "Bundesliga 2": {
+      tier: 2,
+      tierLabel: "Tier 2 · Second Division",
+      rank: 14,
+      country: "Germany",
+      countryCode: "GER",
+      countryRank: 3,
+    },
+    "Serie B": {
+      tier: 2,
+      tierLabel: "Tier 2 · Second Division",
+      rank: 15,
+      country: "Italy",
+      countryCode: "ITA",
+      countryRank: 4,
+    },
+    "Ligue 2": {
+      tier: 2,
+      tierLabel: "Tier 2 · Second Division",
+      rank: 16,
+      country: "France",
+      countryCode: "FRA",
+      countryRank: 5,
+    },
+    "League One": {
+      tier: 3,
+      tierLabel: "Tier 3+ · Lower Divisions",
+      rank: 17,
+      country: "England",
+      countryCode: "ENG",
+      countryRank: 1,
+    },
+    "Scottish League One": {
+      tier: 3,
+      tierLabel: "Tier 3+ · Lower Divisions",
+      rank: 18,
+      country: "Scotland",
+      countryCode: "SCO",
+      countryRank: 10,
+    },
+    "League Two": {
+      tier: 3,
+      tierLabel: "Tier 3+ · Lower Divisions",
+      rank: 19,
+      country: "England",
+      countryCode: "ENG",
+      countryRank: 1,
+    },
+    "National League": {
+      tier: 3,
+      tierLabel: "Tier 3+ · Lower Divisions",
+      rank: 20,
+      country: "England",
+      countryCode: "ENG",
+      countryRank: 1,
+    },
+  };
+
+  function getFixtureLeagueMeta(leagueName) {
+    return (
+      FIXTURE_LEAGUE_META[leagueName] || {
+        tier: 4,
+        tierLabel: "Other Leagues",
+        rank: 99,
+        country: "Other",
+        countryCode: "INT",
+        countryRank: 99,
+      }
+    );
+  }
+
+  function parseKickoffMins(timeStr) {
+    if (!timeStr || typeof timeStr !== "string") return 9999;
+    const m = timeStr.match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return 9999;
+    return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+  }
+
   let cupSubView = "upcoming"; // "upcoming" | "completed"
   let cupLeagueOptionsActive = false;
   let currentViewData = null;
@@ -5825,6 +6020,193 @@ const FootyTheme = (function () {
       "</div>";
   }
 
+  // ── Today's Fixtures Section Renderer ───────────────────────────
+  function renderTodayFixturesSection(todayList, todayDateLabel, isMobile) {
+    if (!todayList || !todayList.length) return "";
+
+    const mode =
+      todayGroupBy === "country" || todayGroupBy === "time"
+        ? todayGroupBy
+        : "tier";
+    const bucketMap = new Map();
+
+    todayList.forEach((fix) => {
+      const meta = getFixtureLeagueMeta(fix.league);
+      let key, title, badgeCode, badgeCls, sortOrder;
+      if (mode === "tier") {
+        key = "tier-" + meta.tier;
+        title = meta.tierLabel;
+        badgeCode = meta.tier <= 2 ? "T" + meta.tier : meta.tier === 3 ? "T3+" : "OTH";
+        badgeCls =
+          meta.tier === 1
+            ? "tier-1"
+            : meta.tier === 2
+              ? "tier-2"
+              : "tier-lower";
+        sortOrder = meta.tier;
+      } else if (mode === "country") {
+        key = "country-" + meta.country;
+        title = meta.country;
+        badgeCode = meta.countryCode;
+        badgeCls = "country";
+        sortOrder = meta.countryRank;
+      } else {
+        const slot = fix.time && fix.time.trim() ? fix.time.trim() : "TBD";
+        key = "time-" + slot;
+        title = slot === "TBD" ? "Kick-off TBD" : slot + " GMT";
+        badgeCode = slot === "TBD" ? "TBD" : slot;
+        badgeCls = "time";
+        sortOrder = parseKickoffMins(slot);
+      }
+
+      if (!bucketMap.has(key)) {
+        bucketMap.set(key, {
+          key,
+          title,
+          badgeCode,
+          badgeCls,
+          sortOrder,
+          items: [],
+          leagues: new Set(),
+        });
+      }
+      const b = bucketMap.get(key);
+      b.items.push(fix);
+      if (fix.league) b.leagues.add(fix.league);
+    });
+
+    const buckets = Array.from(bucketMap.values()).sort(
+      (a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title),
+    );
+
+    const subGroupsHtml = buckets
+      .map((bucket, idx) => {
+        bucket.items.sort((a, b) => {
+          const ma = getFixtureLeagueMeta(a.league);
+          const mb = getFixtureLeagueMeta(b.league);
+          if (mode === "time") {
+            return (
+              ma.tier - mb.tier ||
+              ma.rank - mb.rank ||
+              a.home.localeCompare(b.home)
+            );
+          }
+          if (mode === "country") {
+            return (
+              ma.tier - mb.tier ||
+              ma.rank - mb.rank ||
+              parseKickoffMins(a.time) - parseKickoffMins(b.time) ||
+              a.home.localeCompare(b.home)
+            );
+          }
+          // tier mode: prestige rank -> kickoff time
+          return (
+            ma.rank - mb.rank ||
+            parseKickoffMins(a.time) - parseKickoffMins(b.time) ||
+            a.home.localeCompare(b.home)
+          );
+        });
+
+        const leagueCount = bucket.leagues.size;
+        const subMetaText =
+          leagueCount === 1
+            ? Array.from(bucket.leagues)[0]
+            : `${leagueCount} leagues`;
+        const subCollapse = isMobile && idx > 0 ? " collapsed" : "";
+        const cardsHtml = bucket.items
+          .map((fix) => renderFixtureCard(fix, { showLeagueBadge: true }))
+          .join("");
+
+        return (
+          `<section class="league-section today-subgroup${subCollapse}">` +
+          `<div class="league-header fixtures-league-header today-subgroup-header" role="button" tabindex="0" aria-label="Toggle ${esc(bucket.title)}">` +
+          `<div class="league-title-group">` +
+          `<span class="today-group-pill ${bucket.badgeCls}">${esc(bucket.badgeCode)}</span>` +
+          `<h3 class="league-name today-subgroup-name">${esc(bucket.title)}</h3>` +
+          `<span class="today-subgroup-meta">${esc(subMetaText)}</span>` +
+          `</div>` +
+          `<span class="league-badge">${bucket.items.length} ${bucket.items.length === 1 ? "match" : "matches"}</span>` +
+          `<span class="league-toggle" aria-hidden="true">&#9660;</span>` +
+          `</div>` +
+          `<div class="league-body"><div class="fixtures-grid">${cardsHtml}</div></div>` +
+          `</section>`
+        );
+      })
+      .join("");
+
+    const modeBtns = [
+      { id: "tier", label: "League Tier" },
+      { id: "country", label: "Country" },
+      { id: "time", label: "Kick-off Time" },
+    ]
+      .map(
+        (m) =>
+          `<button type="button" class="today-group-btn${mode === m.id ? " active" : ""}" data-today-group="${m.id}" role="tab" aria-selected="${mode === m.id ? "true" : "false"}">${m.label}</button>`,
+      )
+      .join("");
+
+    return (
+      `<section class="today-fixtures-section${todaySectionCollapsed ? " is-collapsed" : ""}" aria-label="Today's fixtures">` +
+      `<div class="today-fixtures-header">` +
+      `<div class="today-fixtures-title-wrap">` +
+      `<span class="today-live-dot" aria-hidden="true"></span>` +
+      `<h2 class="today-fixtures-title">Today&rsquo;s Fixtures</h2>` +
+      `<span class="today-date-pill">${esc(todayDateLabel)}</span>` +
+      `<span class="today-count-pill">${todayList.length} ${todayList.length === 1 ? "match" : "matches"}</span>` +
+      `</div>` +
+      `<div class="today-fixtures-controls">` +
+      `<div class="today-group-switcher" role="tablist" aria-label="Group today's fixtures by">` +
+      modeBtns +
+      `</div>` +
+      `<button type="button" class="today-collapse-btn" id="today-collapse-btn" aria-expanded="${todaySectionCollapsed ? "false" : "true"}" title="${todaySectionCollapsed ? "Expand" : "Collapse"} Today's Fixtures">` +
+      `${todaySectionCollapsed ? "Expand" : "Collapse"} <span class="today-collapse-arrow" aria-hidden="true">&#9660;</span>` +
+      `</button>` +
+      `</div>` +
+      `</div>` +
+      `<div class="today-fixtures-body">${subGroupsHtml}</div>` +
+      `</section>`
+    );
+  }
+
+  function bindTodayFixturesEvents() {
+    document.querySelectorAll(".today-group-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextMode = btn.getAttribute("data-today-group");
+        if (
+          (nextMode === "tier" ||
+            nextMode === "country" ||
+            nextMode === "time") &&
+          nextMode !== todayGroupBy
+        ) {
+          todayGroupBy = nextMode;
+          todaySectionCollapsed = false;
+          try {
+            localStorage.setItem("footystats_today_group_by", todayGroupBy);
+          } catch (_) {}
+          render();
+        }
+      });
+    });
+
+    const $collapseBtn = document.getElementById("today-collapse-btn");
+    if ($collapseBtn) {
+      $collapseBtn.addEventListener("click", () => {
+        todaySectionCollapsed = !todaySectionCollapsed;
+        const sec = $collapseBtn.closest(".today-fixtures-section");
+        if (sec) {
+          sec.classList.toggle("is-collapsed", todaySectionCollapsed);
+          $collapseBtn.setAttribute(
+            "aria-expanded",
+            todaySectionCollapsed ? "false" : "true",
+          );
+          $collapseBtn.innerHTML =
+            (todaySectionCollapsed ? "Expand" : "Collapse") +
+            ' <span class="today-collapse-arrow" aria-hidden="true">&#9660;</span>';
+        }
+      });
+    }
+  }
+
   // ── Upcoming Fixtures & Cup Fixtures View ───────────────────────
   function renderFixturesView(isCup) {
     isCup = Boolean(isCup);
@@ -5879,24 +6261,31 @@ const FootyTheme = (function () {
       return true;
     });
 
-    const todayMatchCount = baseFiltered.filter(
-      (fix) => fix.date === _todayStr,
-    ).length;
+    const todayList = baseFiltered.filter((fix) => fix.date === _todayStr);
+    const todayMatchCount = todayList.length;
 
-    const filtered = fTodayOnly
-      ? baseFiltered.filter((fix) => fix.date === _todayStr)
-      : baseFiltered;
+    const filtered = fTodayOnly ? todayList : baseFiltered;
+
+    // For Upcoming Fixtures (non-cup), separate today's matches into the top
+    // grouped Today's Fixtures section and keep future dates below (no dupes).
+    const showTodaySection = !isCup && todayList.length > 0;
+    const leagueListSource = showTodaySection
+      ? fTodayOnly
+        ? []
+        : baseFiltered.filter((fix) => fix.date !== _todayStr)
+      : filtered;
 
     // Group by league / cup competition preserving order of occurrence
     const groups = {};
     const leaguesOrder = [];
-    filtered.forEach((fix) => {
+    leagueListSource.forEach((fix) => {
       if (!groups[fix.league]) {
         groups[fix.league] = [];
         leaguesOrder.push(fix.league);
       }
       groups[fix.league].push(fix);
     });
+    const activeLeagueCount = new Set(filtered.map((fix) => fix.league)).size;
 
     // Stats strip — identical KPI card architecture for domestic & cup fixtures
     const updatedDate =
@@ -5914,7 +6303,7 @@ const FootyTheme = (function () {
         label: isCup ? "Cup Competitions" : "Leagues",
         value: (isCup && C && Array.isArray(C.competitions)
           ? C.competitions.length
-          : leaguesOrder.length
+          : activeLeagueCount
         ).toLocaleString(),
         meta: isCup
           ? `${rawCupResults.length} completed 26/27 cup games`
@@ -5988,9 +6377,28 @@ const FootyTheme = (function () {
     const initialCollapse = isMobile ? " collapsed" : "";
 
     const parts = [];
+    if (showTodaySection) {
+      const todayDateLabel = _now.toLocaleDateString("en-GB", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+      });
+      parts.push(
+        renderTodayFixturesSection(todayList, todayDateLabel, isMobile),
+      );
+      if (leaguesOrder.length > 0) {
+        parts.push(
+          `<div class="upcoming-section-divider">` +
+            `<h2 class="upcoming-divider-title">Upcoming Schedule</h2>` +
+            `<span class="upcoming-divider-meta">${leagueListSource.length} ${leagueListSource.length === 1 ? "match" : "matches"} &middot; ${leaguesOrder.length} ${leaguesOrder.length === 1 ? "league" : "leagues"}</span>` +
+            `</div>`,
+        );
+      }
+    }
+
     leaguesOrder.forEach((lg, idx) => {
       const list = groups[lg];
-      const cardsHtml = list.map(renderFixtureCard).join("");
+      const cardsHtml = list.map((fix) => renderFixtureCard(fix)).join("");
       const deferredCls = idx >= 2 ? " fixtures-league-deferred" : "";
 
       parts.push(
@@ -6009,6 +6417,7 @@ const FootyTheme = (function () {
 
     $main.innerHTML = cupSubNavHtml + parts.join("");
     if (isCup) bindCupSubNavEvents();
+    if (showTodaySection) bindTodayFixturesEvents();
   }
 
   function bindCupSubNavEvents() {
@@ -7187,10 +7596,13 @@ const FootyTheme = (function () {
     );
   }
 
-  function renderFixtureCard(fix) {
+  function renderFixtureCard(fix, opts) {
     var home = fix.home;
     var away = fix.away;
     var isCup = Boolean(fix.is_cup);
+    var showLeagueBadge = Boolean(
+      opts && typeof opts === "object" && opts.showLeagueBadge,
+    );
 
     var homeStats = renderVenueFormHint(home, true);
     var awayStats = renderVenueFormHint(away, false);
@@ -7661,6 +8073,17 @@ const FootyTheme = (function () {
           "</div>"
         : "";
 
+    var leagueChipHtml =
+      showLeagueBadge && fix.league
+        ? '<span class="fixture-league-chip" title="' +
+          esc(fix.league) +
+          '">' +
+          getLeagueCrestHtml(fix.league, "fixture-league-chip-logo") +
+          '<span class="fixture-league-chip-name">' +
+          esc(fix.league) +
+          "</span></span>"
+        : "";
+
     return (
       '<article class="fixture-card">' +
       '<div class="fixture-header"' +
@@ -7675,8 +8098,11 @@ const FootyTheme = (function () {
       esc(fix.time || "TBD") +
       "</span>" +
       "</div>" +
-      (metaTagsHtml
-        ? '<div class="fixture-meta-tags">' + metaTagsHtml + "</div>"
+      (leagueChipHtml || metaTagsHtml
+        ? '<div class="fixture-meta-tags">' +
+          leagueChipHtml +
+          metaTagsHtml +
+          "</div>"
         : "") +
       "</div>" +
       '<div class="fixture-teams">' +

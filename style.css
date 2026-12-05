@@ -9342,6 +9342,345 @@ dialog::backdrop {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
+   23D. Today's Fixtures Section (Grouped by Tier / Country / Kick-off)
+   ═══════════════════════════════════════════════════════════════════ */
+.today-fixtures-section {
+  background:
+    radial-gradient(
+      ellipse 46% 52% at 6% 0%,
+      rgba(176, 38, 255, 0.1) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(19, 26, 43, 0.96) 0%,
+      rgba(14, 19, 34, 0.96) 100%
+    );
+  border: 1px solid rgba(176, 38, 255, 0.28);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px 18px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+.today-fixtures-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.today-fixtures-section.is-collapsed .today-fixtures-header {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom-color: transparent;
+}
+
+.today-fixtures-section.is-collapsed .today-fixtures-body {
+  display: none;
+}
+
+.today-fixtures-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.today-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  box-shadow: 0 0 10px rgba(57, 255, 20, 0.65);
+  flex-shrink: 0;
+}
+
+.today-fixtures-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.today-date-pill,
+.today-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.today-date-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+}
+
+.today-count-pill {
+  background: rgba(176, 38, 255, 0.14);
+  border: 1px solid rgba(176, 38, 255, 0.34);
+  color: #e9d5ff;
+}
+
+.today-fixtures-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.today-group-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(8, 12, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.today-group-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.today-group-btn:hover:not(.active) {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.today-group-btn.active {
+  background: var(--neon-purple);
+  color: #ffffff;
+  box-shadow: var(--glow-purple);
+}
+
+.today-collapse-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.today-collapse-btn:hover {
+  color: var(--text-primary);
+  border-color: rgba(0, 240, 255, 0.32);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.today-collapse-arrow {
+  font-size: 0.65rem;
+  transition: transform 0.2s ease;
+}
+
+.today-fixtures-section.is-collapsed .today-collapse-arrow {
+  transform: rotate(-90deg);
+}
+
+.today-subgroup {
+  margin-bottom: 14px;
+}
+
+.today-subgroup:last-child {
+  margin-bottom: 0;
+}
+
+.today-subgroup-header {
+  padding: 10px 14px;
+}
+
+.today-subgroup-name {
+  font-size: 0.9rem;
+}
+
+.today-subgroup-meta {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+
+.today-group-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.today-group-pill.tier-1 {
+  background: rgba(255, 230, 0, 0.12);
+  border-color: rgba(255, 230, 0, 0.32);
+  color: #fde047;
+}
+
+.today-group-pill.tier-2 {
+  background: rgba(0, 180, 255, 0.12);
+  border-color: rgba(0, 180, 255, 0.32);
+  color: #7dd3fc;
+}
+
+.today-group-pill.tier-lower {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+}
+
+.today-group-pill.country {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: rgba(0, 240, 255, 0.3);
+  color: var(--neon-cyan);
+}
+
+.today-group-pill.time {
+  background: rgba(176, 38, 255, 0.14);
+  border-color: rgba(176, 38, 255, 0.34);
+  color: #e9d5ff;
+}
+
+/* Compact league badge inside Today's Fixture cards */
+.fixture-league-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 158px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  color: #cbd5e1;
+  font-size: 0.67rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.fixture-league-chip-logo {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.fixture-league-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Divider separating Today's Fixtures from future Upcoming Schedule */
+.upcoming-section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 2px 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.upcoming-divider-title {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.upcoming-divider-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .today-fixtures-section {
+    padding: 13px 12px 14px;
+  }
+
+  .today-fixtures-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .today-group-switcher {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .today-group-btn {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 0.73rem;
+    text-align: center;
+  }
+
+  .today-subgroup-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .today-fixtures-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .today-collapse-btn {
+    justify-content: center;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
    24. Nordic Mist Slate — Light Theme
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -10910,10 +11249,141 @@ dialog::backdrop {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
+/* 24.9C Today's Fixtures Section (Nordic Mist Slate Light Theme) */
+:root[data-theme="light"] .today-fixtures-section {
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.12);
+  border-top: 2px solid rgba(67, 56, 202, 0.6);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 4px 14px rgba(15, 23, 42, 0.045);
+}
+
+:root[data-theme="light"] .today-fixtures-header {
+  border-bottom-color: rgba(15, 23, 42, 0.095);
+}
+
+:root[data-theme="light"] .today-live-dot {
+  background: #0d7a59;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .today-fixtures-title {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .today-date-pill {
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.11);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .today-count-pill {
+  background: #e5e2f8;
+  border-color: rgba(67, 56, 202, 0.24);
+  color: #4829a8;
+}
+
+:root[data-theme="light"] .today-group-switcher {
+  background: #d6dde8;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .today-group-btn {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .today-group-btn:hover:not(.active) {
+  background: rgba(247, 249, 252, 0.72);
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .today-group-btn.active {
+  background: var(--neon-purple);
+  color: #f7f9fc;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme="light"] .today-collapse-btn {
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-secondary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="light"] .today-collapse-btn:hover {
+  background: #eef4fb;
+  color: var(--text-primary);
+  border-color: rgba(67, 56, 202, 0.34);
+}
+
+:root[data-theme="light"] .today-subgroup-header {
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .today-subgroup-header:hover {
+  background: #f3f6fa;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+:root[data-theme="light"] .today-subgroup-meta {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .today-group-pill.tier-1 {
+  background: #f3e9d2;
+  border-color: rgba(133, 77, 7, 0.28);
+  color: #7c4405;
+}
+
+:root[data-theme="light"] .today-group-pill.tier-2 {
+  background: #dce7fa;
+  border-color: rgba(29, 78, 216, 0.26);
+  color: #19459e;
+}
+
+:root[data-theme="light"] .today-group-pill.tier-lower {
+  background: #d6dde8;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .today-group-pill.country {
+  background: #d8ecf2;
+  border-color: rgba(12, 105, 128, 0.25);
+  color: #105369;
+}
+
+:root[data-theme="light"] .today-group-pill.time {
+  background: #e5e2f8;
+  border-color: rgba(67, 56, 202, 0.25);
+  color: #4829a8;
+}
+
+:root[data-theme="light"] .fixture-league-chip {
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.14);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .upcoming-section-divider {
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .upcoming-divider-title {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .upcoming-divider-meta {
+  color: var(--text-muted);
+}
+
 /* 24.10 Forced Colors Mode (Windows High Contrast) */
 @media (forced-colors: active) {
   .theme-btn.active,
   .tab-btn.active,
+  .today-group-btn.active,
   .fixture-market-tile.active,
   .coupon-outcome-btn.active,
   .results-pill-btn.active,
@@ -10924,6 +11394,7 @@ dialog::backdrop {
   }
 
   .theme-switcher,
+  .today-fixtures-section,
   .fixture-card,
   .result-match-card,
   .standouts-section,
