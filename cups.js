@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-05T03:29:45Z",
+  "updated": "2026-12-05T17:52:16Z",
   "competitions": [
     "FA Cup",
     "Carabao Cup",
@@ -1534,685 +1534,6 @@ var FOOTYCUPS = {
       "league": "FA Cup",
       "is_cup": true,
       "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Chesterfield",
-      "away": "Cheltenham",
-      "home_tier": 4,
-      "away_tier": 4,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League Two",
-      "odds": {
-        "h": 1.45,
-        "d": 4.3,
-        "a": 5.94
-      },
-      "event_id": 654198,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.69,
-        "no": 2.06
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.85,
-        "o25": 1.56,
-        "u25": 2.37,
-        "o35": 2.38,
-        "u35": 1.53
-      },
-      "venue": "SMH Group  Stadium",
-      "funfacts": [
-        "Chesterfield haven't lost in any of their last 11 home matches.",
-        "Chesterfield have won 4 home matches in a row.",
-        "Chesterfield have a winning streak of 6 matches."
-      ],
-      "ai_preview": "**Chesterfield rolling into the FA Cup second round like they own the place** — five straight wins and a head-to-head record that reads like a one-sided grudge match. 🔵\n\nCheltenham are limping in off three losses in their last five, including a damp 0-3 squib at home to Bristol Rovers. That's the kind of form that gets punished when you walk into a buzzsaw.\n\nKey storylines:\n\n- **Chesterfield's attack is humming** — 4-1 demolition of Shrewsbury and two clean sheets on the road show they're sharp on both ends right now\n- **Cheltenham's away form gets tested** — their sole bright spot was a 3-1 win at Shrewsbury, but consistency is nowhere to be found\n- **Head-to-head weight** — Chesterfield have won 9 of the last 15 between these sides; this feels like it's just continuing the pattern\n\nExpected lineups:\n\n- **Chesterfield**: R. Boot, J. Simpson, R. Hutton, L. Gordon, K. McFadzean, G. McEachran, R. Stirk, L. Marsh, D. Markanday, L. Bonis, F. Bryden\n- **Cheltenham Town**: W. Stanway, P. Sweeney, J. Wilson, S. McWilliams, J. Tomkinson, J. Shipley, B. Stevenson, A. Weimann, C. McCann, J. Evans, K. Otchere\n\nPrediction:\n\n**Chesterfield 2-1 Cheltenham Town**. The Spireites have too much momentum here; expect them to take control early and hold it. ⚫",
-      "ai_pred": {
-        "res": "H",
-        "ph": 63.2,
-        "pd": 21.3,
-        "pa": 15.4,
-        "xhg": 2.6,
-        "xag": 1.34,
-        "o25": 61.1,
-        "btts": 56.0,
-        "c95": 50.5,
-        "score": "2-1",
-        "conf": 0.63
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Colchester",
-      "away": "Mansfield",
-      "home_tier": 4,
-      "away_tier": 3,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 3.24,
-        "d": 3.53,
-        "a": 1.99
-      },
-      "event_id": 654274,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.56,
-        "no": 2.27
-      },
-      "ou": {
-        "o15": 1.2,
-        "u15": 4.25,
-        "o25": 1.69,
-        "u25": 2.13,
-        "o35": 2.67,
-        "u35": 1.42
-      },
-      "venue": "Jobserve Community Stadium",
-      "funfacts": [
-        "Mansfield haven't won in their last 4 games.",
-        "Colchester have won 4 home matches in a row.",
-        "Colchester's last home win against Mansfield was in 2017."
-      ],
-      "ai_preview": "**Colchester's cup form looks solid, but Mansfield won't roll over in this FA Cup scrap.** Two teams desperate for a run to shake off mid-tier doldrums.\n\nColchester are clicking in league action (3W in last 5), though those away defeats sting. Mansfield are inconsistent—heavy losses to Stockport and Leicester mixed with draws suggest they're fragile but capable of a scrappy result. The head-to-head is basically a coin flip over 15 games.\n\nKey storylines:\n\n- **Colchester's home form** carries them into this tie as slight favorites on paper, but they've shown vulnerability on the road\n- **Mansfield's defensive solidity** (three-at-the-back) could frustrate Colchester's creative outlets like **H. Anderson** and **B. Lubala**\n- **L. Reed** orchestrating the midfield for Mansfield will be crucial to controlling tempo and limiting Colchester's pace in transition\n\nExpected lineups:\n\n- **Colchester United**: T. Lo-Tutala, J. Tucker, J. Williams, E. Iandolo, R. Hunt, M. Sesay, R. Harvey, B. Lubala, H. Anderson, J. Williams, B. Ihionvien\n- **Mansfield Town**: L. Roberts, A. Oshilaja, R. Sweeney, E. Hewitt, N. Moriah-Welsh, L. Reed, G. Abbott, L. Thompson, R. Oates, M. Smith, T. Roberts\n\nPrediction: **1-1 draw**. Classic FA Cup script—neither side breaks through, replay looms. 🎲",
-      "ai_pred": {
-        "res": "A",
-        "ph": 28.2,
-        "pd": 25.9,
-        "pa": 45.9,
-        "xhg": 1.71,
-        "xag": 1.5,
-        "o25": 56.0,
-        "btts": 59.4,
-        "c95": 49.7,
-        "score": "1-1",
-        "conf": 0.46
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Exeter",
-      "away": "Stevenage",
-      "home_tier": 4,
-      "away_tier": 3,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 3.06,
-        "d": 3.18,
-        "a": 2.18
-      },
-      "event_id": 654199,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.81,
-        "no": 1.9
-      },
-      "ou": {
-        "o15": 1.31,
-        "u15": 3.24,
-        "o25": 2.04,
-        "u25": 1.75,
-        "o35": 3.57,
-        "u35": 1.26
-      },
-      "venue": "St James Park",
-      "funfacts": [
-        "When playing at home, Exeter have not lost to Stevenage in their last 17 encounters.",
-        "Exeter haven't lost in any of their last 12 home matches.",
-        "During the last 20 meetings with Exeter playing at home, Exeter have won 13 times, there have been 6 draws while Stevenage have won 1 times. The goal difference is 37-13 in favour of Exeter."
-      ],
-      "ai_preview": "**Exeter's cup pedigree meets Stevenage's grit in a classic lower-league FA Cup scrap.** Both sides have been stuttering lately — mixed results, tight defences — which screams tight contest vibes. 🏆\n\nExeter hold the historical edge big-time (12 wins to Stevenage's 4 in their last 25), but the visitors won't care about that in knockout football. Form-wise, it's a coin flip: both teams are 2W-2D-1L over their last five, so expect intensity over flair.\n\nKey storylines:\n\n- **Exeter's home fortress** will face a Stevenage outfit that's drawn 0-0 twice recently — defensive solidity could be the story\n- **Stevenage's away record** has them tough to break down; expect them to frustrate\n- **Cup football chaos** — anything can happen in 90 minutes when the stakes shift\n\nExpected lineups:\n\n- **Exeter City**: J. Bycroft, J. Taylor, L. Woodhouse, J. Fitzwater, L. Samuel, G. Birch\n- **Stevenage**: T. Setford, S. Earley, C. Piergianni, T. Vancooten, L. James-Wildin, D. Phillips\n\nPrediction:\n\n**1-1 draw** — both teams will cancel each other out in a cagey affair, with Stevenage nicking a point on the road before whatever drama awaits in a replay. ⚽",
-      "ai_pred": {
-        "res": "A",
-        "ph": 29.7,
-        "pd": 28.6,
-        "pa": 41.7,
-        "xhg": 1.38,
-        "xag": 1.22,
-        "o25": 46.3,
-        "btts": 51.6,
-        "c95": 50.8,
-        "score": "1-1",
-        "conf": 0.42
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Grimsby",
-      "away": "Oldham",
-      "home_tier": 4,
-      "away_tier": 4,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League Two",
-      "odds": {
-        "h": 1.83,
-        "d": 3.63,
-        "a": 3.72
-      },
-      "event_id": 654267,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.57,
-        "no": 2.25
-      },
-      "ou": {
-        "o15": 1.18,
-        "u15": 4.39,
-        "o25": 1.65,
-        "u25": 2.19,
-        "o35": 2.58,
-        "u35": 1.46
-      },
-      "venue": "Blundell Park",
-      "funfacts": [
-        "Oldham haven't won in their last 5 games.",
-        "Grimsby haven't lost in their last 4 games.",
-        "Oldham have lost 3 away matches in a row."
-      ],
-      "ai_preview": "**Grimsby's form is smoking hot, Oldham's looking flat** — this FA Cup second round is shaping up as a classic mismatch between a resurgent home side and visitors struggling to find their rhythm. 🔥\n\nGrimsby have won three of their last five and breezed past Colchester and Crewe, while Oldham just took a 5-0 hammering at Rotherham and are sitting on 1W from their last five. The Mariners' momentum is real; Oldham's looking for answers.\n\nKey storylines:\n\n- **Grimsby's attacking tempo** — K. Green, J. Walker, and I. Morgan have been clicking in recent weeks, and Oldham's shaky defence gave up five to Rotherham just recently\n- **Oldham's resilience test** — After that Rotherham drubbing, O. Norburn and T. Pett need to steady the midfield or Grimsby will run rampant\n- **H2H intrigue** — Oldham hold a slight edge in head-to-head (3W vs Grimsby's 1W), but that's cold comfort given current form\n\nExpected lineups:\n\n- **Grimsby Town**: C. Pym, H. Rodgers, M. Kacurri, D. Tharme, C. McJannett, G. D. Turi, M. Shelton, I. Morgan, J. Walker, K. Green, A. Cook\n- **Oldham Athletic**: M. Hudson, M. Monthe, J. Robson, D. Daniels, W. Sutton, T. Pett, O. Norburn, C. Kavanagh, F. Fawunmi, M. Fondop, E. Nevitt\n\nPrediction:\n\n**Grimsby Town 2–1 Oldham Athletic**. The Mariners' hot streak keeps rolling at home.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 50.1,
-        "pd": 25.3,
-        "pa": 24.6,
-        "xhg": 2.12,
-        "xag": 1.4,
-        "o25": 57.6,
-        "btts": 59.3,
-        "c95": 59.6,
-        "score": "2-1",
-        "conf": 0.5
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Port Vale",
-      "away": "Leyton Orient",
-      "home_tier": 4,
-      "away_tier": 3,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 2.39,
-        "d": 3.48,
-        "a": 2.56
-      },
-      "event_id": 654265,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.48,
-        "no": 2.46
-      },
-      "ou": {
-        "o15": 1.17,
-        "u15": 4.66,
-        "o25": 1.59,
-        "u25": 2.3,
-        "o35": 2.44,
-        "u35": 1.5
-      },
-      "venue": "Vale Park",
-      "funfacts": [
-        "Port Vale haven't lost in any of their last 13 home matches.",
-        "Leyton Orient have a winning streak of 3 matches.",
-        "During the last 9 meetings with Port Vale playing at home, Port Vale have won 5 times, there have been 0 draws while Leyton Orient have won 4 times. The goal difference is 16-12 in favour of Port Vale."
-      ],
-      "ai_preview": "**Port Vale host a red-hot Leyton Orient** in what's shaping up to be a proper FA Cup scrap. 🏆 Vale are clicking after three wins in five, but Orient just rattled off five straight victories — this is a **clash of momentum**.\n\nVale's solid recent form at home (wins vs Crawley and Newport) gives them the edge on paper, though Orient's perfect streak is genuinely menacing. The head-to-head is tight — Vale lead 4-6 overall with four draws mixed in — so expect a cagey affair.\n\nKey storylines:\n\n- **Port Vale's attacking thrust** hinges on **M. Watters** and **O. Hernández** finding space in Vale's 3-5-2 shape\n- **Leyton Orient's defensive solidity** has been the bedrock of their five-win run; **N. Baxter** in goal will face a stern test\n- **Set pieces and transitions** could decide it — both sides favour direct play and neither side is leaking loads of chances\n\nExpected lineups:\n\n- **Port Vale**: M. Maroški, C. Humphreys, C. Hall, G. Byers, B. Garrity, O. Hernández, M. Watters\n- **Leyton Orient**: N. Baxter, J. Morris, W. Forrester, F. Stevens, A. Gilbert, I. E. Mizouni, J. Kabia, D. Scarlett\n\nPrediction:\n\n**1-1 draw** — both sides are compact and in form, so a stalemate feels right. Edge to Vale for home advantage, but Orient's perfect run keeps this honest. 🤝",
-      "ai_pred": {
-        "res": "H",
-        "ph": 38.2,
-        "pd": 26.2,
-        "pa": 35.6,
-        "xhg": 1.68,
-        "xag": 1.58,
-        "o25": 59.3,
-        "btts": 62.3,
-        "c95": 54.4,
-        "score": "1-1",
-        "conf": 0.38
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Reading",
-      "away": "Stockport",
-      "home_tier": 3,
-      "away_tier": 3,
-      "home_tier_label": "League One",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 2.58,
-        "d": 3.52,
-        "a": 2.34
-      },
-      "event_id": 654270,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.46,
-        "no": 2.54
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.75,
-        "o25": 1.57,
-        "u25": 2.34,
-        "o35": 2.4,
-        "u35": 1.53
-      },
-      "venue": "Select Car Leasing Stadium",
-      "funfacts": [
-        "Stockport have a winning streak of 3 matches away from home."
-      ],
-      "ai_preview": "**Stockport are the smart money here** — the in-form visitor against a Reading side that can't string wins together. 🏆\n\nReading have wobbled lately (2W-3L in five), including a shock home loss to Bromley. Stockport, though, are flying with 4W-1L and have owned this fixture in recent memory (3 wins in the last five H2H). Both teams create chances at similar clip, so a cagey cup tie feels inevitable.\n\nKey storylines:\n\n- **Stockport's form vs Reading's fragility** — the visitors' 4-win streak against a struggling Championship side makes this less of a banana skin than it looks\n- **Defensive solidity** — Stockport's 3-4-3 shape gives them defensive numbers; **L. Bate** and **J. Dacres-Cogley** will be key to shutting down **K. Lisbie** and **P. Lane**\n- **Cup mentality** — Reading need a morale boost; Stockport are hunt mode and won't take their foot off the gas\n\nExpected lineups:\n\n- **Reading**: J. Pereira, P. O'Connor, U. Godwin-Malife, C. Masterson, H. Roberts, L. Wing, A. Rinomhota, R. Williams, K. Lisbie, P. Lane, J. Marriott\n- **Stockport County**: O. Whatmuff, E. O'Connell, E. Pye, M. Jobe, K. Gordon, J. Dacres-Cogley, L. Bate, O. Norwood, J. Diamond, H. Wood, K. Wootton\n\nPrediction:\n\n**1-1 draw** — Stockport's edge in form won't settle it in 90, and both defenses keep things tight. Classic cup fare.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 35.3,
-        "pd": 25.9,
-        "pa": 38.9,
-        "xhg": 1.76,
-        "xag": 1.75,
-        "o25": 60.2,
-        "btts": 63.5,
-        "c95": 54.2,
-        "score": "1-1",
-        "conf": 0.39
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Rochdale",
-      "away": "Newport County",
-      "home_tier": 4,
-      "away_tier": 4,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League Two",
-      "odds": {
-        "h": 2.33,
-        "d": 3.36,
-        "a": 2.75
-      },
-      "event_id": 654273,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.58,
-        "no": 2.25
-      },
-      "ou": {
-        "o15": 1.21,
-        "u15": 4.05,
-        "o25": 1.72,
-        "u25": 2.07,
-        "o35": 2.77,
-        "u35": 1.4
-      },
-      "funfacts": [
-        "When playing at home, Rochdale have not lost to Newport in their last 3 encounters.",
-        "Newport haven't won any of their last 5 away matches."
-      ],
-      "ai_preview": "**Rochdale are the heavy favorites here**, and their recent form suggests they've got every reason to feel confident in this FA Cup clash. 🏆\n\nRochdale's won three of their last five and they're unbeaten at home recently — that's the kind of momentum you want going into a knockout tie. Newport County have been decent (2W-2D from their last four) but they're coming off a loss to Port Vale and haven't quite found that cutting edge.\n\nKey storylines:\n\n- **Rochdale's home advantage** is real — they've dominated this fixture historically with four wins in their last seven meetings\n- **Newport's defensive solidity will be tested** by Rochdale's attacking talent led by **G. Middleton** and **C. Hayes**\n- **J. Wright** in goal for Newport will need to be sharp; Rochdale's expected-goals edge is noticeable\n\nExpected lineups:\n\n- **Rochdale**: N. Ramming, S. Beckwith, K. Wilson, S. Sherring, C. Tasker, H. Gilmour, B. Adeeko, D. Brown, G. Middleton, C. Hayes, S. Waller\n- **Newport County**: J. Wright, L. Jenkins, K. Cameron, C. Brennan, J. Thomas, H. Biggins, Y. Bamba, C. Norman, M. Adu-Poku, G. Garner, K. Etete\n\nPrediction:\n\n**Rochdale 2–1 Newport County**. The hosts' form and home record give them a clear edge here — expect a tense but ultimately comfortable win.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 39.4,
-        "pd": 27.3,
-        "pa": 33.4,
-        "xhg": 2.33,
-        "xag": 1.42,
-        "o25": 55.5,
-        "btts": 59.3,
-        "c95": 49.9,
-        "score": "2-1",
-        "conf": 0.39
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Rotherham",
-      "away": "Bristol Rvs",
-      "home_tier": 4,
-      "away_tier": 4,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League Two",
-      "odds": {
-        "h": 2.93,
-        "d": 3.33,
-        "a": 2.22
-      },
-      "event_id": 654271,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.63,
-        "no": 2.13
-      },
-      "ou": {
-        "o15": 1.24,
-        "u15": 3.71,
-        "o25": 1.82,
-        "u25": 1.93,
-        "o35": 2.97,
-        "u35": 1.35
-      },
-      "venue": "New York Stadium",
-      "funfacts": [
-        "When playing at home, Rotherham have not lost to Bristol Rovers in their last 3 encounters.",
-        "During the last 5 meetings with Rotherham playing at home, Rotherham have won 2 times, there have been 1 draws while Bristol Rovers have won 2 times. The goal difference is 6-4 in favour of Rotherham.",
-        "Bristol Rovers's last away win against Rotherham was in 2013."
-      ],
-      "ai_preview": "**Bristol Rovers are the pick in this FA Cup second-round clash**, but don't expect a thrashing — both sides are inconsistent and this screams 50-50 energy. 🎲\n\nRotherham's oscillating between blowouts (5-0 up, 0-3 down) while Bristol Rovers are grinding out draws and narrow losses. The Rovers have the head-to-head edge over the last 11 meetings, which matters when form is this patchy.\n\nKey storylines:\n\n- **Bristol Rovers' defensive solidity** vs Rotherham's wild inconsistency — Rovers have been tighter at the back recently\n- **J. Fitzgerald and P. Mullin** leading Rotherham's attack against **B. Young** in net; the Rovers' backline (B. Purrington, T. James) will need focus\n- Cup football often punishes the sloppy — expect a cagey, low-scoring affair rather than fireworks\n\nExpected lineups:\n\n- **Rotherham United**: J. Eyestone, D. Iorfa, K. Ngwenya, H. Douglas, D. Hall, J. Buyabu, J. Austerfield, J. Jellis, J. Fitzgerald, P. Mullin, G. Sebine\n- **Bristol Rovers**: B. Young, B. Purrington, T. James, K. Balmer, A. Kilgour, C. Mola, K. Gough, S. Forde, R. Smallwood, F. Cavegn, E. Harrison\n\nPrediction:\n\n**1-1 draw, edge Bristol Rovers** — Rovers nick a draw on the road and fancy their chances in the replay.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 31.2,
-        "pd": 27.5,
-        "pa": 41.2,
-        "xhg": 1.76,
-        "xag": 1.65,
-        "o25": 52.2,
-        "btts": 57.3,
-        "c95": 47.0,
-        "score": "1-1",
-        "conf": 0.41
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Shrewsbury",
-      "away": "Burton",
-      "home_tier": 4,
-      "away_tier": 3,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 2.25,
-        "d": 3.16,
-        "a": 2.97
-      },
-      "event_id": 654272,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.77,
-        "no": 1.95
-      },
-      "ou": {
-        "o15": 1.31,
-        "u15": 3.2,
-        "o25": 2.04,
-        "u25": 1.74,
-        "o35": 3.51,
-        "u35": 1.27
-      },
-      "venue": "Croud Meadow",
-      "funfacts": [
-        "Shrewsbury haven't won any of their last 3 games against Burton.",
-        "Shrewsbury have lost 3 matches in a row.",
-        "During the last 15 meetings with Shrewsbury playing at home, Shrewsbury have won 8 times, there have been 3 draws while Burton have won 4 times. The goal difference is 17-11 in favour of Shrewsbury."
-      ],
-      "ai_preview": "**A cagey cup tie with little separating these two in form and history.** Both sides have wobbled recently, but the head-to-head is tight enough that nothing's given away here. 🏆\n\nShrewsbury's been leaky defensively — three heavy losses in their last five — while Burton sit just slightly steadier with a draw and a shutout win mixed into their own messy spell. This feels like a classic second-round stalemate waiting to happen.\n\nKey storylines:\n\n- **Shrewsbury's back line** under pressure again; will **S. Stubbs** and **W. Boyle** hold firm against Burton's attack?\n- **Burton's inconsistency** mirrored Shrewsbury's own wobbles — both need a cup run to build momentum.\n- Cup football often suits the underdog grind, and both teams have that gritty vibe right now.\n\nExpected lineups:\n\n- **Shrewsbury Town**: W. Brook, S. Stubbs, W. Boyle, J. Ruffels, L. Hoole, T. Sang, K. Berkoe, J. Turner-Cooke, K. Brown, J. Gbode, G. Lloyd\n- **Burton Albion**: C. Addai, R. Rodrigues, J. Sraha, F. Delap, C. Tilt, G. Evans, K. Chauke, C. Webster, C. Vickers, G. Arubi, M. O'Mahony\n\nPrediction:\n\n**1-1 draw** — neither side can find a killer edge, and both will fancy a replay.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 40.5,
-        "pd": 28.8,
-        "pa": 30.7,
-        "xhg": 1.64,
-        "xag": 1.74,
-        "o25": 47.0,
-        "btts": 53.6,
-        "c95": 50.0,
-        "score": "1-1",
-        "conf": 0.4
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "Wigan",
-      "away": "Barnsley",
-      "home_tier": 3,
-      "away_tier": 3,
-      "home_tier_label": "League One",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 2.22,
-        "d": 3.49,
-        "a": 2.81
-      },
-      "event_id": 654200,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.47,
-        "no": 2.49
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.82,
-        "o25": 1.58,
-        "u25": 2.32,
-        "o35": 2.41,
-        "u35": 1.52
-      },
-      "venue": "The Brick Community Stadium",
-      "funfacts": [
-        "Barnsley haven't won in their last 5 games.",
-        "When playing at home, Wigan have not lost to Barnsley in their last 3 encounters.",
-        "Wigan haven't lost in their last 8 games."
-      ],
-      "ai_preview": "**Wigan's resurgence meets Barnsley's nosedive in a classic Cup mismatch.** The Latics are flying high while Barnsley are barely treading water — this feels like a potential ambush waiting to happen. 🏴󐁧󐁢󐁥󐁮󐁧󐁿\n\nWigan have won three of their last five and drawn the other two, sitting pretty on form. Barnsley, meanwhile, have lost four of their last five and look genuinely fragile — only one draw in that run to show for it.\n\nKey storylines:\n\n- **Wigan's midfield control** with Weir and Burrowes will likely dominate possession against a struggling Barnsley outfit\n- **Barnsley's defensive frailty** — conceding three to Bradford and two to Wimbledon suggests C. Slicker will have a busy afternoon\n- **Cup upset potential** — Wigan's H2H edge (6 wins to 2) and current momentum make them heavy favourites, but Costelloe and Hogan need to convert chances\n\nExpected lineups:\n\n- **Wigan Athletic**: J. Whitworth, J. Carragher, F. Burns, C. Barrett, Weir, B. Burrowes, S. Hogan, D. Costelloe, C. Saydee\n- **Barnsley**: C. Slicker, A. Kay, P. Kelly, C. O'Riordan, V. Yoganathan, C. McGeehan, R. Brownlie, M. Kirk, T. Adeyemo\n\nPrediction:\n\n**1-1 draw** — Wigan edges the play but Barnsley nick a scrappy equalizer to escape with a replay.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 41.2,
-        "pd": 26.2,
-        "pa": 32.6,
-        "xhg": 1.96,
-        "xag": 1.53,
-        "o25": 59.9,
-        "btts": 63.0,
-        "c95": 61.8,
-        "score": "1-1",
-        "conf": 0.41
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "15:00",
-      "home": "York",
-      "away": "Carlisle",
-      "home_tier": 4,
-      "away_tier": 5,
-      "home_tier_label": "League Two",
-      "away_tier_label": "National League",
-      "odds": {
-        "h": 1.85,
-        "d": 3.83,
-        "a": 3.47
-      },
-      "event_id": 654201,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.42,
-        "no": 2.66
-      },
-      "ou": {
-        "o15": 1.11,
-        "u15": 5.86,
-        "o25": 1.43,
-        "u25": 2.7,
-        "o35": 2.09,
-        "u35": 1.7
-      },
-      "funfacts": [
-        "When playing at home, York have not lost to Carlisle in their last 6 encounters.",
-        "York haven't lost in any of their last 7 home matches.",
-        "Carlisle have a winning streak of 5 matches away from home."
-      ],
-      "ai_preview": "**York City's holding their form beautifully — Carlisle's red-hot streak collides with an FA Cup battle where history favors the hosts.** 🔴\n\nYork's won 3 of their last 5 and **haven't lost at home in this run**, while Carlisle have found their feet with 4 wins recently. Thing is, the h2h table tells the real story: York dominate this fixture, and they're at the Bootham Crescent where they've looked dangerous.\n\nKey storylines:\n\n- **York's attack** has been clinical — that 4-1 demolition of Shrewsbury shows they can break down defenses when it matters\n- **Carlisle's midfield balance** under pressure: D. Ajiboye and C. Whelan need to control the tempo or York's creativity through A. Hunt and O. Pearce runs wild\n- Home fortress vs visiting momentum — York's unbeaten run at home vs Carlisle's confidence after three straight wins\n\nExpected lineups:\n\n- **York City**: A. McNally, Z. Johnson, H. Boyes, M. Kitching, R. Fallowfield, O. Banks, A. Read, A. Hunt\n- **Carlisle United**: A. Desbois, K. Richardson, B. Nicholson, M. Feeney, R. Linney, D. Ajiboye, C. Whelan, C. Camps\n\nPrediction:\n\n**York City 2–1 Carlisle United**\n\nThe Minstermen's home form and historical edge in this matchup prove decisive. Close but York edge it.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 49.6,
-        "pd": 24.0,
-        "pa": 26.4,
-        "xhg": 2.25,
-        "xag": 1.41,
-        "o25": 65.6,
-        "btts": 65.0,
-        "c95": 55.5,
-        "score": "2-1",
-        "conf": 0.5
-      },
-      "api_h2h": {
-        "n": 6,
-        "w": 3,
-        "d": 3,
-        "l": 0,
-        "m": [
-          [
-            "21/01/2026",
-            0,
-            0,
-            3,
-            "W"
-          ],
-          [
-            "23/09/2025",
-            1,
-            5,
-            0,
-            "W"
-          ],
-          [
-            "23/01/2016",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "19/09/2015",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "14/03/2015",
-            1,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "28/12/2014",
-            0,
-            0,
-            3,
-            "W"
-          ]
-        ],
-        "ag": 2.83
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
-      "time": "17:15",
-      "home": "Dover Athletic",
-      "away": "Leicester",
-      "home_tier": 6,
-      "away_tier": 3,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 11.13,
-        "d": 6.84,
-        "a": 1.17
-      },
-      "event_id": 654268,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.78,
-        "no": 1.94
-      },
-      "ou": {
-        "o15": 1.06,
-        "u15": 7.72,
-        "o25": 1.3,
-        "u25": 3.33,
-        "o35": 1.79,
-        "u35": 1.95
-      },
-      "funfacts": [
-        "Dover haven't lost in their last 6 games.",
-        "Dover have won 4 home matches in a row."
-      ],
-      "ai_preview": "**Dover's fairy tale run meets the step up in class** — National League form is one thing, but the Foxes have quality Leicester simply can't overlook. 🔥\n\nDover have been unstoppable at home, rattling off four wins in five including a 3-2 thriller vs Dorking. Leicester, meanwhile, stumbled badly at Cambridge but bounced back against Mansfield; this is their chance to end the script decisively.\n\nKey storylines:\n\n- **Dover's home fortress** vs a Leicester side that's found form again after that Cambridge shock\n- Can **A. McCarthy** lead the Leicester attack past a Whites backline that's thrived on set pieces and graft\n- **R. Onu** and **C. Andrews** will need to be clinical — Dover's strikeforce has shown teeth all season\n\nExpected lineups:\n\n- **Dover Athletic**: M. Walker, F. Sesay, H. Beadle, J. Jones, R. Charles-Cook, D. Wilson-Braithwaite, E. Williams, G. Wilkinson, J. Bates, C. Andrews, R. Onu\n- **Leicester City**: F. Ravizzoli, L. Thomas, W. O'Hora, K. Doyle, H. Souttar, W. Alves, L. Page, J. Lundstram, E. R. Jacobsen, S. Braybrooke, A. McCarthy\n\nPrediction:\n\n**Leicester City 2-1 Dover Athletic**. The Foxes have too much craft, but expect a proper battle — Dover won't roll over. 🦊",
-      "ai_pred": {
-        "res": "A",
-        "ph": 8.2,
-        "pd": 13.4,
-        "pa": 78.4,
-        "xhg": 2.32,
-        "xag": 1.43,
-        "o25": 71.8,
-        "btts": 53.4,
-        "score": "2-1",
-        "conf": 0.78
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "05/12/2026",
       "time": "20:00",
       "home": "Barrow",
       "away": "Kidderminster",
@@ -2222,23 +1543,23 @@ var FOOTYCUPS = {
       "away_tier_label": "National League",
       "odds": {
         "h": 1.8,
-        "d": 3.59,
-        "a": 3.83
+        "d": 3.63,
+        "a": 3.91
       },
       "event_id": 654275,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.63,
-        "no": 2.15
+        "yes": 1.65,
+        "no": 2.09
       },
       "ou": {
-        "o15": 1.2,
-        "u15": 4.19,
-        "o25": 1.69,
-        "u25": 2.13,
-        "o35": 2.69,
-        "u35": 1.42
+        "o15": 1.21,
+        "u15": 3.88,
+        "o25": 1.71,
+        "u25": 2.02,
+        "o35": 2.73,
+        "u35": 1.39
       },
       "venue": "Holker Street",
       "funfacts": [
@@ -2248,13 +1569,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Barrow's cup pedigree meets Kidderminster's midweek grind** — this is a classic mismatch on paper, with the Bluebirds looking to extend their dominant H2H record. 🔵\n\nBarrow are flying in the league (4 wins in 5), but the FA Cup second round always bites. Kidderminster have wobbled recently — a loss to Harrogate sandwiched between draws — yet they've shown they can nick goals on the road (beat Boston 2-0 away).\n\nKey storylines:\n\n- **Barrow's form vs. cup jeopardy** — the visitors have won 7 of the last 13 head-to-heads, but Saturday's 20:00 kick is a potential banana skin\n- **D. Mooney and M. Lane's attacking class** — Barrow's forward line will be key to unlocking a compact **Kidderminster** backline\n- **Set-piece threat** — both sides lean on transitions; R. Hall and **C. Stewart** could trouble Barrow on the break\n\nExpected lineups:\n\n- **Barrow AFC**: B. Winterbottom, T. Latty-Fairweather, X. Benjamin, P. Otegbayo, M. Oakley, I. Marriott, K. Ward, R. Harper, I. Cameron, M. Lane, D. Mooney\n- **Kidderminster Harriers**: J. Wint, A. MacDonald, C. Harries, O. Tipton, B. Crompton, M. Brogan, C. Hargreaves, D. Davis, R. Hall, M. Reindorf, C. Stewart\n\nPrediction:\n\n**1-1 draw** — Barrow edge it on possession and class, but Kidderminster's resilience keeps them honest. Classic cup fare. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 50.7,
+        "ph": 51.1,
         "pd": 25.4,
-        "pa": 23.8,
+        "pa": 23.5,
         "xhg": 1.5,
         "xag": 1.38,
-        "o25": 55.7,
-        "btts": 56.7,
+        "o25": 54.2,
+        "btts": 55.9,
         "c95": 52.4,
         "score": "1-1",
         "conf": 0.51
@@ -2325,34 +1646,39 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "odds": {
         "h": 4.09,
-        "d": 3.93,
+        "d": 4.06,
         "a": 1.67
       },
       "event_id": 654264,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.59,
-        "no": 2.24
+        "yes": 1.56,
+        "no": 2.25
       },
       "ou": {
-        "o15": 1.16,
-        "u15": 4.74,
-        "o25": 1.57,
-        "u25": 2.35,
-        "o35": 2.44,
-        "u35": 1.5
+        "o15": 1.15,
+        "u15": 4.68,
+        "o25": 1.54,
+        "u25": 2.31,
+        "o35": 2.36,
+        "u35": 1.51
       },
+      "funfacts": [
+        "Blackpool haven't won in their last 5 games.",
+        "Salisbury haven't lost in their last 19 games.",
+        "Salisbury haven't lost in any of their last 12 home matches."
+      ],
       "ai_preview": "**Salisbury's fairy tale crashing into Blackpool's reset mission** — the Isthmian League darlings have won five straight, but the Championship side won't roll over in this Cup tie. 🏆\n\nSalisbury are absolutely flying: six goals, three goals, five goals in their last three matches. Blackpool, though? They're in rebuild mode, winless in five with just two draws to show for it. That's a *massive* gulf on paper.\n\nKey storylines:\n\n- **Salisbury's attacking form vs Blackpool's leaky defence** — the hosts have been ruthless at home and won't want to waste this platform\n- **Blackpool's experience edge** — a Championship outfit should have the nous to weather the storm, even off-form\n- **Set-piece battles** — both sides will be hunting early opportunities in a Cup fixture where one mistake spirals fast\n\nExpected lineups:\n\n- **Salisbury**: W. Henry, R. McIntyre, O. Morgan, J. Sommerton, M. Dabre, C. Bradbury, L. Russe, R. Gallagher\n- **Blackpool**: B. Peacock-Farrell, F. Munroe, Z. Ashworth, O. Casey, J. Brown, A. Morgan, L. Clarkson, I. Niskanen\n\nPrediction:\n\n**Blackpool 3-0** — the Championship class shows up when it matters. Salisbury's run ends here.",
       "ai_pred": {
         "res": "A",
-        "ph": 22.3,
-        "pd": 23.2,
-        "pa": 54.5,
-        "xhg": 3.19,
+        "ph": 22.4,
+        "pd": 22.7,
+        "pa": 54.9,
+        "xhg": 3.21,
         "xag": 0.84,
-        "o25": 60.8,
-        "btts": 58.0,
+        "o25": 60.9,
+        "btts": 58.5,
         "score": "3-0",
         "conf": 0.55
       }
@@ -2370,38 +1696,42 @@ var FOOTYCUPS = {
       "home_tier_label": "National League",
       "away_tier_label": "League One",
       "odds": {
-        "h": 4.8,
-        "d": 4.33,
-        "a": 1.52
+        "h": 5.21,
+        "d": 4.53,
+        "a": 1.48
       },
       "event_id": 654278,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
         "yes": 1.42,
-        "no": 2.66
+        "no": 2.59
       },
       "ou": {
-        "o15": 1.07,
-        "u15": 6.47,
-        "o25": 1.34,
-        "u25": 3.07,
-        "o35": 1.87,
+        "o15": 1.08,
+        "u15": 6.58,
+        "o25": 1.32,
+        "u25": 3.06,
+        "o35": 1.82,
         "u35": 1.87
       },
+      "funfacts": [
+        "Luton haven't lost in their last 10 games.",
+        "Luton have lost none of their last 4 away matches."
+      ],
       "ai_preview": "**Luton's cupboard is bare-ish, but they're still the class act here** — AFC Fylde are flying relative to their usual selves, yet a Championship outfit should still cruise. 🏆\n\nFylde have picked up two wins recently and drew with Kidderminster, so they're not pushovers. Luton, though, are unbeaten in five and coming off back-to-back wins. This screams cup tie: solid underdog effort vs. measured Championship response.\n\nKey storylines:\n\n- **AFC Fylde** chasing history in the FA Cup with momentum on their side, but depth and quality usually tell\n- **Luton Town** in unbeaten form; expect them to control possession and pick their moments\n- Set pieces could be Fylde's best route to something — expect Luton to dominate the middle third\n\nExpected lineups:\n\n- **AFC Fylde**: P. Boyes, H. Broad, C. Whelan, M. Taylor, A. Drewe, C. Merrie, L. McCormick, D. Allen-Hadley, G. Olley, C. Main, M. Matthews-Lewis\n- **Luton Town**: J. Shea, J. Johnson, G. Johnston, M. Andersen, J. Donley, L. Walsh, J. Clark, K. Palmer, D. Gore, I. Jones, N. Wells\n\nPrediction:\n\n**Luton edge it, but Fylde grab a goal.** This one feels tight — expect Luton to dominate but Fylde to nick something on the break or set play. 📺",
       "ai_pred": {
         "res": "A",
-        "ph": 19.0,
-        "pd": 21.1,
-        "pa": 60.0,
+        "ph": 17.7,
+        "pd": 20.3,
+        "pa": 62.0,
         "xhg": 1.9,
         "xag": 1.78,
-        "o25": 69.6,
-        "btts": 65.3,
+        "o25": 69.8,
+        "btts": 64.8,
         "c95": 54.4,
         "score": "1-1",
-        "conf": 0.6
+        "conf": 0.62
       }
     },
     {
@@ -2417,39 +1747,43 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
       "odds": {
-        "h": 3.51,
-        "d": 3.65,
-        "a": 1.87
+        "h": 3.59,
+        "d": 3.71,
+        "a": 1.85
       },
       "event_id": 654277,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.54,
-        "no": 2.33
+        "yes": 1.53,
+        "no": 2.3
       },
       "ou": {
-        "o15": 1.15,
-        "u15": 4.63,
+        "o15": 1.16,
+        "u15": 4.49,
         "o25": 1.58,
-        "u25": 2.31,
-        "o35": 2.43,
+        "u25": 2.23,
+        "o35": 2.42,
         "u35": 1.49
       },
       "venue": "Alexandra Stadium",
+      "funfacts": [
+        "Plymouth haven't won in their last 4 games.",
+        "During the last 7 meetings with Crewe playing at home, Crewe have won 3 times, there have been 0 draws while Plymouth have won 4 times. The goal difference is 14-11 in favour of Plymouth."
+      ],
       "ai_preview": "**Crewe's flying but Plymouth needs a cup run to spark back to life** — the Railwaymen have the form edge, but the Greens' head-to-head pedigree makes this a proper scrap. 🏆\n\nCrewe are on a decent run with 2 wins in their last 5, though they've been leaky (conceded in 3 of those 5). Plymouth, meanwhile, are stuttering at 1W-2D-2L and desperately need a boost; their H2H record here says they've got Crewe's number though (5 wins in the last 10).\n\nKey storylines:\n\n- **Crewe's attack** has looked sharp — J. March and C. McNeill have been dangerous — but can they handle Plymouth's defensive structure?\n- **Plymouth's resilience** in cup ties: their historical advantage over Crewe will matter more than recent league form\n- Set pieces and transitions will be crucial; expect this to be cagey and tight\n\nExpected lineups:\n\n- **Crewe Alexandra**: T. Booth, R. Hutchinson, J. Stephenson, L. Offord, L. Billington, M. Holíček, O. Lunt, J. Gibson, J. White, C. McNeill, J. March\n- **Plymouth Argyle**: M. Cooper, J. Mackenzie, W. Harding, A. Hartridge, J. Edwards, B. Ibrahim, H. White, M. Boateng, R. Curtis, W. Evans, A. Pepple\n\nPrediction:\n\n**1-1 draw** — Plymouth lean to edge through or force extra time. Crewe will create chances but Plymouth's cup pedigree keeps them in it.",
       "ai_pred": {
         "res": "A",
-        "ph": 26.1,
-        "pd": 25.1,
-        "pa": 48.9,
+        "ph": 25.6,
+        "pd": 24.7,
+        "pa": 49.7,
         "xhg": 2.0,
-        "xag": 1.7,
-        "o25": 60.0,
-        "btts": 60.8,
-        "c95": 55.8,
+        "xag": 1.69,
+        "o25": 59.2,
+        "btts": 60.6,
+        "c95": 55.7,
         "score": "1-1",
-        "conf": 0.49
+        "conf": 0.5
       }
     },
     {
@@ -2465,35 +1799,38 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League Two",
       "odds": {
-        "h": 6.65,
-        "d": 4.76,
+        "h": 6.79,
+        "d": 4.81,
         "a": 1.36
       },
       "event_id": 654276,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.61,
-        "no": 2.17
+        "yes": 1.6,
+        "no": 2.15
       },
       "ou": {
-        "o15": 1.1,
-        "u15": 5.75,
+        "o15": 1.11,
+        "u15": 5.55,
         "o25": 1.41,
-        "u25": 2.74,
-        "o35": 2.05,
-        "u35": 1.72
+        "u25": 2.67,
+        "o35": 2.03,
+        "u35": 1.69
       },
+      "funfacts": [
+        "Plymouth have won 7 home matches in a row."
+      ],
       "ai_preview": "**Plymouth Parkway's perfect run crashes into cup reality** — the non-league side has won five straight, but Barnet just demolished Rotherham and have the pedigree to spoil a fairytale. 🏆\n\nParkway are flying in their league and looking slick at home, but Barnet's experience and recent form (3W-1D-1L) gives them the edge despite being away. This could be the moment the bubble deflates — or Parkway prove they're the real deal.\n\nKey storylines:\n\n- **Plymouth Parkway** riding an unstoppable five-game winning streak with crisp home victories\n- **Barnet** showing resilience after the Rochdale loss, bouncing back with a 3-0 demolition of Rotherham\n- Cup football breed: Barnet's fourth-tier pedigree vs. Parkway's blistering domestic form\n\nExpected lineups:\n\n- **Plymouth Parkway**: A. Dearing, J. Ireland, T. Down, E. Palmer, J. Sullivan, L. Afful, M. Williams, R. Garside\n- **Barnet**: M. Cox, M. Kenlock, D. Collinge, N. Tavares, A. Senior, C. Lakin, B. Comley, K. Tshimanga\n\nPrediction:\n\n**1-1 draw** — Barnet's guile keeps Parkway honest; expect a replay.",
       "ai_pred": {
         "res": "A",
-        "ph": 13.7,
-        "pd": 19.2,
-        "pa": 67.1,
-        "xhg": 1.93,
+        "ph": 13.5,
+        "pd": 19.1,
+        "pa": 67.4,
+        "xhg": 1.92,
         "xag": 1.39,
-        "o25": 65.8,
-        "btts": 57.8,
+        "o25": 65.3,
+        "btts": 57.7,
         "score": "1-1",
         "conf": 0.67
       }
@@ -2511,37 +1848,37 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League One",
       "odds": {
-        "h": 5.97,
-        "d": 4.51,
-        "a": 1.42
+        "h": 5.52,
+        "d": 4.33,
+        "a": 1.47
       },
       "event_id": 654197,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.69,
-        "no": 2.06
+        "yes": 1.66,
+        "no": 2.05
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 4.98,
-        "o25": 1.5,
-        "u25": 2.44,
-        "o35": 2.29,
-        "u35": 1.57
+        "o15": 1.16,
+        "u15": 4.56,
+        "o25": 1.54,
+        "u25": 2.28,
+        "o35": 2.37,
+        "u35": 1.51
       },
       "ai_preview": "**Guiseley's red-hot form crashes into a Notts County side trying to find rhythm.** This is peak FA Cup chaos energy — the lower-league darlings with five straight wins hosting a EFL side that's been grinding out draws. 🔥\n\nGuiseley are absolutely flying in the league right now, but cup football rewards teams with pedigree and experience. Notts County have been stuttering badly (one win in five), yet they're the heavy favorite on paper for a reason.\n\nKey storylines:\n\n- **Guiseley's perfect run** comes up against **Notts County's** defensive steel — can the hosts' momentum overcome tier-gap reality?\n- **W. Longbottom** and **J. Thewlis** spearhead Guiseley's attack; expect **D. Kanu** and **N. Tsaroulla** to be Notts' creative outlets\n- Cup football is unpredictable, but Guiseley's lack of EFL experience could matter when it tightens in the second half\n\nExpected lineups:\n\n- **Guiseley AFC**: J. Hall, C. Wilson, A. Lund, E. Owen, J. Tinker, C. Staniland, H. Hopper, F. Sinfield, J. Emmett, J. Thewlis, W. Longbottom\n- **Notts County**: J. Belshaw, I. Samuels-Smith, J. Bedeau, L. Ness, J. Gibbons, R. McDonald, R. Finneran, S. Robertson, N. Tsaroulla, D. Kanu, C. Roberts\n\nPrediction:\n\n**1-1 draw**, edge to **Notts County** to get through on the replay. Guiseley's form is electric but Notts' experience just barely holds.",
       "ai_pred": {
         "res": "A",
-        "ph": 15.3,
-        "pd": 20.3,
-        "pa": 64.4,
+        "ph": 16.4,
+        "pd": 21.0,
+        "pa": 62.6,
         "xhg": 2.0,
         "xag": 1.12,
-        "o25": 61.8,
-        "btts": 55.1,
+        "o25": 59.8,
+        "btts": 55.4,
         "score": "1-1",
-        "conf": 0.64
+        "conf": 0.63
       }
     },
     {
@@ -27877,6 +27214,248 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "fthg": 0,
       "ftag": 2,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654198,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Chesterfield",
+      "away": "Cheltenham",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League Two",
+      "fthg": 3,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654199,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Exeter",
+      "away": "Stevenage",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League One",
+      "fthg": 3,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654200,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Wigan",
+      "away": "Barnsley",
+      "home_tier": 3,
+      "away_tier": 3,
+      "home_tier_label": "League One",
+      "away_tier_label": "League One",
+      "fthg": 2,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654201,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "York",
+      "away": "Carlisle",
+      "home_tier": 4,
+      "away_tier": 5,
+      "home_tier_label": "League Two",
+      "away_tier_label": "National League",
+      "fthg": 6,
+      "ftag": 2,
+      "ftr": "H",
+      "hthg": 3,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654265,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Port Vale",
+      "away": "Leyton Orient",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League One",
+      "fthg": 2,
+      "ftag": 2,
+      "ftr": "D",
+      "hthg": 2,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654267,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Grimsby",
+      "away": "Oldham",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League Two",
+      "fthg": 3,
+      "ftag": 2,
+      "ftr": "H",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654270,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Reading",
+      "away": "Stockport",
+      "home_tier": 3,
+      "away_tier": 3,
+      "home_tier_label": "League One",
+      "away_tier_label": "League One",
+      "fthg": 2,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654271,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Rotherham",
+      "away": "Bristol Rvs",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League Two",
+      "fthg": 3,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 3,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654272,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Shrewsbury",
+      "away": "Burton",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League One",
+      "fthg": 3,
+      "ftag": 2,
+      "ftr": "H",
+      "hthg": 1,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654273,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Rochdale",
+      "away": "Newport County",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League Two",
+      "fthg": 2,
+      "ftag": 3,
+      "ftr": "A",
+      "hthg": 1,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654274,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Colchester",
+      "away": "Mansfield",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League One",
+      "fthg": 0,
+      "ftag": 1,
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
