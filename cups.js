@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-05T17:52:16Z",
+  "updated": "2026-12-06T03:06:49Z",
   "competitions": [
     "FA Cup",
     "Carabao Cup",
@@ -820,8 +820,58 @@ var FOOTYCUPS = {
       "div": "FRC",
       "league": "Coupe de France",
       "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
+      "date": "18/12/2026",
+      "time": "19:45",
+      "home": "Stade Bordelais",
+      "away": "Lorient",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656592,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "18/12/2026",
+      "time": "19:45",
+      "home": "US Oberlauterbach Eberbach",
+      "away": "Strasbourg",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656608,
+      "round": 32,
+      "round_name": "Round of 64",
+      "api_h2h": {
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "12/11/2016",
+            1,
+            0,
+            2,
+            "L"
+          ]
+        ],
+        "ag": 2.0
+      }
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "18/12/2026",
+      "time": "20:00",
       "home": "CA Pontarlier",
       "away": "St Etienne",
       "home_tier": 4,
@@ -837,42 +887,8 @@ var FOOTYCUPS = {
       "div": "FRC",
       "league": "Coupe de France",
       "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Chambly",
-      "away": "SAS Épinal",
-      "home_tier": 3,
-      "away_tier": 4,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "Lower Tier",
-      "odds": null,
-      "event_id": 656597,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Chateaubriant",
-      "away": "Brest",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656583,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
+      "date": "19/12/2026",
+      "time": "12:00",
       "home": "ES Thaon",
       "away": "Quevilly - Rouen Métropole",
       "home_tier": 4,
@@ -888,92 +904,8 @@ var FOOTYCUPS = {
       "div": "FRC",
       "league": "Coupe de France",
       "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "FC Bressuire",
-      "away": "Genêts Anglet",
-      "home_tier": 4,
-      "away_tier": 4,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Lower Tier",
-      "odds": null,
-      "event_id": 656590,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "FC Fleury",
-      "away": "Concarneau",
-      "home_tier": 4,
-      "away_tier": 3,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Lower Tier (Hist)",
-      "odds": null,
-      "event_id": 656603,
-      "round": 32,
-      "round_name": "Round of 64",
-      "api_h2h": {
-        "n": 1,
-        "w": 0,
-        "d": 0,
-        "l": 1,
-        "m": [
-          [
-            "07/11/2026",
-            0,
-            2,
-            0,
-            "L"
-          ]
-        ],
-        "ag": 2.0
-      }
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "FC St Paul en Jarez",
-      "away": "Troyes",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656586,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Lannion",
-      "away": "Le Mans",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656589,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
+      "date": "19/12/2026",
+      "time": "12:00",
       "home": "Les Ulis",
       "away": "AS Saint-Ouen L'Aumône",
       "home_tier": 4,
@@ -989,8 +921,26 @@ var FOOTYCUPS = {
       "div": "FRC",
       "league": "Coupe de France",
       "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
+      "date": "19/12/2026",
+      "time": "14:30",
+      "home": "Chambly",
+      "away": "SAS Épinal",
+      "home_tier": 3,
+      "away_tier": 4,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656597,
+      "round": 32,
+      "round_name": "Round of 64",
+      "venue": "Stade Pierre Brisson"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "14:30",
       "home": "Limonest FC",
       "away": "Annecy",
       "home_tier": 4,
@@ -1006,8 +956,280 @@ var FOOTYCUPS = {
       "div": "FRC",
       "league": "Coupe de France",
       "is_cup": true,
+      "date": "19/12/2026",
+      "time": "14:30",
+      "home": "Montpellier",
+      "away": "La Tamponnaise",
+      "home_tier": 2,
+      "away_tier": 4,
+      "home_tier_label": "Ligue 2",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656585,
+      "round": 32,
+      "round_name": "Round of 64",
+      "venue": "Stade de la Mosson"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "14:30",
+      "home": "Nimes",
+      "away": "AS Cannes",
+      "home_tier": 3,
+      "away_tier": 4,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656579,
+      "round": 32,
+      "round_name": "Round of 64",
+      "venue": "Stade des Costieres",
+      "api_h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 1,
+        "l": 0,
+        "m": [
+          [
+            "25/01/1992",
+            0,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "28/08/1991",
+            1,
+            2,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 1.5
+      }
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "14:30",
+      "home": "Reims",
+      "away": "FC Rouen",
+      "home_tier": 2,
+      "away_tier": 4,
+      "home_tier_label": "Ligue 2",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656600,
+      "round": 32,
+      "round_name": "Round of 64",
+      "venue": "Stade Auguste Delaune",
+      "api_h2h": {
+        "n": 2,
+        "w": 2,
+        "d": 0,
+        "l": 0,
+        "m": [
+          [
+            "04/03/1978",
+            0,
+            1,
+            2,
+            "W"
+          ],
+          [
+            "14/10/1977",
+            1,
+            3,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 3.5
+      }
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "14:30",
+      "home": "St Pryvé St Hilaire FC",
+      "away": "Orleans",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Lower Tier (Hist)",
+      "odds": null,
+      "event_id": 656581,
+      "round": 32,
+      "round_name": "Round of 64",
+      "api_h2h": {
+        "n": 1,
+        "w": 1,
+        "d": 0,
+        "l": 0,
+        "m": [
+          [
+            "12/10/2013",
+            1,
+            2,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 3.0
+      }
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "17:00",
+      "home": "Chateaubriant",
+      "away": "Brest",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656583,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "17:00",
+      "home": "FC St Paul en Jarez",
+      "away": "Troyes",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656586,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "17:00",
+      "home": "Lannion",
+      "away": "Le Mans",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656589,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "17:00",
+      "home": "Racing Club de France",
+      "away": "Le Havre",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656607,
+      "round": 32,
+      "round_name": "Round of 64",
+      "api_h2h": {
+        "n": 4,
+        "w": 2,
+        "d": 2,
+        "l": 0,
+        "m": [
+          [
+            "05/03/1988",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "02/09/1987",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "05/12/1986",
+            0,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "08/08/1986",
+            1,
+            2,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 2.75
+      }
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "17:00",
+      "home": "US Cosne",
+      "away": "Auxerre",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656587,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "19/12/2026",
+      "time": "20:00",
+      "home": "Saint-Pierre Milizac",
+      "away": "Paris SG",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656596,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
       "date": "20/12/2026",
-      "time": "13:00",
+      "time": "13:45",
       "home": "Lyon",
       "away": "Nancy",
       "home_tier": 1,
@@ -1076,66 +1298,7 @@ var FOOTYCUPS = {
       "league": "Coupe de France",
       "is_cup": true,
       "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Montpellier",
-      "away": "La Tamponnaise",
-      "home_tier": 2,
-      "away_tier": 4,
-      "home_tier_label": "Ligue 2",
-      "away_tier_label": "Lower Tier",
-      "odds": null,
-      "event_id": 656585,
-      "round": 32,
-      "round_name": "Round of 64",
-      "venue": "Stade de la Mosson"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Nimes",
-      "away": "AS Cannes",
-      "home_tier": 3,
-      "away_tier": 4,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "Lower Tier",
-      "odds": null,
-      "event_id": 656579,
-      "round": 32,
-      "round_name": "Round of 64",
-      "venue": "Stade des Costieres",
-      "api_h2h": {
-        "n": 2,
-        "w": 1,
-        "d": 1,
-        "l": 0,
-        "m": [
-          [
-            "25/01/1992",
-            0,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "28/08/1991",
-            1,
-            2,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 1.5
-      }
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
+      "time": "13:45",
       "home": "Paris FC",
       "away": "Sochaux",
       "home_tier": 1,
@@ -1153,118 +1316,7 @@ var FOOTYCUPS = {
       "league": "Coupe de France",
       "is_cup": true,
       "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Racing Club de France",
-      "away": "Le Havre",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656607,
-      "round": 32,
-      "round_name": "Round of 64",
-      "api_h2h": {
-        "n": 4,
-        "w": 2,
-        "d": 2,
-        "l": 0,
-        "m": [
-          [
-            "05/03/1988",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "02/09/1987",
-            1,
-            2,
-            0,
-            "W"
-          ],
-          [
-            "05/12/1986",
-            0,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "08/08/1986",
-            1,
-            2,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 2.75
-      }
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Reims",
-      "away": "FC Rouen",
-      "home_tier": 2,
-      "away_tier": 4,
-      "home_tier_label": "Ligue 2",
-      "away_tier_label": "Lower Tier",
-      "odds": null,
-      "event_id": 656600,
-      "round": 32,
-      "round_name": "Round of 64",
-      "api_h2h": {
-        "n": 2,
-        "w": 2,
-        "d": 0,
-        "l": 0,
-        "m": [
-          [
-            "04/03/1978",
-            0,
-            1,
-            2,
-            "W"
-          ],
-          [
-            "14/10/1977",
-            1,
-            3,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 3.5
-      }
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Riviera FC",
-      "away": "Monaco",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656580,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
+      "time": "13:45",
       "home": "Sable Sur Sarthe",
       "away": "Rennes",
       "home_tier": 4,
@@ -1281,74 +1333,7 @@ var FOOTYCUPS = {
       "league": "Coupe de France",
       "is_cup": true,
       "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Saint-Pierre Milizac",
-      "away": "Paris SG",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656596,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "St Pryvé St Hilaire FC",
-      "away": "Orleans",
-      "home_tier": 4,
-      "away_tier": 3,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Lower Tier (Hist)",
-      "odds": null,
-      "event_id": 656581,
-      "round": 32,
-      "round_name": "Round of 64",
-      "api_h2h": {
-        "n": 1,
-        "w": 1,
-        "d": 0,
-        "l": 0,
-        "m": [
-          [
-            "12/10/2013",
-            1,
-            2,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 3.0
-      }
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "Stade Bordelais",
-      "away": "Lorient",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656592,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
+      "time": "13:45",
       "home": "US Castanet",
       "away": "Marseille",
       "home_tier": 4,
@@ -1365,108 +1350,7 @@ var FOOTYCUPS = {
       "league": "Coupe de France",
       "is_cup": true,
       "date": "20/12/2026",
-      "time": "13:00",
-      "home": "US Cosne",
-      "away": "Auxerre",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656587,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "US Marseille Endoume Catalans",
-      "away": "Bourg-en-Bresse",
-      "home_tier": 4,
-      "away_tier": 4,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Lower Tier",
-      "odds": null,
-      "event_id": 656584,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "US Oberlauterbach Eberbach",
-      "away": "Strasbourg",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656608,
-      "round": 32,
-      "round_name": "Round of 64",
-      "api_h2h": {
-        "n": 1,
-        "w": 0,
-        "d": 0,
-        "l": 1,
-        "m": [
-          [
-            "12/11/2016",
-            1,
-            0,
-            2,
-            "L"
-          ]
-        ],
-        "ag": 2.0
-      }
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "US Pays de Saint-Omer",
-      "away": "Racing Besançon",
-      "home_tier": 4,
-      "away_tier": 4,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Lower Tier",
-      "odds": null,
-      "event_id": 656604,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
-      "home": "US Reipertswiller",
-      "away": "Lens",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 656598,
-      "round": 32,
-      "round_name": "Round of 64"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "20/12/2026",
-      "time": "13:00",
+      "time": "13:45",
       "home": "Valenciennes",
       "away": "Lille",
       "home_tier": 3,
@@ -1530,107 +1414,122 @@ var FOOTYCUPS = {
       }
     },
     {
-      "div": "ENC",
-      "league": "FA Cup",
+      "div": "FRC",
+      "league": "Coupe de France",
       "is_cup": true,
-      "date": "05/12/2026",
-      "time": "20:00",
-      "home": "Barrow",
-      "away": "Kidderminster",
-      "home_tier": 5,
-      "away_tier": 5,
-      "home_tier_label": "National League",
-      "away_tier_label": "National League",
-      "odds": {
-        "h": 1.8,
-        "d": 3.63,
-        "a": 3.91
-      },
-      "event_id": 654275,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.65,
-        "no": 2.09
-      },
-      "ou": {
-        "o15": 1.21,
-        "u15": 3.88,
-        "o25": 1.71,
-        "u25": 2.02,
-        "o35": 2.73,
-        "u35": 1.39
-      },
-      "venue": "Holker Street",
-      "funfacts": [
-        "When playing at home, Barrow have not lost to Kidderminster in their last 7 encounters.",
-        "During the last 7 meetings with Barrow playing at home, Barrow have won 5 times, there have been 2 draws while Kidderminster have won 0 times. The goal difference is 10-4 in favour of Barrow."
-      ],
-      "ai_preview": "**Barrow's cup pedigree meets Kidderminster's midweek grind** — this is a classic mismatch on paper, with the Bluebirds looking to extend their dominant H2H record. 🔵\n\nBarrow are flying in the league (4 wins in 5), but the FA Cup second round always bites. Kidderminster have wobbled recently — a loss to Harrogate sandwiched between draws — yet they've shown they can nick goals on the road (beat Boston 2-0 away).\n\nKey storylines:\n\n- **Barrow's form vs. cup jeopardy** — the visitors have won 7 of the last 13 head-to-heads, but Saturday's 20:00 kick is a potential banana skin\n- **D. Mooney and M. Lane's attacking class** — Barrow's forward line will be key to unlocking a compact **Kidderminster** backline\n- **Set-piece threat** — both sides lean on transitions; R. Hall and **C. Stewart** could trouble Barrow on the break\n\nExpected lineups:\n\n- **Barrow AFC**: B. Winterbottom, T. Latty-Fairweather, X. Benjamin, P. Otegbayo, M. Oakley, I. Marriott, K. Ward, R. Harper, I. Cameron, M. Lane, D. Mooney\n- **Kidderminster Harriers**: J. Wint, A. MacDonald, C. Harries, O. Tipton, B. Crompton, M. Brogan, C. Hargreaves, D. Davis, R. Hall, M. Reindorf, C. Stewart\n\nPrediction:\n\n**1-1 draw** — Barrow edge it on possession and class, but Kidderminster's resilience keeps them honest. Classic cup fare. ⚽",
-      "ai_pred": {
-        "res": "H",
-        "ph": 51.1,
-        "pd": 25.4,
-        "pa": 23.5,
-        "xhg": 1.5,
-        "xag": 1.38,
-        "o25": 54.2,
-        "btts": 55.9,
-        "c95": 52.4,
-        "score": "1-1",
-        "conf": 0.51
-      },
+      "date": "20/12/2026",
+      "time": "16:30",
+      "home": "FC Bressuire",
+      "away": "Genêts Anglet",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656590,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "20/12/2026",
+      "time": "16:30",
+      "home": "FC Fleury",
+      "away": "Concarneau",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Lower Tier (Hist)",
+      "odds": null,
+      "event_id": 656603,
+      "round": 32,
+      "round_name": "Round of 64",
       "api_h2h": {
-        "n": 13,
-        "w": 7,
-        "d": 4,
-        "l": 2,
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1,
         "m": [
           [
-            "31/08/2026",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "16/04/2016",
-            0,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "26/09/2015",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "05/01/2013",
+            "07/11/2026",
             0,
             2,
             0,
             "L"
-          ],
-          [
-            "01/09/2012",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "03/03/2012",
-            0,
-            1,
-            2,
-            "W"
           ]
         ],
         "ag": 2.0
       }
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "20/12/2026",
+      "time": "16:30",
+      "home": "Riviera FC",
+      "away": "Monaco",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656580,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "20/12/2026",
+      "time": "16:30",
+      "home": "US Marseille Endoume Catalans",
+      "away": "Bourg-en-Bresse",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656584,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "20/12/2026",
+      "time": "16:30",
+      "home": "US Pays de Saint-Omer",
+      "away": "Racing Besançon",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656604,
+      "round": 32,
+      "round_name": "Round of 64"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "20/12/2026",
+      "time": "20:00",
+      "home": "US Reipertswiller",
+      "away": "Lens",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 656598,
+      "round": 32,
+      "round_name": "Round of 64"
     },
     {
       "div": "ENC",
@@ -1645,24 +1544,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League One",
       "odds": {
-        "h": 4.09,
-        "d": 4.06,
-        "a": 1.67
+        "h": 4.06,
+        "d": 4.04,
+        "a": 1.68
       },
       "event_id": 654264,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.56,
-        "no": 2.25
+        "yes": 1.55,
+        "no": 2.27
       },
       "ou": {
-        "o15": 1.15,
-        "u15": 4.68,
-        "o25": 1.54,
-        "u25": 2.31,
-        "o35": 2.36,
-        "u35": 1.51
+        "o15": 1.16,
+        "u15": 4.71,
+        "o25": 1.53,
+        "u25": 2.33,
+        "o35": 2.33,
+        "u35": 1.53
       },
       "funfacts": [
         "Blackpool haven't won in their last 5 games.",
@@ -1672,13 +1571,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Salisbury's fairy tale crashing into Blackpool's reset mission** — the Isthmian League darlings have won five straight, but the Championship side won't roll over in this Cup tie. 🏆\n\nSalisbury are absolutely flying: six goals, three goals, five goals in their last three matches. Blackpool, though? They're in rebuild mode, winless in five with just two draws to show for it. That's a *massive* gulf on paper.\n\nKey storylines:\n\n- **Salisbury's attacking form vs Blackpool's leaky defence** — the hosts have been ruthless at home and won't want to waste this platform\n- **Blackpool's experience edge** — a Championship outfit should have the nous to weather the storm, even off-form\n- **Set-piece battles** — both sides will be hunting early opportunities in a Cup fixture where one mistake spirals fast\n\nExpected lineups:\n\n- **Salisbury**: W. Henry, R. McIntyre, O. Morgan, J. Sommerton, M. Dabre, C. Bradbury, L. Russe, R. Gallagher\n- **Blackpool**: B. Peacock-Farrell, F. Munroe, Z. Ashworth, O. Casey, J. Brown, A. Morgan, L. Clarkson, I. Niskanen\n\nPrediction:\n\n**Blackpool 3-0** — the Championship class shows up when it matters. Salisbury's run ends here.",
       "ai_pred": {
         "res": "A",
-        "ph": 22.4,
+        "ph": 22.6,
         "pd": 22.7,
-        "pa": 54.9,
-        "xhg": 3.21,
+        "pa": 54.7,
+        "xhg": 3.25,
         "xag": 0.84,
-        "o25": 60.9,
-        "btts": 58.5,
+        "o25": 61.3,
+        "btts": 58.9,
         "score": "3-0",
         "conf": 0.55
       }
@@ -1697,7 +1596,7 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "odds": {
         "h": 5.21,
-        "d": 4.53,
+        "d": 4.55,
         "a": 1.48
       },
       "event_id": 654278,
@@ -1705,14 +1604,14 @@ var FOOTYCUPS = {
       "round_name": "Round 2",
       "btts": {
         "yes": 1.42,
-        "no": 2.59
+        "no": 2.6
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.58,
+        "u15": 6.57,
         "o25": 1.32,
-        "u25": 3.06,
-        "o35": 1.82,
+        "u25": 3.07,
+        "o35": 1.83,
         "u35": 1.87
       },
       "funfacts": [
@@ -1722,14 +1621,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Luton's cupboard is bare-ish, but they're still the class act here** — AFC Fylde are flying relative to their usual selves, yet a Championship outfit should still cruise. 🏆\n\nFylde have picked up two wins recently and drew with Kidderminster, so they're not pushovers. Luton, though, are unbeaten in five and coming off back-to-back wins. This screams cup tie: solid underdog effort vs. measured Championship response.\n\nKey storylines:\n\n- **AFC Fylde** chasing history in the FA Cup with momentum on their side, but depth and quality usually tell\n- **Luton Town** in unbeaten form; expect them to control possession and pick their moments\n- Set pieces could be Fylde's best route to something — expect Luton to dominate the middle third\n\nExpected lineups:\n\n- **AFC Fylde**: P. Boyes, H. Broad, C. Whelan, M. Taylor, A. Drewe, C. Merrie, L. McCormick, D. Allen-Hadley, G. Olley, C. Main, M. Matthews-Lewis\n- **Luton Town**: J. Shea, J. Johnson, G. Johnston, M. Andersen, J. Donley, L. Walsh, J. Clark, K. Palmer, D. Gore, I. Jones, N. Wells\n\nPrediction:\n\n**Luton edge it, but Fylde grab a goal.** This one feels tight — expect Luton to dominate but Fylde to nick something on the break or set play. 📺",
       "ai_pred": {
         "res": "A",
-        "ph": 17.7,
-        "pd": 20.3,
-        "pa": 62.0,
-        "xhg": 1.9,
-        "xag": 1.78,
-        "o25": 69.8,
+        "ph": 17.6,
+        "pd": 20.2,
+        "pa": 62.1,
+        "xhg": 1.92,
+        "xag": 1.79,
+        "o25": 69.9,
         "btts": 64.8,
-        "c95": 54.4,
+        "c95": 55.4,
         "score": "1-1",
         "conf": 0.62
       }
@@ -1747,7 +1646,7 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
       "odds": {
-        "h": 3.59,
+        "h": 3.58,
         "d": 3.71,
         "a": 1.85
       },
@@ -1756,14 +1655,14 @@ var FOOTYCUPS = {
       "round_name": "Round 2",
       "btts": {
         "yes": 1.53,
-        "no": 2.3
+        "no": 2.31
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.49,
-        "o25": 1.58,
-        "u25": 2.23,
-        "o35": 2.42,
+        "u15": 4.51,
+        "o25": 1.57,
+        "u25": 2.25,
+        "o35": 2.41,
         "u35": 1.49
       },
       "venue": "Alexandra Stadium",
@@ -1776,12 +1675,12 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 25.6,
         "pd": 24.7,
-        "pa": 49.7,
-        "xhg": 2.0,
-        "xag": 1.69,
-        "o25": 59.2,
-        "btts": 60.6,
-        "c95": 55.7,
+        "pa": 49.6,
+        "xhg": 2.02,
+        "xag": 1.71,
+        "o25": 59.5,
+        "btts": 60.8,
+        "c95": 56.8,
         "score": "1-1",
         "conf": 0.5
       }
@@ -1799,24 +1698,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League Two",
       "odds": {
-        "h": 6.79,
-        "d": 4.81,
+        "h": 6.78,
+        "d": 4.85,
         "a": 1.36
       },
       "event_id": 654276,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
-        "yes": 1.6,
+        "yes": 1.61,
         "no": 2.15
       },
       "ou": {
         "o15": 1.11,
-        "u15": 5.55,
+        "u15": 5.58,
         "o25": 1.41,
-        "u25": 2.67,
+        "u25": 2.68,
         "o35": 2.03,
-        "u35": 1.69
+        "u35": 1.7
       },
       "funfacts": [
         "Plymouth have won 7 home matches in a row."
@@ -1825,14 +1724,14 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 13.5,
-        "pd": 19.1,
-        "pa": 67.4,
-        "xhg": 1.92,
-        "xag": 1.39,
-        "o25": 65.3,
-        "btts": 57.7,
+        "pd": 18.9,
+        "pa": 67.5,
+        "xhg": 1.94,
+        "xag": 1.4,
+        "o25": 65.4,
+        "btts": 57.6,
         "score": "1-1",
-        "conf": 0.67
+        "conf": 0.68
       }
     },
     {
@@ -1848,8 +1747,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League One",
       "odds": {
-        "h": 5.52,
-        "d": 4.33,
+        "h": 5.5,
+        "d": 4.31,
         "a": 1.47
       },
       "event_id": 654197,
@@ -1861,24 +1760,24 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.56,
-        "o25": 1.54,
+        "u15": 4.55,
+        "o25": 1.55,
         "u25": 2.28,
-        "o35": 2.37,
-        "u35": 1.51
+        "o35": 2.38,
+        "u35": 1.5
       },
       "ai_preview": "**Guiseley's red-hot form crashes into a Notts County side trying to find rhythm.** This is peak FA Cup chaos energy — the lower-league darlings with five straight wins hosting a EFL side that's been grinding out draws. 🔥\n\nGuiseley are absolutely flying in the league right now, but cup football rewards teams with pedigree and experience. Notts County have been stuttering badly (one win in five), yet they're the heavy favorite on paper for a reason.\n\nKey storylines:\n\n- **Guiseley's perfect run** comes up against **Notts County's** defensive steel — can the hosts' momentum overcome tier-gap reality?\n- **W. Longbottom** and **J. Thewlis** spearhead Guiseley's attack; expect **D. Kanu** and **N. Tsaroulla** to be Notts' creative outlets\n- Cup football is unpredictable, but Guiseley's lack of EFL experience could matter when it tightens in the second half\n\nExpected lineups:\n\n- **Guiseley AFC**: J. Hall, C. Wilson, A. Lund, E. Owen, J. Tinker, C. Staniland, H. Hopper, F. Sinfield, J. Emmett, J. Thewlis, W. Longbottom\n- **Notts County**: J. Belshaw, I. Samuels-Smith, J. Bedeau, L. Ness, J. Gibbons, R. McDonald, R. Finneran, S. Robertson, N. Tsaroulla, D. Kanu, C. Roberts\n\nPrediction:\n\n**1-1 draw**, edge to **Notts County** to get through on the replay. Guiseley's form is electric but Notts' experience just barely holds.",
       "ai_pred": {
         "res": "A",
-        "ph": 16.4,
-        "pd": 21.0,
-        "pa": 62.6,
-        "xhg": 2.0,
-        "xag": 1.12,
-        "o25": 59.8,
-        "btts": 55.4,
+        "ph": 16.7,
+        "pd": 21.3,
+        "pa": 62.0,
+        "xhg": 2.02,
+        "xag": 1.13,
+        "o25": 59.6,
+        "btts": 55.3,
         "score": "1-1",
-        "conf": 0.63
+        "conf": 0.62
       }
     },
     {
@@ -2066,6 +1965,93 @@ var FOOTYCUPS = {
       "event_id": 656542,
       "round": 5,
       "round_name": "Round 5"
+    },
+    {
+      "div": "PTC",
+      "league": "Taça de Portugal",
+      "is_cup": true,
+      "date": "03/01/2027",
+      "time": "15:30",
+      "home": "Farense",
+      "away": "Académica Coimbra",
+      "home_tier": 2,
+      "away_tier": 3,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656543,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Estádio de São Luís",
+      "api_h2h": {
+        "n": 6,
+        "w": 2,
+        "d": 2,
+        "l": 2,
+        "m": [
+          [
+            "14/05/2022",
+            0,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "03/02/2022",
+            1,
+            3,
+            1,
+            "W"
+          ],
+          [
+            "09/11/2019",
+            0,
+            1,
+            2,
+            "W"
+          ],
+          [
+            "27/07/2019",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "17/02/2019",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "23/09/2018",
+            1,
+            0,
+            2,
+            "L"
+          ]
+        ],
+        "ag": 2.0
+      }
+    },
+    {
+      "div": "PTC",
+      "league": "Taça de Portugal",
+      "is_cup": true,
+      "date": "03/01/2027",
+      "time": "18:00",
+      "home": "Gil Vicente",
+      "away": "Sp Braga",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Primeira Liga",
+      "away_tier_label": "Primeira Liga",
+      "odds": null,
+      "event_id": 656544,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Estádio Cidade de Barcelos"
     }
   ],
   "results": [
@@ -27330,7 +27316,11 @@ var FOOTYCUPS = {
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2"
+      "round_name": "Round 2",
+      "pen": {
+        "h": 3,
+        "a": 5
+      }
     },
     {
       "event_id": 654267,
@@ -27433,14 +27423,18 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "League Two",
       "fthg": 2,
-      "ftag": 3,
-      "ftr": "A",
+      "ftag": 2,
+      "ftr": "D",
       "hthg": 1,
       "htag": 1,
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 2"
+      "round_name": "Round 2",
+      "et": {
+        "h": 0,
+        "a": 1
+      }
     },
     {
       "event_id": 654274,
@@ -27463,6 +27457,58 @@ var FOOTYCUPS = {
       "ac": 0,
       "tc": 0,
       "round_name": "Round 2"
+    },
+    {
+      "event_id": 654268,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Dover Athletic",
+      "away": "Leicester",
+      "home_tier": 6,
+      "away_tier": 3,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "League One",
+      "fthg": 0,
+      "ftag": 5,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 2,
+      "hc": 2,
+      "ac": 6,
+      "tc": 8,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654275,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "05/12/2026",
+      "round": 2,
+      "home": "Barrow",
+      "away": "Kidderminster",
+      "home_tier": 5,
+      "away_tier": 5,
+      "home_tier_label": "National League",
+      "away_tier_label": "National League",
+      "fthg": 2,
+      "ftag": 2,
+      "ftr": "D",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 15,
+      "ac": 5,
+      "tc": 20,
+      "round_name": "Round 2",
+      "et": {
+        "h": 1,
+        "a": 1
+      },
+      "pen": {
+        "h": 5,
+        "a": 3
+      }
     }
   ]
 };
