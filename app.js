@@ -3115,18 +3115,20 @@ const FootyTheme = (function () {
   }
 
   function updateFixtureCouponChips(matchId) {
-    var container = document.querySelector(
+    var containers = document.querySelectorAll(
       '[data-fixture-id="' + CSS.escape(matchId) + '"]',
     );
-    if (!container) return;
+    if (!containers.length) return;
     var cur = getCouponLeg(matchId);
-    container.querySelectorAll(".fixture-coupon-chip").forEach(function (btn) {
-      var p = btn.getAttribute("data-pick");
-      if (cur && cur.pick === p) {
-        btn.classList.add("active");
-      } else {
-        btn.classList.remove("active");
-      }
+    containers.forEach(function (container) {
+      container.querySelectorAll(".fixture-coupon-chip").forEach(function (btn) {
+        var p = btn.getAttribute("data-pick");
+        if (cur && cur.pick === p) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
     });
   }
 
@@ -6266,14 +6268,11 @@ const FootyTheme = (function () {
 
     const filtered = fTodayOnly ? todayList : baseFiltered;
 
-    // For Upcoming Fixtures (non-cup), separate today's matches into the top
-    // grouped Today's Fixtures section and keep future dates below (no dupes).
+    // For Upcoming Fixtures (non-cup), show the grouped Today's Fixtures panel
+    // at top while always keeping complete league sections in view below—even
+    // when Today's Fixtures is collapsed or Today Only is active.
     const showTodaySection = !isCup && todayList.length > 0;
-    const leagueListSource = showTodaySection
-      ? fTodayOnly
-        ? []
-        : baseFiltered.filter((fix) => fix.date !== _todayStr)
-      : filtered;
+    const leagueListSource = filtered;
 
     // Group by league / cup competition preserving order of occurrence
     const groups = {};
@@ -6387,9 +6386,12 @@ const FootyTheme = (function () {
         renderTodayFixturesSection(todayList, todayDateLabel, isMobile),
       );
       if (leaguesOrder.length > 0) {
+        const dividerLabel = fTodayOnly
+          ? "Today&rsquo;s Fixtures by League"
+          : "All League Fixtures";
         parts.push(
           `<div class="upcoming-section-divider">` +
-            `<h2 class="upcoming-divider-title">Upcoming Schedule</h2>` +
+            `<h2 class="upcoming-divider-title">${dividerLabel}</h2>` +
             `<span class="upcoming-divider-meta">${leagueListSource.length} ${leagueListSource.length === 1 ? "match" : "matches"} &middot; ${leaguesOrder.length} ${leaguesOrder.length === 1 ? "league" : "leagues"}</span>` +
             `</div>`,
         );
