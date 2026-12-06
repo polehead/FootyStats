@@ -433,6 +433,7 @@ const FootyTheme = (function () {
   let fFtHome = null; // null = any, number = exact FT home goals
   let fFtAway = null; // null = any, number = exact FT away goals
   let fTodayOnly = false; // filter fixtures to today only
+  let fDrawOnly = false; // filter fixtures to strong draw / draw watch potential
   let todayGroupBy = (function () {
     try {
       const saved = localStorage.getItem("footystats_today_group_by");
@@ -985,6 +986,9 @@ const FootyTheme = (function () {
         curCHC: 0,
         curCAN: 0,
         curCAC: 0,
+        curXgN: 0,
+        curXgF: 0,
+        curXgA: 0,
       });
     const ensureL = (bl) =>
       leagues[bl] ||
@@ -1078,6 +1082,9 @@ const FootyTheme = (function () {
         ht.curCHC = 0;
         ht.curCAN = 0;
         ht.curCAC = 0;
+        ht.curXgN = 0;
+        ht.curXgF = 0;
+        ht.curXgA = 0;
       }
 
       if (at.lastSeason && at.lastSeason !== season) {
@@ -1108,6 +1115,9 @@ const FootyTheme = (function () {
         at.curCHC = 0;
         at.curCAN = 0;
         at.curCAC = 0;
+        at.curXgN = 0;
+        at.curXgF = 0;
+        at.curXgA = 0;
       }
 
       const baseH = lt.w >= 30 ? lt.hg / lt.w : 1.48;
@@ -1229,6 +1239,12 @@ const FootyTheme = (function () {
           rollC5: rollC5,
           h2hEffNC: preH2hEffNC,
           h2hLamC: preH2hLamC,
+          hXgN: ht.curXgN,
+          hXgF: ht.curXgF,
+          hXgA: ht.curXgA,
+          aXgN: at.curXgN,
+          aXgF: at.curXgF,
+          aXgA: at.curXgA,
         };
       }
 
@@ -1427,6 +1443,14 @@ const FootyTheme = (function () {
         if (ht.rTC.length > 5) ht.rTC.shift();
         at.rTC.push(tc);
         if (at.rTC.length > 5) at.rTC.shift();
+      }
+      if (is2627 && hasXg) {
+        ht.curXgN += 1;
+        ht.curXgF += meta.hxg;
+        ht.curXgA += meta.axg;
+        at.curXgN += 1;
+        at.curXgF += meta.axg;
+        at.curXgA += meta.hxg;
       }
 
       ht.n++;
@@ -1787,6 +1811,34 @@ const FootyTheme = (function () {
       esc(shortLbl) +
       "</span>"
     );
+  }
+
+  // ── Draw Potential Signal (Model Draw % + 26/27 xG & xGA Parity) ──
+  function computeDrawSignal(probH, probD, probA, hXgRec, aXgRec, edgeD) {
+    if (!hXgRec || !aXgRec || hXgRec.n < 3 || aXgRec.n < 3) return null;
+    if (probD < 25) return null;
+    var hXg = hXgRec.f / hXgRec.n;
+    var hXgA = hXgRec.a / hXgRec.n;
+    var aXg = aXgRec.f / aXgRec.n;
+    var aXgA = aXgRec.a / aXgRec.n;
+    var xgDiff = Math.abs(hXg - aXg);
+    var xgaDiff = Math.abs(hXgA - aXgA);
+    if (xgDiff > 0.35 || xgaDiff > 0.35) return null;
+    var balanceGap = Math.abs(probH - probA);
+    var isStrong = probD >= 27 && balanceGap <= 15;
+    return {
+      level: isStrong ? "strong" : "watch",
+      label: isStrong ? "Strong Draw" : "Draw Watch",
+      probD: probD,
+      hXg: Math.round(hXg * 100) / 100,
+      hXgA: Math.round(hXgA * 100) / 100,
+      aXg: Math.round(aXg * 100) / 100,
+      aXgA: Math.round(aXgA * 100) / 100,
+      xgDiff: Math.round(xgDiff * 100) / 100,
+      xgaDiff: Math.round(xgaDiff * 100) / 100,
+      balanceGap: Math.round(balanceGap * 10) / 10,
+      edgeD: edgeD,
+    };
   }
 
   // ── Predictive Model: Tier 1 (Online Hedge + Physics) + Tier 2 (Per-League Learned) + Tier 3 (Calibrated GBDT+LogReg) ──
@@ -2551,10 +2603,29 @@ const FootyTheme = (function () {
       edgeA = Math.round((pA - mktA) * 1000) / 10;
     }
 
+    var probHVal = Math.round(pH * 1000) / 10;
+    var probDVal = Math.round(pD * 1000) / 10;
+    var probAVal = Math.round(pA * 1000) / 10;
+    var hXgRec = snap
+      ? { n: snap.hXgN || 0, f: snap.hXgF || 0, a: snap.hXgA || 0 }
+      : { n: ht.curXgN || 0, f: ht.curXgF || 0, a: ht.curXgA || 0 };
+    var aXgRec = snap
+      ? { n: snap.aXgN || 0, f: snap.aXgF || 0, a: snap.aXgA || 0 }
+      : { n: at.curXgN || 0, f: at.curXgF || 0, a: at.curXgA || 0 };
+    var drawSignal = computeDrawSignal(
+      probHVal,
+      probDVal,
+      probAVal,
+      hXgRec,
+      aXgRec,
+      edgeD,
+    );
+
     return {
-      probH: Math.round(pH * 1000) / 10,
-      probD: Math.round(pD * 1000) / 10,
-      probA: Math.round(pA * 1000) / 10,
+      probH: probHVal,
+      probD: probDVal,
+      probA: probAVal,
+      drawSignal: drawSignal,
       fairOddsH: fairH,
       fairOddsD: fairD,
       fairOddsA: fairA,
@@ -3397,6 +3468,7 @@ const FootyTheme = (function () {
       fFtHome = null;
       fFtAway = null;
       fTodayOnly = false;
+      fDrawOnly = false;
       analyticsSort = "pct";
       analyticsQualOnly = false;
       $ht00.checked = false;
@@ -4070,6 +4142,27 @@ const FootyTheme = (function () {
       `<span class="stat-kpi-toggle-row">` +
       `<span class="today-toggle-track" aria-hidden="true"></span>` +
       `<span class="stat-kpi-toggle-title">Today Only</span>` +
+      `</span>` +
+      `<span class="stat-kpi-meta"><span class="stat-kpi-toggle-state">${esc(statusTxt)}</span> &middot; ${countMeta}</span>` +
+      `</label>`
+    );
+  }
+
+  function renderDrawToggleKpiCard(opts) {
+    const checked = Boolean(opts && opts.checked);
+    const strongCount =
+      opts && typeof opts.strongCount === "number" ? opts.strongCount : 0;
+    const totalCount =
+      opts && typeof opts.totalCount === "number" ? opts.totalCount : 0;
+    const statusTxt = checked ? "Active \u00b7 Draws" : "All Outcomes";
+    const countMeta = `<span class="kpi-count">${strongCount}</span> strong &middot; ${totalCount} watch+`;
+    return (
+      `<label class="stat-kpi-card stat-kpi-toggle draw-toggle accent-amber" for="filter-draw-only" title="Highlight &amp; filter fixtures with Draw % >= 25% and balanced 26/27 xG/xGA">` +
+      `<input type="checkbox" role="switch" id="filter-draw-only"${checked ? " checked" : ""}>` +
+      `<span class="stat-kpi-label">Model Signal</span>` +
+      `<span class="stat-kpi-toggle-row">` +
+      `<span class="today-toggle-track" aria-hidden="true"></span>` +
+      `<span class="stat-kpi-toggle-title">Draw Potential</span>` +
       `</span>` +
       `<span class="stat-kpi-meta"><span class="stat-kpi-toggle-state">${esc(statusTxt)}</span> &middot; ${countMeta}</span>` +
       `</label>`
@@ -5499,6 +5592,19 @@ const FootyTheme = (function () {
         getLeagueCrestHtml(fix.league, "coupon-league-logo") +
         esc(fix.league) +
         "</span>" +
+        (pred.drawSignal && pred.drawSignal.level === "strong"
+          ? '<span class="fixture-tag draw-strong" title="Strong Draw Potential · Model D ' +
+            pred.drawSignal.probD +
+            "% · xG " +
+            pred.drawSignal.hXg.toFixed(2) +
+            " vs " +
+            pred.drawSignal.aXg.toFixed(2) +
+            " · xGA " +
+            pred.drawSignal.hXgA.toFixed(2) +
+            " vs " +
+            pred.drawSignal.aXgA.toFixed(2) +
+            '">Strong Draw</span>'
+          : "") +
         '<div class="coupon-datetime">' +
         "<span>" +
         esc(fix.date) +
@@ -6263,10 +6369,50 @@ const FootyTheme = (function () {
       return true;
     });
 
-    const todayList = baseFiltered.filter((fix) => fix.date === _todayStr);
+    const getFixtureDrawSignal = (fix) => {
+      if (isCup) return null;
+      const h2h = getH2HAtHome(fix.home, fix.away);
+      const pred = predictMatchOutright(fix.home, fix.away, h2h, fix.odds, {
+        league: fix.league,
+        fixDate: fix.date,
+        aiPred: fix.ai_pred,
+        apiH2H: fix.api_h2h,
+        derby: fix.derby,
+        inj: fix.inj,
+        isCup: false,
+      });
+      return pred ? pred.drawSignal : null;
+    };
+
+    let drawStrongCount = 0;
+    let drawTotalCount = 0;
+    const drawSigByFix = !isCup ? new Map() : null;
+    if (drawSigByFix) {
+      const scopeForCounts = fTodayOnly
+        ? baseFiltered.filter((fix) => fix.date === _todayStr)
+        : baseFiltered;
+      baseFiltered.forEach((fix) => {
+        const sig = getFixtureDrawSignal(fix);
+        if (sig) drawSigByFix.set(fix, sig);
+      });
+      scopeForCounts.forEach((fix) => {
+        const sig = drawSigByFix.get(fix);
+        if (sig) {
+          drawTotalCount++;
+          if (sig.level === "strong") drawStrongCount++;
+        }
+      });
+    }
+
+    const activePool =
+      !isCup && fDrawOnly && drawSigByFix
+        ? baseFiltered.filter((fix) => drawSigByFix.has(fix))
+        : baseFiltered;
+
+    const todayList = activePool.filter((fix) => fix.date === _todayStr);
     const todayMatchCount = todayList.length;
 
-    const filtered = fTodayOnly ? todayList : baseFiltered;
+    const filtered = fTodayOnly ? todayList : activePool;
 
     // For Upcoming Fixtures (non-cup), show the grouped Today's Fixtures panel
     // at top while always keeping complete league sections in view below—even
@@ -6330,13 +6476,27 @@ const FootyTheme = (function () {
         isCoupon: false,
         checked: fTodayOnly,
         todayCount: todayMatchCount,
-      });
+      }) +
+      (!isCup
+        ? renderDrawToggleKpiCard({
+            checked: fDrawOnly,
+            strongCount: drawStrongCount,
+            totalCount: drawTotalCount,
+          })
+        : "");
 
-    // Re-bind the Today Only checkbox after each render (element is recreated)
+    // Re-bind the Today Only & Draw Potential checkboxes after each render
     const $todayCb = document.getElementById("filter-today-only");
     if ($todayCb) {
       $todayCb.addEventListener("change", () => {
         fTodayOnly = $todayCb.checked;
+        render();
+      });
+    }
+    const $drawCb = document.getElementById("filter-draw-only");
+    if ($drawCb) {
+      $drawCb.addEventListener("change", () => {
+        fDrawOnly = $drawCb.checked;
         render();
       });
     }
@@ -6365,9 +6525,11 @@ const FootyTheme = (function () {
     if (!filtered.length) {
       $main.innerHTML =
         cupSubNavHtml +
-        (fTodayOnly
-          ? '<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p></div>'
-          : '<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the team or competition filter.</p></div>');
+        (!isCup && fDrawOnly
+          ? '<div class="empty-state"><h2>No draw potential matches</h2><p>No fixtures match the Draw Potential criteria (Draw % &ge; 25% with similar 26/27 xG &amp; xGA) in the current filters.</p></div>'
+          : fTodayOnly
+            ? '<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p></div>'
+            : '<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the team or competition filter.</p></div>');
       if (isCup) bindCupSubNavEvents();
       return;
     }
@@ -7709,10 +7871,14 @@ const FootyTheme = (function () {
       },
     ];
 
+    var drawSig = !isCup ? outrightPred.drawSignal : null;
+    var isStrongDraw = Boolean(drawSig && drawSig.level === "strong");
+
     var marketTilesHtml = tiles
       .map(function (t) {
         var isActive = curLeg && curLeg.pick === t.pick;
         var isLead = leadPick === t.pick;
+        var isDrawHighlight = isStrongDraw && t.pick === "X";
         var fracOdds = t.odds ? decimalToFractional(t.odds) : "\u2014";
         var hasEdge = t.edge != null && t.edge >= 3.0;
         var edgeHtml = hasEdge
@@ -7725,6 +7891,7 @@ const FootyTheme = (function () {
           '<button type="button" class="fixture-coupon-chip fixture-market-tile' +
           (isActive ? " active" : "") +
           (isLead ? " model-lead" : "") +
+          (isDrawHighlight ? " draw-signal-tile" : "") +
           '" data-action="quick-coupon" data-mid="' +
           esc(matchId) +
           '" data-pick="' +
@@ -8021,6 +8188,53 @@ const FootyTheme = (function () {
     if (fix.derby) {
       metaTagsHtml += '<span class="fixture-tag derby">Derby</span>';
     }
+    var drawStripHtml = "";
+    if (drawSig) {
+      var drawTip =
+        drawSig.label +
+        " Potential \u00b7 Model Draw " +
+        drawSig.probD +
+        "% \u00b7 26/27 xG " +
+        drawSig.hXg.toFixed(2) +
+        " vs " +
+        drawSig.aXg.toFixed(2) +
+        " (\u0394" +
+        drawSig.xgDiff.toFixed(2) +
+        ") \u00b7 xGA " +
+        drawSig.hXgA.toFixed(2) +
+        " vs " +
+        drawSig.aXgA.toFixed(2) +
+        " (\u0394" +
+        drawSig.xgaDiff.toFixed(2) +
+        ")";
+      metaTagsHtml +=
+        '<span class="fixture-tag ' +
+        (isStrongDraw ? "draw-strong" : "draw-watch") +
+        '" title="' +
+        esc(drawTip) +
+        '">' +
+        esc(drawSig.label) +
+        "</span>";
+      if (isStrongDraw) {
+        drawStripHtml =
+          '<div class="fixture-draw-strip" title="' +
+          esc(drawTip) +
+          '">' +
+          '<span class="fds-badge">Strong Draw</span>' +
+          '<span class="fds-metrics">D <strong>' +
+          drawSig.probD +
+          "%</strong> &middot; xG <strong>" +
+          drawSig.hXg.toFixed(2) +
+          "</strong> vs <strong>" +
+          drawSig.aXg.toFixed(2) +
+          "</strong> &middot; xGA <strong>" +
+          drawSig.hXgA.toFixed(2) +
+          "</strong> vs <strong>" +
+          drawSig.aXgA.toFixed(2) +
+          "</strong></span>" +
+          "</div>";
+      }
+    }
     if (isCup && sg) {
       if (sg.giantKiller) {
         metaTagsHtml +=
@@ -8087,7 +8301,9 @@ const FootyTheme = (function () {
         : "";
 
     return (
-      '<article class="fixture-card">' +
+      '<article class="fixture-card' +
+      (isStrongDraw ? " is-strong-draw" : "") +
+      '">' +
       '<div class="fixture-header"' +
       (venueTitle ? ' title="Venue: ' + esc(venueTitle) + '"' : "") +
       ">" +
@@ -8129,6 +8345,7 @@ const FootyTheme = (function () {
       "</div>" +
       fixtureMetaRowHtml +
       "</div>" +
+      drawStripHtml +
       marketBlockHtml +
       signalsStripHtml +
       intelHtml +
