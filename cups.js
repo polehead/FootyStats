@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-06T03:06:49Z",
+  "updated": "2026-12-06T17:44:58Z",
   "competitions": [
     "FA Cup",
     "Carabao Cup",
@@ -1535,209 +1535,6 @@ var FOOTYCUPS = {
       "div": "ENC",
       "league": "FA Cup",
       "is_cup": true,
-      "date": "06/12/2026",
-      "time": "12:15",
-      "home": "Salisbury",
-      "away": "Blackpool",
-      "home_tier": 7,
-      "away_tier": 3,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 4.06,
-        "d": 4.04,
-        "a": 1.68
-      },
-      "event_id": 654264,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.55,
-        "no": 2.27
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.71,
-        "o25": 1.53,
-        "u25": 2.33,
-        "o35": 2.33,
-        "u35": 1.53
-      },
-      "funfacts": [
-        "Blackpool haven't won in their last 5 games.",
-        "Salisbury haven't lost in their last 19 games.",
-        "Salisbury haven't lost in any of their last 12 home matches."
-      ],
-      "ai_preview": "**Salisbury's fairy tale crashing into Blackpool's reset mission** — the Isthmian League darlings have won five straight, but the Championship side won't roll over in this Cup tie. 🏆\n\nSalisbury are absolutely flying: six goals, three goals, five goals in their last three matches. Blackpool, though? They're in rebuild mode, winless in five with just two draws to show for it. That's a *massive* gulf on paper.\n\nKey storylines:\n\n- **Salisbury's attacking form vs Blackpool's leaky defence** — the hosts have been ruthless at home and won't want to waste this platform\n- **Blackpool's experience edge** — a Championship outfit should have the nous to weather the storm, even off-form\n- **Set-piece battles** — both sides will be hunting early opportunities in a Cup fixture where one mistake spirals fast\n\nExpected lineups:\n\n- **Salisbury**: W. Henry, R. McIntyre, O. Morgan, J. Sommerton, M. Dabre, C. Bradbury, L. Russe, R. Gallagher\n- **Blackpool**: B. Peacock-Farrell, F. Munroe, Z. Ashworth, O. Casey, J. Brown, A. Morgan, L. Clarkson, I. Niskanen\n\nPrediction:\n\n**Blackpool 3-0** — the Championship class shows up when it matters. Salisbury's run ends here.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 22.6,
-        "pd": 22.7,
-        "pa": 54.7,
-        "xhg": 3.25,
-        "xag": 0.84,
-        "o25": 61.3,
-        "btts": 58.9,
-        "score": "3-0",
-        "conf": 0.55
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "06/12/2026",
-      "time": "14:30",
-      "home": "AFC Fylde",
-      "away": "Luton",
-      "home_tier": 5,
-      "away_tier": 3,
-      "home_tier_label": "National League",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 5.21,
-        "d": 4.55,
-        "a": 1.48
-      },
-      "event_id": 654278,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.42,
-        "no": 2.6
-      },
-      "ou": {
-        "o15": 1.08,
-        "u15": 6.57,
-        "o25": 1.32,
-        "u25": 3.07,
-        "o35": 1.83,
-        "u35": 1.87
-      },
-      "funfacts": [
-        "Luton haven't lost in their last 10 games.",
-        "Luton have lost none of their last 4 away matches."
-      ],
-      "ai_preview": "**Luton's cupboard is bare-ish, but they're still the class act here** — AFC Fylde are flying relative to their usual selves, yet a Championship outfit should still cruise. 🏆\n\nFylde have picked up two wins recently and drew with Kidderminster, so they're not pushovers. Luton, though, are unbeaten in five and coming off back-to-back wins. This screams cup tie: solid underdog effort vs. measured Championship response.\n\nKey storylines:\n\n- **AFC Fylde** chasing history in the FA Cup with momentum on their side, but depth and quality usually tell\n- **Luton Town** in unbeaten form; expect them to control possession and pick their moments\n- Set pieces could be Fylde's best route to something — expect Luton to dominate the middle third\n\nExpected lineups:\n\n- **AFC Fylde**: P. Boyes, H. Broad, C. Whelan, M. Taylor, A. Drewe, C. Merrie, L. McCormick, D. Allen-Hadley, G. Olley, C. Main, M. Matthews-Lewis\n- **Luton Town**: J. Shea, J. Johnson, G. Johnston, M. Andersen, J. Donley, L. Walsh, J. Clark, K. Palmer, D. Gore, I. Jones, N. Wells\n\nPrediction:\n\n**Luton edge it, but Fylde grab a goal.** This one feels tight — expect Luton to dominate but Fylde to nick something on the break or set play. 📺",
-      "ai_pred": {
-        "res": "A",
-        "ph": 17.6,
-        "pd": 20.2,
-        "pa": 62.1,
-        "xhg": 1.92,
-        "xag": 1.79,
-        "o25": 69.9,
-        "btts": 64.8,
-        "c95": 55.4,
-        "score": "1-1",
-        "conf": 0.62
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "06/12/2026",
-      "time": "15:15",
-      "home": "Crewe",
-      "away": "Plymouth",
-      "home_tier": 4,
-      "away_tier": 3,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 3.58,
-        "d": 3.71,
-        "a": 1.85
-      },
-      "event_id": 654277,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.53,
-        "no": 2.31
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.51,
-        "o25": 1.57,
-        "u25": 2.25,
-        "o35": 2.41,
-        "u35": 1.49
-      },
-      "venue": "Alexandra Stadium",
-      "funfacts": [
-        "Plymouth haven't won in their last 4 games.",
-        "During the last 7 meetings with Crewe playing at home, Crewe have won 3 times, there have been 0 draws while Plymouth have won 4 times. The goal difference is 14-11 in favour of Plymouth."
-      ],
-      "ai_preview": "**Crewe's flying but Plymouth needs a cup run to spark back to life** — the Railwaymen have the form edge, but the Greens' head-to-head pedigree makes this a proper scrap. 🏆\n\nCrewe are on a decent run with 2 wins in their last 5, though they've been leaky (conceded in 3 of those 5). Plymouth, meanwhile, are stuttering at 1W-2D-2L and desperately need a boost; their H2H record here says they've got Crewe's number though (5 wins in the last 10).\n\nKey storylines:\n\n- **Crewe's attack** has looked sharp — J. March and C. McNeill have been dangerous — but can they handle Plymouth's defensive structure?\n- **Plymouth's resilience** in cup ties: their historical advantage over Crewe will matter more than recent league form\n- Set pieces and transitions will be crucial; expect this to be cagey and tight\n\nExpected lineups:\n\n- **Crewe Alexandra**: T. Booth, R. Hutchinson, J. Stephenson, L. Offord, L. Billington, M. Holíček, O. Lunt, J. Gibson, J. White, C. McNeill, J. March\n- **Plymouth Argyle**: M. Cooper, J. Mackenzie, W. Harding, A. Hartridge, J. Edwards, B. Ibrahim, H. White, M. Boateng, R. Curtis, W. Evans, A. Pepple\n\nPrediction:\n\n**1-1 draw** — Plymouth lean to edge through or force extra time. Crewe will create chances but Plymouth's cup pedigree keeps them in it.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 25.6,
-        "pd": 24.7,
-        "pa": 49.6,
-        "xhg": 2.02,
-        "xag": 1.71,
-        "o25": 59.5,
-        "btts": 60.8,
-        "c95": 56.8,
-        "score": "1-1",
-        "conf": 0.5
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "06/12/2026",
-      "time": "17:30",
-      "home": "Plymouth Parkway",
-      "away": "Barnet",
-      "home_tier": 7,
-      "away_tier": 4,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "League Two",
-      "odds": {
-        "h": 6.78,
-        "d": 4.85,
-        "a": 1.36
-      },
-      "event_id": 654276,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.61,
-        "no": 2.15
-      },
-      "ou": {
-        "o15": 1.11,
-        "u15": 5.58,
-        "o25": 1.41,
-        "u25": 2.68,
-        "o35": 2.03,
-        "u35": 1.7
-      },
-      "funfacts": [
-        "Plymouth have won 7 home matches in a row."
-      ],
-      "ai_preview": "**Plymouth Parkway's perfect run crashes into cup reality** — the non-league side has won five straight, but Barnet just demolished Rotherham and have the pedigree to spoil a fairytale. 🏆\n\nParkway are flying in their league and looking slick at home, but Barnet's experience and recent form (3W-1D-1L) gives them the edge despite being away. This could be the moment the bubble deflates — or Parkway prove they're the real deal.\n\nKey storylines:\n\n- **Plymouth Parkway** riding an unstoppable five-game winning streak with crisp home victories\n- **Barnet** showing resilience after the Rochdale loss, bouncing back with a 3-0 demolition of Rotherham\n- Cup football breed: Barnet's fourth-tier pedigree vs. Parkway's blistering domestic form\n\nExpected lineups:\n\n- **Plymouth Parkway**: A. Dearing, J. Ireland, T. Down, E. Palmer, J. Sullivan, L. Afful, M. Williams, R. Garside\n- **Barnet**: M. Cox, M. Kenlock, D. Collinge, N. Tavares, A. Senior, C. Lakin, B. Comley, K. Tshimanga\n\nPrediction:\n\n**1-1 draw** — Barnet's guile keeps Parkway honest; expect a replay.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 13.5,
-        "pd": 18.9,
-        "pa": 67.5,
-        "xhg": 1.94,
-        "xag": 1.4,
-        "o25": 65.4,
-        "btts": 57.6,
-        "score": "1-1",
-        "conf": 0.68
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
       "date": "07/12/2026",
       "time": "19:30",
       "home": "Guiseley AFC",
@@ -1748,34 +1545,34 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "odds": {
         "h": 5.5,
-        "d": 4.31,
-        "a": 1.47
+        "d": 4.34,
+        "a": 1.48
       },
       "event_id": 654197,
       "round": 2,
       "round_name": "Round 2",
       "btts": {
         "yes": 1.66,
-        "no": 2.05
+        "no": 2.06
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.55,
+        "u15": 4.58,
         "o25": 1.55,
-        "u25": 2.28,
-        "o35": 2.38,
-        "u35": 1.5
+        "u25": 2.3,
+        "o35": 2.36,
+        "u35": 1.51
       },
       "ai_preview": "**Guiseley's red-hot form crashes into a Notts County side trying to find rhythm.** This is peak FA Cup chaos energy — the lower-league darlings with five straight wins hosting a EFL side that's been grinding out draws. 🔥\n\nGuiseley are absolutely flying in the league right now, but cup football rewards teams with pedigree and experience. Notts County have been stuttering badly (one win in five), yet they're the heavy favorite on paper for a reason.\n\nKey storylines:\n\n- **Guiseley's perfect run** comes up against **Notts County's** defensive steel — can the hosts' momentum overcome tier-gap reality?\n- **W. Longbottom** and **J. Thewlis** spearhead Guiseley's attack; expect **D. Kanu** and **N. Tsaroulla** to be Notts' creative outlets\n- Cup football is unpredictable, but Guiseley's lack of EFL experience could matter when it tightens in the second half\n\nExpected lineups:\n\n- **Guiseley AFC**: J. Hall, C. Wilson, A. Lund, E. Owen, J. Tinker, C. Staniland, H. Hopper, F. Sinfield, J. Emmett, J. Thewlis, W. Longbottom\n- **Notts County**: J. Belshaw, I. Samuels-Smith, J. Bedeau, L. Ness, J. Gibbons, R. McDonald, R. Finneran, S. Robertson, N. Tsaroulla, D. Kanu, C. Roberts\n\nPrediction:\n\n**1-1 draw**, edge to **Notts County** to get through on the replay. Guiseley's form is electric but Notts' experience just barely holds.",
       "ai_pred": {
         "res": "A",
         "ph": 16.7,
-        "pd": 21.3,
-        "pa": 62.0,
-        "xhg": 2.02,
-        "xag": 1.13,
-        "o25": 59.6,
-        "btts": 55.3,
+        "pd": 21.1,
+        "pa": 62.1,
+        "xhg": 2.03,
+        "xag": 1.14,
+        "o25": 59.7,
+        "btts": 55.5,
         "score": "1-1",
         "conf": 0.62
       }
@@ -27509,6 +27306,50 @@ var FOOTYCUPS = {
         "h": 5,
         "a": 3
       }
+    },
+    {
+      "event_id": 654264,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "06/12/2026",
+      "round": 2,
+      "home": "Salisbury",
+      "away": "Blackpool",
+      "home_tier": 7,
+      "away_tier": 3,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "League One",
+      "fthg": 0,
+      "ftag": 3,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 11,
+      "ac": 2,
+      "tc": 13,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654278,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "06/12/2026",
+      "round": 2,
+      "home": "AFC Fylde",
+      "away": "Luton",
+      "home_tier": 5,
+      "away_tier": 3,
+      "home_tier_label": "National League",
+      "away_tier_label": "League One",
+      "fthg": 2,
+      "ftag": 4,
+      "ftr": "A",
+      "hthg": 1,
+      "htag": 2,
+      "hc": 5,
+      "ac": 5,
+      "tc": 10,
+      "round_name": "Round 2"
     }
   ]
 };
