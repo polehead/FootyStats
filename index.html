@@ -132,30 +132,21 @@
             aria-controls="main-content"
             id="tab-coupon"
           >
-            Coupon<span
-              class="tab-coupon-count"
-              id="coupon-count-badge"
-              hidden
+            Coupon<span class="tab-coupon-count" id="coupon-count-badge" hidden
               >0</span
             >
           </button>
         </div>
-        <div
-          class="theme-switcher"
-          id="theme-switcher"
-          role="group"
-          aria-label="Color theme"
-        >
+        <div class="header-controls">
           <button
             type="button"
-            class="theme-btn"
-            data-theme-choice="system"
-            aria-pressed="true"
-            aria-label="Auto theme (follow system)"
-            title="Auto (follow OS theme)"
+            class="welcome-trigger-btn"
+            id="btn-open-welcome"
+            aria-label="About FootyStats"
+            title="Welcome & About FootyStats"
           >
             <svg
-              class="theme-icon"
+              class="welcome-trigger-icon"
               viewBox="0 0 24 24"
               width="14"
               height="14"
@@ -166,68 +157,101 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-              <line x1="12" y1="17" x2="12" y2="21" />
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
             </svg>
-            <span class="theme-btn-label">Auto</span>
+            <span class="welcome-trigger-label">About</span>
           </button>
-          <button
-            type="button"
-            class="theme-btn"
-            data-theme-choice="light"
-            aria-pressed="false"
-            aria-label="Light theme"
-            title="Light theme"
+          <div
+            class="theme-switcher"
+            id="theme-switcher"
+            role="group"
+            aria-label="Color theme"
           >
-            <svg
-              class="theme-icon"
-              viewBox="0 0 24 24"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-choice="system"
+              aria-pressed="true"
+              aria-label="Auto theme (follow system)"
+              title="Auto (follow OS theme)"
             >
-              <circle cx="12" cy="12" r="4" />
-              <line x1="12" y1="2" x2="12" y2="4" />
-              <line x1="12" y1="20" x2="12" y2="22" />
-              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
-              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
-              <line x1="2" y1="12" x2="4" y2="12" />
-              <line x1="20" y1="12" x2="22" y2="12" />
-              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
-              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
-            </svg>
-            <span class="theme-btn-label">Light</span>
-          </button>
-          <button
-            type="button"
-            class="theme-btn"
-            data-theme-choice="dark"
-            aria-pressed="false"
-            aria-label="Dark theme"
-            title="Dark theme"
-          >
-            <svg
-              class="theme-icon"
-              viewBox="0 0 24 24"
-              width="14"
-              height="14"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
+              <svg
+                class="theme-icon"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+              <span class="theme-btn-label">Auto</span>
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-choice="light"
+              aria-pressed="false"
+              aria-label="Light theme"
+              title="Light theme"
             >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-            <span class="theme-btn-label">Dark</span>
-          </button>
+              <svg
+                class="theme-icon"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="2" x2="12" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="22" />
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+                <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+                <line x1="2" y1="12" x2="4" y2="12" />
+                <line x1="20" y1="12" x2="22" y2="12" />
+                <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
+                <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+              </svg>
+              <span class="theme-btn-label">Light</span>
+            </button>
+            <button
+              type="button"
+              class="theme-btn"
+              data-theme-choice="dark"
+              aria-pressed="false"
+              aria-label="Dark theme"
+              title="Dark theme"
+            >
+              <svg
+                class="theme-icon"
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <span class="theme-btn-label">Dark</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -410,6 +434,10 @@
     <footer class="site-footer">
       FootyStats Analyser Made with 💜 by
       <a href="https://github.com/polehead">polehead</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <button type="button" class="footer-about-btn" id="btn-footer-welcome">
+        Welcome &amp; About
+      </button>
     </footer>
 
     <!-- PWA Install Dialog (non-modal top-layer) -->
@@ -479,6 +507,151 @@
       closedby="any"
       aria-label="Bet Slip"
     ></dialog>
+
+    <!-- Welcome & Match Intelligence Briefing Modal -->
+    <dialog
+      id="welcome-dialog"
+      class="welcome-dialog"
+      closedby="any"
+      aria-labelledby="welcome-dialog-title"
+      aria-describedby="welcome-dialog-lead"
+    >
+      <div class="welcome-sheet">
+        <div class="welcome-topbar">
+          <div class="welcome-eyebrow">
+            <span class="welcome-live-dot" aria-hidden="true"></span>
+            <span>Match Intelligence Briefing</span>
+          </div>
+          <div class="welcome-topbar-right">
+            <span class="welcome-model-pill" id="welcome-model-pill"
+              >SELF-LEARNING · ODDS-INDEPENDENT</span
+            >
+            <button
+              type="button"
+              class="welcome-close-btn"
+              id="welcome-close-btn"
+              aria-label="Close welcome screen"
+              title="Close"
+            >
+              &#x2715;
+            </button>
+          </div>
+        </div>
+
+        <div class="welcome-hero">
+          <div class="welcome-brand">
+            <img
+              class="welcome-brand-icon"
+              src="icons/icon-192.png"
+              alt="FootyStats Analyser crest"
+              width="38"
+              height="38"
+            />
+            <div class="welcome-brand-text">
+              <span class="welcome-brand-name"
+                >FootyStats<span>Analyser</span></span
+              >
+              <span class="welcome-brand-sub"
+                >Independent Football Statistics &amp; Modelling</span
+              >
+            </div>
+          </div>
+
+          <h2 class="welcome-title" id="welcome-dialog-title">
+            Data-Backed Clarity for Every Matchday.
+          </h2>
+
+          <p class="welcome-lead" id="welcome-dialog-lead">
+            FootyStats is designed to give you the information required to make
+            educated bets using factual, up-to-date team statistics and verified
+            form data to give you the resources and a sharper edge over the
+            bookmakers.
+          </p>
+
+          <blockquote class="welcome-manifesto">
+            <p>
+              <strong
+                >We don&#8217;t give you the answers, the beautiful game remains
+                beautifully unpredictable.</strong
+              ><br />
+              With our analysis and in-house, predictive self-learning model, we
+              provide the perfect foundation to help turn a losing bet into a
+              winning one.
+            </p>
+          </blockquote>
+        </div>
+
+        <dl
+          class="welcome-telemetry"
+          aria-label="Live FootyStats dataset summary"
+        >
+          <div class="welcome-stat">
+            <dt class="welcome-stat-label">Historical Matches</dt>
+            <dd class="welcome-stat-val" id="welcome-stat-matches">53,000+</dd>
+          </div>
+          <div class="welcome-stat">
+            <dt class="welcome-stat-label">Tracked Leagues</dt>
+            <dd class="welcome-stat-val" id="welcome-stat-leagues">20</dd>
+          </div>
+          <div class="welcome-stat">
+            <dt class="welcome-stat-label">Live Upcoming</dt>
+            <dd class="welcome-stat-val" id="welcome-stat-upcoming">400+</dd>
+          </div>
+          <div class="welcome-stat">
+            <dt class="welcome-stat-label">Model Generation</dt>
+            <dd
+              class="welcome-stat-val welcome-stat-accent"
+              id="welcome-stat-gen"
+            >
+              LIVE
+            </dd>
+          </div>
+        </dl>
+
+        <ol class="welcome-pillars">
+          <li class="welcome-pillar">
+            <span class="welcome-pillar-num" aria-hidden="true">01</span>
+            <h3 class="welcome-pillar-title">Factual Team Data</h3>
+            <p class="welcome-pillar-desc">
+              Verified results, xG trends, H2H history, 2+ goal wins, and 10+
+              corner rates updated automatically with zero guesswork.
+            </p>
+          </li>
+          <li class="welcome-pillar">
+            <span class="welcome-pillar-num" aria-hidden="true">02</span>
+            <h3 class="welcome-pillar-title">Self-Learning Model</h3>
+            <p class="welcome-pillar-desc">
+              In-house Bivariate Poisson and Elo engine recalibrated against
+              real results, completely independent of bookmaker odds.
+            </p>
+          </li>
+          <li class="welcome-pillar">
+            <span class="welcome-pillar-num" aria-hidden="true">03</span>
+            <h3 class="welcome-pillar-title">Honest Edge, Your Call</h3>
+            <p class="welcome-pillar-desc">
+              Transparent probabilities, draw alerts, and backtested accuracy so
+              you decide where the value sits before building your slip.
+            </p>
+          </li>
+        </ol>
+
+        <div class="welcome-footer">
+          <button
+            type="button"
+            class="welcome-cta-btn"
+            id="welcome-enter-btn"
+            autofocus
+          >
+            <span>Explore Upcoming Fixtures</span>
+            <span class="welcome-cta-arrow" aria-hidden="true">&#8594;</span>
+          </button>
+          <p class="welcome-disclaimer">
+            18+ Informational statistics &amp; modelling only, no guaranteed
+            outcomes. Please gamble responsibly.
+          </p>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Core Scripts: Data & Application Logic -->
     <script src="data.js"></script>

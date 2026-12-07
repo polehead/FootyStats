@@ -3372,6 +3372,141 @@ const FootyTheme = (function () {
     if (lbl) lbl.textContent = wantCups ? "Cup Competition" : "League";
   }
 
+  // ── Welcome / First-Visit Briefing Dialog ────────────────────
+  const FootyWelcome = (function () {
+    const SEEN_KEY = "footystats_welcome_seen";
+    let initialized = false;
+    let deferredPeek = false;
+    let lastTrigger = null;
+
+    function hasSeen() {
+      try {
+        return localStorage.getItem(SEEN_KEY) === "1";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function markSeen() {
+      try {
+        localStorage.setItem(SEEN_KEY, "1");
+      } catch (_) {}
+    }
+
+    function populateTelemetry() {
+      const fm =
+        typeof FOOTYMODEL !== "undefined" && FOOTYMODEL ? FOOTYMODEL : null;
+      const nTrain =
+        fm && typeof fm.nTrain === "number"
+          ? fm.nTrain
+          : D && Array.isArray(D.m)
+            ? D.m.length
+            : null;
+      const nLeagues =
+        fm && fm.leagues
+          ? Object.keys(fm.leagues).length
+          : Array.isArray(BASE_LEAGUES)
+            ? BASE_LEAGUES.length
+            : null;
+      const nUpLeague =
+        fm && typeof fm.nUpcoming === "number"
+          ? fm.nUpcoming
+          : F && Array.isArray(F.fixtures)
+            ? F.fixtures.length
+            : 0;
+      const nUpCups =
+        fm && typeof fm.nUpcomingCups === "number"
+          ? fm.nUpcomingCups
+          : C && Array.isArray(C.fixtures)
+            ? C.fixtures.length
+            : 0;
+      const nUpcoming = nUpLeague + nUpCups;
+      const gen = fm && fm.generation != null ? fm.generation : null;
+
+      const elMatches = $("welcome-stat-matches");
+      const elLeagues = $("welcome-stat-leagues");
+      const elUpcoming = $("welcome-stat-upcoming");
+      const elGen = $("welcome-stat-gen");
+      const elPill = $("welcome-model-pill");
+
+      if (elMatches && nTrain != null) {
+        elMatches.textContent = nTrain.toLocaleString("en-GB");
+      }
+      if (elLeagues && nLeagues != null) {
+        elLeagues.textContent = String(nLeagues);
+      }
+      if (elUpcoming && nUpcoming > 0) {
+        elUpcoming.textContent = nUpcoming.toLocaleString("en-GB");
+      }
+      if (elGen && gen != null) {
+        elGen.textContent = "GEN #" + gen;
+      }
+      if (elPill && gen != null) {
+        elPill.textContent =
+          "GEN #" +
+          gen +
+          (fm && fm.oddsIndependent ? " · ODDS-INDEPENDENT" : " · SELF-LEARNING");
+      }
+    }
+
+    function open(triggerEl) {
+      const dlg = $("welcome-dialog");
+      if (!dlg || typeof dlg.showModal !== "function") return false;
+      lastTrigger = triggerEl || null;
+      populateTelemetry();
+      FootyDialogs.enhanceModal(dlg);
+      FootyDialogs.open(dlg, { modal: true });
+      return true;
+    }
+
+    function close() {
+      const dlg = $("welcome-dialog");
+      if (dlg) FootyDialogs.close(dlg);
+    }
+
+    function init() {
+      if (initialized) return false;
+      initialized = true;
+
+      const dlg = $("welcome-dialog");
+      const openBtn = $("btn-open-welcome");
+      const footerBtn = $("btn-footer-welcome");
+      const closeBtn = $("welcome-close-btn");
+      const enterBtn = $("welcome-enter-btn");
+
+      if (openBtn) openBtn.addEventListener("click", () => open(openBtn));
+      if (footerBtn) footerBtn.addEventListener("click", () => open(footerBtn));
+      if (closeBtn) closeBtn.addEventListener("click", close);
+      if (enterBtn) enterBtn.addEventListener("click", close);
+
+      if (!dlg) return false;
+
+      dlg.addEventListener("close", () => {
+        markSeen();
+        if (deferredPeek) {
+          deferredPeek = false;
+          initMobileNavPeek();
+        }
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          try {
+            lastTrigger.focus();
+          } catch (_) {}
+        }
+        lastTrigger = null;
+      });
+
+      populateTelemetry();
+
+      if (!hasSeen() && typeof dlg.showModal === "function") {
+        deferredPeek = true;
+        return open(null);
+      }
+      return false;
+    }
+
+    return { init, open, close };
+  })();
+
   // ── Init ──────────────────────────────────────────────────────
   (function init() {
     computeTeamStats();
@@ -3416,7 +3551,9 @@ const FootyTheme = (function () {
     FootyTheme.init();
     bindEvents();
     render();
-    initMobileNavPeek();
+    if (!FootyWelcome.init()) {
+      initMobileNavPeek();
+    }
   })();
 
   // ── Events ────────────────────────────────────────────────────
