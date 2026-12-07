@@ -1848,6 +1848,29 @@ const FootyTheme = (function () {
     };
   }
 
+  // Exact closed-form Dixon-Coles P(H >= 1 and A >= 1), matching train_model.py
+  function dixonColesBtts(lam, mu, rho) {
+    lam = Math.max(0.25, Math.min(4.2, lam));
+    mu = Math.max(0.25, Math.min(4.2, mu));
+    rho = rho != null ? rho : -0.1;
+    var pH0 = Math.exp(-lam);
+    var pA0 = Math.exp(-mu);
+    var pH1 = lam * pH0;
+    var pA1 = mu * pA0;
+    var t00 = Math.max(0.01, 1 - lam * mu * rho);
+    var t01 = Math.max(0.01, 1 + lam * rho);
+    var t10 = Math.max(0.01, 1 + mu * rho);
+    var t11 = Math.max(0.01, 1 - rho);
+    var d00 = pH0 * pA0 * (t00 - 1);
+    var d01 = pH0 * pA1 * (t01 - 1);
+    var d10 = pH1 * pA0 * (t10 - 1);
+    var d11 = pH1 * pA1 * (t11 - 1);
+    var z = 1 + d00 + d01 + d10 + d11;
+    if (z <= 0) return 0.52;
+    var pYes = ((1 - pH0) * (1 - pA0) + d11) / z;
+    return Math.max(0.02, Math.min(0.97, pYes));
+  }
+
   // ── Predictive Model: Tier 1 (Online Hedge + Physics) + Tier 2 (Per-League Learned) + Tier 3 (Calibrated GBDT+LogReg) ──
   function predictMatchOutright(homeTeam, awayTeam, h2h, odds, ctx) {
     ctx = ctx || {};
@@ -2590,6 +2613,41 @@ const FootyTheme = (function () {
       );
     }
 
+    // ── Calibrated Self-Learning BTTS Engine (Tier 1 Dixon-Coles + Tier 2 Per-League Bias + Tier 3 ML Stack) ──
+    var pBtts = applyLogitBias(
+      dixonColesBtts(lambda, mu, rho),
+      lp.bttsBias || 0,
+    );
+    var mbParams = mkCfg.btts && mkCfg.btts.params ? mkCfg.btts.params : null;
+    if (
+      mlVec &&
+      mlVec.length > 6 &&
+      mlVec[6] != null &&
+      mbParams &&
+      mbParams.wML > 0
+    ) {
+      var wb = mbParams.wML;
+      pBtts = applyLogitBias(
+        (1 - wb) * pBtts + wb * (mlVec[6] / 1000),
+        mbParams.bias || 0,
+      );
+    }
+    var probBttsVal = Math.round(pBtts * 1000) / 10;
+    var probBttsNoVal = Math.round((100 - probBttsVal) * 10) / 10;
+    var fairBttsYes = pBtts > 0 ? (1 / pBtts).toFixed(2) : "—";
+    var fairBttsNo = pBtts < 1 ? (1 / (1 - pBtts)).toFixed(2) : "—";
+
+    var edgeBttsYes = null,
+      edgeBttsNo = null;
+    var bttsOdds = ctx.btts;
+    if (bttsOdds && bttsOdds.yes > 1 && bttsOdds.no > 1) {
+      var bOver = 1 / bttsOdds.yes + 1 / bttsOdds.no;
+      var mktBYes = 1 / bttsOdds.yes / bOver;
+      var mktBNo = 1 / bttsOdds.no / bOver;
+      edgeBttsYes = Math.round((pBtts - mktBYes) * 1000) / 10;
+      edgeBttsNo = Math.round((1 - pBtts - mktBNo) * 1000) / 10;
+    }
+
     // Fair decimal odds under the hood (displayed via decimalToFractional)
     var fairH = pH > 0 ? (1 / pH).toFixed(2) : "—";
     var fairD = pD > 0 ? (1 / pD).toFixed(2) : "—";
@@ -2649,6 +2707,12 @@ const FootyTheme = (function () {
       probHtO15: Math.round(pHtO15 * 1000) / 10,
       lambdaCorners: Math.round(lambdaCorners * 10) / 10,
       probC10: Math.round(pC10 * 1000) / 10,
+      probBtts: probBttsVal,
+      probBttsNo: probBttsNoVal,
+      fairOddsBttsYes: fairBttsYes,
+      fairOddsBttsNo: fairBttsNo,
+      edgeBttsYes: edgeBttsYes,
+      edgeBttsNo: edgeBttsNo,
       htO15Meta: {
         localH2H: h2hLocalN,
         apiH2H: h2hApiN,
@@ -5691,6 +5755,7 @@ const FootyTheme = (function () {
         fixDate: fix.date,
         aiPred: fix.ai_pred,
         apiH2H: fix.api_h2h,
+        btts: fix.btts,
         derby: fix.derby,
         inj: fix.inj,
       });
@@ -5701,6 +5766,7 @@ const FootyTheme = (function () {
           ? Math.round(pred.probHt05)
           : calcFirstHalfGoalPct(home, away, h2h);
       var htO15Pct = pred.probHtO15 != null ? Math.round(pred.probHtO15) : null;
+      var bttsPct = pred.probBtts != null ? Math.round(pred.probBtts) : null;
       var c10Pct =
         pred.probC10 != null
           ? Math.round(pred.probC10)
@@ -5856,6 +5922,18 @@ const FootyTheme = (function () {
         (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
         '">' +
         (htO15Pct !== null ? htO15Pct + "%" : "—") +
+        "</strong>" +
+        "</div>" +
+        '<span class="sub-metric-divider">·</span>' +
+        '<div class="coupon-sub-metric" title="Self-learning Both Teams to Score (Yes) probability">' +
+        '<span class="sub-metric-dot' +
+        (bttsPct !== null && bttsPct >= 60 ? " high" : "") +
+        '"></span>' +
+        '<span class="sub-metric-label">BTTS:</span>' +
+        '<strong class="sub-metric-val' +
+        (bttsPct !== null && bttsPct >= 60 ? " high" : "") +
+        '">' +
+        (bttsPct !== null ? bttsPct + "%" : "—") +
         "</strong>" +
         "</div>" +
         '<span class="sub-metric-divider">·</span>' +
@@ -6043,6 +6121,7 @@ const FootyTheme = (function () {
             h2h: h2h,
             probHt05: pred.probHt05,
             probHtO15: pred.probHtO15,
+            probBtts: pred.probBtts,
             probC10: pred.probC10,
             lambda1H: pred.lambda1H,
           });
@@ -6085,6 +6164,8 @@ const FootyTheme = (function () {
                   : calcFirstHalfGoalPct(hp.home, hp.away, hp.h2h);
               var htO15Pct =
                 hp.probHtO15 != null ? Math.round(hp.probHtO15) : null;
+              var bttsPct =
+                hp.probBtts != null ? Math.round(hp.probBtts) : null;
               var c10Pct =
                 hp.probC10 != null
                   ? Math.round(hp.probC10)
@@ -6148,6 +6229,18 @@ const FootyTheme = (function () {
                 (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
                 '">' +
                 (htO15Pct !== null ? htO15Pct + "%" : "—") +
+                "</strong>" +
+                "</div>" +
+                '<span class="sub-metric-divider">·</span>' +
+                '<div class="coupon-sub-metric" title="Both Teams to Score (Yes) probability">' +
+                '<span class="sub-metric-dot' +
+                (bttsPct !== null && bttsPct >= 60 ? " high" : "") +
+                '"></span>' +
+                '<span class="sub-metric-label">BTTS:</span> ' +
+                '<strong class="sub-metric-val' +
+                (bttsPct !== null && bttsPct >= 60 ? " high" : "") +
+                '">' +
+                (bttsPct !== null ? bttsPct + "%" : "—") +
                 "</strong>" +
                 "</div>" +
                 '<span class="sub-metric-divider">·</span>' +
@@ -6802,6 +6895,7 @@ const FootyTheme = (function () {
       const ct =
         cm.crossTier1x2 && cm.crossTier1x2.cupAware ? cm.crossTier1x2 : null;
       const ht05m = cm.ht05 && cm.ht05.cupAware ? cm.ht05.cupAware : null;
+      const bttsm = cm.btts && cm.btts.cupAware ? cm.btts.cupAware : null;
       backtestHtml =
         `<div class="cup-insights-banner">` +
         `<div class="cup-insights-head">` +
@@ -6826,6 +6920,13 @@ const FootyTheme = (function () {
             `<span class="cup-insight-lbl">1st Half O0.5 Goals</span>` +
             `<strong class="cup-insight-val">${ht05m.q_hit}% Hit</strong>` +
             `<span class="cup-insight-sub">Actual ${ht05m.actual}% vs Model ${ht05m.mean_p}% &middot; LL ${ht05m.ll}</span>` +
+            `</div>`
+          : "") +
+        (bttsm
+          ? `<div class="cup-insight-box">` +
+            `<span class="cup-insight-lbl">BTTS Yes (&ge;60%)</span>` +
+            `<strong class="cup-insight-val">${bttsm.q_n ? bttsm.q_hit + "% Hit" : "—"}</strong>` +
+            `<span class="cup-insight-sub">Actual ${bttsm.actual}% vs Model ${bttsm.mean_p}% &middot; LL ${bttsm.ll}</span>` +
             `</div>`
           : "") +
         `<div class="cup-insight-box">` +
@@ -7068,6 +7169,10 @@ const FootyTheme = (function () {
       const c10Pick = hasCorners && c10Prob >= 50;
       const actualC10 = hasCorners && (m[M.C10] === 1 || totalCorners >= 10);
 
+      const bttsProb = pred.probBtts != null ? pred.probBtts : 0;
+      const bttsPick = bttsProb >= 60;
+      const actualBtts = (m[M.FTHG] || 0) >= 1 && (m[M.FTAG] || 0) >= 1;
+
       let actualLabel = "Draw";
       if (actualFTR === "H") actualLabel = "Home Win";
       else if (actualFTR === "A") actualLabel = "Away Win";
@@ -7101,6 +7206,9 @@ const FootyTheme = (function () {
         actualHtO15,
         c10Pick,
         actualC10,
+        bttsProb,
+        bttsPick,
+        actualBtts,
       });
     });
 
@@ -7143,6 +7251,12 @@ const FootyTheme = (function () {
     const c10Hits = c10Picks.filter((x) => x.actualC10).length;
     const c10Pct = c10Picks.length
       ? ((c10Hits / c10Picks.length) * 100).toFixed(1)
+      : "0.0";
+
+    const bttsPicks = evaluatedAll.filter((x) => x.bttsPick);
+    const bttsHits = bttsPicks.filter((x) => x.actualBtts).length;
+    const bttsPct = bttsPicks.length
+      ? ((bttsHits / bttsPicks.length) * 100).toFixed(1)
       : "0.0";
 
     // 5. Outcome filtering for display feed
@@ -7192,6 +7306,13 @@ const FootyTheme = (function () {
       `<div class="results-kpi-val">${htO15Picks.length ? htO15Pct + "%" : "—"}</div>` +
       `<div class="results-kpi-meta"><span class="kpi-count">${htO15Hits} ${htO15Hits === 1 ? "Hit" : "Hits"}</span> / ${htO15Picks.length} Qualified (≥45%)</div>` +
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill magenta" style="width:${htO15Picks.length ? Math.min(100, Math.max(5, Number(htO15Pct))) : 0}%"></div></div>` +
+      `</div>` +
+      // KPI 6: BTTS Yes Hit Rate
+      `<div class="results-kpi-card accent-blue" title="Zero-lookahead Both Teams to Score (Yes) hit rate on ≥60% self-learning model picks">` +
+      `<div class="results-kpi-label">BTTS Yes Hit Rate</div>` +
+      `<div class="results-kpi-val">${bttsPicks.length ? bttsPct + "%" : "—"}</div>` +
+      `<div class="results-kpi-meta"><span class="kpi-count">${bttsHits} ${bttsHits === 1 ? "Hit" : "Hits"}</span> / ${bttsPicks.length} Qualified (≥60%)</div>` +
+      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill blue" style="width:${bttsPicks.length ? Math.min(100, Math.max(5, Number(bttsPct))) : 0}%"></div></div>` +
       `</div>`;
 
     // Outcome Tabs HTML
@@ -7290,13 +7411,16 @@ const FootyTheme = (function () {
         { key: "1x2", label: "1X2 Outright" },
         { key: "ht05", label: "1H Over 0.5" },
         { key: "ht15", label: "1H Over 1.5" },
+        { key: "btts", label: "BTTS Yes" },
         { key: "c10", label: "10+ Corners" },
       ];
       let promotedCnt = 0;
+      let totalMktCnt = 0;
       const cardsHtmlMls = marketOrder
         .map((mDef) => {
           const mk = ML.markets[mDef.key];
           if (!mk) return "";
+          totalMktCnt++;
           if (mk.promoted) promotedCnt++;
           const bLL = mk.baseline ? Number(mk.baseline.ll) : null;
           const cLL = mk.challenger ? Number(mk.challenger.ll) : null;
@@ -7408,7 +7532,7 @@ const FootyTheme = (function () {
         `<span class="mls-title">Model Learning Status</span>` +
         `<span class="mls-badge">GEN #${ML.generation || 1} · Polehead</span>` +
         `<span class="mls-badge odds-free" title="Bookmaker odds are strictly excluded from prediction inputs so Value Edge remains genuine">ODDS-INDEPENDENT</span>` +
-        `<span class="mls-meta">${promotedCnt}/4 Markets Promoted · ${(ML.nTrain || 0).toLocaleString()} Matches · Updated ${esc(updShort)}</span>` +
+        `<span class="mls-meta">${promotedCnt}/${totalMktCnt || marketOrder.length} Markets Promoted · ${(ML.nTrain || 0).toLocaleString()} Matches · Updated ${esc(updShort)}</span>` +
         `</summary>` +
         `<div class="mls-body">` +
         `<div class="mls-markets-grid">${cardsHtmlMls}</div>` +
@@ -7545,6 +7669,14 @@ const FootyTheme = (function () {
         : `<span class="res-sub-badge miss" title="10+ Corners pick miss">✕ 10+</span>`
       : "";
 
+    const bttsDisp = Math.round(res.bttsProb != null ? res.bttsProb : 0);
+    const actualBttsText = res.actualBtts ? "Yes" : "No";
+    const bttsPickBadge = res.bttsPick
+      ? res.actualBtts
+        ? `<span class="res-sub-badge hit" title="BTTS Yes pick hit (${res.bttsProb}% model)">✓ BTTS</span>`
+        : `<span class="res-sub-badge miss" title="BTTS Yes pick miss (${res.bttsProb}% model)">✕ BTTS</span>`
+      : `<span class="res-sub-badge info" title="Model BTTS Yes ${res.bttsProb}%">${bttsDisp}%</span>`;
+
     return (
       `<article class="result-match-card ${verdictClass}${deferredCls}">` +
       // Top header row: League, Date, HC badge, Verdict Pill
@@ -7612,6 +7744,9 @@ const FootyTheme = (function () {
       `</div>` +
       `<div class="result-sub-item">` +
       `<span class="sub-dim">Crn</span><span class="result-sub-val"><strong>${actualC10Text}</strong>${c10PickBadge}</span>` +
+      `</div>` +
+      `<div class="result-sub-item" title="Both Teams to Score: Model ${res.bttsProb}% Yes · Actual ${actualBttsText} (${res.fthg}-${res.ftag})">` +
+      `<span class="sub-dim">BTTS</span><span class="result-sub-val"><strong>${actualBttsText}</strong>${bttsPickBadge}</span>` +
       `</div>` +
       `</div>` +
       `</div>` +
@@ -7972,6 +8107,7 @@ const FootyTheme = (function () {
       fixDate: fix.date,
       aiPred: fix.ai_pred,
       apiH2H: fix.api_h2h,
+      btts: fix.btts,
       derby: fix.derby,
       inj: fix.inj,
       isCup: isCup,
@@ -8249,6 +8385,56 @@ const FootyTheme = (function () {
         "</div>";
     }
 
+    if (outrightPred.probBtts != null) {
+      var bttsVal = outrightPred.probBtts;
+      var bttsNoVal =
+        outrightPred.probBttsNo != null
+          ? outrightPred.probBttsNo
+          : Math.round((100 - bttsVal) * 10) / 10;
+      var bttsPctM = Math.round(bttsVal);
+      var bttsColor =
+        bttsVal >= 60
+          ? "var(--neon-green)"
+          : bttsVal >= 48
+            ? "var(--neon-yellow)"
+            : "var(--neon-red)";
+      var bttsTitle =
+        "Both Teams to Score: Yes " +
+        bttsVal.toFixed(1) +
+        "% (fair " +
+        decimalToFractional(outrightPred.fairOddsBttsYes) +
+        ") / No " +
+        bttsNoVal.toFixed(1) +
+        "% (fair " +
+        decimalToFractional(outrightPred.fairOddsBttsNo) +
+        ") \u00b7 Exp: " +
+        outrightPred.lambda.toFixed(2) +
+        "\u2013" +
+        outrightPred.mu.toFixed(2) +
+        "g \u00b7 " +
+        (outrightPred.usedSelfLearning
+          ? "Self-Learning " + outrightPred.modelVersion
+          : "Dixon-Coles Physics");
+      meterCellsHtml +=
+        '<div class="fixture-meter-cell" title="' +
+        esc(bttsTitle) +
+        '">' +
+        '<div class="fixture-meter-top">' +
+        '<span class="fixture-meter-label">BTTS</span>' +
+        '<span class="fixture-meter-pct" style="color:' +
+        bttsColor +
+        '">' +
+        bttsPctM +
+        "%</span>" +
+        "</div>" +
+        '<div class="fixture-meter-track"><div class="fixture-meter-fill" style="width:' +
+        bttsPctM +
+        "%;background:" +
+        bttsColor +
+        '"></div></div>' +
+        "</div>";
+    }
+
     if (c10Pct !== null) {
       var c10Color =
         c10Pct >= 60
@@ -8300,9 +8486,26 @@ const FootyTheme = (function () {
         bttsStr.push(
           "N <strong>" + esc(decimalToFractional(fix.btts.no)) + "</strong>",
         );
+      var bttsEdgeHtml = "";
+      var eBY = outrightPred.edgeBttsYes;
+      var eBN = outrightPred.edgeBttsNo;
+      if (eBY != null && eBN != null) {
+        if (eBY >= 3.0 && eBY >= eBN) {
+          bttsEdgeHtml =
+            ' <span class="fixture-sec-edge" title="Model BTTS Yes value edge vs overround-stripped bookmaker odds">+' +
+            eBY.toFixed(1) +
+            "% Y</span>";
+        } else if (eBN >= 3.0 && eBN > eBY) {
+          bttsEdgeHtml =
+            ' <span class="fixture-sec-edge" title="Model BTTS No value edge vs overround-stripped bookmaker odds">+' +
+            eBN.toFixed(1) +
+            "% N</span>";
+        }
+      }
       secChips.push(
-        '<span class="fixture-sec-chip" title="Both Teams to Score odds (fractional)">BTTS ' +
+        '<span class="fixture-sec-chip" title="Both Teams to Score odds (fractional) &amp; model value edge">BTTS ' +
           bttsStr.join(" / ") +
+          bttsEdgeHtml +
           "</span>",
       );
     }

@@ -2695,7 +2695,7 @@ dialog::backdrop {
 
 .fixture-meters-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -2776,6 +2776,20 @@ dialog::backdrop {
 .fixture-sec-chip strong {
   color: #e6eef9;
   font-weight: 700;
+}
+
+.fixture-sec-edge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  color: var(--neon-green);
+  background: rgba(57, 255, 20, 0.12);
+  border: 1px solid rgba(57, 255, 20, 0.32);
 }
 
 /* ── H2H Table (inside collapsible drawer) ──────────────────────── */
@@ -5563,10 +5577,10 @@ dialog::backdrop {
   text-wrap: pretty;
 }
 
-/* KPI Grid */
+/* KPI Grid (6 balanced cards: 3x2 desktop/tablet, 2x3 mobile) */
 .results-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-top: 16px;
 }
@@ -5608,6 +5622,9 @@ dialog::backdrop {
 .results-kpi-card.accent-amber {
   border-top: 2px solid var(--neon-yellow);
 }
+.results-kpi-card.accent-blue {
+  border-top: 2px solid var(--neon-blue);
+}
 
 .results-kpi-label {
   font-size: 0.62rem;
@@ -5642,6 +5659,9 @@ dialog::backdrop {
 }
 .results-kpi-card.accent-amber .results-kpi-val {
   color: #f6e076;
+}
+.results-kpi-card.accent-blue .results-kpi-val {
+  color: #5cc8ff;
 }
 
 .results-kpi-meta {
@@ -5702,6 +5722,9 @@ dialog::backdrop {
 }
 .results-kpi-bar-fill.amber {
   background: var(--neon-yellow);
+}
+.results-kpi-bar-fill.blue {
+  background: var(--neon-blue);
 }
 
 /* ── Compact Model Learning Status Panel (Native <details> Accordion) ── */
@@ -5834,7 +5857,7 @@ dialog::backdrop {
 
 .mls-markets-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 8px;
 }
 
@@ -6622,7 +6645,7 @@ dialog::backdrop {
   box-shadow: inset 0 -2px 0 rgba(57, 255, 20, 0.65);
 }
 
-/* Sub-markets strip (2x2 balanced grid: xG, 1H, 1H O1.5, Crn) */
+/* Sub-markets strip (balanced 2-col grid; odd trailing card spans full row) */
 .result-submarkets-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6632,6 +6655,10 @@ dialog::backdrop {
   font-size: 0.68rem;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.result-submarkets-strip > .result-sub-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .result-sub-item {
@@ -6800,26 +6827,13 @@ dialog::backdrop {
 /* Responsive Breakpoints & Touch Targets for Results View */
 @media (min-width: 681px) and (max-width: 1120px) {
   .results-kpi-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .results-kpi-grid > .results-kpi-card {
-    grid-column: span 2;
-  }
-
-  .results-kpi-grid > .results-kpi-card:nth-child(4),
-  .results-kpi-grid > .results-kpi-card:nth-child(5) {
-    grid-column: span 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
   .results-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .results-kpi-grid > .results-kpi-card:nth-child(5) {
-    grid-column: 1 / -1;
   }
 }
 
@@ -11080,6 +11094,16 @@ dialog::backdrop {
 
 :root[data-theme="light"] .results-kpi-card.accent-amber .results-kpi-val {
   color: #854d07;
+}
+
+:root[data-theme="light"] .results-kpi-card.accent-blue .results-kpi-val {
+  color: #1d4ed8;
+}
+
+:root[data-theme="light"] .fixture-sec-edge {
+  color: #0a5c44;
+  background: #dceee7;
+  border-color: rgba(13, 107, 79, 0.32);
 }
 
 :root[data-theme="light"] .results-subtext,
