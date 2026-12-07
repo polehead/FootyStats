@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-06T17:44:58Z",
+  "updated": "2026-12-07T03:10:31Z",
   "competitions": [
     "FA Cup",
     "Carabao Cup",
@@ -1544,8 +1544,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League One",
       "odds": {
-        "h": 5.5,
-        "d": 4.34,
+        "h": 5.51,
+        "d": 4.37,
         "a": 1.48
       },
       "event_id": 654197,
@@ -1553,26 +1553,30 @@ var FOOTYCUPS = {
       "round_name": "Round 2",
       "btts": {
         "yes": 1.66,
-        "no": 2.06
+        "no": 2.07
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.58,
+        "u15": 4.61,
         "o25": 1.55,
         "u25": 2.3,
         "o35": 2.36,
         "u35": 1.51
       },
+      "funfacts": [
+        "Notts have lost none of their last 4 away matches.",
+        "Guiseley have won 8 home matches in a row."
+      ],
       "ai_preview": "**Guiseley's red-hot form crashes into a Notts County side trying to find rhythm.** This is peak FA Cup chaos energy — the lower-league darlings with five straight wins hosting a EFL side that's been grinding out draws. 🔥\n\nGuiseley are absolutely flying in the league right now, but cup football rewards teams with pedigree and experience. Notts County have been stuttering badly (one win in five), yet they're the heavy favorite on paper for a reason.\n\nKey storylines:\n\n- **Guiseley's perfect run** comes up against **Notts County's** defensive steel — can the hosts' momentum overcome tier-gap reality?\n- **W. Longbottom** and **J. Thewlis** spearhead Guiseley's attack; expect **D. Kanu** and **N. Tsaroulla** to be Notts' creative outlets\n- Cup football is unpredictable, but Guiseley's lack of EFL experience could matter when it tightens in the second half\n\nExpected lineups:\n\n- **Guiseley AFC**: J. Hall, C. Wilson, A. Lund, E. Owen, J. Tinker, C. Staniland, H. Hopper, F. Sinfield, J. Emmett, J. Thewlis, W. Longbottom\n- **Notts County**: J. Belshaw, I. Samuels-Smith, J. Bedeau, L. Ness, J. Gibbons, R. McDonald, R. Finneran, S. Robertson, N. Tsaroulla, D. Kanu, C. Roberts\n\nPrediction:\n\n**1-1 draw**, edge to **Notts County** to get through on the replay. Guiseley's form is electric but Notts' experience just barely holds.",
       "ai_pred": {
         "res": "A",
         "ph": 16.7,
         "pd": 21.1,
-        "pa": 62.1,
-        "xhg": 2.03,
-        "xag": 1.14,
-        "o25": 59.7,
-        "btts": 55.5,
+        "pa": 62.2,
+        "xhg": 2.02,
+        "xag": 1.13,
+        "o25": 59.8,
+        "btts": 55.6,
         "score": "1-1",
         "conf": 0.62
       }
@@ -27349,6 +27353,50 @@ var FOOTYCUPS = {
       "hc": 5,
       "ac": 5,
       "tc": 10,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654277,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "06/12/2026",
+      "round": 2,
+      "home": "Crewe",
+      "away": "Plymouth",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League One",
+      "fthg": 3,
+      "ftag": 2,
+      "ftr": "H",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 5,
+      "ac": 17,
+      "tc": 22,
+      "round_name": "Round 2"
+    },
+    {
+      "event_id": 654276,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "06/12/2026",
+      "round": 2,
+      "home": "Plymouth Parkway",
+      "away": "Barnet",
+      "home_tier": 7,
+      "away_tier": 4,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "League Two",
+      "fthg": 0,
+      "ftag": 1,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 2,
+      "ac": 20,
+      "tc": 22,
       "round_name": "Round 2"
     }
   ]
