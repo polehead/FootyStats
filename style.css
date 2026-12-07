@@ -208,11 +208,22 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   accent-color: var(--neon-cyan);
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports (scrollbar-color: auto) {
+  @supports (scrollbar-width: thin) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+  }
 }
 
 body {
@@ -265,9 +276,6 @@ body::before {
 }
 
 @supports not (scrollbar-color: auto) {
-  html {
-    scrollbar-width: auto;
-  }
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -286,8 +294,8 @@ body::before {
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
   background: rgba(10, 14, 24, 0.82);
   border-bottom: 1px solid var(--border-neon);
   padding: var(--space-md) var(--space-lg);
@@ -595,11 +603,11 @@ body::before {
 }
 
 .field-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   cursor: pointer;
   padding-right: 36px;
-  -webkit-appearance: none;
-  -moz-appearance: none;
   background-image:
     linear-gradient(45deg, transparent 50%, var(--neon-cyan) 50%),
     linear-gradient(135deg, var(--neon-cyan) 50%, transparent 50%);
@@ -639,15 +647,7 @@ body::before {
   box-shadow: var(--glow-magenta);
 }
 
-/* ── Stats strip ─────────────────────────────────────────────────── */
-.stats-strip {
-  max-width: 1440px;
-  margin: var(--space-md) auto var(--space-lg);
-  padding: 0 var(--space-lg);
-  display: flex;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
-}
+/* ── Stats strip (layout defined in Section 22) ─────────────────── */
 
 .stat-chip {
   font-family: var(--font-metrics);
@@ -714,6 +714,7 @@ body::before {
   padding-bottom: var(--space-sm);
   border-bottom: 1px solid var(--border-neon);
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -838,6 +839,7 @@ body::before {
 
 .match-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.8rem;
   white-space: nowrap;
@@ -1021,7 +1023,6 @@ body::before {
   }
   .match-table-wrap {
     overflow-x: auto; /* fallback safety for ultra-narrow screens */
-    -webkit-overflow-scrolling: touch;
   }
   .match-table {
     font-size: 0.68rem;
@@ -1099,6 +1100,7 @@ body::before {
   align-items: center;
   gap: var(--space-sm);
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   margin-bottom: var(--space-md);
 }
@@ -1327,6 +1329,7 @@ body::before {
     border-color 0.2s,
     box-shadow 0.2s,
     color 0.2s;
+  -webkit-appearance: textfield;
   -moz-appearance: textfield;
   appearance: textfield;
 }
@@ -1334,6 +1337,7 @@ body::before {
 .score-number-input::-webkit-inner-spin-button,
 .score-number-input::-webkit-outer-spin-button {
   -webkit-appearance: none;
+  appearance: none;
   margin: 0;
 }
 
@@ -1512,8 +1516,6 @@ body::before {
     gap: 6px;
     overflow-x: auto;
     flex-wrap: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
     max-width: 100%;
     padding-bottom: 2px;
   }
@@ -1540,10 +1542,7 @@ body::before {
     padding: 5px 8px;
   }
 
-  /* Stats strip: neat responsive chips */
-  .stats-strip {
-    gap: var(--space-xs) var(--space-sm);
-  }
+  /* Stats strip chip sizing (grid spacing defined in Section 22) */
   .stat-chip {
     font-size: 0.72rem;
     padding: 4px 10px;
@@ -1576,12 +1575,16 @@ body::before {
   .league-tabs {
     overflow-x: auto;
     flex-wrap: nowrap;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
     padding-bottom: 4px;
   }
   .league-tabs::-webkit-scrollbar {
     display: none;
+  }
+  @supports (scrollbar-width: none) {
+    .tab-bar,
+    .league-tabs {
+      scrollbar-width: none;
+    }
   }
   .season-tab-btn {
     flex-shrink: 0;
@@ -1618,18 +1621,13 @@ body::before {
 }
 
 /* ── Table column alignment ─────────────────────────────────────── */
-.match-table {
-  table-layout: fixed;
-}
 .match-table col.col-num {
   width: 36px;
 }
 .match-table col.col-date {
   width: 90px;
 }
-.match-table col.col-team {
-  /* flexible */
-}
+/* .match-table col.col-team remains flexible (auto width) */
 .match-table col.col-score {
   width: 72px;
 }
@@ -1776,6 +1774,7 @@ body::before {
   border-left: 3px solid transparent;
   background: rgba(255, 255, 255, 0.02);
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   display: flex;
   align-items: center;
@@ -1920,8 +1919,8 @@ dialog::backdrop {
   box-shadow:
     var(--glow-cyan),
     0 8px 32px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   max-width: 320px;
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
@@ -2934,8 +2933,8 @@ dialog::backdrop {
   box-shadow:
     var(--glow-purple),
     0 8px 32px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   max-width: 480px;
   width: calc(100% - 32px);
   opacity: 0;
@@ -3024,6 +3023,7 @@ dialog::backdrop {
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   position: relative;
   flex-shrink: 0;
@@ -4474,6 +4474,7 @@ dialog::backdrop {
   gap: 6px;
   padding: 6px 9px;
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   color: #8c9bb5;
   font-family: var(--font-display);
@@ -4504,9 +4505,9 @@ dialog::backdrop {
   block-size: 0.85em;
   flex-shrink: 0;
   background-color: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E")
-    no-repeat center / contain;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E")
     no-repeat center / contain;
   rotate: -90deg;
 }
@@ -4579,9 +4580,14 @@ dialog::backdrop {
 }
 
 .fixture-intel-details::details-content {
-  interpolate-size: allow-keywords;
   overflow: clip;
   contain: layout;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .fixture-intel-details::details-content {
+    interpolate-size: allow-keywords;
+  }
 }
 
 .fixture-intel-details:not([open])::details-content {
@@ -4764,8 +4770,8 @@ dialog::backdrop {
 
 #coupon-slip-dialog::backdrop {
   background-color: rgba(0, 0, 0, 0);
-  backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
   transition-property: background-color, backdrop-filter, display, overlay;
   transition-duration: 0.3s;
   transition-timing-function: ease-out;
@@ -4774,13 +4780,13 @@ dialog::backdrop {
 
 #coupon-slip-dialog[open]:where(:not([data-closing]))::backdrop {
   background-color: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 
   @starting-style {
     background-color: rgba(0, 0, 0, 0);
-    backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
   }
 }
 
@@ -4796,7 +4802,6 @@ dialog::backdrop {
   max-height: 85vh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
   padding: 12px 16px 28px;
 }
 
@@ -4877,8 +4882,8 @@ dialog::backdrop {
     margin: 0 auto;
     z-index: 1000;
     background: rgba(10, 14, 24, 0.96);
-    backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     border: 1px solid var(--neon-blue);
     border-radius: 100px;
     padding: 8px 14px;
@@ -4980,6 +4985,7 @@ dialog::backdrop {
   letter-spacing: 0.5px;
   line-height: 1;
   text-transform: uppercase;
+  -webkit-user-select: none;
   user-select: none;
   flex-shrink: 0;
   vertical-align: middle;
@@ -5134,6 +5140,7 @@ dialog::backdrop {
   line-height: 1;
   letter-spacing: 0.3px;
   text-transform: uppercase;
+  -webkit-user-select: none;
   user-select: none;
   vertical-align: middle;
 }
@@ -5234,11 +5241,6 @@ dialog::backdrop {
 }
 
 @media (max-width: 480px) {
-  .stats-strip {
-    gap: 6px 8px;
-    align-items: center;
-  }
-
   .stat-chip {
     font-family: var(--font-metrics);
     font-size: 0.7rem;
@@ -5626,6 +5628,7 @@ dialog::backdrop {
   gap: 8px;
   padding: 9px 12px;
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -5664,9 +5667,14 @@ dialog::backdrop {
 }
 
 .model-learning-status::details-content {
-  interpolate-size: allow-keywords;
   overflow: clip;
   contain: layout;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .model-learning-status::details-content {
+    interpolate-size: allow-keywords;
+  }
 }
 
 .model-learning-status:not([open])::details-content {
@@ -5675,7 +5683,7 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   .model-learning-status::details-content {
-    transition: block-size, content-visibility, display;
+    transition-property: block-size, content-visibility, display;
     transition-duration: 0.26s;
     transition-timing-function: var(--ease-out);
     transition-behavior: allow-discrete;
@@ -6869,12 +6877,6 @@ dialog::backdrop {
   white-space: nowrap;
 }
 
-.analytics-team-card[hidden],
-.am-card[hidden],
-.tdc-empty-msg[hidden] {
-  display: none !important;
-}
-
 /* Mode Accent Tokens */
 .mode-wins {
   --mode-accent: var(--neon-green);
@@ -6948,6 +6950,7 @@ dialog::backdrop {
 }
 
 .analytics-sort-pill {
+  -webkit-appearance: none;
   appearance: none;
   background: transparent;
   border: 1px solid transparent;
@@ -6993,6 +6996,7 @@ dialog::backdrop {
 
 .analytics-qual-toggle,
 .tdc-qual-btn {
+  -webkit-appearance: none;
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -7153,6 +7157,7 @@ dialog::backdrop {
 
 /* Native <button> trigger replacing legacy header */
 .analytics-team-card .team-name-header.analytics-card-trigger {
+  -webkit-appearance: none;
   appearance: none;
   width: 100%;
   border: 0;
@@ -7534,6 +7539,7 @@ dialog::backdrop {
 }
 
 .tdc-pill {
+  -webkit-appearance: none;
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -8060,6 +8066,7 @@ dialog::backdrop {
 /* Interactive Today Only Toggle KPI Card (child-state styled via :has()) */
 .stat-kpi-toggle {
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -9452,6 +9459,7 @@ dialog::backdrop {
 }
 
 .today-group-btn {
+  -webkit-appearance: none;
   appearance: none;
   border: 1px solid transparent;
   background: transparent;
@@ -9481,6 +9489,7 @@ dialog::backdrop {
 }
 
 .today-collapse-btn {
+  -webkit-appearance: none;
   appearance: none;
   display: inline-flex;
   align-items: center;

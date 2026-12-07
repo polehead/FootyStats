@@ -217,8 +217,7 @@ const FootyTheme = (function () {
 
   function applyTheme(pref, opts) {
     const persist = Boolean(opts && opts.persist);
-    const normalized =
-      pref === "light" || pref === "dark" ? pref : "system";
+    const normalized = pref === "light" || pref === "dark" ? pref : "system";
     if (persist) {
       try {
         if (normalized === "system") {
@@ -261,9 +260,10 @@ const FootyTheme = (function () {
     const switcher = document.getElementById("theme-switcher");
     if (switcher) {
       switcher.addEventListener("click", (e) => {
-        const btn = e.target && e.target.closest
-          ? e.target.closest(".theme-btn[data-theme-choice]")
-          : null;
+        const btn =
+          e.target && e.target.closest
+            ? e.target.closest(".theme-btn[data-theme-choice]")
+            : null;
         if (!btn) return;
         setPreference(btn.dataset.themeChoice);
       });
@@ -290,7 +290,14 @@ const FootyTheme = (function () {
     });
   }
 
-  return { init, applyTheme, setPreference, getStoredPreference, getSystemScheme, resolveTheme };
+  return {
+    init,
+    applyTheme,
+    setPreference,
+    getStoredPreference,
+    getSystemScheme,
+    resolveTheme,
+  };
 })();
 
 // ── Application Engine ─────────────────────────────────────────────
@@ -449,7 +456,7 @@ const FootyTheme = (function () {
   const FIXTURE_LEAGUE_META = {
     "Premier League": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 1,
       country: "England",
       countryCode: "ENG",
@@ -457,7 +464,7 @@ const FootyTheme = (function () {
     },
     "La Liga": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 2,
       country: "Spain",
       countryCode: "ESP",
@@ -465,7 +472,7 @@ const FootyTheme = (function () {
     },
     Bundesliga: {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 3,
       country: "Germany",
       countryCode: "GER",
@@ -473,7 +480,7 @@ const FootyTheme = (function () {
     },
     "Serie A": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 4,
       country: "Italy",
       countryCode: "ITA",
@@ -481,7 +488,7 @@ const FootyTheme = (function () {
     },
     "Ligue 1": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 5,
       country: "France",
       countryCode: "FRA",
@@ -489,7 +496,7 @@ const FootyTheme = (function () {
     },
     Eredivisie: {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 6,
       country: "Netherlands",
       countryCode: "NED",
@@ -497,7 +504,7 @@ const FootyTheme = (function () {
     },
     "Primeira Liga": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 7,
       country: "Portugal",
       countryCode: "POR",
@@ -505,7 +512,7 @@ const FootyTheme = (function () {
     },
     "Belgium First Division A": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 8,
       country: "Belgium",
       countryCode: "BEL",
@@ -513,7 +520,7 @@ const FootyTheme = (function () {
     },
     "Super Lig": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 9,
       country: "Turkey",
       countryCode: "TUR",
@@ -521,7 +528,7 @@ const FootyTheme = (function () {
     },
     "Scottish Premiership": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 10,
       country: "Scotland",
       countryCode: "SCO",
@@ -529,7 +536,7 @@ const FootyTheme = (function () {
     },
     "Super League Greece": {
       tier: 1,
-      tierLabel: "Tier 1 · Top Flight",
+      tierLabel: "Top Flight",
       rank: 11,
       country: "Greece",
       countryCode: "GRE",
@@ -537,7 +544,7 @@ const FootyTheme = (function () {
     },
     Championship: {
       tier: 2,
-      tierLabel: "Tier 2 · Second Division",
+      tierLabel: "Second Division",
       rank: 12,
       country: "England",
       countryCode: "ENG",
@@ -545,7 +552,7 @@ const FootyTheme = (function () {
     },
     "La Liga 2": {
       tier: 2,
-      tierLabel: "Tier 2 · Second Division",
+      tierLabel: "Second Division",
       rank: 13,
       country: "Spain",
       countryCode: "ESP",
@@ -553,7 +560,7 @@ const FootyTheme = (function () {
     },
     "Bundesliga 2": {
       tier: 2,
-      tierLabel: "Tier 2 · Second Division",
+      tierLabel: "Second Division",
       rank: 14,
       country: "Germany",
       countryCode: "GER",
@@ -561,7 +568,7 @@ const FootyTheme = (function () {
     },
     "Serie B": {
       tier: 2,
-      tierLabel: "Tier 2 · Second Division",
+      tierLabel: "Second Division",
       rank: 15,
       country: "Italy",
       countryCode: "ITA",
@@ -569,7 +576,7 @@ const FootyTheme = (function () {
     },
     "Ligue 2": {
       tier: 2,
-      tierLabel: "Tier 2 · Second Division",
+      tierLabel: "Second Division",
       rank: 16,
       country: "France",
       countryCode: "FRA",
@@ -577,7 +584,7 @@ const FootyTheme = (function () {
     },
     "League One": {
       tier: 3,
-      tierLabel: "Tier 3+ · Lower Divisions",
+      tierLabel: "Lower Divisions",
       rank: 17,
       country: "England",
       countryCode: "ENG",
@@ -585,7 +592,7 @@ const FootyTheme = (function () {
     },
     "Scottish League One": {
       tier: 3,
-      tierLabel: "Tier 3+ · Lower Divisions",
+      tierLabel: "Lower Divisions",
       rank: 18,
       country: "Scotland",
       countryCode: "SCO",
@@ -593,7 +600,7 @@ const FootyTheme = (function () {
     },
     "League Two": {
       tier: 3,
-      tierLabel: "Tier 3+ · Lower Divisions",
+      tierLabel: "Lower Divisions",
       rank: 19,
       country: "England",
       countryCode: "ENG",
@@ -601,7 +608,7 @@ const FootyTheme = (function () {
     },
     "National League": {
       tier: 3,
-      tierLabel: "Tier 3+ · Lower Divisions",
+      tierLabel: "Lower Divisions",
       rank: 20,
       country: "England",
       countryCode: "ENG",
@@ -2697,7 +2704,7 @@ const FootyTheme = (function () {
     if (!badge) return;
     var count = COUPON_SLIP.length;
     badge.textContent = count;
-    badge.style.display = count > 0 ? "inline-flex" : "none";
+    badge.hidden = count === 0;
   }
 
   function getCouponLeg(matchId) {
@@ -3006,6 +3013,7 @@ const FootyTheme = (function () {
     if (!dlg || COUPON_SLIP.length === 0) return;
     var metrics = computeCouponAccumulator();
     dlg.innerHTML = renderCouponSlipHtml(metrics, true);
+    dlg.setAttribute("aria-labelledby", "coupon-slip-dialog-title");
     FootyDialogs.enhanceModal(dlg);
     FootyDialogs.open(dlg, { modal: true });
   }
@@ -3192,14 +3200,16 @@ const FootyTheme = (function () {
     if (!containers.length) return;
     var cur = getCouponLeg(matchId);
     containers.forEach(function (container) {
-      container.querySelectorAll(".fixture-coupon-chip").forEach(function (btn) {
-        var p = btn.getAttribute("data-pick");
-        if (cur && cur.pick === p) {
-          btn.classList.add("active");
-        } else {
-          btn.classList.remove("active");
-        }
-      });
+      container
+        .querySelectorAll(".fixture-coupon-chip")
+        .forEach(function (btn) {
+          var p = btn.getAttribute("data-pick");
+          if (cur && cur.pick === p) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
     });
   }
 
@@ -3420,6 +3430,7 @@ const FootyTheme = (function () {
         });
         btn.classList.add("active");
         btn.setAttribute("aria-selected", "true");
+        if ($main && btn.id) $main.setAttribute("aria-labelledby", btn.id);
         activeTab = btn.dataset.tab;
         const nowIsCup = activeTab === "cups";
         if (prevIsCup !== nowIsCup) {
@@ -3483,8 +3494,17 @@ const FootyTheme = (function () {
     });
 
     // ── Scoreline filter events ──
-    $("filter-bar-header").addEventListener("click", () => {
-      $filterBar.classList.toggle("collapsed");
+    const $filterHeader = $("filter-bar-header");
+    const toggleFilterBar = () => {
+      const collapsed = $filterBar.classList.toggle("collapsed");
+      $filterHeader.setAttribute("aria-expanded", String(!collapsed));
+    };
+    $filterHeader.addEventListener("click", toggleFilterBar);
+    $filterHeader.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFilterBar();
+      }
     });
 
     $ht00.addEventListener("change", () => {
@@ -3941,10 +3961,10 @@ const FootyTheme = (function () {
       const aLabel = hasAway ? String(fHtAway) : "?";
       $htPreview.textContent = hLabel + " – " + aLabel;
       $htPreview.classList.add("visible");
-      $clearHt.style.display = "";
+      $clearHt.hidden = false;
     } else {
       $htPreview.classList.remove("visible");
-      $clearHt.style.display = "none";
+      $clearHt.hidden = true;
     }
   }
 
@@ -3962,10 +3982,10 @@ const FootyTheme = (function () {
       const aLabel = hasAway ? String(fFtAway) : "?";
       $ftPreview.textContent = hLabel + " – " + aLabel;
       $ftPreview.classList.add("visible");
-      $clearFt.style.display = "";
+      $clearFt.hidden = false;
     } else {
       $ftPreview.classList.remove("visible");
-      $clearFt.style.display = "none";
+      $clearFt.hidden = true;
     }
   }
 
@@ -3978,9 +3998,9 @@ const FootyTheme = (function () {
       (fFtAway !== null ? 1 : 0);
     if (count > 0) {
       $filterCount.textContent = count + " active";
-      $filterCount.style.display = "";
+      $filterCount.hidden = false;
     } else {
-      $filterCount.style.display = "none";
+      $filterCount.hidden = true;
     }
   }
 
@@ -4477,8 +4497,10 @@ const FootyTheme = (function () {
     const ranked = pool
       .map((c) => ({ ...c, active: getMetric(c) }))
       .sort((a, b) => {
-        if (b.active.rate !== a.active.rate) return b.active.rate - a.active.rate;
-        if (b.active.hits !== a.active.hits) return b.active.hits - a.active.hits;
+        if (b.active.rate !== a.active.rate)
+          return b.active.rate - a.active.rate;
+        if (b.active.hits !== a.active.hits)
+          return b.active.hits - a.active.hits;
         if (b.active.played !== a.active.played)
           return b.active.played - a.active.played;
         if (b.met.totalRate !== a.met.totalRate)
@@ -4715,7 +4737,9 @@ const FootyTheme = (function () {
     if (panel && panel.classList.contains("hidden")) {
       const body = panel.parentElement;
       if (body) {
-        body.querySelectorAll(".season-panel").forEach((p) => p.classList.add("hidden"));
+        body
+          .querySelectorAll(".season-panel")
+          .forEach((p) => p.classList.add("hidden"));
       }
       panel.classList.remove("hidden");
     }
@@ -4738,7 +4762,8 @@ const FootyTheme = (function () {
     setTimeout(() => {
       const header = document.querySelector(".site-header");
       const headerHeight = header ? header.getBoundingClientRect().height : 70;
-      const cardTop = targetCard.getBoundingClientRect().top + window.pageYOffset;
+      const cardTop =
+        targetCard.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({
         top: Math.max(0, Math.round(cardTop - headerHeight - 16)),
         behavior: prefersReduced ? "auto" : "smooth",
@@ -4901,7 +4926,7 @@ const FootyTheme = (function () {
       return;
     }
     // Only display the Scoreline Filters bar on the Custom tab
-    $filterBar.style.display = activeTab === "custom" ? "" : "none";
+    $filterBar.hidden = activeTab !== "custom";
 
     const { data, leagues } = buildView();
     currentViewData = data;
@@ -5437,7 +5462,7 @@ const FootyTheme = (function () {
 
   // ── Coupon / Bet Builder View ────────────────────────────────
   function renderCouponView() {
-    $filterBar.style.display = "none";
+    $filterBar.hidden = true;
     $customBanner.classList.remove("visible");
 
     if (!F || !F.fixtures || !F.fixtures.length) {
@@ -6144,7 +6169,8 @@ const FootyTheme = (function () {
       if (mode === "tier") {
         key = "tier-" + meta.tier;
         title = meta.tierLabel;
-        badgeCode = meta.tier <= 2 ? "T" + meta.tier : meta.tier === 3 ? "T3+" : "OTH";
+        badgeCode =
+          meta.tier <= 2 ? "T" + meta.tier : meta.tier === 3 ? "T3+" : "OTH";
         badgeCls =
           meta.tier === 1
             ? "tier-1"
@@ -6318,7 +6344,7 @@ const FootyTheme = (function () {
   // ── Upcoming Fixtures & Cup Fixtures View ───────────────────────
   function renderFixturesView(isCup) {
     isCup = Boolean(isCup);
-    $filterBar.style.display = "none";
+    $filterBar.hidden = true;
     $customBanner.classList.remove("visible");
 
     const sourceObj = isCup ? C : F;
@@ -6796,7 +6822,7 @@ const FootyTheme = (function () {
   }
 
   function renderResultsView(fullRebuild) {
-    $filterBar.style.display = "none";
+    $filterBar.hidden = true;
     $customBanner.classList.remove("visible");
     if ($stats) $stats.innerHTML = "";
 

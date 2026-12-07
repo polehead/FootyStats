@@ -31,7 +31,6 @@
       })();
     </script>
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
@@ -54,14 +53,15 @@
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <div class="logo">FootyStats<span>Analyser</span></div>
-        <nav class="tab-bar" role="tablist" aria-label="Analysis sections">
+        <h1 class="logo">FootyStats<span>Analyser</span></h1>
+        <div class="tab-bar" role="tablist" aria-label="Analysis sections">
           <button
             type="button"
             class="tab-btn active"
             data-tab="fixtures"
             role="tab"
             aria-selected="true"
+            aria-controls="main-content"
             id="tab-fixtures"
           >
             Upcoming Fixtures
@@ -72,6 +72,7 @@
             data-tab="cups"
             role="tab"
             aria-selected="false"
+            aria-controls="main-content"
             id="tab-cups"
           >
             Cup Fixtures
@@ -82,6 +83,7 @@
             data-tab="results"
             role="tab"
             aria-selected="false"
+            aria-controls="main-content"
             id="tab-results"
           >
             Results
@@ -92,6 +94,7 @@
             data-tab="wins"
             role="tab"
             aria-selected="false"
+            aria-controls="main-content"
             id="tab-wins"
           >
             Wins 2+ Goals
@@ -102,6 +105,7 @@
             data-tab="corners"
             role="tab"
             aria-selected="false"
+            aria-controls="main-content"
             id="tab-corners"
           >
             10+ Corners
@@ -112,6 +116,7 @@
             data-tab="custom"
             role="tab"
             aria-selected="false"
+            aria-controls="main-content"
             id="tab-custom"
           >
             Custom<span class="tab-custom-count" id="custom-match-badge"
@@ -124,16 +129,17 @@
             data-tab="coupon"
             role="tab"
             aria-selected="false"
+            aria-controls="main-content"
             id="tab-coupon"
           >
             Coupon<span
               class="tab-coupon-count"
               id="coupon-count-badge"
-              style="display: none"
+              hidden
               >0</span
             >
           </button>
-        </nav>
+        </div>
         <div
           class="theme-switcher"
           id="theme-switcher"
@@ -262,18 +268,22 @@
       </div>
 
       <!-- Scoreline Filters (only displayed on the Custom tab) -->
-      <div class="filter-bar" id="filter-bar" style="display: none">
-        <div class="filter-bar-header" id="filter-bar-header">
+      <div class="filter-bar" id="filter-bar" hidden>
+        <div
+          class="filter-bar-header"
+          id="filter-bar-header"
+          role="button"
+          tabindex="0"
+          aria-expanded="true"
+          aria-controls="filter-bar-body"
+        >
           <span class="filter-bar-title">Scoreline Filters</span>
-          <span
-            class="filter-count"
-            id="filter-active-count"
-            style="display: none"
+          <span class="filter-count" id="filter-active-count" hidden
             >0 active</span
           >
-          <span class="filter-bar-toggle">&#9660;</span>
+          <span class="filter-bar-toggle" aria-hidden="true">&#9660;</span>
         </div>
-        <div class="filter-bar-body">
+        <div class="filter-bar-body" id="filter-bar-body">
           <div class="filter-row">
             <span class="filter-row-label">Half-Time</span>
             <label class="pill-toggle">
@@ -286,36 +296,42 @@
             <span class="filter-row-label">HT Score</span>
             <div class="score-input-group ht-score-inputs">
               <div class="score-input-pair">
-                <span class="score-input-label">Home</span>
+                <label class="score-input-label" for="ht-home-goals"
+                  >Home</label
+                >
                 <input
                   class="score-number-input"
                   type="number"
                   id="ht-home-goals"
+                  aria-label="Half-time home goals"
                   min="0"
                   max="20"
                   placeholder="—"
                   autocomplete="off"
                 />
               </div>
-              <span class="score-separator">–</span>
+              <span class="score-separator" aria-hidden="true">–</span>
               <div class="score-input-pair">
                 <input
                   class="score-number-input"
                   type="number"
                   id="ht-away-goals"
+                  aria-label="Half-time away goals"
                   min="0"
                   max="20"
                   placeholder="—"
                   autocomplete="off"
                 />
-                <span class="score-input-label">Away</span>
+                <label class="score-input-label" for="ht-away-goals"
+                  >Away</label
+                >
               </div>
               <span class="ht-score-preview" id="ht-score-preview"></span>
               <button
                 class="filter-clear-chips"
                 id="btn-clear-ht"
                 type="button"
-                style="display: none"
+                hidden
               >
                 Clear HT
               </button>
@@ -325,36 +341,42 @@
             <span class="filter-row-label">FT Score</span>
             <div class="score-input-group">
               <div class="score-input-pair">
-                <span class="score-input-label">Home</span>
+                <label class="score-input-label" for="ft-home-goals"
+                  >Home</label
+                >
                 <input
                   class="score-number-input"
                   type="number"
                   id="ft-home-goals"
+                  aria-label="Full-time home goals"
                   min="0"
                   max="20"
                   placeholder="—"
                   autocomplete="off"
                 />
               </div>
-              <span class="score-separator">–</span>
+              <span class="score-separator" aria-hidden="true">–</span>
               <div class="score-input-pair">
                 <input
                   class="score-number-input"
                   type="number"
                   id="ft-away-goals"
+                  aria-label="Full-time away goals"
                   min="0"
                   max="20"
                   placeholder="—"
                   autocomplete="off"
                 />
-                <span class="score-input-label">Away</span>
+                <label class="score-input-label" for="ft-away-goals"
+                  >Away</label
+                >
               </div>
               <span class="score-preview" id="ft-score-preview"></span>
               <button
                 class="filter-clear-chips"
                 id="btn-clear-ft"
                 type="button"
-                style="display: none"
+                hidden
               >
                 Clear FT
               </button>
@@ -371,10 +393,17 @@
 
     <div class="stats-strip" id="stats-strip"></div>
 
-    <main class="main-content" id="main-content">
-      <div class="loading-screen" id="loading">
-        <div class="loading-ring"></div>
-        <div class="loading-text">Loading match data...</div>
+    <main>
+      <div
+        class="main-content"
+        id="main-content"
+        role="tabpanel"
+        aria-labelledby="tab-fixtures"
+      >
+        <div class="loading-screen" id="loading">
+          <div class="loading-ring"></div>
+          <div class="loading-text">Loading match data...</div>
+        </div>
       </div>
     </main>
 
@@ -393,6 +422,8 @@
         class="pwa-banner-icon"
         src="icons/icon-192.png"
         alt="FootyStats icon"
+        width="36"
+        height="36"
       />
       <div class="pwa-banner-text">
         <h2 class="pwa-banner-title" id="pwa-install-title">
@@ -446,7 +477,6 @@
       id="coupon-slip-dialog"
       class="coupon-slip-dialog"
       closedby="any"
-      aria-labelledby="coupon-slip-dialog-title"
       aria-label="Bet Slip"
     ></dialog>
 
