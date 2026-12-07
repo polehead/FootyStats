@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-07T03:10:31Z",
+  "updated": "2026-12-07T22:40:46Z",
   "competitions": [
     "FA Cup",
     "Carabao Cup",
@@ -101,10 +101,20 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Premier League",
       "away_tier_label": "League One",
-      "odds": null,
+      "odds": {
+        "h": 1.1,
+        "d": 9.67,
+        "a": 17.53
+      },
       "event_id": 649358,
       "round": 27,
       "round_name": "Quarterfinals",
+      "ou": {
+        "o25": 1.22,
+        "u25": 3.9,
+        "o35": 1.61,
+        "u35": 2.22
+      },
       "venue": "Etihad Stadium",
       "api_h2h": {
         "n": 2,
@@ -1532,56 +1542,6 @@ var FOOTYCUPS = {
       "round_name": "Round of 64"
     },
     {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "07/12/2026",
-      "time": "19:30",
-      "home": "Guiseley AFC",
-      "away": "Notts County",
-      "home_tier": 7,
-      "away_tier": 3,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "League One",
-      "odds": {
-        "h": 5.51,
-        "d": 4.37,
-        "a": 1.48
-      },
-      "event_id": 654197,
-      "round": 2,
-      "round_name": "Round 2",
-      "btts": {
-        "yes": 1.66,
-        "no": 2.07
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.61,
-        "o25": 1.55,
-        "u25": 2.3,
-        "o35": 2.36,
-        "u35": 1.51
-      },
-      "funfacts": [
-        "Notts have lost none of their last 4 away matches.",
-        "Guiseley have won 8 home matches in a row."
-      ],
-      "ai_preview": "**Guiseley's red-hot form crashes into a Notts County side trying to find rhythm.** This is peak FA Cup chaos energy — the lower-league darlings with five straight wins hosting a EFL side that's been grinding out draws. 🔥\n\nGuiseley are absolutely flying in the league right now, but cup football rewards teams with pedigree and experience. Notts County have been stuttering badly (one win in five), yet they're the heavy favorite on paper for a reason.\n\nKey storylines:\n\n- **Guiseley's perfect run** comes up against **Notts County's** defensive steel — can the hosts' momentum overcome tier-gap reality?\n- **W. Longbottom** and **J. Thewlis** spearhead Guiseley's attack; expect **D. Kanu** and **N. Tsaroulla** to be Notts' creative outlets\n- Cup football is unpredictable, but Guiseley's lack of EFL experience could matter when it tightens in the second half\n\nExpected lineups:\n\n- **Guiseley AFC**: J. Hall, C. Wilson, A. Lund, E. Owen, J. Tinker, C. Staniland, H. Hopper, F. Sinfield, J. Emmett, J. Thewlis, W. Longbottom\n- **Notts County**: J. Belshaw, I. Samuels-Smith, J. Bedeau, L. Ness, J. Gibbons, R. McDonald, R. Finneran, S. Robertson, N. Tsaroulla, D. Kanu, C. Roberts\n\nPrediction:\n\n**1-1 draw**, edge to **Notts County** to get through on the replay. Guiseley's form is electric but Notts' experience just barely holds.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 16.7,
-        "pd": 21.1,
-        "pa": 62.2,
-        "xhg": 2.02,
-        "xag": 1.13,
-        "o25": 59.8,
-        "btts": 55.6,
-        "score": "1-1",
-        "conf": 0.62
-      }
-    },
-    {
       "div": "PTC",
       "league": "Taça de Portugal",
       "is_cup": true,
@@ -1853,6 +1813,635 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round 5",
       "venue": "Estádio Cidade de Barcelos"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Adana 01 FK",
+      "away": "Amedspor",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 656681,
+      "round": 5,
+      "round_name": "Round 5"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Alanyaspor",
+      "away": "1461 Trabzon",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656685,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Bahcesehir Okullari Stadium"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Bandırmaspor",
+      "away": "Genclerbirligi",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 656688,
+      "round": 5,
+      "round_name": "Round 5",
+      "api_h2h": {
+        "n": 8,
+        "w": 3,
+        "d": 3,
+        "l": 2,
+        "m": [
+          [
+            "20/04/2025",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "15/12/2024",
+            1,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "19/02/2024",
+            0,
+            0,
+            1,
+            "W"
+          ],
+          [
+            "24/09/2023",
+            1,
+            4,
+            1,
+            "W"
+          ],
+          [
+            "21/05/2023",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "25/12/2022",
+            0,
+            2,
+            5,
+            "W"
+          ]
+        ],
+        "ag": 3.25
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Besiktas",
+      "away": "Eskişehirspor",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656675,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Tüpraş Stadyumu",
+      "api_h2h": {
+        "n": 32,
+        "w": 23,
+        "d": 5,
+        "l": 4,
+        "m": [
+          [
+            "07/03/2016",
+            1,
+            3,
+            1,
+            "W"
+          ],
+          [
+            "04/10/2015",
+            0,
+            1,
+            2,
+            "W"
+          ],
+          [
+            "22/02/2015",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "27/09/2014",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "09/03/2014",
+            1,
+            1,
+            0,
+            "W"
+          ],
+          [
+            "05/10/2013",
+            0,
+            0,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 2.31
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Buyuksehyr",
+      "away": "Bursaspor",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656677,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Basaksehir Fatih Terim Stadium",
+      "api_h2h": {
+        "n": 24,
+        "w": 10,
+        "d": 7,
+        "l": 7,
+        "m": [
+          [
+            "23/02/2019",
+            1,
+            3,
+            0,
+            "W"
+          ],
+          [
+            "21/09/2018",
+            0,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "21/01/2018",
+            0,
+            0,
+            3,
+            "W"
+          ],
+          [
+            "11/08/2017",
+            1,
+            1,
+            0,
+            "W"
+          ],
+          [
+            "29/01/2017",
+            1,
+            1,
+            0,
+            "W"
+          ],
+          [
+            "28/08/2016",
+            0,
+            0,
+            2,
+            "W"
+          ]
+        ],
+        "ag": 2.54
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Erzurumspor",
+      "away": "Antalyaspor",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier (Hist)",
+      "odds": null,
+      "event_id": 656682,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Kazim Karabekir Stadyumu",
+      "api_h2h": {
+        "n": 4,
+        "w": 1,
+        "d": 2,
+        "l": 1,
+        "m": [
+          [
+            "21/03/2021",
+            0,
+            3,
+            1,
+            "L"
+          ],
+          [
+            "29/11/2020",
+            1,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "27/04/2019",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "24/11/2018",
+            1,
+            1,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 2.75
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Fenerbahce",
+      "away": "Erzincan Spor Kulübü",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656674,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Chobani Stadium"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Galatasaray",
+      "away": "Muş Spor Kulübü",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656673,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Rams Park Stadyumu"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Gaziantep",
+      "away": "Balıkesirspor",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656687,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Gaziantep Stadium",
+      "api_h2h": {
+        "n": 10,
+        "w": 2,
+        "d": 3,
+        "l": 5,
+        "m": [
+          [
+            "05/05/2019",
+            0,
+            1,
+            2,
+            "W"
+          ],
+          [
+            "10/12/2018",
+            1,
+            0,
+            2,
+            "L"
+          ],
+          [
+            "28/04/2018",
+            1,
+            0,
+            1,
+            "L"
+          ],
+          [
+            "15/12/2017",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "20/04/2017",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "19/11/2016",
+            0,
+            0,
+            0,
+            "D"
+          ]
+        ],
+        "ag": 1.6
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Goztep",
+      "away": "Corum",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 656679,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Gursel Aksel Stadium",
+      "api_h2h": {
+        "n": 3,
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "m": [
+          [
+            "25/10/2026",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "27/01/2024",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "26/08/2023",
+            1,
+            1,
+            2,
+            "L"
+          ]
+        ],
+        "ag": 2.33
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Karagumruk",
+      "away": "Rizespor",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 656680,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Atatürk Olympic Stadium"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Kasimpasa",
+      "away": "Malatya Yeşilyurt Belediyespor",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656684,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Recep Tayyip Erdogan Stadium"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Keçiörengücü",
+      "away": "Kocaelispor",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 656686,
+      "round": 5,
+      "round_name": "Round 5",
+      "api_h2h": {
+        "n": 6,
+        "w": 0,
+        "d": 1,
+        "l": 5,
+        "m": [
+          [
+            "11/05/2025",
+            0,
+            4,
+            1,
+            "L"
+          ],
+          [
+            "12/01/2025",
+            1,
+            0,
+            1,
+            "L"
+          ],
+          [
+            "25/02/2024",
+            1,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "01/10/2023",
+            0,
+            3,
+            0,
+            "L"
+          ],
+          [
+            "04/03/2022",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "17/10/2021",
+            1,
+            0,
+            1,
+            "L"
+          ]
+        ],
+        "ag": 2.5
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Konyaspor",
+      "away": "Umraniyespor",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier (Hist)",
+      "odds": null,
+      "event_id": 656683,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Medas Konya Büyüksehir Belediyesi Stadium",
+      "api_h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 1,
+        "l": 0,
+        "m": [
+          [
+            "02/04/2023",
+            0,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "02/10/2022",
+            1,
+            1,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 2.5
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Sivasspor",
+      "away": "Samsunspor",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 656678,
+      "round": 5,
+      "round_name": "Round 5"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "22/12/2026",
+      "time": "12:00",
+      "home": "Trabzonspor",
+      "away": "Sebat Spor Kulübü",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656676,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Papara Park"
     }
   ],
   "results": [
@@ -27367,15 +27956,19 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "fthg": 3,
+      "fthg": 2,
       "ftag": 2,
-      "ftr": "H",
+      "ftr": "D",
       "hthg": 1,
       "htag": 0,
       "hc": 5,
       "ac": 17,
       "tc": 22,
-      "round_name": "Round 2"
+      "round_name": "Round 2",
+      "et": {
+        "h": 1,
+        "a": 0
+      }
     },
     {
       "event_id": 654276,
@@ -27390,13 +27983,39 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "League Two",
       "fthg": 0,
-      "ftag": 1,
-      "ftr": "A",
+      "ftag": 0,
+      "ftr": "D",
       "hthg": 0,
       "htag": 0,
       "hc": 2,
       "ac": 20,
       "tc": 22,
+      "round_name": "Round 2",
+      "et": {
+        "h": 0,
+        "a": 1
+      }
+    },
+    {
+      "event_id": 654197,
+      "comp": "FA Cup",
+      "div": "ENC",
+      "date": "07/12/2026",
+      "round": 2,
+      "home": "Guiseley AFC",
+      "away": "Notts County",
+      "home_tier": 7,
+      "away_tier": 3,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "League One",
+      "fthg": 2,
+      "ftag": 4,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 3,
+      "hc": 1,
+      "ac": 8,
+      "tc": 9,
       "round_name": "Round 2"
     }
   ]
