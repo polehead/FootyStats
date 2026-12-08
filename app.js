@@ -3413,19 +3413,19 @@ const FootyTheme = (function () {
   }
 
   const CUP_COMP_META = {
-    "UEFA Champions League": {
+    "Champions League": {
       group: "europe",
       shortCode: "UCL",
       tone: "ucl",
       order: 1,
     },
-    "UEFA Europa League": {
+    "Europa League": {
       group: "europe",
       shortCode: "UEL",
       tone: "uel",
       order: 2,
     },
-    "UEFA Conference League": {
+    "Conference League": {
       group: "europe",
       shortCode: "UECL",
       tone: "uecl",
