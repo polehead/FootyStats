@@ -8386,6 +8386,469 @@ dialog::backdrop {
   color: inherit;
 }
 
+/* Cup Competition Badge Groups (UEFA Europe & Domestic Cups) */
+.cup-badge-groups {
+  margin-bottom: var(--space-lg);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(13, 18, 31, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cup-badge-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cup-badge-active-hint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.cup-badge-active-hint strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.cup-badge-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cup-badge-group {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 12px;
+}
+
+.cup-badge-group-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.cup-badge-group-label {
+  font-family: var(--font-display);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cup-badge-group-label.is-europe {
+  color: #a5b4fc;
+}
+
+.cup-badge-group-label.is-domestic {
+  color: #fbbf24;
+}
+
+.cup-badge-group-total {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+.cup-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cup-comp-pill {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-user-select: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(20, 27, 45, 0.85);
+  color: var(--text-secondary);
+  font-family: var(--font-metrics);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out),
+    transform 0.14s var(--ease-out);
+}
+
+.cup-comp-pill:hover {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(28, 38, 62, 0.94);
+}
+
+.cup-comp-pill:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+.cup-comp-pill.is-all {
+  padding-inline: 11px 9px;
+}
+
+.cup-comp-pill.is-all.is-active {
+  background: rgba(0, 240, 255, 0.14);
+  border-color: rgba(0, 240, 255, 0.5);
+  color: var(--neon-cyan);
+}
+
+.cup-comp-pill.is-ucl {
+  border-color: rgba(99, 102, 241, 0.34);
+  background: rgba(49, 46, 129, 0.24);
+  color: #c7d2fe;
+}
+
+.cup-comp-pill.is-ucl:hover {
+  border-color: rgba(129, 140, 248, 0.62);
+  background: rgba(67, 56, 202, 0.34);
+  color: #eef2ff;
+}
+
+.cup-comp-pill.is-ucl.is-active {
+  background: #3730a3;
+  border-color: #818cf8;
+  color: #eef2ff;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.28);
+}
+
+.cup-comp-pill.is-uel {
+  border-color: rgba(249, 115, 22, 0.34);
+  background: rgba(124, 45, 18, 0.24);
+  color: #fed7aa;
+}
+
+.cup-comp-pill.is-uel:hover {
+  border-color: rgba(251, 146, 60, 0.62);
+  background: rgba(154, 52, 18, 0.35);
+  color: #fff7ed;
+}
+
+.cup-comp-pill.is-uel.is-active {
+  background: #9a3412;
+  border-color: #fb923c;
+  color: #fff7ed;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.26);
+}
+
+.cup-comp-pill.is-uecl {
+  border-color: rgba(16, 185, 129, 0.34);
+  background: rgba(6, 78, 59, 0.26);
+  color: #a7f3d0;
+}
+
+.cup-comp-pill.is-uecl:hover {
+  border-color: rgba(52, 211, 153, 0.62);
+  background: rgba(6, 95, 70, 0.38);
+  color: #ecfdf5;
+}
+
+.cup-comp-pill.is-uecl.is-active {
+  background: #065f46;
+  border-color: #34d399;
+  color: #ecfdf5;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+}
+
+.cup-comp-pill.is-domestic.is-active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.56);
+  color: #fde68a;
+}
+
+.cup-comp-pill.is-empty {
+  border-style: dashed;
+  background: rgba(15, 20, 34, 0.52);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: var(--text-muted);
+}
+
+.cup-comp-pill.is-empty:hover {
+  border-style: solid;
+}
+
+.cup-comp-pill.is-empty .cup-comp-pill-logo {
+  opacity: 0.6;
+}
+
+.cup-comp-pill-logo {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cup-comp-pill-logo-fallback {
+  width: 17px;
+  height: 17px;
+  font-size: 0.48rem;
+}
+
+.cup-comp-pill-name {
+  white-space: nowrap;
+}
+
+.cup-comp-pill-count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+}
+
+.cup-comp-pill.is-active .cup-comp-pill-count {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Signature Competition Short-Code Tag (UCL / UEL / UECL) */
+.cup-code-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.cup-code-tag.is-ucl {
+  color: #c7d2fe;
+  background: rgba(99, 102, 241, 0.22);
+  border-color: rgba(129, 140, 248, 0.4);
+}
+
+.cup-code-tag.is-uel {
+  color: #fed7aa;
+  background: rgba(249, 115, 22, 0.22);
+  border-color: rgba(251, 146, 60, 0.4);
+}
+
+.cup-code-tag.is-uecl {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.cup-comp-pill.is-active .cup-code-tag {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: inherit;
+}
+
+/* Band dividers separating UEFA European Competitions & Domestic Cups */
+.cup-group-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 2px 12px;
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cup-group-divider.is-domestic {
+  margin-top: 22px;
+}
+
+.cup-group-divider-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cup-group-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.cup-group-eyebrow.is-europe {
+  color: #c7d2fe;
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(129, 140, 248, 0.36);
+}
+
+.cup-group-eyebrow.is-domestic {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+.cup-group-divider-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.cup-group-divider-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* UEFA Competition Header Accents */
+.fixtures-league-header.is-ucl {
+  border-left-color: #818cf8;
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.14) 0%,
+    rgba(19, 26, 43, 0.74) 48%,
+    rgba(13, 18, 31, 0.44) 100%
+  );
+}
+
+.fixtures-league-header.is-ucl:hover {
+  border-color: rgba(129, 140, 248, 0.42);
+}
+
+.fixtures-league-header.is-ucl:hover .league-name {
+  color: #c7d2fe;
+}
+
+.fixtures-league-header.is-ucl .league-badge {
+  background: rgba(99, 102, 241, 0.16);
+  border-color: rgba(129, 140, 248, 0.36);
+  color: #c7d2fe;
+}
+
+.fixtures-league-header.is-uel {
+  border-left-color: #fb923c;
+  background: linear-gradient(
+    90deg,
+    rgba(249, 115, 22, 0.14) 0%,
+    rgba(19, 26, 43, 0.74) 48%,
+    rgba(13, 18, 31, 0.44) 100%
+  );
+}
+
+.fixtures-league-header.is-uel:hover {
+  border-color: rgba(251, 146, 60, 0.42);
+}
+
+.fixtures-league-header.is-uel:hover .league-name {
+  color: #fed7aa;
+}
+
+.fixtures-league-header.is-uel .league-badge {
+  background: rgba(249, 115, 22, 0.16);
+  border-color: rgba(251, 146, 60, 0.36);
+  color: #fed7aa;
+}
+
+.fixtures-league-header.is-uecl {
+  border-left-color: #34d399;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.14) 0%,
+    rgba(19, 26, 43, 0.74) 48%,
+    rgba(13, 18, 31, 0.44) 100%
+  );
+}
+
+.fixtures-league-header.is-uecl:hover {
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.fixtures-league-header.is-uecl:hover .league-name {
+  color: #a7f3d0;
+}
+
+.fixtures-league-header.is-uecl .league-badge {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.36);
+  color: #a7f3d0;
+}
+
+/* Compact European competition stamp on fixture cards */
+.fixture-tag.cup-euro-tag {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.fixture-tag.cup-euro-tag.is-ucl {
+  color: #c7d2fe;
+  background: rgba(99, 102, 241, 0.18);
+  border-color: rgba(129, 140, 248, 0.4);
+}
+
+.fixture-tag.cup-euro-tag.is-uel {
+  color: #fed7aa;
+  background: rgba(249, 115, 22, 0.18);
+  border-color: rgba(251, 146, 60, 0.4);
+}
+
+.fixture-tag.cup-euro-tag.is-uecl {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+@media (max-width: 768px) {
+  .cup-badge-groups {
+    padding: 10px 11px;
+    gap: 8px;
+  }
+
+  .cup-badge-group {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .cup-badge-group-head {
+    padding-top: 0;
+  }
+
+  .cup-comp-pill {
+    font-size: 0.69rem;
+    padding: 4px 8px 4px 7px;
+  }
+}
+
 .fixture-tier-pill {
   display: inline-block;
   vertical-align: middle;
@@ -10934,6 +11397,249 @@ dialog::backdrop {
   color: var(--text-primary);
 }
 
+:root[data-theme="light"] .cup-badge-groups {
+  background: #e3e8f0;
+  border-color: rgba(15, 23, 42, 0.11);
+}
+
+:root[data-theme="light"] .cup-badge-toolbar {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .cup-badge-active-hint {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .cup-badge-active-hint strong {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .cup-badge-group-label.is-europe {
+  color: #3730a3;
+}
+
+:root[data-theme="light"] .cup-badge-group-label.is-domestic {
+  color: #7c4405;
+}
+
+:root[data-theme="light"] .cup-badge-group-total {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .cup-comp-pill {
+  background: #f7f9fc;
+  border-color: rgba(15, 23, 42, 0.13);
+  color: #1e293b;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+:root[data-theme="light"] .cup-comp-pill:hover {
+  background: #eef1f6;
+  border-color: rgba(15, 23, 42, 0.24);
+  color: #111827;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-all.is-active {
+  background: #0c6980;
+  border-color: #095264;
+  color: #f7f9fc;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-ucl {
+  background: #eae8fa;
+  border-color: rgba(55, 48, 163, 0.28);
+  color: #3730a3;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-ucl:hover {
+  background: #dfdcf6;
+  border-color: rgba(55, 48, 163, 0.45);
+  color: #2e288a;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-ucl.is-active {
+  background: #3730a3;
+  border-color: #2e288a;
+  color: #f7f9fc;
+  box-shadow: 0 2px 6px rgba(55, 48, 163, 0.24);
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-uel {
+  background: #f5e6da;
+  border-color: rgba(140, 47, 12, 0.28);
+  color: #8c2f0c;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-uel:hover {
+  background: #eed9c8;
+  border-color: rgba(140, 47, 12, 0.45);
+  color: #722408;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-uel.is-active {
+  background: #9a3412;
+  border-color: #7c2d12;
+  color: #f7f9fc;
+  box-shadow: 0 2px 6px rgba(154, 52, 18, 0.24);
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-uecl {
+  background: #dceee7;
+  border-color: rgba(10, 92, 68, 0.28);
+  color: #0a5c44;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-uecl:hover {
+  background: #cfe6dd;
+  border-color: rgba(10, 92, 68, 0.45);
+  color: #074734;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-uecl.is-active {
+  background: #0d6b4f;
+  border-color: #09523c;
+  color: #f7f9fc;
+  box-shadow: 0 2px 6px rgba(13, 107, 79, 0.24);
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-domestic.is-active {
+  background: #f3e9d2;
+  border-color: rgba(124, 68, 5, 0.42);
+  color: #7c4405;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-empty {
+  background: #dde3ec;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #4e5b6e;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .cup-comp-pill-count {
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-active .cup-comp-pill-count {
+  background: rgba(247, 249, 252, 0.22);
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-domestic.is-active .cup-comp-pill-count {
+  background: rgba(124, 68, 5, 0.14);
+}
+
+:root[data-theme="light"] .cup-code-tag.is-ucl {
+  color: #3730a3;
+  background: #e5e2f8;
+  border-color: rgba(55, 48, 163, 0.28);
+}
+
+:root[data-theme="light"] .cup-code-tag.is-uel {
+  color: #8c2f0c;
+  background: #f5e4d7;
+  border-color: rgba(140, 47, 12, 0.28);
+}
+
+:root[data-theme="light"] .cup-code-tag.is-uecl {
+  color: #0a5c44;
+  background: #dceee7;
+  border-color: rgba(10, 92, 68, 0.28);
+}
+
+:root[data-theme="light"] .cup-comp-pill.is-active .cup-code-tag {
+  background: rgba(247, 249, 252, 0.2);
+  border-color: rgba(247, 249, 252, 0.36);
+  color: #f7f9fc;
+}
+
+:root[data-theme="light"] .cup-group-divider {
+  border-bottom-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .cup-group-eyebrow.is-europe {
+  color: #3730a3;
+  background: #e5e2f8;
+  border-color: rgba(55, 48, 163, 0.28);
+}
+
+:root[data-theme="light"] .cup-group-eyebrow.is-domestic {
+  color: #7c4405;
+  background: #f3e9d2;
+  border-color: rgba(124, 68, 5, 0.28);
+}
+
+:root[data-theme="light"] .cup-group-divider-title {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .cup-group-divider-meta {
+  color: var(--text-muted);
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-ucl {
+  border-left: 3px solid #4338ca;
+  background: linear-gradient(90deg, #e7e5f7 0%, #eef1f6 52%, #eef1f6 100%);
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-ucl:hover .league-name {
+  color: #3730a3;
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-ucl .league-badge {
+  background: #e5e2f8;
+  border-color: rgba(55, 48, 163, 0.28);
+  color: #3730a3;
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-uel {
+  border-left: 3px solid #b54312;
+  background: linear-gradient(90deg, #f3e6dc 0%, #eef1f6 52%, #eef1f6 100%);
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-uel:hover .league-name {
+  color: #8c2f0c;
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-uel .league-badge {
+  background: #f5e4d7;
+  border-color: rgba(140, 47, 12, 0.28);
+  color: #8c2f0c;
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-uecl {
+  border-left: 3px solid #0d6b4f;
+  background: linear-gradient(90deg, #deede7 0%, #eef1f6 52%, #eef1f6 100%);
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-uecl:hover .league-name {
+  color: #0a5c44;
+}
+
+:root[data-theme="light"] .fixtures-league-header.is-uecl .league-badge {
+  background: #dceee7;
+  border-color: rgba(10, 92, 68, 0.28);
+  color: #0a5c44;
+}
+
+:root[data-theme="light"] .fixture-tag.cup-euro-tag.is-ucl {
+  color: #3730a3;
+  background: #e5e2f8;
+  border-color: rgba(55, 48, 163, 0.28);
+}
+
+:root[data-theme="light"] .fixture-tag.cup-euro-tag.is-uel {
+  color: #8c2f0c;
+  background: #f5e4d7;
+  border-color: rgba(140, 47, 12, 0.28);
+}
+
+:root[data-theme="light"] .fixture-tag.cup-euro-tag.is-uecl {
+  color: #0a5c44;
+  background: #dceee7;
+  border-color: rgba(10, 92, 68, 0.28);
+}
+
 :root[data-theme="light"] .fixture-tier-pill {
   background: #f7f9fc;
   border-color: rgba(15, 23, 42, 0.14);
@@ -12432,12 +13138,14 @@ dialog::backdrop {
   .coupon-outcome-btn.active,
   .results-pill-btn.active,
   .analytics-sort-pill.active,
+  .cup-comp-pill.is-active,
   .tdc-pill.active {
     outline: 2px solid Highlight;
     outline-offset: 1px;
   }
 
   .theme-switcher,
+  .cup-badge-groups,
   .welcome-trigger-btn,
   .welcome-sheet,
   .today-fixtures-section,

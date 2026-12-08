@@ -3412,6 +3412,110 @@ const FootyTheme = (function () {
     }
   }
 
+  const CUP_COMP_META = {
+    "UEFA Champions League": {
+      group: "europe",
+      shortCode: "UCL",
+      tone: "ucl",
+      order: 1,
+    },
+    "UEFA Europa League": {
+      group: "europe",
+      shortCode: "UEL",
+      tone: "uel",
+      order: 2,
+    },
+    "UEFA Conference League": {
+      group: "europe",
+      shortCode: "UECL",
+      tone: "uecl",
+      order: 3,
+    },
+    "FA Cup": {
+      group: "domestic",
+      shortCode: "FAC",
+      tone: "domestic",
+      order: 10,
+    },
+    "Carabao Cup": {
+      group: "domestic",
+      shortCode: "EFL",
+      tone: "domestic",
+      order: 11,
+    },
+    "Copa del Rey": {
+      group: "domestic",
+      shortCode: "CDR",
+      tone: "domestic",
+      order: 12,
+    },
+    "Coppa Italia": {
+      group: "domestic",
+      shortCode: "CIT",
+      tone: "domestic",
+      order: 13,
+    },
+    "DFB Pokal": {
+      group: "domestic",
+      shortCode: "DFB",
+      tone: "domestic",
+      order: 14,
+    },
+    "Coupe de France": {
+      group: "domestic",
+      shortCode: "CDF",
+      tone: "domestic",
+      order: 15,
+    },
+    "Taça de Portugal": {
+      group: "domestic",
+      shortCode: "TDP",
+      tone: "domestic",
+      order: 16,
+    },
+    "Taça da Liga": {
+      group: "domestic",
+      shortCode: "TDL",
+      tone: "domestic",
+      order: 17,
+    },
+    "Ziraat Turkiye Kupasi": {
+      group: "domestic",
+      shortCode: "ZTK",
+      tone: "domestic",
+      order: 18,
+    },
+  };
+
+  function getCupCompMeta(name) {
+    const preset = CUP_COMP_META[name] || null;
+    const feedMeta =
+      C && C.competition_meta && C.competition_meta[name]
+        ? C.competition_meta[name]
+        : null;
+    const group =
+      (feedMeta && feedMeta.group) || (preset && preset.group) || "domestic";
+    const shortCode =
+      (feedMeta && feedMeta.short_code) || (preset && preset.shortCode) || "";
+    const tone =
+      preset && preset.tone
+        ? preset.tone
+        : group === "europe"
+          ? "ucl"
+          : "domestic";
+    const listIdx =
+      C && Array.isArray(C.competitions) ? C.competitions.indexOf(name) : -1;
+    const order =
+      listIdx >= 0
+        ? listIdx
+        : preset
+          ? preset.order
+          : group === "europe"
+            ? 9
+            : 99;
+    return { group, shortCode, tone, order };
+  }
+
   function syncLeagueDropdown(forCups) {
     const wantCups = Boolean(forCups);
     if ($lg.options.length > 1 && cupLeagueOptionsActive === wantCups) return;
@@ -3509,7 +3613,9 @@ const FootyTheme = (function () {
         elPill.textContent =
           "GEN #" +
           gen +
-          (fm && fm.oddsIndependent ? " · ODDS-INDEPENDENT" : " · SELF-LEARNING");
+          (fm && fm.oddsIndependent
+            ? " · ODDS-INDEPENDENT"
+            : " · SELF-LEARNING");
       }
     }
 
@@ -6676,7 +6782,25 @@ const FootyTheme = (function () {
     const showTodaySection = !isCup && todayList.length > 0;
     const leagueListSource = filtered;
 
-    // Group by league / cup competition preserving order of occurrence
+    // Pre-league-filter counts for Cup Competition Badge Groups so switching
+    // between UCL / UEL / UECL / domestic cups keeps every badge count visible.
+    const cupUpcomingCounts = {};
+    let cupUpcomingTotal = 0;
+    if (isCup) {
+      rawFixtures.forEach((fix) => {
+        if (fTodayOnly && fix.date !== _todayStr) return;
+        const h = fix.home.toLowerCase();
+        const a = fix.away.toLowerCase();
+        if (fTeam && !h.includes(fTeam) && !a.includes(fTeam)) return;
+        if (fOpp && !h.includes(fOpp) && !a.includes(fOpp)) return;
+        const k = fix.league || "";
+        if (!k) return;
+        cupUpcomingCounts[k] = (cupUpcomingCounts[k] || 0) + 1;
+        cupUpcomingTotal++;
+      });
+    }
+
+    // Group by league / cup competition preserving display order
     const groups = {};
     const leaguesOrder = [];
     leagueListSource.forEach((fix) => {
@@ -6686,6 +6810,11 @@ const FootyTheme = (function () {
       }
       groups[fix.league].push(fix);
     });
+    if (isCup && leaguesOrder.length > 1) {
+      leaguesOrder.sort(
+        (a, b) => getCupCompMeta(a).order - getCupCompMeta(b).order,
+      );
+    }
     const activeLeagueCount = new Set(filtered.map((fix) => fix.league)).size;
 
     // Stats strip — identical KPI card architecture for domestic & cup fixtures
@@ -6759,6 +6888,9 @@ const FootyTheme = (function () {
 
     // Cup Fixtures view switch: Upcoming Ties vs Completed Results & Model Insights
     let cupSubNavHtml = "";
+    let cupBadgeGroupsHtml = "";
+    const cupCompList =
+      isCup && C && Array.isArray(C.competitions) ? C.competitions : [];
     if (isCup) {
       const upActive = cupSubView !== "completed";
       cupSubNavHtml =
@@ -6770,10 +6902,43 @@ const FootyTheme = (function () {
         `Completed &amp; Model Backtest <span class="cup-subnav-count">${rawCupResults.length}</span>` +
         `</button>` +
         `</div>`;
+      if (upActive && cupCompList.length) {
+        cupBadgeGroupsHtml = renderCupBadgeGroupsHtml(
+          cupCompList,
+          cupUpcomingCounts,
+          cupUpcomingTotal,
+          fLeague,
+          "upcoming",
+        );
+      }
     }
 
     if (isCup && cupSubView === "completed") {
-      $main.innerHTML = cupSubNavHtml + renderCupCompletedPanel(rawCupResults);
+      const cupCompletedCounts = {};
+      let cupCompletedTotal = 0;
+      rawCupResults.forEach((r) => {
+        const h = (r.home || "").toLowerCase();
+        const a = (r.away || "").toLowerCase();
+        if (fTeam && !h.includes(fTeam) && !a.includes(fTeam)) return;
+        if (fOpp && !h.includes(fOpp) && !a.includes(fOpp)) return;
+        const k = r.comp || "";
+        if (!k) return;
+        cupCompletedCounts[k] = (cupCompletedCounts[k] || 0) + 1;
+        cupCompletedTotal++;
+      });
+      const completedBadgesHtml = cupCompList.length
+        ? renderCupBadgeGroupsHtml(
+            cupCompList,
+            cupCompletedCounts,
+            cupCompletedTotal,
+            fLeague,
+            "completed",
+          )
+        : "";
+      $main.innerHTML =
+        cupSubNavHtml +
+        completedBadgesHtml +
+        renderCupCompletedPanel(rawCupResults);
       bindCupSubNavEvents();
       return;
     }
@@ -6781,6 +6946,7 @@ const FootyTheme = (function () {
     if (!filtered.length) {
       $main.innerHTML =
         cupSubNavHtml +
+        cupBadgeGroupsHtml +
         (!isCup && fDrawOnly
           ? '<div class="empty-state"><h2>No draw potential matches</h2><p>No fixtures match the Draw Potential criteria (Draw % &ge; 25% with similar 26/27 xG &amp; xGA) in the current filters.</p></div>'
           : fTodayOnly
@@ -6816,16 +6982,60 @@ const FootyTheme = (function () {
       }
     }
 
+    const cupEuroVisible = isCup
+      ? leaguesOrder.filter((lg) => getCupCompMeta(lg).group === "europe")
+      : [];
+    const cupDomVisible = isCup
+      ? leaguesOrder.filter((lg) => getCupCompMeta(lg).group !== "europe")
+      : [];
+    const showCupGroupDividers =
+      isCup &&
+      !fLeague &&
+      cupEuroVisible.length > 0 &&
+      cupDomVisible.length > 0;
+    const cupEuroMatchSum = showCupGroupDividers
+      ? cupEuroVisible.reduce((s, lg) => s + groups[lg].length, 0)
+      : 0;
+    const cupDomMatchSum = showCupGroupDividers
+      ? cupDomVisible.reduce((s, lg) => s + groups[lg].length, 0)
+      : 0;
+    let lastCupGroup = "";
+
     leaguesOrder.forEach((lg, idx) => {
       const list = groups[lg];
       const cardsHtml = list.map((fix) => renderFixtureCard(fix)).join("");
       const deferredCls = idx >= 2 ? " fixtures-league-deferred" : "";
+      const cMeta = isCup ? getCupCompMeta(lg) : null;
+      if (showCupGroupDividers && cMeta && cMeta.group !== lastCupGroup) {
+        lastCupGroup = cMeta.group;
+        const isEuroBand = cMeta.group === "europe";
+        const bandComps = isEuroBand
+          ? cupEuroVisible.length
+          : cupDomVisible.length;
+        const bandMatches = isEuroBand ? cupEuroMatchSum : cupDomMatchSum;
+        parts.push(
+          `<div class="cup-group-divider ${isEuroBand ? "is-europe" : "is-domestic"}">` +
+            `<div class="cup-group-divider-left">` +
+            `<span class="cup-group-eyebrow ${isEuroBand ? "is-europe" : "is-domestic"}">${isEuroBand ? "UEFA" : "Domestic"}</span>` +
+            `<h2 class="cup-group-divider-title">${isEuroBand ? "UEFA European Competitions" : "Domestic Cups"}</h2>` +
+            `</div>` +
+            `<span class="cup-group-divider-meta">${bandMatches} ${bandMatches === 1 ? "tie" : "ties"} &middot; ${bandComps} ${bandComps === 1 ? "competition" : "competitions"}</span>` +
+            `</div>`,
+        );
+      }
+      const euroHeaderCls =
+        cMeta && cMeta.group === "europe" ? ` is-${cMeta.tone}` : "";
+      const euroCodeTag =
+        cMeta && cMeta.group === "europe" && cMeta.shortCode
+          ? `<span class="cup-code-tag is-${cMeta.tone}">${esc(cMeta.shortCode)}</span>`
+          : "";
 
       parts.push(
         `<section class="league-section fixtures-league-section${initialCollapse}${deferredCls}" style="animation-delay:${Math.min(idx, 8) * 24}ms">` +
-          `<div class="league-header fixtures-league-header" role="button" tabindex="0" aria-label="Toggle ${esc(lg)}">` +
+          `<div class="league-header fixtures-league-header${euroHeaderCls}" role="button" tabindex="0" aria-label="Toggle ${esc(lg)}">` +
           `<div class="league-title-group">` +
           getLeagueCrestHtml(lg, "league-header-logo") +
+          euroCodeTag +
           `<h2 class="league-name">${esc(lg)}</h2>` +
           `</div>` +
           `<span class="league-badge">${list.length} ${list.length === 1 ? "match" : "matches"}</span>` +
@@ -6835,9 +7045,90 @@ const FootyTheme = (function () {
       );
     });
 
-    $main.innerHTML = cupSubNavHtml + parts.join("");
+    $main.innerHTML = cupSubNavHtml + cupBadgeGroupsHtml + parts.join("");
     if (isCup) bindCupSubNavEvents();
     if (showTodaySection) bindTodayFixturesEvents();
+  }
+
+  function renderCupBadgeGroupsHtml(
+    allComps,
+    countsMap,
+    totalCount,
+    activeComp,
+    modeLabel,
+  ) {
+    const ordered = allComps
+      .slice()
+      .sort((a, b) => getCupCompMeta(a).order - getCupCompMeta(b).order);
+    const euroComps = ordered.filter(
+      (name) => getCupCompMeta(name).group === "europe",
+    );
+    const domComps = ordered.filter(
+      (name) => getCupCompMeta(name).group !== "europe",
+    );
+    const euroTotal = euroComps.reduce((s, n) => s + (countsMap[n] || 0), 0);
+    const domTotal = domComps.reduce((s, n) => s + (countsMap[n] || 0), 0);
+    const isAllActive = !activeComp;
+    const noun = modeLabel === "completed" ? "completed" : "upcoming";
+
+    const renderPill = (name, isEuro) => {
+      const meta = getCupCompMeta(name);
+      const cnt = countsMap[name] || 0;
+      const isAct = activeComp === name;
+      const toneCls = isEuro ? ` is-${meta.tone}` : " is-domestic";
+      const stateCls =
+        (isAct ? " is-active" : "") + (cnt === 0 ? " is-empty" : "");
+      const codeHtml =
+        isEuro && meta.shortCode
+          ? `<span class="cup-code-tag is-${meta.tone}">${esc(meta.shortCode)}</span>`
+          : "";
+      return (
+        `<button type="button" class="cup-comp-pill${toneCls}${stateCls}" data-cup-filter="${esc(name)}" aria-pressed="${isAct ? "true" : "false"}" title="${esc(name)} (${cnt} ${noun})">` +
+        getLeagueCrestHtml(name, "cup-comp-pill-logo") +
+        codeHtml +
+        `<span class="cup-comp-pill-name">${esc(name)}</span>` +
+        `<span class="cup-comp-pill-count">${cnt}</span>` +
+        `</button>`
+      );
+    };
+
+    const topRowHtml =
+      `<div class="cup-badge-toolbar">` +
+      `<button type="button" class="cup-comp-pill is-all${isAllActive ? " is-active" : ""}" data-cup-filter="" aria-pressed="${isAllActive ? "true" : "false"}">` +
+      `<span class="cup-comp-pill-name">All Competitions</span>` +
+      `<span class="cup-comp-pill-count">${totalCount}</span>` +
+      `</button>` +
+      (activeComp
+        ? `<span class="cup-badge-active-hint">Showing <strong>${esc(activeComp)}</strong> &middot; click badge again to clear</span>`
+        : `<span class="cup-badge-active-hint">${ordered.length} competitions &middot; click any badge to filter</span>`) +
+      `</div>`;
+
+    const euroRowHtml = euroComps.length
+      ? `<div class="cup-badge-group is-europe" role="group" aria-label="UEFA European competitions">` +
+        `<div class="cup-badge-group-head">` +
+        `<span class="cup-badge-group-label is-europe">UEFA Europe</span>` +
+        `<span class="cup-badge-group-total">${euroTotal}</span>` +
+        `</div>` +
+        `<div class="cup-badge-row">${euroComps.map((n) => renderPill(n, true)).join("")}</div>` +
+        `</div>`
+      : "";
+
+    const domRowHtml = domComps.length
+      ? `<div class="cup-badge-group is-domestic" role="group" aria-label="Domestic cup competitions">` +
+        `<div class="cup-badge-group-head">` +
+        `<span class="cup-badge-group-label is-domestic">Domestic Cups</span>` +
+        `<span class="cup-badge-group-total">${domTotal}</span>` +
+        `</div>` +
+        `<div class="cup-badge-row">${domComps.map((n) => renderPill(n, false)).join("")}</div>` +
+        `</div>`
+      : "";
+
+    return (
+      `<div class="cup-badge-groups" role="region" aria-label="Filter by cup competition">` +
+      topRowHtml +
+      `<div class="cup-badge-groups-stack">${euroRowHtml}${domRowHtml}</div>` +
+      `</div>`
+    );
   }
 
   function bindCupSubNavEvents() {
@@ -6846,6 +7137,17 @@ const FootyTheme = (function () {
         const nextMode = btn.getAttribute("data-cup-sub") || "upcoming";
         if (nextMode !== cupSubView) {
           cupSubView = nextMode;
+          render();
+        }
+      });
+    });
+    document.querySelectorAll(".cup-comp-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-cup-filter") || "";
+        const nextLeague = target && fLeague === target ? "" : target;
+        if (nextLeague !== fLeague) {
+          fLeague = nextLeague;
+          if ($lg) $lg.value = fLeague;
           render();
         }
       });
@@ -7001,11 +7303,20 @@ const FootyTheme = (function () {
           })
           .join("");
 
+        const compMeta = getCupCompMeta(compName);
+        const compEuroCls =
+          compMeta.group === "europe" ? ` is-${compMeta.tone}` : "";
+        const compCodeTag =
+          compMeta.group === "europe" && compMeta.shortCode
+            ? `<span class="cup-code-tag is-${compMeta.tone}">${esc(compMeta.shortCode)}</span>`
+            : "";
+
         return (
           `<section class="league-section fixtures-league-section${initialCollapse}${deferredCls}">` +
-          `<div class="league-header fixtures-league-header" role="button" tabindex="0" aria-label="Toggle ${esc(gk)}">` +
+          `<div class="league-header fixtures-league-header${compEuroCls}" role="button" tabindex="0" aria-label="Toggle ${esc(gk)}">` +
           `<div class="league-title-group">` +
           getLeagueCrestHtml(compName, "league-header-logo") +
+          compCodeTag +
           `<h2 class="league-name">${esc(gk)}</h2>` +
           `</div>` +
           `<span class="league-badge">${rows.length} completed</span>` +
@@ -8599,6 +8910,19 @@ const FootyTheme = (function () {
           drawSig.aXgA.toFixed(2) +
           "</strong></span>" +
           "</div>";
+      }
+    }
+    if (isCup && !showLeagueBadge && fix.league) {
+      var fixCupMeta = getCupCompMeta(fix.league);
+      if (fixCupMeta.group === "europe" && fixCupMeta.shortCode) {
+        metaTagsHtml +=
+          '<span class="fixture-tag cup-euro-tag is-' +
+          fixCupMeta.tone +
+          '" title="' +
+          esc(fix.league) +
+          '">' +
+          esc(fixCupMeta.shortCode) +
+          "</span>";
       }
     }
     if (isCup && sg) {

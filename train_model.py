@@ -1459,10 +1459,18 @@ def build_cup_sample(
     ht = _team_view(home, h_tier)
     at = _team_view(away, a_tier)
 
-    # Anchor cup goal/1H/corner baselines to the country's top domestic tier (e.g., La Liga for Copa del Rey)
-    dom_tiers = (comp_meta.get(comp) or {}).get("domestic_tiers") or []
+    # Anchor cup goal/1H/corner/BTTS baselines: pooled Big-5 for UEFA comps, top domestic tier for domestic cups
+    c_meta = comp_meta.get(comp) or {}
+    dom_tiers = c_meta.get("domestic_tiers") or []
     anchor_bl = dom_tiers[0] if dom_tiers and dom_tiers[0] in leagues else ""
-    lt = leagues.get(anchor_bl) if anchor_bl else None
+    if c_meta.get("group") == "europe" and len(dom_tiers) > 1:
+        pool_src = [leagues[d] for d in dom_tiers if d in leagues]
+        if pool_src:
+            lt = {k: sum(float(src.get(k) or 0) for src in pool_src) for k in pool_src[0].keys()}
+        else:
+            lt = None
+    else:
+        lt = leagues.get(anchor_bl) if anchor_bl else None
 
     base_h = lt["hg"] / lt["w"] if (lt and lt["w"] >= 30) else 1.48
     base_a = lt["ag"] / lt["w"] if (lt and lt["w"] >= 30) else 1.18

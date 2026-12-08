@@ -136,9 +136,68 @@ BASE_LEAGUE_TO_COUNTRY: dict[str, str] = {
 
 LEAGUE_ORDER: list[str] = list(AVAILABLE_LEAGUE_IDS.values())
 
-# Domestic Cup competitions across tracked European countries, exported separately to cups.js
-# (keeps data.js strictly domestic leagues while linking each cup to its tracked domestic tiers).
+# European (UEFA) & Domestic Cup competitions exported separately to cups.js
+# (keeps data.js strictly domestic leagues while linking each cup to tracked domestic tiers).
+EURO_TIER_1_LEAGUES: tuple[str, ...] = (
+    "Premier League",
+    "La Liga",
+    "Bundesliga",
+    "Serie A",
+    "Ligue 1",
+)
+EURO_TIER_2_LEAGUES: tuple[str, ...] = (
+    "Primeira Liga",
+    "Eredivisie",
+    "Belgium First Division A",
+    "Super Lig",
+    "Scottish Premiership",
+    "Super League Greece",
+)
+EURO_TIER_3_LEAGUES: tuple[str, ...] = (
+    "Championship",
+    "La Liga 2",
+    "Bundesliga 2",
+    "Serie B",
+    "Ligue 2",
+)
+EURO_TIER_4_LEAGUES: tuple[str, ...] = (
+    "League One",
+    "League Two",
+    "National League",
+    "Scottish League One",
+)
+
 CUP_COMPETITIONS: dict[int, dict[str, Any]] = {
+    7: {
+        "name": "Champions League",
+        "short_code": "UCL",
+        "group": "europe",
+        "div": "UCL",
+        "country": "europe",
+        "min_date": "2026-09-01",
+        "untracked_tier": 2,
+        "domestic_tiers": list(EURO_TIER_1_LEAGUES),
+    },
+    8: {
+        "name": "Europa League",
+        "short_code": "UEL",
+        "group": "europe",
+        "div": "UEL",
+        "country": "europe",
+        "min_date": "2026-09-01",
+        "untracked_tier": 3,
+        "domestic_tiers": list(EURO_TIER_1_LEAGUES),
+    },
+    83: {
+        "name": "Conference League",
+        "short_code": "UECL",
+        "group": "europe",
+        "div": "UECL",
+        "country": "europe",
+        "min_date": "2026-09-01",
+        "untracked_tier": 3,
+        "domestic_tiers": list(EURO_TIER_1_LEAGUES),
+    },
     39: {
         "name": "FA Cup",
         "div": "ENC",
@@ -982,6 +1041,15 @@ class CanonicalTeamResolver:
             self._country_stripped[country] = stripped_map
 
         self._global_exact: dict[str, str] = {norm(n): n for n in sorted(global_pool)}
+        tracked_names: set[str] = set()
+        for names in country_pools.values():
+            tracked_names.update(names)
+        g_stripped: dict[str, list[str]] = {}
+        for name in sorted(tracked_names):
+            st = strip_club_noise(name)
+            if st:
+                g_stripped.setdefault(st, []).append(name)
+        self._tracked_stripped: dict[str, list[str]] = g_stripped
         self.unmatched: dict[tuple[str, str], str] = {}
 
     def resolve(self, raw_name: str, base_lg: str, short_name: str = "") -> str:
@@ -1011,21 +1079,26 @@ class CanonicalTeamResolver:
             if s_alias:
                 return s_alias
 
-        # 4. Global exact match (e.g. from logos.js)
+        # 4. Global exact match (e.g. from logos.js or cross-country European comps)
         if n in self._global_exact:
             return self._global_exact[n]
+        if country == "europe" and short_name:
+            sn_g = norm(short_name)
+            if sn_g in self._global_exact:
+                return self._global_exact[sn_g]
 
-        # 5. Stripped noise match within the same country (only if unambiguous!)
+        # 5. Stripped noise match within the same country (or tracked European pool for UEFA comps)
+        stripped_pool = self._tracked_stripped if country == "europe" else c_stripped
         for candidate in (name, short_name):
             if not candidate:
                 continue
             st = strip_club_noise(candidate)
-            if st and st in c_stripped and len(c_stripped[st]) == 1:
+            if st and st in stripped_pool and len(stripped_pool[st]) == 1:
                 # Guard against matching a B-team to a first team
                 cand_is_b = bool(re.search(r"(^| )b($| )", norm(candidate)))
-                hit_is_b = bool(re.search(r"(^| )b($| )", norm(c_stripped[st][0])))
+                hit_is_b = bool(re.search(r"(^| )b($| )", norm(stripped_pool[st][0])))
                 if cand_is_b == hit_is_b:
-                    return c_stripped[st][0]
+                    return stripped_pool[st][0]
 
         # 6. Fallback to clean BSD name and record for audit
         self.unmatched[(base_lg, name)] = short_name
@@ -2449,8 +2522,13 @@ def sync_bsd_2627_cup_results_cache(
     synced_eids: list[str] = []
     for cup_id, cup_cfg in CUP_COMPETITIONS.items():
         cup_name = cup_cfg["name"]
+        min_date = str(cup_cfg.get("min_date") or SEASON_START_DATE)
         need_full = full_refresh or (cup_id not in cached_cup_ids)
-        date_from = SEASON_START_DATE if need_full else (today - dt.timedelta(days=lookback_days)).isoformat()
+        date_from = (
+            min_date
+            if need_full
+            else max(min_date, (today - dt.timedelta(days=lookback_days)).isoformat())
+        )
         mode_lbl = "full" if need_full else f"incremental {date_from}"
         _, evs = fetch_paginated(
             EVENT_ENDPOINTS,
@@ -2542,7 +2620,19 @@ def classify_cup_team_tier(
     teams_2627: dict[str, set[str]],
     match_counts: dict[str, int],
 ) -> tuple[int, str]:
-    """Classify a club's current domestic tier for cup cross-division modeling."""
+    """Classify a club's current domestic/European tier for cross-division modeling."""
+    if cup_cfg.get("group") == "europe":
+        for tier_num, lg_group in (
+            (1, EURO_TIER_1_LEAGUES),
+            (2, EURO_TIER_2_LEAGUES),
+            (3, EURO_TIER_3_LEAGUES),
+            (4, EURO_TIER_4_LEAGUES),
+        ):
+            for lg_name in lg_group:
+                if team in teams_2627.get(lg_name, set()):
+                    return tier_num, lg_name
+        return int(cup_cfg.get("untracked_tier") or 3), "UEFA Club"
+
     tiers: list[str] = list(cup_cfg.get("domestic_tiers") or [])
     for idx, lg_name in enumerate(tiers, start=1):
         if team in teams_2627.get(lg_name, set()):
@@ -2594,6 +2684,10 @@ def run_export_cups(
             continue
         cup_cfg = CUP_COMPETITIONS[cup_id]
         cup_name = cup_cfg["name"]
+        min_date = str(cup_cfg.get("min_date") or "")
+        ev_iso_day = str(ev.get("event_date") or "")[:10]
+        if min_date and ev_iso_day and ev_iso_day < min_date:
+            continue
         date_ddmmyyyy, _, _ = parse_iso_to_ddmmyyyy_and_hm(ev.get("event_date") or "")
         if not date_ddmmyyyy:
             continue
@@ -2821,7 +2915,10 @@ def run_export_cups(
             n_ai_pred += 1
         cup_fixtures.append(fx_obj)
 
-    cup_fixtures.sort(key=lambda f: (f["league"], f["_sort"], f["time"], f["home"]))
+    comp_order_idx = {cfg["name"]: idx for idx, cfg in enumerate(CUP_COMPETITIONS.values())}
+    cup_fixtures.sort(
+        key=lambda f: (comp_order_idx.get(f["league"], 999), f["_sort"], f["time"], f["home"])
+    )
     for f in cup_fixtures:
         f.pop("_sort", None)
 
@@ -2831,14 +2928,17 @@ def run_export_cups(
     )
 
     competitions_list = [cfg["name"] for cfg in CUP_COMPETITIONS.values()]
-    comp_meta = {
-        cfg["name"]: {
+    comp_meta: dict[str, dict[str, Any]] = {}
+    for cfg in CUP_COMPETITIONS.values():
+        entry: dict[str, Any] = {
             "div": cfg["div"],
             "country": cfg["country"],
+            "group": cfg.get("group", "domestic"),
             "domestic_tiers": cfg["domestic_tiers"],
         }
-        for cfg in CUP_COMPETITIONS.values()
-    }
+        if cfg.get("short_code"):
+            entry["short_code"] = cfg["short_code"]
+        comp_meta[cfg["name"]] = entry
     payload = {
         "source": "bsd",
         "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
