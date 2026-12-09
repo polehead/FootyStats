@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-08T21:16:18Z",
+  "updated": "2026-12-09T06:33:40Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -153,23 +153,23 @@ var FOOTYCUPS = {
       "home_tier_label": "La Liga",
       "away_tier_label": "Serie A",
       "odds": {
-        "h": 2.55,
+        "h": 2.49,
         "d": 3.75,
-        "a": 2.48
+        "a": 2.55
       },
       "event_id": 601082,
       "round": 6,
       "btts": {
-        "yes": 1.44,
-        "no": 2.63
+        "yes": 1.43,
+        "no": 2.66
       },
       "ou": {
         "o15": 1.14,
-        "u15": 5.05,
-        "o25": 1.51,
-        "u25": 2.45,
-        "o35": 2.26,
-        "u35": 1.6
+        "u15": 5.14,
+        "o25": 1.5,
+        "u25": 2.48,
+        "o35": 2.24,
+        "u35": 1.61
       },
       "venue": "Estadio de la Cartuja",
       "inj": {
@@ -182,15 +182,15 @@ var FOOTYCUPS = {
       ],
       "ai_preview": "**Real Betis hosting Como in a Champions League battle that feels wide open.** Both squads are streaky, and this could easily go either way in Seville. 🔴\n\nBetis just obliterated Atlético 6-5 away, but then got stunned 1-0 at home by Rayo — classic chaos energy. Como pulled off a shocker beating Juventus 3-0, yet sandwiched that between back-to-back 2-0 losses. Neither team is built for consistency right now.\n\nKey storylines:\n\n- **Real Betis** missing **G. Lo Celso** to ligament injury, forcing midfield shuffling around **P. Fornals** and **M. Roca**\n- **Como** traveling without **M. Kean**, **L. Milla**, and **J. Rodriguez**, making their attack leaner than ideal\n- Both defenses look porous — Betis concedes in bunches, Como gifted Monza and Cremonese easy wins\n\nExpected lineups:\n\n- **Real Betis**: Á. Valles, F. Garcia, Natan, D. Llorente, H. Bellerín, P. Fornals, M. Roca, R. Riquelme, Isco, Antony, T. Parrott\n- **Como**: J. Butez, Y. Couto, J. Ramón, M. Kempf, Á. Valle, L. Da Cunha, N. Paz, A. Douvikas, M. Baturina, M. Liberali, K. Fustini\n\nPrediction:\n\n**1-1 draw**. Both defenses are leaky enough that neither side will shut shop, but injuries and form swings suggest a stalemate. 🤝",
       "ai_pred": {
-        "res": "A",
-        "ph": 36.9,
+        "res": "H",
+        "ph": 37.9,
         "pd": 25.1,
-        "pa": 38.0,
+        "pa": 37.0,
         "xhg": 1.69,
-        "xag": 1.68,
-        "o25": 62.0,
-        "btts": 64.3,
-        "c95": 46.7,
+        "xag": 1.69,
+        "o25": 62.5,
+        "btts": 64.8,
+        "c95": 46.6,
         "score": "1-1",
         "conf": 0.38
       }
@@ -208,23 +208,23 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 4.96,
-        "d": 4.09,
-        "a": 1.63
+        "h": 4.95,
+        "d": 4.03,
+        "a": 1.64
       },
       "event_id": 601164,
       "round": 6,
       "btts": {
-        "yes": 1.64,
-        "no": 2.16
+        "yes": 1.67,
+        "no": 2.11
       },
       "ou": {
-        "o15": 1.18,
-        "u15": 4.49,
-        "o25": 1.61,
-        "u25": 2.25,
-        "o35": 2.48,
-        "u35": 1.5
+        "o15": 1.19,
+        "u15": 4.34,
+        "o25": 1.64,
+        "u25": 2.19,
+        "o35": 2.54,
+        "u35": 1.48
       },
       "venue": "Tehelne Pole Stadion",
       "inj": {
@@ -239,14 +239,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Shakhtar roll into Bratislava needing a result, but Slovan's got home energy on their side.** Both teams are chasing points in a tight Champions League scrap — this one's got \"cagey European battle\" written all over it. 🏟️\n\nSlovan have mixed form at home (beat Košice, lost to Betis), while Shakhtar are struggling in Europe with three straight defeats. The visitors are without four key players, though — that's a chunk missing from their squad depth.\n\nKey storylines:\n\n- **Shakhtar's away day blues** — three consecutive losses on the road in this competition is rough, and they'll need to tighten up defensively against a Slovan side riding a couple of wins\n- **Slovan's injury pile-up** — **A. Mustafić**, **K. Wimmer**, and **S. Camara** out means the defense has to shuffle; watch if that creates gaps\n- **Midfield battle** — **P. Pokorný** anchors Slovan's setup while **Y. Nazaryna** does similar work for Shakhtar; whoever controls that space wins the tempo\n\nExpected lineups:\n\n- **ŠK Slovan Bratislava**: A. Popovic, K. Bajrić, S. Cruz, S. Marković, P. Pokorný, R. Ibrahim, T. Barseghyan, A. Gajdoš, N. Marcelli, M. Kianga\n- **Shakhtar Donetsk**: D. Riznyk, P. Henrique, V. Bondar, M. Matvienko, Y. Nazaryna, Alisson, O. Ocheretko, M. Gomes, Newerton, L. Traoré\n\nPrediction:\n\n**1-1 draw** — both sides leave with something, but neither breaks through convincingly. Edge to **Shakhtar** for avoiding a loss on the road.",
       "ai_pred": {
         "res": "A",
-        "ph": 19.0,
-        "pd": 23.0,
-        "pa": 57.9,
+        "ph": 19.1,
+        "pd": 23.4,
+        "pa": 57.5,
         "xhg": 2.05,
         "xag": 1.16,
-        "o25": 58.6,
-        "btts": 57.1,
-        "c95": 44.5,
+        "o25": 57.4,
+        "btts": 56.4,
+        "c95": 44.6,
         "score": "1-1",
         "conf": 0.58
       }
@@ -264,23 +264,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 2.14,
-        "d": 3.85,
-        "a": 3.0
+        "h": 2.22,
+        "d": 3.77,
+        "a": 2.91
       },
       "event_id": 601043,
       "round": 6,
       "btts": {
-        "yes": 1.48,
-        "no": 2.5
+        "yes": 1.5,
+        "no": 2.48
       },
       "ou": {
-        "o15": 1.16,
-        "u15": 4.8,
-        "o25": 1.54,
-        "u25": 2.37,
-        "o35": 2.35,
-        "u35": 1.55
+        "o15": 1.2,
+        "u15": 4.27,
+        "o25": 1.67,
+        "u25": 2.15,
+        "o35": 2.62,
+        "u35": 1.46
       },
       "venue": "Emirates Stadium",
       "inj": {
@@ -295,16 +295,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Arsenal's draw machine meets a limping Real Madrid side** — the Gunners haven't won in five, but they've also barely lost. Madrid's injury list reads like a war crime, missing Rodrygo, Endrick, and half the backline. 📋\n\nArsenal's run of five straight draws is either resilient or frustrating depending on your mood. Real Madrid have won three of their last five but look stretched thin defensively with key defenders sidelined.\n\nKey storylines:\n\n- **B. Guimarães** and **M. Ødegaard** will need to control the midfield against a depleted **J. Bellingham** and **A. Güler**\n- **Vinícius Jr.** remains the danger man, but Arsenal's **G. Magalhães** and **C. Mosquera** have work to do without **B. Saka** out wide\n- Real Madrid's injury crisis — especially missing **Rodrygo** and **Endrick** — tilts the balance toward the hosts despite their recent lack of wins\n\nExpected lineups:\n\n- **Arsenal**: I. Meslier, G. Magalhães, C. Mosquera, M. Salmon, E. Konsa, M. Ødegaard, D. Rice, N. Madueke, B. Guimarães, K. Havertz, D. Raya\n- **Real Madrid**: T. Courtois, D. Huijsen, M. Cucurella, A. Rüdiger, É. Militão, A. Güler, J. Bellingham, K. Mbappé, F. Valverde, Y. Diomande, Vinícius Jr.\n\nPrediction:\n\n**Arsenal 1-1 Real Madrid**. Slight lean to the Gunners on paper, but expect stalemate given their recent form and Madrid's injury headaches. ⚖️",
       "ai_pred": {
         "res": "H",
-        "ph": 43.9,
-        "pd": 24.5,
-        "pa": 31.6,
+        "ph": 42.7,
+        "pd": 24.9,
+        "pa": 32.3,
         "xhg": 1.92,
         "xag": 1.34,
-        "o25": 60.7,
-        "btts": 62.5,
+        "o25": 59.3,
+        "btts": 62.3,
         "c95": 47.2,
         "score": "1-1",
-        "conf": 0.44
+        "conf": 0.43
       },
       "api_h2h": {
         "n": 4,
@@ -357,23 +357,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Bundesliga",
       "away_tier_label": "Serie A",
       "odds": {
-        "h": 2.47,
-        "d": 3.76,
-        "a": 2.56
+        "h": 2.48,
+        "d": 3.73,
+        "a": 2.57
       },
       "event_id": 601066,
       "round": 6,
       "btts": {
-        "yes": 1.36,
-        "no": 2.94
+        "yes": 1.38,
+        "no": 2.9
       },
       "ou": {
-        "o15": 1.11,
-        "u15": 5.96,
-        "o25": 1.41,
-        "u25": 2.78,
-        "o35": 2.0,
-        "u35": 1.76
+        "o15": 1.12,
+        "u15": 5.71,
+        "o25": 1.43,
+        "u25": 2.7,
+        "o35": 2.07,
+        "u35": 1.71
       },
       "venue": "Signal Iduna Park",
       "inj": {
@@ -388,14 +388,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Dortmund's desperately trying to stay alive in Europe, and Inter's the one team they can't seem to get past.** This is a dogfight at Signal Iduna Park — both squads carrying injury scars, both needing points. 🔥\n\nDortmund's form is all over the map (2W-1D-2L), while Inter's been quietly solid (3W-2D). But here's the thing: the last three head-to-heads favor the Italians 2-1, and that's haunting. Dortmund's missing **Sabitzer** and **Can** among others; Inter's down **Bastoni**, **Çalhanoğlu**, and **Martínez**. This is a patched-up affair.\n\nKey storylines:\n\n- **Jude Bellingham** and **Nicolo Barella** orchestrate their midfields in a Champions League knockout moment\n- Dortmund's young attacking trio of **Simons**, **Beier**, and **Guirassy** face an Inter defense stretched thin by injuries\n- **Marcus Thuram** leads the line for Inter with dangerous support from **Dimarco**\n\nExpected lineups:\n\n- **Borussia Dortmund**: Kobel, Schlotterbeck, Anton, Bellingham, Veerman, Nmecha, Bensebaini, Silva, Beier, Guirassy\n- **Inter**: Provedel, Augusto, Akanji, Barella, Pavard, Dimarco, Thuram, Esposito, Spence\n\nPrediction:\n\n**1-1 draw**. Both teams too wounded to impose their will, but good enough to nick a goal each. A fair stalemate in a Champions League war of attrition.",
       "ai_pred": {
         "res": "H",
-        "ph": 38.2,
-        "pd": 25.0,
-        "pa": 36.8,
-        "xhg": 1.81,
-        "xag": 1.7,
-        "o25": 66.3,
-        "btts": 68.0,
-        "c95": 49.4,
+        "ph": 38.0,
+        "pd": 25.2,
+        "pa": 36.7,
+        "xhg": 1.8,
+        "xag": 1.71,
+        "o25": 65.5,
+        "btts": 67.6,
+        "c95": 49.3,
         "score": "1-1",
         "conf": 0.38
       },
@@ -443,23 +443,23 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Super Lig",
       "odds": {
-        "h": 2.81,
-        "d": 3.7,
+        "h": 2.78,
+        "d": 3.74,
         "a": 2.31
       },
       "event_id": 601134,
       "round": 6,
       "btts": {
-        "yes": 1.4,
-        "no": 2.76
+        "yes": 1.39,
+        "no": 2.83
       },
       "ou": {
-        "o15": 1.13,
-        "u15": 5.41,
-        "o25": 1.46,
-        "u25": 2.61,
-        "o35": 2.14,
-        "u35": 1.66
+        "o15": 1.12,
+        "u15": 5.63,
+        "o25": 1.43,
+        "u25": 2.68,
+        "o35": 2.09,
+        "u35": 1.7
       },
       "venue": "Raiffeisen Arena",
       "inj": {
@@ -474,13 +474,13 @@ var FOOTYCUPS = {
       "ai_preview": "**LASK host Fenerbahçe in a Champions League knockout-round clash** where the Turkish giants come in unbeaten but face a scrappy Austrian side riding recent wins. 🔥\n\nLASK's form is solid at home — three wins in their last five — but they've struggled against top-tier opposition (that Bodø/Glimt loss stings). Fenerbahçe are the sharper outfit on paper: three straight wins and no losses in their last five, though they've drawn twice and can't always close out tight games.\n\nKey storylines:\n\n- **Fenerbahçe's attack vs. LASK's backline**: R. Lukaku and K. Aktürkoğlu bring serious firepower, but LASK's five-man shape (anchored by L. Jungwirth and X. Mbuyamba) is built to frustrate.\n\n- **Missing pieces matter**: LASK without F. Flecker and R. Harakaté in midfield; Fenerbahçe missing J. Oosterwolde and M. Asensio limits their width and depth.\n\n- **Defensive organization**: Both teams lean compact — expect a cagey, counter-heavy affair rather than an open shoot-out.\n\nExpected lineups:\n\n- **LASK**: L. Jungwirth, Alemão, X. Mbuyamba, A. Andrade, Y. Dibango, M. Freckleton, R. Ljubičić, S. Horvath, A. Schöpf, S. Kalajdžić, S. Adeniran\n\n- **Fenerbahçe**: Ederson, M. Škriniar, N. Semedo, Y. E. Demir, K. P. Oppong, O. Aydın, M. Greenwood, V. Muriqi, N. Kanté, K. Aktürkoğlu, R. Lukaku\n\nPrediction:\n\n**1-1 draw**. Fenerbahçe edge the talent stakes but LASK's shape holds firm at home — classic European stalemate.",
       "ai_pred": {
         "res": "A",
-        "ph": 33.7,
-        "pd": 25.5,
+        "ph": 33.9,
+        "pd": 25.2,
         "pa": 40.8,
-        "xhg": 1.9,
+        "xhg": 1.89,
         "xag": 1.7,
-        "o25": 64.2,
-        "btts": 66.0,
+        "o25": 65.3,
+        "btts": 66.8,
         "c95": 54.0,
         "score": "1-1",
         "conf": 0.41
@@ -515,23 +515,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 1",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 2.31,
-        "d": 3.88,
-        "a": 2.7
+        "h": 2.37,
+        "d": 3.83,
+        "a": 2.66
       },
       "event_id": 601118,
       "round": 6,
       "btts": {
-        "yes": 1.36,
-        "no": 2.98
+        "yes": 1.37,
+        "no": 2.92
       },
       "ou": {
-        "o15": 1.1,
-        "u15": 6.11,
-        "o25": 1.39,
-        "u25": 2.86,
-        "o35": 1.97,
-        "u35": 1.79
+        "o15": 1.11,
+        "u15": 5.87,
+        "o25": 1.41,
+        "u25": 2.76,
+        "o35": 2.03,
+        "u35": 1.75
       },
       "venue": "Stade Bollaert-Delelis",
       "inj": {
@@ -546,16 +546,16 @@ var FOOTYCUPS = {
       "ai_preview": "**RC Lens host Bodø/Glimt in a Champions League showdown where form tells two wildly different stories.** Lens are limping through with 1W-1D-3L, while the Norwegian side roll in undefeated at 5W-0D-0L. 🔥\n\nLens need to find their feet at home after getting battered by RB Leipzig, but they've got attack-minded creativity to work with. Bodø/Glimt, meanwhile, are on an absolute tear—back-to-back double-digit victories scream confidence, though European competition is a different beast.\n\nKey storylines:\n\n- **F. Thauvin and F. Sotoca** will be Lens's creative spark in a 3-4-2-1 looking to unlock a Glimt defense that's been soft in patches.\n- **Bodø/Glimt's offensive press** under a 4-4-2 stays relentless, but **O. Brynhildsen and S. Auklend** face a stiffer test than their domestic prey.\n- Lens injuries to **M. Nawrocki, O. Édouard**, and **R. Aguilar** leave the backline stretched; Glimt missing **H. Evjen** dampens their midfield control slightly.\n\nExpected lineups:\n\n- **RC Lens**: Risser, Todibo, Ganiou, Antonio, Gradit, Udol, Haidara, Abdulhamid, Thauvin, Sotoca, Hazard\n- **Bodø/Glimt**: Haikin, Sjøvold, Bjørtuft, Bjørkan, Gundersen, Berg, Hauge, Fet, Auklend, Blomberg, Brynhildsen\n\nPrediction:\n\n**1-1** — Lens scrape a draw at home behind solid defensive organization; Glimt's firepower keeps them level but can't break through.",
       "ai_pred": {
         "res": "H",
-        "ph": 41.1,
-        "pd": 24.2,
-        "pa": 34.6,
-        "xhg": 1.73,
-        "xag": 1.91,
-        "o25": 67.6,
-        "btts": 68.7,
-        "c95": 48.6,
+        "ph": 40.0,
+        "pd": 24.6,
+        "pa": 35.5,
+        "xhg": 1.72,
+        "xag": 1.92,
+        "o25": 66.4,
+        "btts": 67.8,
+        "c95": 48.9,
         "score": "1-1",
-        "conf": 0.41
+        "conf": 0.4
       }
     },
     {
@@ -571,22 +571,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "Primeira Liga",
       "odds": {
-        "h": 1.48,
-        "d": 4.65,
-        "a": 5.91
+        "h": 1.47,
+        "d": 4.68,
+        "a": 5.98
       },
       "event_id": 601052,
       "round": 6,
       "btts": {
-        "yes": 1.6,
-        "no": 2.22
+        "yes": 1.61,
+        "no": 2.21
       },
       "ou": {
         "o15": 1.14,
         "u15": 5.19,
-        "o25": 1.48,
-        "u25": 2.53,
-        "o35": 2.2,
+        "o25": 1.49,
+        "u25": 2.52,
+        "o35": 2.22,
         "u35": 1.63
       },
       "venue": "Anfield",
@@ -602,13 +602,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Liverpool host Porto in a Champions League showdown where the Reds are heavy favorites—but Porto's unbeaten streak has teeth.** 🔴\n\nLiverpool's bouncing back from that humbling at Chelsea with wins over Sunderland, while Porto rolled through their last five unbeaten. The H2H massively favors the hosts (six wins in eight), but Champions League knockout vibes mean nobody's out yet.\n\nKey storylines:\n\n- **R. Ngumoha** and **B. Barcola** lead the Liverpool front three with **D. Szoboszlai** orchestrating from midfield in a reshaped attack missing **C. Gakpo**.\n- **V. van Dijk** and **R. Araújo** anchor a solid back line, but Porto's **Pepê** and **B. Sainz** can punish any lapse on the counter.\n- Porto's **C. Smalling** brings defensive nous to shield against Liverpool's creative press—expect a cagier affair than the odds suggest.\n\nExpected lineups:\n\n- **Liverpool FC**: Alisson, J. Jacquet, V. van Dijk, R. Araújo, M. Kerkez, F. Wirtz, D. Szoboszlai, A. Isak, B. Barcola, R. Ngumoha\n- **FC Porto**: D. Costa, J. Bednarek, C. Smalling, D. Prpić, J. Kiwior, V. Froholdt, P. Rosario, G. Veiga, Pepê, S. Aghehowa, B. Sainz\n\nPrediction:\n\n**1-1 draw.** Liverpool edges it on paper, but Porto's solidity and unbeaten run makes this a cagey stalemate at Anfield. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 63.6,
-        "pd": 20.3,
-        "pa": 16.0,
+        "ph": 63.8,
+        "pd": 20.2,
+        "pa": 15.9,
         "xhg": 1.53,
-        "xag": 1.53,
-        "o25": 62.8,
-        "btts": 58.2,
+        "xag": 1.54,
+        "o25": 62.6,
+        "btts": 58.0,
         "c95": 52.7,
         "score": "1-1",
         "conf": 0.64
@@ -678,23 +678,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Eredivisie",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 3.32,
-        "d": 4.04,
-        "a": 1.95
+        "h": 3.58,
+        "d": 4.01,
+        "a": 1.88
       },
       "event_id": 601095,
       "round": 6,
       "btts": {
-        "yes": 1.4,
-        "no": 2.79
+        "yes": 1.42,
+        "no": 2.73
       },
       "ou": {
-        "o15": 1.11,
-        "u15": 5.8,
-        "o25": 1.41,
-        "u25": 2.75,
-        "o35": 2.04,
-        "u35": 1.73
+        "o15": 1.12,
+        "u15": 5.66,
+        "o25": 1.43,
+        "u25": 2.7,
+        "o35": 2.07,
+        "u35": 1.71
       },
       "venue": "Philips Stadion",
       "inj": {
@@ -709,16 +709,16 @@ var FOOTYCUPS = {
       "ai_preview": "**PSV's home fortress vs. Atlético's road warriors — this is where the Champions League gets spicy.** PSV are flying domestically, but that 1-5 hammering from Real Madrid is still fresh. Atlético, meanwhile, have been sloppy (losing to Barcelona, barely scraping past Betis) yet own a **5-2 edge in their last seven meetings** against PSV. This one's deliciously tight.\n\nPSV have the form and the crowd, but injuries to **Schouten** (ACL) and **Júnior** (groin) weaken the midfield. Atlético are missing firepower too — **Sørloth** and **Lookman** out — which could play into PSV's hands if they press early. The flip side: **Atlético's experience in these moments** usually tells, and they've rarely lost away in this fixture.\n\nKey storylines:\n\n- **PSV's midfield chemistry** without Schouten will be tested against Atlético's press-resistant setup\n- **Álvarez vs. PSV's backline** — can the Argentine find space in transition, or will Geertruida and Dest suffocate the left flank?\n- **Lammers as PSV's outlet** — with key midfielders out, the striker becomes the focal point for quick breaks\n\nExpected lineups:\n\n- **PSV Eindhoven**: M. Kovář, L. Geertruida, S. Dest, F. Kostić, A. Obispo, K. Sano, G. Til, R. van Bommel, S. Mijnans, R. Pepi, S. Lammers\n- **Atlético Madrid**: J. Oblak, M. Pubill, D. Hancko, R. Le Normand, M. Llorente, A. Grimaldo, P. Barrios, Koke, G. Simeone, J. Álvarez, J. David\n\nPrediction: **Atlético Madrid 2–1 PSV.** Experience and pedigree edge out form in tight spots. 🔴⚪",
       "ai_pred": {
         "res": "A",
-        "ph": 28.4,
-        "pd": 23.3,
-        "pa": 48.3,
+        "ph": 26.5,
+        "pd": 23.6,
+        "pa": 50.0,
         "xhg": 2.48,
-        "xag": 1.44,
-        "o25": 66.6,
-        "btts": 66.7,
-        "c95": 48.2,
+        "xag": 1.45,
+        "o25": 65.8,
+        "btts": 65.7,
+        "c95": 48.3,
         "score": "2-1",
-        "conf": 0.48
+        "conf": 0.5
       },
       "api_h2h": {
         "n": 7,
@@ -787,21 +787,21 @@ var FOOTYCUPS = {
       "odds": {
         "h": 1.88,
         "d": 3.94,
-        "a": 3.64
+        "a": 3.65
       },
       "event_id": 601145,
       "round": 6,
       "btts": {
-        "yes": 1.46,
-        "no": 2.56
+        "yes": 1.45,
+        "no": 2.6
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 5.22,
-        "o25": 1.48,
-        "u25": 2.54,
-        "o35": 2.19,
-        "u35": 1.63
+        "o15": 1.13,
+        "u15": 5.31,
+        "o25": 1.47,
+        "u25": 2.57,
+        "o35": 2.17,
+        "u35": 1.65
       },
       "venue": "MHP Arena",
       "inj": {
@@ -811,14 +811,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Stuttgart's Champions League credentials get a proper test here**, with Lille rolling in off a shock win over Bayern and looking dangerous. 🔥 This is the kind of group-stage dogfight where fine margins matter.\n\nStuttgart have been streaky—two draws mixed in with losses—while Lille just showed they can nick a result against Europe's elite. Both squads are dealing with injury noise in defence, which could make for a cagey, low-scoring affair.\n\nKey storylines:\n\n- **D. Undav and E. Demirović** spearhead Stuttgart's attack against a Lille backline hurt by absences\n- **B. André and N. Bentaleb** will anchor Lille's midfield to control tempo and limit Stuttgart's creative outlets\n- Defensive solidity wins this one—both teams are thin at the back, so who avoids a costly mistake?\n\nExpected lineups:\n\n- **VfB Stuttgart**: D. Seimen, M. Mittelstädt, R. Hendriks, F. Jeltsch, C. Führich, B. E. Khannouss, E. Demirović, J. Leweling, D. Undav, D. Pejčinović\n- **LOSC Lille**: B. Özer, N. Ngoy, A. Ribeiro, T. Nianzou, H. Haraldsson, B. André, N. Bentaleb, N. Mukau, S. Diaoune, A. Ueda\n\nPrediction:\n\n**1–1 draw** feels right here—both teams will probe but neither quite break through a resolute defence. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 50.4,
-        "pd": 23.9,
-        "pa": 25.7,
+        "ph": 50.2,
+        "pd": 24.0,
+        "pa": 25.8,
         "xhg": 1.87,
         "xag": 1.25,
-        "o25": 63.0,
-        "btts": 63.1,
-        "c95": 52.3,
+        "o25": 63.4,
+        "btts": 63.6,
+        "c95": 52.4,
         "score": "1-1",
         "conf": 0.5
       }
@@ -837,18 +837,18 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.39,
-        "d": 4.99,
-        "a": 6.77
+        "d": 5.0,
+        "a": 6.78
       },
       "event_id": 601183,
       "round": 6,
       "btts": {
-        "yes": 1.67,
+        "yes": 1.66,
         "no": 2.09
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.24,
+        "u15": 5.25,
         "o25": 1.46,
         "u25": 2.55,
         "o35": 2.15,
@@ -865,11 +865,11 @@ var FOOTYCUPS = {
         "ph": 67.4,
         "pd": 18.8,
         "pa": 13.8,
-        "xhg": 1.89,
+        "xhg": 1.91,
         "xag": 1.11,
         "o25": 63.2,
-        "btts": 55.6,
-        "c95": 51.6,
+        "btts": 55.7,
+        "c95": 51.3,
         "score": "1-1",
         "conf": 0.67
       }
@@ -887,19 +887,19 @@ var FOOTYCUPS = {
       "home_tier_label": "Belgium First Division A",
       "away_tier_label": "Bundesliga",
       "odds": {
-        "h": 2.56,
+        "h": 2.55,
         "d": 3.64,
         "a": 2.48
       },
       "event_id": 601284,
       "round": 6,
       "btts": {
-        "yes": 1.42,
+        "yes": 1.43,
         "no": 2.65
       },
       "ou": {
         "o15": 1.14,
-        "u15": 5.04,
+        "u15": 5.03,
         "o25": 1.5,
         "u25": 2.46,
         "o35": 2.22,
@@ -916,11 +916,11 @@ var FOOTYCUPS = {
         "ph": 36.6,
         "pd": 25.7,
         "pa": 37.7,
-        "xhg": 1.83,
+        "xhg": 1.84,
         "xag": 1.11,
         "o25": 61.8,
-        "btts": 63.9,
-        "c95": 53.5,
+        "btts": 64.0,
+        "c95": 53.6,
         "score": "1-1",
         "conf": 0.38
       },
@@ -954,19 +954,19 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Eredivisie",
       "odds": {
-        "h": 6.39,
-        "d": 5.21,
+        "h": 6.38,
+        "d": 5.19,
         "a": 1.39
       },
       "event_id": 601216,
       "round": 6,
       "btts": {
         "yes": 1.55,
-        "no": 2.3
+        "no": 2.31
       },
       "ou": {
         "o15": 1.1,
-        "u15": 6.18,
+        "u15": 6.17,
         "o25": 1.36,
         "u25": 2.93,
         "o35": 1.93,
@@ -980,13 +980,13 @@ var FOOTYCUPS = {
       "ai_preview": "**NEC Nijmegen rolls into Yerevan as heavy favorites, but Ararat-Armenia's home crowd could make this a proper fight.** The Dutch side have won 3 of their last 5 and demolished Rennais 3-1 at home; the Armenians are struggling badly in Europe but play in front of their own fans. 🔥\n\nArarat's form is dire — four losses in five — yet Europa League home ties carry weight. NEC are firing on all cylinders with **Brahim Linssen** and **Dario Tadić** orchestrating attacks, but missing defensive stalwarts Schuurs and Sandler could leave them vulnerable to set pieces.\n\nKey storylines:\n\n- **Ararat's attack** leans heavily on **Serobyan** and **Lima** to conjure something against a confident NEC backline\n- **NEC's midfield balance** with **Geiger** and **Nejašmić** will dictate tempo — Ararat need to disrupt early\n- Yerevan's thin air and passionate home support could frustrate the visitors if Ararat stay compact\n\nExpected lineups:\n\n- **FC Ararat-Armenia**: J. Victor, E. Grigoryan, B. Wilson, A. Malis, H. Oliveira, M. Carlier, J. Balanta, K. Muradyan, Z. Shaghoyan, S. Lima, A. Serobyan\n- **NEC Nijmegen**: G. Crettaz, D. Fonville, A. Kaplan, T. Storm, T. Chery, D. Geiger, D. Nejašmić, N. Lebreton, C. Bischoff, B. Linssen, D. Tadić\n\nPrediction:\n\n**1-1 draw** — NEC are favorites but injuries bite; Ararat snag a point at home.",
       "ai_pred": {
         "res": "A",
-        "ph": 14.6,
+        "ph": 14.7,
         "pd": 18.0,
-        "pa": 67.4,
+        "pa": 67.3,
         "xhg": 1.48,
         "xag": 1.55,
         "o25": 67.7,
-        "btts": 59.6,
+        "btts": 59.7,
         "c95": 46.6,
         "score": "1-1",
         "conf": 0.67
@@ -1005,19 +1005,19 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Serie A",
       "odds": {
-        "h": 8.84,
-        "d": 5.94,
+        "h": 8.98,
+        "d": 6.0,
         "a": 1.27
       },
       "event_id": 601229,
       "round": 6,
       "btts": {
-        "yes": 1.75,
+        "yes": 1.76,
         "no": 1.96
       },
       "ou": {
         "o15": 1.11,
-        "u15": 5.71,
+        "u15": 5.75,
         "o25": 1.4,
         "u25": 2.75,
         "o35": 2.02,
@@ -1033,12 +1033,12 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 10.5,
         "pd": 15.7,
-        "pa": 73.7,
+        "pa": 73.8,
         "xhg": 1.11,
         "xag": 1.57,
         "o25": 65.4,
-        "btts": 52.9,
-        "c95": 48.3,
+        "btts": 52.7,
+        "c95": 48.0,
         "score": "1-1",
         "conf": 0.74
       }
@@ -1057,21 +1057,21 @@ var FOOTYCUPS = {
       "away_tier_label": "Premier League",
       "odds": {
         "h": 4.52,
-        "d": 4.2,
+        "d": 4.19,
         "a": 1.65
       },
       "event_id": 601235,
       "round": 6,
       "btts": {
         "yes": 1.56,
-        "no": 2.28
+        "no": 2.29
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.84,
+        "u15": 4.83,
         "o25": 1.51,
         "u25": 2.41,
-        "o35": 2.3,
+        "o35": 2.31,
         "u35": 1.56
       },
       "venue": "Chorten Arena",
@@ -1083,13 +1083,13 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 20.8,
-        "pd": 22.3,
+        "pd": 22.4,
         "pa": 56.9,
         "xhg": 1.9,
         "xag": 1.22,
         "o25": 61.4,
-        "btts": 59.2,
-        "c95": 50.1,
+        "btts": 59.3,
+        "c95": 49.7,
         "score": "1-1",
         "conf": 0.57
       }
@@ -1107,19 +1107,19 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 1",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 2.26,
-        "d": 3.45,
+        "h": 2.25,
+        "d": 3.46,
         "a": 3.0
       },
       "event_id": 601275,
       "round": 6,
       "btts": {
-        "yes": 1.64,
-        "no": 2.14
+        "yes": 1.63,
+        "no": 2.15
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.72,
+        "u15": 3.71,
         "o25": 1.79,
         "u25": 1.95,
         "o35": 2.93,
@@ -1133,16 +1133,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Marseille's flying, Celta's crashing — Europa League's setting up a lopsided affair at the Vélodrome.** One team's won four of five; the other's lost five straight. 🔵\n\nPhocaeans are clicking in front of goal and sitting pretty in this group stage sprint, while the Spanish visitors are limping through injuries and a horror run that's left them grasping for air.\n\nKey storylines:\n\n- **Marseille's attack vs a depleted Celta backline** — With **I. Aspas**, **A. Núñez**, and **H. González** all sidelined, Celta's missing serious firepower and defensive cover. Watch **A. Gouiri** and the Marseille midfield make hay.\n- **Høbjerg's control in the middle** — **P. Højbjerg** running the show should suffocate Celta's creative outlets; **I. Moriba** and company need to find space or they're toast.\n- **Marseille's home fortress** — Back-to-back shutouts at the Vélodrome show real steel. Celta won't create much with **W. Swedberg** and **P. Durán** isolated up front.\n\nExpected lineups:\n\n- **Olympique de Marseille**: J. De Lange, U. Garcia, N. Aguerd, C. Egan-Riley, T. Weah, P. Højbjerg, T. Nnadi, I. Paixão, H. Abdelli, K. Abdallah, A. Gouiri\n- **Celta Vigo**: I. Villar, Y. Lago, M. Alonso, S. Cáceres, J. Rodríguez, J. Galán, I. Moriba, H. Burcio, P. Durán, W. Swedberg, I. Radu\n\nPrediction:\n\n**1-1 draw** — Marseille's too sharp to lose at home, but Celta's shape and bodies behind the ball nick a point.",
       "ai_pred": {
         "res": "H",
-        "ph": 41.0,
-        "pd": 27.5,
-        "pa": 31.5,
+        "ph": 41.7,
+        "pd": 27.1,
+        "pa": 31.2,
         "xhg": 1.89,
         "xag": 1.16,
-        "o25": 52.2,
-        "btts": 56.6,
-        "c95": 38.8,
+        "o25": 52.4,
+        "btts": 56.8,
+        "c95": 38.7,
         "score": "1-1",
-        "conf": 0.41
+        "conf": 0.42
       }
     },
     {
@@ -1158,8 +1158,8 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Super League Greece",
       "odds": {
-        "h": 5.66,
-        "d": 4.25,
+        "h": 5.71,
+        "d": 4.28,
         "a": 1.52
       },
       "event_id": 601257,
@@ -1170,10 +1170,10 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.2,
+        "u15": 4.21,
         "o25": 1.64,
         "u25": 2.16,
-        "o35": 2.58,
+        "o35": 2.59,
         "u35": 1.45
       },
       "venue": "Arena Z’dezele",
@@ -1184,14 +1184,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Olympiacos rolls into Slovenia hunting European silverware**, but NK Celje won't roll over — this is a classic Europa League heavyweight-meets-dark-horse clash. 🏆\n\nCelje's been scrappy at home (1W 2D in recent Slovenian showings), while Olympiacos are dealing with **three key injuries** heading into the knockout stages. That said, the Greek side just hammered POT Iraklis 6-2 and look sharper in transition.\n\nKey storylines:\n\n- **Olympiacos' firepower vs Celje's resilience**: the visitors have scoring depth with **J. Silva** and **R. Yaremchuk**, but Celje's defensive shape (especially **Ł. Bejger** and **L. Koutris**) has held firm against tougher sides\n- **Celje's midfield engine**: **S. Sešlar** and **M. Avdyli** will need to control tempo and limit space for **R. Freuler** and **J. Roca**\n- **Injuries bite both ways**: Olympiacos missing **A. E. Kaabi** (their usual lead dog) means **R. Yaremchuk** carries extra load upfront\n\nExpected lineups:\n\n- **NK Celje**: Ž. L. Leban, L. Koutris, Ł. Bejger, Ž. Žužek, P. Širvys, S. Sešlar, M. Avdyli, B. Verbič, B. Kramer\n- **Olympiacos FC**: S. Ortega, O. Bruno, L. Pirola, Z. Smajlović, M. Pedersen, R. Freuler, Chiquinho, J. Silva, R. Yaremchuk\n\nPrediction:\n\n**1-1** — Olympiacos edge, but Celje's home grit forces the draw. It's a tactical stalemate wrapped in Europa League intensity. ⚽",
       "ai_pred": {
         "res": "A",
-        "ph": 16.5,
-        "pd": 22.0,
-        "pa": 61.5,
+        "ph": 16.4,
+        "pd": 21.9,
+        "pa": 61.7,
         "xhg": 1.18,
         "xag": 1.8,
         "o25": 56.8,
         "btts": 53.5,
-        "c95": 49.4,
+        "c95": 48.7,
         "score": "1-1",
         "conf": 0.62
       }
@@ -1209,7 +1209,7 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Scottish Premiership",
       "odds": {
-        "h": 3.02,
+        "h": 3.03,
         "d": 3.65,
         "a": 2.15
       },
@@ -1221,11 +1221,11 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.67,
+        "u15": 4.7,
         "o25": 1.55,
-        "u25": 2.32,
+        "u25": 2.33,
         "o35": 2.36,
-        "u35": 1.53
+        "u35": 1.54
       },
       "venue": "GSP Stadium",
       "inj": {
@@ -1235,14 +1235,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Omonia's struggling European run meets a Celtic side in scintillating form** — this is a classic mismatch wrapped up in a Europa League group stage dead rubber. 🔥\n\nOmonia have shipped goals for fun lately (conceded 11 in their last three continental outings), while Celtic are absolutely rolling with four wins in five. The Hoops aren't perfect on the road though — they lost to Hearts — so there's a sliver of room for the hosts to nick something.\n\nKey storylines:\n\n- **Celtic's attacking firepower** vs an Omonia backline that's been carved open repeatedly in Europe\n- **Omonia's desperation** to show fight at home after heavy defeats to Juventus, Benfica, and NEC\n- **Celtic's missing bodies** (Johnston, Osmand, Baur out) could ease pressure slightly on a creaky Cypriot defense\n\nExpected lineups:\n\n- **Omonia Nicosia**: Fabiano, J. Balkovec, Ľ. Šatka, S. Coulibaly, J. Duverne, M. Marić, P. Andreou, J. Montnor, M. Tanković, E. Costa, L. Diony\n- **Celtic**: S. Johnstone, K. Tierney, L. Scales, C. Carter-Vickers, J. Lotomba, C. McGregor, L. McCowan, Jota, B. Nygren, Y. Hyun-Jun, C. Durán\n\nPrediction:\n\n**1-1 draw** — Celtic have the edge but Omonia's desperation and a couple of absences for the Bhoys create enough friction for a stalemate. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 31.0,
+        "ph": 30.9,
         "pd": 25.6,
         "pa": 43.5,
         "xhg": 1.34,
         "xag": 1.66,
-        "o25": 59.8,
-        "btts": 62.2,
-        "c95": 52.3,
+        "o25": 59.9,
+        "btts": 62.1,
+        "c95": 52.4,
         "score": "1-1",
         "conf": 0.43
       }
@@ -1261,7 +1261,7 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.74,
-        "d": 3.93,
+        "d": 3.92,
         "a": 4.16
       },
       "event_id": 601302,
@@ -1272,10 +1272,10 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.33,
+        "u15": 4.35,
         "o25": 1.62,
-        "u25": 2.19,
-        "o35": 2.52,
+        "u25": 2.2,
+        "o35": 2.53,
         "u35": 1.47
       },
       "venue": "Roazhon Park",
@@ -1291,9 +1291,9 @@ var FOOTYCUPS = {
         "pa": 22.5,
         "xhg": 1.94,
         "xag": 1.35,
-        "o25": 57.8,
+        "o25": 57.9,
         "btts": 57.9,
-        "c95": 53.1,
+        "c95": 53.3,
         "score": "1-1",
         "conf": 0.54
       }
@@ -1312,20 +1312,20 @@ var FOOTYCUPS = {
       "away_tier_label": "Super League Greece",
       "odds": {
         "h": 1.12,
-        "d": 9.28,
-        "a": 16.14
+        "d": 9.26,
+        "a": 16.1
       },
       "event_id": 601192,
       "round": 6,
       "btts": {
         "yes": 1.88,
-        "no": 1.82
+        "no": 1.83
       },
       "ou": {
         "o15": 1.05,
-        "u15": 8.14,
+        "u15": 8.2,
         "o25": 1.24,
-        "u25": 3.73,
+        "u25": 3.75,
         "o35": 1.64,
         "u35": 2.16
       },
@@ -1338,13 +1338,13 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "H",
         "ph": 84.0,
-        "pd": 10.1,
+        "pd": 10.2,
         "pa": 5.8,
         "xhg": 2.6,
         "xag": 0.78,
-        "o25": 74.5,
-        "btts": 49.3,
-        "c95": 61.4,
+        "o25": 74.6,
+        "btts": 49.4,
+        "c95": 61.3,
         "score": "2-0",
         "conf": 0.84
       }
@@ -1362,22 +1362,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.19,
-        "d": 7.14,
-        "a": 11.54
+        "h": 1.21,
+        "d": 6.84,
+        "a": 11.14
       },
       "event_id": 601198,
       "round": 6,
       "btts": {
-        "yes": 1.82,
-        "no": 1.88
+        "yes": 1.79,
+        "no": 1.92
       },
       "ou": {
         "o15": 1.09,
         "u15": 6.55,
-        "o25": 1.33,
+        "o25": 1.34,
         "u25": 3.06,
-        "o35": 1.86,
+        "o35": 1.87,
         "u35": 1.86
       },
       "venue": "Vitality Stadium",
@@ -1388,16 +1388,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Bournemouth host a flying Plzeň side looking to avoid a European slip-up at home.** This is a knockout-stage decider, and the Cherries need to tighten up after some shaky recent form. 🔴\n\nBournemouth have wobbled lately — mixed results with a couple of blanks — but they're on their own turf. Plzeň, meanwhile, are absolutely rolling: three wins in five and that **stunning 4-0 demolition of Benfica** suggests they're not here to make up the numbers.\n\nKey storylines:\n\n- **Bournemouth's attack needs to click** after back-to-back goalless draws; Evanilson and Rayan will carry the load\n- **Plzeň's defensive solidity** (only one league loss in five) could frustrate the hosts, but C. Kabongo and P. K. Adu in midfield will probe\n- Injuries to A. Tóth, J. Sánchez, and J. Araujo leave Bournemouth stretched at the back against a sharp Czech outfit\n\nExpected lineups:\n\n- **Bournemouth**: Đ. Petrović, A. Truffert, A. Silva, J. Hill, R. Christie, T. Adams, M. Tavernier, Rayan, Evanilson\n- **FC Viktoria Plzeň**: F. Wiegele, M. Doski, S. Dweh, F. Prebsl, A. Gabriel, L. Červ, A. Memić, D. Višinský, C. Kabongo\n\nPrediction:\n\n**1-1 draw** — both teams look dangerous but neither can quite find the breakthrough. Classic Europa League chess match.",
       "ai_pred": {
         "res": "H",
-        "ph": 78.8,
-        "pd": 13.1,
-        "pa": 8.1,
+        "ph": 77.8,
+        "pd": 13.8,
+        "pa": 8.5,
         "xhg": 1.79,
         "xag": 1.22,
-        "o25": 69.1,
-        "btts": 51.4,
-        "c95": 49.9,
+        "o25": 68.9,
+        "btts": 52.2,
+        "c95": 49.8,
         "score": "1-1",
-        "conf": 0.79
+        "conf": 0.78
       }
     },
     {
@@ -1421,15 +1421,15 @@ var FOOTYCUPS = {
       "round": 6,
       "btts": {
         "yes": 1.56,
-        "no": 2.27
+        "no": 2.28
       },
       "ou": {
-        "o15": 1.2,
-        "u15": 4.03,
+        "o15": 1.21,
+        "u15": 4.05,
         "o25": 1.69,
         "u25": 2.08,
-        "o35": 2.67,
-        "u35": 1.41
+        "o35": 2.68,
+        "u35": 1.42
       },
       "venue": "Enea Poznań",
       "inj": {
@@ -1445,8 +1445,8 @@ var FOOTYCUPS = {
         "xhg": 1.62,
         "xag": 1.43,
         "o25": 55.3,
-        "btts": 59.2,
-        "c95": 51.8,
+        "btts": 59.3,
+        "c95": 51.7,
         "score": "1-1",
         "conf": 0.38
       }
@@ -1464,22 +1464,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Bundesliga",
       "away_tier_label": "Super Lig",
       "odds": {
-        "h": 1.53,
-        "d": 4.58,
-        "a": 5.05
+        "h": 1.52,
+        "d": 4.61,
+        "a": 5.07
       },
       "event_id": 601188,
       "round": 6,
       "btts": {
-        "yes": 1.48,
-        "no": 2.46
+        "yes": 1.49,
+        "no": 2.47
       },
       "ou": {
         "o15": 1.11,
-        "u15": 5.79,
+        "u15": 5.82,
         "o25": 1.39,
-        "u25": 2.78,
-        "o35": 1.99,
+        "u25": 2.79,
+        "o35": 1.98,
         "u35": 1.75
       },
       "venue": "BayArena",
@@ -1490,14 +1490,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Leverkusen's Europa League mission meets a Beşiktaş side that's basically on fire.** Both teams are rolling through their respective competitions, but this feels like a classic continental chess match where neither wants to slip up. 🔥\n\nLeverkusen have won four of their last five with that explosive Leipzig shootout sandwiched in, while Beşiktaş are equally sharp — they've dropped just one point in their last five. The twist? Missing some key players will matter here, especially with **Terrier and Andrich out** for the hosts.\n\nKey storylines:\n\n- **Bayer's attack** (Schick, Maza, Culbreath) needs to stay clinical given the depth issues in midfield, while **Beşiktaş's defensive foursome** will be tested by Leverkusen's pace\n- **Özkart and Trossard** anchor Beşiktaş's work rate; if they stifle the press, the visitors could nick something on the counter\n- **Flekken vs. Nübel** — both keepers will earn their wage in what should be a tight affair\n\nExpected lineups:\n\n- **Bayer 04 Leverkusen**: Flekken, Medina, Quansah, Tapsoba, Gutiérrez, García, Fernández, Schick, Maza, Culbreath, Tillman\n- **Beşiktaş JK**: Nübel, Ouattara, Agbadou, Topçu, Yılmaz, Özcan, Trossard, Ndidi, Kökçü, Olaitan, Oh\n\nPrediction:\n\n**1-1 draw.** Both defenses look solid enough to hold, and the edge in xG for Leverkusen gets blunted by absences and a compact Beşiktaş setup.",
       "ai_pred": {
         "res": "H",
-        "ph": 61.1,
-        "pd": 20.4,
-        "pa": 18.5,
+        "ph": 61.4,
+        "pd": 20.2,
+        "pa": 18.4,
         "xhg": 1.73,
         "xag": 1.33,
-        "o25": 66.2,
+        "o25": 66.3,
         "btts": 62.0,
-        "c95": 51.1,
+        "c95": 51.0,
         "score": "1-1",
         "conf": 0.61
       }
@@ -1516,21 +1516,21 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.7,
-        "d": 3.77,
-        "a": 4.65
+        "d": 3.76,
+        "a": 4.64
       },
       "event_id": 601248,
       "round": 6,
       "btts": {
         "yes": 1.78,
-        "no": 1.93
+        "no": 1.94
       },
       "ou": {
         "o15": 1.25,
-        "u15": 3.6,
+        "u15": 3.58,
         "o25": 1.82,
-        "u25": 1.92,
-        "o35": 2.99,
+        "u25": 1.91,
+        "o35": 3.01,
         "u35": 1.34
       },
       "venue": "Vasil Levski National Stadium",
@@ -1542,13 +1542,13 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "H",
         "ph": 55.0,
-        "pd": 24.8,
+        "pd": 24.9,
         "pa": 20.2,
         "xhg": 2.07,
         "xag": 0.73,
-        "o25": 51.4,
-        "btts": 51.4,
-        "c95": 46.3,
+        "o25": 51.3,
+        "btts": 51.7,
+        "c95": 46.4,
         "score": "2-0",
         "conf": 0.55
       }
@@ -1566,22 +1566,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 1",
       "away_tier_label": "Belgium First Division A",
       "odds": {
-        "h": 2.18,
-        "d": 3.45,
-        "a": 3.13
+        "h": 2.19,
+        "d": 3.46,
+        "a": 3.1
       },
       "event_id": 601270,
       "round": 6,
       "btts": {
         "yes": 1.63,
-        "no": 2.14
+        "no": 2.15
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.72,
+        "u15": 3.74,
         "o25": 1.77,
         "u25": 1.97,
-        "o35": 2.88,
+        "o35": 2.89,
         "u35": 1.37
       },
       "venue": "Groupama Stadium",
@@ -1592,13 +1592,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Lyon host a Union side riding high** — this is classic Europa League chaos, where form gets weird and nothing's guaranteed. 🔥\n\nLyon have been patchy at home (dropped points to Monaco, drew with Lillestrøm), but they're the bigger fish on paper. Union, though? They're absolutely on it right now — four wins in five and sitting pretty in their domestic league. Both teams are missing key players, so expect some rust.\n\nKey storylines:\n\n- **Olympique Lyonnais** forced to manage without **L. Openda** and **M. Bidstrup**, among others — depth will be tested\n- **K. Nakamura** and **E. Nuamah** carry the attacking load for Lyon with the usual finishers sidelined\n- **Royale Union Saint-Gilloise** arrive as the in-form side; **K. Mac Allister** absence hurts, but **R. Mofokeng** and **R. Florucz** can still trouble a Lyon defence missing bodies\n\nExpected lineups:\n\n- **Olympique Lyonnais**: D. Greif, Abner Vinícius, M. Niakhaté, Z. Athekame, C. Tolisso, T. Tessmann, K. Nakamura, E. Nuamah\n- **Royale Union Saint-Gilloise**: H. Koffi, G. Smith, M. Sylla, D. D. Roeve, K. V. D. Perre, B. Zeneli, R. Mofokeng, R. Florucz, L. Patris\n\nPrediction:\n\n**Lyon 1–1 Union** — a cagey stalemate feels right here. Lyon have the edge at home but Union's form is too sharp to ignore. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 43.0,
+        "ph": 42.8,
         "pd": 27.1,
-        "pa": 29.9,
-        "xhg": 1.32,
+        "pa": 30.2,
+        "xhg": 1.31,
         "xag": 1.42,
         "o25": 52.6,
-        "btts": 56.5,
+        "btts": 56.6,
         "c95": 47.8,
         "score": "1-1",
         "conf": 0.43
@@ -1618,21 +1618,21 @@ var FOOTYCUPS = {
       "away_tier_label": "Premier League",
       "odds": {
         "h": 1.75,
-        "d": 3.75,
+        "d": 3.74,
         "a": 4.38
       },
       "event_id": 601175,
       "round": 6,
       "btts": {
-        "yes": 1.76,
-        "no": 1.94
+        "yes": 1.77,
+        "no": 1.95
       },
       "ou": {
         "o15": 1.26,
-        "u15": 3.56,
+        "u15": 3.58,
         "o25": 1.83,
         "u25": 1.9,
-        "o35": 3.06,
+        "o35": 3.03,
         "u35": 1.34
       },
       "venue": "San Siro/Giuseppe Meazza",
@@ -1643,14 +1643,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Milan's on a tear in Europe, but Sunderland's got nothing to lose.** The Rossoneri are flawless in their last five, while the Black Cats are scrappy but dangerous on the road. 🔴\n\nAC Milan's defensive depth is getting stretched with Gila, Gabbia, and Terracciano sidelined, so set pieces could be Sunderland's golden ticket. Meanwhile, **Pulišić and Musah** running the Milan midfield is a serious problem for a Sunderland side that's leaking goals at home but somehow nicked a win at Newcastle.\n\nKey storylines:\n\n- **Pulišić's creative load** intensifies with injuries forcing creative reshuffles across Milan's back line and midfield depth\n- Sunderland's **Isidor** gets a rare European stage to prove he can punish the gaps in a patchy Milan defense\n- Both teams missing key midfielders — Milan's injuries force **Rabiot and Cisse** to shoulder more, while Sunderland lack Xhaka's control\n\nExpected lineups:\n\n- **AC Milan**: Maignan, Estupiñán, De Winter, Modrić, Moreira, Cisse, Jashari, Musah, Rabiot, Ramos, Pulišić\n- **Sunderland**: Roefs, Mandava, Danso, Alderete, Hume, Sadiki, Rigg, Angulo, Ahoka, Tuterov, Isidor\n\nPrediction:\n\n**1-1 draw** — Milan's favorites but Sunderland's compact shape and clinical edge make them a nuisance. Classic European cup vibes.",
       "ai_pred": {
         "res": "H",
-        "ph": 53.6,
-        "pd": 25.0,
+        "ph": 53.5,
+        "pd": 25.1,
         "pa": 21.4,
         "xhg": 1.92,
         "xag": 0.97,
         "o25": 51.1,
         "btts": 52.4,
-        "c95": 42.2,
+        "c95": 42.3,
         "score": "1-1",
         "conf": 0.54
       }
@@ -1676,11 +1676,11 @@ var FOOTYCUPS = {
       "round": 6,
       "btts": {
         "yes": 1.47,
-        "no": 2.51
+        "no": 2.52
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 4.9,
+        "o15": 1.15,
+        "u15": 4.93,
         "o25": 1.51,
         "u25": 2.41,
         "o35": 2.26,
@@ -1694,14 +1694,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Red Bull Salzburg's hosting a Prague side in freefall** — the hosts are flying high in Europe, but Sparta's shaky form makes this less of a gimme than it looks. 🔴\n\nSalzburg's picked up three wins in their last five and demolished Altach 6-1 on the road; Sparta, meanwhile, has lurched between draws and losses lately, surrendering four goals to AZ Alkmaar just days ago. That said, the head-to-head tells a different story — Sparta's won twice in their last three meetings, so they've got Salzburg's number.\n\nKey storylines:\n\n- **Red Bull Salzburg** are heavy on firepower with **E. Baidoo**, **S. Kitano**, and **Y. Vertessen** in attack, but injuries to key defenders could expose the backline.\n- **AC Sparta Praha** are riding defensive shakiness but showed they can score with their recent 3-0 dismantling of Zlín.\n- Home advantage at Red Bull Arena typically favors the hosts, but Sparta's recent resilience in the h2h shouldn't be overlooked.\n\nExpected lineups:\n\n- **Red Bull Salzburg**: C. Zawieschitzky, F. Krätzig, V. Zabransky, T. Drexler, L. Morgalla, A. Barry, B. Mazurek, E. Baidoo, Y. Vertessen, S. Kitano\n- **AC Sparta Praha**: J. Surovčík, V. Vitályos, T. K. Guddal, J. Martinec, S. Mannsverk, A. Irving, H. Sochurek, J. Alcócer\n\nPrediction:\n\n**1-1 draw** — expect a tightly contested affair with Salzburg pressing hard at home but Sparta holding firm defensively.",
       "ai_pred": {
         "res": "H",
-        "ph": 47.5,
+        "ph": 47.4,
         "pd": 24.5,
-        "pa": 28.0,
+        "pa": 28.1,
         "xhg": 2.04,
         "xag": 1.21,
         "o25": 61.5,
-        "btts": 62.5,
-        "c95": 52.6,
+        "btts": 62.7,
+        "c95": 52.5,
         "score": "1-1",
         "conf": 0.47
       },
@@ -1750,21 +1750,21 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.16,
-        "d": 7.77,
-        "a": 14.11
+        "d": 7.86,
+        "a": 14.43
       },
       "event_id": 601288,
       "round": 6,
       "btts": {
-        "yes": 1.74,
-        "no": 2.01
+        "yes": 1.85,
+        "no": 1.89
       },
       "ou": {
         "o15": 1.06,
         "u15": 7.57,
-        "o25": 1.31,
-        "u25": 3.38,
-        "o35": 1.77,
+        "o25": 1.29,
+        "u25": 3.39,
+        "o35": 1.75,
         "u35": 2.01
       },
       "venue": "Reale Arena",
@@ -1775,13 +1775,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Real Sociedad hosting a Portuguese minnow in a dead-rubber showdown** — but don't sleep on Torreense just yet. 🔴\n\nSociedad are absolutely reeling, winless in five and battered by back-to-back hammerings at home (0-4 vs Real Madrid, 2-4 vs Sevilla). Torreense? Mixed bag — a win over Sporting CP B keeps them alive, but they're fragile on the road.\n\nKey storylines:\n\n- **Real Sociedad** desperately need a morale boost at Reale Arena after two consecutive home thrashings\n- **Torreense's** European adventure has been rocky; their only win came against an U21 side, and they drew 0-0 against lower-division Académica\n- Injuries to Á. Odriozola and Y. Herrera leave **Real Sociedad's** defense thin, but M. Oyarzabal and G. Guedes offer attacking spark\n\nExpected lineups:\n\n- **Real Sociedad**: Á. Remiro, S. Gómez, J. Martin, M. Sarr, J. Aramburu, L. Sučić, C. Soler, B. Turrientes, J. Gorrotxategi, G. Guedes, M. Oyarzabal\n- **Torreense**: L. Olmeta, Volnei, M. A. Diadié, Stopira, J. Vázquez, A. Alfaro, J. Marques, D. Jean, A. Oudrhiri, M. P. Guerrero, K. Zoabi\n\nPrediction:\n\n**1-1 draw** — Sociedad's desperate for a result at home, but Torreense's resilience and Sociedad's shocking form make a stalemate the coin flip. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 81.2,
-        "pd": 12.1,
-        "pa": 6.7,
-        "xhg": 1.75,
+        "ph": 81.4,
+        "pd": 12.0,
+        "pa": 6.6,
+        "xhg": 1.74,
         "xag": 1.4,
-        "o25": 71.5,
-        "btts": 54.2,
+        "o25": 71.8,
+        "btts": 51.4,
         "c95": 57.9,
         "score": "1-1",
         "conf": 0.81
@@ -1800,22 +1800,22 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 2.97,
+        "h": 3.0,
         "d": 3.17,
-        "a": 2.36
+        "a": 2.35
       },
       "event_id": 601339,
       "round": 5,
       "btts": {
-        "yes": 1.77,
+        "yes": 1.78,
         "no": 1.91
       },
       "ou": {
         "o15": 1.33,
-        "u15": 3.05,
-        "o25": 2.03,
-        "u25": 1.71,
-        "o35": 3.55,
+        "u15": 3.04,
+        "o25": 2.04,
+        "u25": 1.7,
+        "o35": 3.56,
         "u35": 1.25
       },
       "venue": "Central Stadium",
@@ -1826,16 +1826,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Craiova's rolling into the steppes looking to pick off a weakened Kairat side** — the Romanian outfit are in proper form, while Almaty's limping through without key injury reinforcements. 🔥\n\nKairat have mixed results lately (1W-2D-2L), including that rough 5-1 home hammering from Panathinaikos. Craiova, meanwhile, are firing: three wins in five and freshly dismantled Dinamo 3-1 at home. The absence of Jorginho hurts Almaty's midfield depth, and you can feel it coming.\n\nKey storylines:\n\n- **Edmilson and M. Gual** need to unlock Craiova's compact 3-4-3 shape, but Almaty's attack has looked toothless lately\n- **A. Cicâldău and T. Băluță** orchestrating Craiova's press from the middle — clinical and disciplined\n- **L. Popescu** and the Romanian backline shutting down transitions; Kairat's creative load falls on a stretched midfield without Jorginho\n\nExpected lineups:\n\n- **FC Kairat Almaty**: T. Anarbekov, A. Martynovich, L. Mata, A. Mrynskiy, G. Mendonça, J. Oksanen, O. Jukkola, A. Tuyakbayev, Edmilson, M. Gual\n- **Universitatea Craiova**: L. Popescu, N. Bancu, A. Rus, B. Roux, O. Romanchuk, C. Mora, A. Cicâldău, T. Băluță, Ș. Baiaram, A. Al-Hamlawi, N. Stevanović\n\nPrediction:\n\n**0-1 Craiova.** Almaty's injuries bite hard; Craiova's rhythm carries them through. 📍",
       "ai_pred": {
         "res": "A",
-        "ph": 31.3,
-        "pd": 29.3,
-        "pa": 39.4,
+        "ph": 31.0,
+        "pd": 29.4,
+        "pa": 39.6,
         "xhg": 0.86,
         "xag": 1.92,
-        "o25": 46.1,
-        "btts": 51.7,
+        "o25": 45.8,
+        "btts": 51.6,
         "c95": 40.3,
         "score": "0-1",
-        "conf": 0.39
+        "conf": 0.4
       }
     },
     {
@@ -1851,9 +1851,9 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 5.74,
-        "d": 4.35,
-        "a": 1.49
+        "h": 5.83,
+        "d": 4.37,
+        "a": 1.48
       },
       "event_id": 601335,
       "round": 5,
@@ -1862,11 +1862,11 @@ var FOOTYCUPS = {
         "no": 2.02
       },
       "ou": {
-        "o15": 1.16,
+        "o15": 1.17,
         "u15": 4.45,
         "o25": 1.57,
         "u25": 2.25,
-        "o35": 2.41,
+        "o35": 2.42,
         "u35": 1.49
       },
       "venue": "Mikheil Meskhi Stadium",
@@ -1877,16 +1877,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Crvena zvezda rolls into Tbilisi looking to steady a wobbling European ship**, but FC Iberia 1999 aren't here to make friends at the Mikheil Meskhi. 🔴 The Serbian giants have drawn twice in their last four Conference League outings — form that screams tension.\n\nIberia just upset Getafe at home, but that's one win in five. Crvena zvezda are the sharper outfit in theory, yet they're missing **A. Avdić** to injury and have looked shaky themselves. This has the vibe of two teams playing not to lose.\n\nKey storylines:\n\n- **S. Ende and N. Sikharulashvili** will need to find daylight against **Crvena zvezda's** compact 3-2-4-1 shape; Iberia's attack has been misfiring all month.\n- **R. Krunić and S. Gudelj** control the midfield tempo — if they lock down **G. Kutsia and B. Kardava**, Crvena zvezda should dictate play.\n- Home advantage means little in UEFA competitions; expect a cagey, low-scoring affair under the lights.\n\nExpected lineups:\n\n- **FC Iberia 1999**: G. Makaridze, J. Jinjolava, V. Selimović, A. Amisulashvili, G. Kobuladze, G. Kutsia, B. Kardava, Z. Natchkebia, N. Sikharulashvili, S. Ende\n- **FK Crvena zvezda**: Matheus, M. Ristić, Y. Nakayama, S. Gudelj, D. Luckassen, M. Gaštarov, R. Krunić, T. M. Elšnik, V. Lučić, A. B. Dieng, O. Bukari\n\nPrediction:\n\n**1-1 draw**. Crvena zvezda edge it on chances but Iberia's compact defense at home holds firm. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 16.2,
-        "pd": 21.4,
-        "pa": 62.4,
+        "ph": 15.9,
+        "pd": 21.3,
+        "pa": 62.8,
         "xhg": 1.2,
         "xag": 1.58,
-        "o25": 58.6,
-        "btts": 54.6,
-        "c95": 45.3,
+        "o25": 58.5,
+        "btts": 54.4,
+        "c95": 45.4,
         "score": "1-1",
-        "conf": 0.62
+        "conf": 0.63
       }
     },
     {
@@ -1903,22 +1903,22 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.82,
-        "d": 3.67,
-        "a": 3.93
+        "d": 3.7,
+        "a": 3.91
       },
       "event_id": 601342,
       "round": 5,
       "btts": {
-        "yes": 1.63,
-        "no": 2.12
+        "yes": 1.59,
+        "no": 2.19
       },
       "ou": {
-        "o15": 1.21,
-        "u15": 3.92,
-        "o25": 1.7,
-        "u25": 2.05,
-        "o35": 2.69,
-        "u35": 1.4
+        "o15": 1.2,
+        "u15": 4.01,
+        "o25": 1.68,
+        "u25": 2.08,
+        "o35": 2.65,
+        "u35": 1.42
       },
       "venue": "Parken",
       "inj": {
@@ -1928,14 +1928,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Copenhagen hosts Lugano in a Conference League showdown where both sides are struggling to find rhythm** — identical records (1W-2D-2L) make this a proper coin flip on paper. 🔄\n\nBoth teams have stumbled recently, dropping points left and right. København drew twice at home, while Lugano's only win came weeks ago. The Danish side holds a perfect head-to-head record (2-0), but form says this'll be cagey.\n\nKey storylines:\n\n- **R. Rúnarsson** and the København backline must stay sharp without suspended duo **Á. Markgráf** and **T. Delaney**\n- **M. Elyounoussi** and **Robert** lead the home attack, hunting that first Conference League win\n- **A. Kendouci** and **D. Dos Santos** anchor Lugano's counter-threat from midfield\n\nExpected lineups:\n\n- **FC København**: R. Rúnarsson, B. Meling, A. Král, J. Suzuki, F. Beijmo, M. Elyounoussi, W. Clem, M. Madsen, Robert, A. Cornelius, M. Carrizo\n- **FC Lugano**: D. von Ballmoos, L. Mai, A. Papadopoulos, J. Bichsel, Y. Cimignani, M. Zanotti, A. Grgić, U. Bislimi, A. Kendouci, D. Dos Santos, A. Ajeti\n\nPrediction:\n\n**1-1 draw**. København edge the tie but both sides lack the finishing touch right now — Parken won't see fireworks. 📺",
       "ai_pred": {
         "res": "H",
-        "ph": 51.0,
-        "pd": 25.3,
-        "pa": 23.7,
+        "ph": 51.1,
+        "pd": 25.1,
+        "pa": 23.8,
         "xhg": 1.84,
         "xag": 1.17,
-        "o25": 54.7,
-        "btts": 56.4,
-        "c95": 44.5,
+        "o25": 55.4,
+        "btts": 57.8,
+        "c95": 44.1,
         "score": "1-1",
         "conf": 0.51
       },
@@ -1977,39 +1977,39 @@ var FOOTYCUPS = {
       "away_tier_label": "Super League Greece",
       "odds": {
         "h": 1.78,
-        "d": 3.67,
-        "a": 4.14
+        "d": 3.69,
+        "a": 4.12
       },
       "event_id": 601404,
       "round": 5,
       "btts": {
-        "yes": 1.71,
-        "no": 2.0
+        "yes": 1.7,
+        "no": 2.02
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.66,
-        "o25": 1.78,
-        "u25": 1.94,
-        "o35": 2.91,
-        "u35": 1.35
+        "u15": 3.72,
+        "o25": 1.76,
+        "u25": 1.96,
+        "o35": 2.87,
+        "u35": 1.36
       },
       "venue": "Europa-Park-Stadion",
       "inj": {
         "h": 3,
-        "a": 6
+        "a": 5
       },
       "ai_preview": "**Freiburg's depth gets tested by a flying Greek side in a classic Conference League coin-flip.** Both teams are on serious form, but Panathinaikos roll in with five players unavailable — that's a potential opening. 🎯\n\nFreiburg sit unbeaten in their last five (3W 2D), though draws against Leipzig and Hoffenheim hint at defensive fragility. Panathinaikos countered that with **four wins in five**, including a demolition of Atromitos (4-0), so don't sleep on their attack.\n\nKey storylines:\n\n- **Freiburg's injury woes**: Three players out (Scherhant, Muslija, Beste) leaves attack depth thin; Matanović and Irié need to carry the load upfront.\n- **Panathinaikos' missing stars**: Five absences including Salah-Eddine and Ounahi stack pressure on an already threadbare squad.\n- **Home edge vs form**: Freiburg play at the Europa-Park-Stadion but face a team riding four wins; this screams tactical tightness.\n\nExpected lineups:\n\n- **SC Freiburg**: Backhaus, Lienhart, Ginter, Makengo, Treu, Eggestein, Engelhardt, Grifo, Suzuki, Irié, Matanović\n- **Panathinaikos FC**: Peña, Drongelen, de Vrij, Kristiansen, Calabria, Andino, Kangwa, Camara, Louza, Tetteh, Dessers\n\nPrediction:\n\n**1-1 draw.** Freiburg slight edge at home, but Panathinaikos' clinical form keeps it level in a cagey affair. 🤝",
       "ai_pred": {
         "res": "H",
         "ph": 52.2,
-        "pd": 25.3,
-        "pa": 22.4,
+        "pd": 25.2,
+        "pa": 22.6,
         "xhg": 1.41,
         "xag": 1.44,
-        "o25": 52.2,
-        "btts": 54.1,
-        "c95": 44.0,
+        "o25": 52.7,
+        "btts": 54.5,
+        "c95": 43.9,
         "score": "1-1",
         "conf": 0.52
       }
@@ -2027,22 +2027,22 @@ var FOOTYCUPS = {
       "home_tier_label": "La Liga",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.17,
-        "d": 6.78,
-        "a": 14.07
+        "h": 1.18,
+        "d": 6.75,
+        "a": 13.85
       },
       "event_id": 601373,
       "round": 5,
       "btts": {
-        "yes": 2.46,
-        "no": 1.47
+        "yes": 2.45,
+        "no": 1.48
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.25,
+        "u15": 4.24,
         "o25": 1.61,
-        "u25": 2.19,
-        "o35": 2.53,
+        "u25": 2.18,
+        "o35": 2.54,
         "u35": 1.45
       },
       "venue": "Coliseum Alfonso Pérez",
@@ -2053,16 +2053,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Getafe's on a rough patch, but they've got home turf and Conference League ambitions** — Inter Club d'Escaldes are massive underdogs, fresh off a shock win over Copenhagen but still treading water in this competition. 🔴\n\nGetafe's form is dire (0W, 4L in five), bruised by injuries across the back line. Escaldes won't be intimidated — they've got just enough to stay competitive. This screams tight, cagey affair.\n\nKey storylines:\n\n- **Getafe's defensive crisis** could leave them vulnerable; A. Abqar, D. Carvajal, Djené, and K. Femenía are all out with muscle injuries\n- **E. Ünal and M. Satriano** need to find the net for the hosts to break down a stubborn Escaldes side\n- Escaldes' shock **2-0 win over FK Crvena zvezda** shows they can produce upsets, but consistency is their real battle\n\nExpected lineups:\n\n- **Getafe**: D. Soria, N. Gudelj, S. Boselli, S. Sazonov, A. García, R. Terrats, F. Serrano, A. Risco, E. D. Jaiteh, M. Satriano, E. Ünal\n- **Inter Club d'Escaldes**: J. Díaz, J. Torres, A. Hernández, Á. Sánchez, J. Camara, P. Molina, D. López, V. Alonso, S. Sidibe, F. Chouaib, M. Pochettino\n\nPrediction:\n\n**1-1 draw** — Getafe's missing too many bodies and Escaldes are scrappy enough to nick a point at the Coliseum. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 79.6,
-        "pd": 13.8,
-        "pa": 6.6,
+        "ph": 79.3,
+        "pd": 13.9,
+        "pa": 6.8,
         "xhg": 1.22,
         "xag": 1.32,
         "o25": 57.0,
-        "btts": 38.8,
-        "c95": 44.8,
+        "btts": 39.0,
+        "c95": 44.7,
         "score": "1-1",
-        "conf": 0.8
+        "conf": 0.79
       }
     },
     {
@@ -2077,23 +2077,39 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 3.99,
+        "d": 3.67,
+        "a": 1.8
+      },
       "event_id": 601422,
       "round": 5,
+      "btts": {
+        "yes": 1.63,
+        "no": 2.11
+      },
+      "ou": {
+        "o15": 1.2,
+        "u15": 4.0,
+        "o25": 1.67,
+        "u25": 2.05,
+        "o35": 2.67,
+        "u35": 1.41
+      },
       "venue": "Savon Sanomat Areena",
       "ai_preview": "**KuPS host CSKA Sofia in a Conference League dogfight where neither side can afford to drop points.** Both teams are chasing the knockouts and sitting on mixed runs — a draw feels very much on the cards here. ⚽\n\nKuPS have been streaky, bouncing between wins and losses with a couple of draws sprinkled in. CSKA Sofia are slightly sharper (2W-1D-2L), though that 1-2 loss to Trabzonspor showed they're not invincible on the road.\n\nKey storylines:\n\n- **KuPS's home fortress** vs a CSKA Sofia side that plays disciplined but hasn't dominated away from Sofia\n- **G. Engvall and I. Pittas** up front will be the focal points for each attack — both teams creating just over 1.3 xG per game\n- **Midfield control**: P. Pennanen and S. Sensi holding the line will determine who dictates tempo\n\nExpected lineups:\n\n- **Kuopion Palloseura**: J. Kreidl, C. Antwi, A. Lötjönen, T. Hämäläinen, S. Savolainen, P. Pennanen, V. Gasc, B. N. Armah, S. Pasanen, J. Luyeye-Lutumba, G. Engvall\n- **CSKA Sofia**: F. Lapoukhov, Á. Martino, M. Ebong, F. Rodríguez, T. Ouorou, S. Sensi, B. Jordão, L. Pereira, I. Solet, I. Pittas, L. Godoy\n\nPrediction:\n\n**1-1 draw** — both sides leave Kuopio with something to show for it.",
       "ai_pred": {
         "res": "A",
-        "ph": 33.2,
-        "pd": 27.7,
-        "pa": 39.1,
+        "ph": 23.2,
+        "pd": 25.3,
+        "pa": 51.5,
         "xhg": 1.28,
-        "xag": 1.38,
-        "o25": 49.7,
-        "btts": 53.5,
+        "xag": 1.39,
+        "o25": 54.8,
+        "btts": 56.1,
         "c95": 48.8,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.52
       }
     },
     {
@@ -2109,23 +2125,23 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 7.89,
-        "d": 5.29,
-        "a": 1.32
+        "h": 8.43,
+        "d": 5.38,
+        "a": 1.3
       },
       "event_id": 601389,
       "round": 5,
       "btts": {
-        "yes": 1.71,
-        "no": 2.0
+        "yes": 1.72,
+        "no": 1.98
       },
       "ou": {
-        "o15": 1.12,
-        "u15": 5.4,
+        "o15": 1.11,
+        "u15": 5.53,
         "o25": 1.42,
-        "u25": 2.63,
-        "o35": 2.07,
-        "u35": 1.67
+        "u25": 2.65,
+        "o35": 2.06,
+        "u35": 1.69
       },
       "venue": "Victoria Stadium",
       "inj": {
@@ -2135,16 +2151,16 @@ var FOOTYCUPS = {
       "ai_preview": "**FC Midtjylland roll into Gibraltar as heavy favorites** — the Danish side haven't dropped points in five and have swept the head-to-head 2-0 against the Red Imps. But Gibraltar's home fortress could be a spanner in the works. 🔧\n\nLincoln are 2-3 in their last five at Victoria Stadium, mixing gritty wins with heavy defeats. Midtjylland, meantime, are on a tear: three straight Ws and a draw with København shows real quality. The visitors' edge is clear, yet the Red Imps' terrain advantage keeps this grounded.\n\nKey storylines:\n\n- **FC Midtjylland's ruthless form** — 3W2D in five matches signals they're the heavyweight here, but they're missing D. Castillo and N. Bakker\n- **Lincoln's home-court gamble** — Victoria Stadium has been a mixed bag; they'll lean on intensity to rattle a slick Midtjylland side\n- **A.Romero and G.Cho as the attacking focal points** — expect both teams to probe wide and hunt set pieces in tight conditions\n\nExpected lineups:\n\n- **Lincoln Red Imps**: J. Hankins, C. Rutjens, B. Lopes, Mandi, T. García, Nano, A. Romero\n- **FC Midtjylland**: O. Ejeheri, V. B. Jensen, A. Maxsø, R. Kristensen, P. Billing, G. Cho, D. M. Morales\n\nPrediction:\n\n**1-1 draw**. Midtjylland have the pedigree and are slight favorites, but Gibraltar's compact home setup will frustrate and frustrate until they snatch a leveler. 📍",
       "ai_pred": {
         "res": "A",
-        "ph": 11.8,
-        "pd": 17.6,
-        "pa": 70.6,
+        "ph": 11.1,
+        "pd": 17.3,
+        "pa": 71.6,
         "xhg": 1.05,
-        "xag": 1.87,
-        "o25": 64.4,
-        "btts": 53.9,
-        "c95": 49.3,
+        "xag": 1.88,
+        "o25": 64.6,
+        "btts": 53.6,
+        "c95": 49.2,
         "score": "1-1",
-        "conf": 0.71
+        "conf": 0.72
       },
       "api_h2h": {
         "n": 2,
@@ -2183,19 +2199,19 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Serie A",
       "odds": {
-        "h": 4.86,
-        "d": 4.18,
+        "h": 4.88,
+        "d": 4.19,
         "a": 1.59
       },
       "event_id": 601401,
       "round": 5,
       "btts": {
-        "yes": 1.56,
+        "yes": 1.57,
         "no": 2.25
       },
       "ou": {
-        "o15": 1.15,
-        "u15": 4.81,
+        "o15": 1.14,
+        "u15": 4.83,
         "o25": 1.51,
         "u25": 2.39,
         "o35": 2.26,
@@ -2209,14 +2225,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Atalanta roll into Latvia looking to feast on a depleted Riga side — but the hosts have quietly picked up form and won't go quietly.** 🔥\n\nRiga are battle-hardened in this competition with **1W 3D 1L**, while Atalanta come in red-hot at **3W 2D 0L**. The question is whether Atalanta's Class-A firepower can break down a Riga team missing key defenders **R. Varslavāns** and already down two starters to suspension.\n\nKey storylines:\n\n- **Riga's left flank** (R. Jurkovskis and R. Aouani) will face relentless pressure from Atalanta's **R. Bellanova** and **C. De Ketelaere**\n- **Éderson and M. Pašalić** sit deep to control Riga's midfield threats like **A. Ankrah** and **S. O. M'Hand**\n- Riga's resilience — three straight draws before a loss — suggests they can soak pressure and hit on the counter with **R. Ramires** and **M. Diop**\n\nExpected lineups:\n\n- **Riga FC**: F. Orols, A. Salazar, Baba Musah, K. G. Wassom, R. Jurkovskis, A. Ankrah, S. O. M'Hand, M. Diop, O. Galo, R. Aouani, R. Ramires\n- **Atalanta**: M. Sportiello, D. Zappacosta, G. Scalvini, R. Obrić, R. Bellanova, M. Pašalić, Éderson, N. Zalewski, C. De Ketelaere, E. Elmas, G. Scamacca\n\nPrediction:\n\n**1-1 draw.** Atalanta should control possession but Riga's stubborn defending and counter-punch edge keeps this tight. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 19.2,
-        "pd": 22.3,
-        "pa": 58.5,
+        "ph": 19.1,
+        "pd": 22.2,
+        "pa": 58.6,
         "xhg": 1.72,
         "xag": 1.38,
         "o25": 61.2,
         "btts": 59.0,
-        "c95": 53.5,
+        "c95": 53.0,
         "score": "1-1",
         "conf": 0.59
       }
@@ -2234,9 +2250,9 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Primeira Liga",
       "odds": {
-        "h": 3.81,
-        "d": 3.68,
-        "a": 1.85
+        "h": 3.85,
+        "d": 3.7,
+        "a": 1.84
       },
       "event_id": 601407,
       "round": 5,
@@ -2260,16 +2276,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Braga rock up to Bergen as heavy favorites, but Brann's home fortress might just pull a surprise.** 🔥\n\nSK Brann are limping into this one with four key players out, including star midfielder S. Tronstad (cruciate ligament injury), which makes their midfield reshuffled and thin. Sporting Braga, meanwhile, are on a tear — four wins in five — and they've got the firepower to trouble anyone.\n\nKey storylines:\n\n- **Sporting Braga's ruthless form** vs SK Brann's injury crisis: the visitors have steamrolled recent opponents (4-0 vs Kuopion Palloseura last time out) and should fancy their chances here\n- **Home advantage in a dead-rubber feel** — both sides likely already know their Conference League fate, so Brann could get scrappy and disruptive at Brann Stadion\n- **Midfield mismatch**: SK Brann's N. Jensen Wassberg and K. Mani Ingason will battle hard but face J. Moutinho and J. Gorby, Braga's experienced spine\n\nExpected lineups:\n\n- **SK Brann**: S. V. Nilsen, F. Pallesen Knudsen, N. Kasanwirjo, J. Soltvedt, N. Jensen Wassberg, K. Mani Ingason, S. A. Magnússon, N. Castro\n- **Sporting Braga**: B. Fontes, G. Martínez, A. L. Barišić, V. Gómez, J. Moutinho, Gabriel Silva, R. Horta, P. Víctor\n\nPrediction:\n\n**1-1** — Braga have the edge in every metric, but Brann's injuries force them scrappy and deep; expect a cagey stalemate. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 24.4,
-        "pd": 25.3,
-        "pa": 50.3,
+        "ph": 24.2,
+        "pd": 25.2,
+        "pa": 50.6,
         "xhg": 1.46,
         "xag": 1.49,
         "o25": 55.6,
-        "btts": 57.4,
-        "c95": 44.1,
+        "btts": 57.3,
+        "c95": 44.2,
         "score": "1-1",
-        "conf": 0.5
+        "conf": 0.51
       }
     },
     {
@@ -2285,23 +2301,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Super Lig",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.44,
-        "d": 4.74,
-        "a": 5.91
+        "h": 1.43,
+        "d": 4.73,
+        "a": 6.07
       },
       "event_id": 601418,
       "round": 5,
       "btts": {
         "yes": 1.67,
-        "no": 2.07
+        "no": 2.06
       },
       "ou": {
         "o15": 1.14,
         "u15": 4.87,
         "o25": 1.5,
-        "u25": 2.4,
+        "u25": 2.41,
         "o35": 2.26,
-        "u35": 1.56
+        "u35": 1.57
       },
       "venue": "Papara Park",
       "inj": {
@@ -2311,14 +2327,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Trabzonspor's rolling at home, but Jablonec are no pushovers** — the Czech side come to Papara Park in decent form and won't roll over easy. 🔥\n\nTrabzonspor are on a **4-win streak** and looking razor-sharp in attack, but they're missing defensive depth with **A. Şimşir** sidelined. Jablonec have won three of their last five and showed they can score on the road (2-1 at Slovácko), so this figures to be a **tight, cagey affair**.\n\nKey storylines:\n\n- **P. Onuachu** and **M. Salah** lead the charge for Trabzonspor, but Jablonec's compact **4-2-3-1** will make space hard to find\n- **V. Chanturishvili** and **R. Sedláček** sit deep for Jablonec to frustrate the hosts and hit on the break\n- Both teams are battle-tested in Europe — expect organization over flair\n\nExpected lineups:\n\n- **Trabzonspor**: A. Onana, C. Nwaiwu, C. Özkaçar, W. Pina, Fabinho, O. Tufan, N. Saviolo, P. Onuachu, M. Salah\n- **FK Jablonec**: K. Mihelak, M. Cedidla, S. Nebyla, V. Chanturishvili, R. Sedláček, G. Kuol, D. Pavlović, A. Růsek\n\nPrediction:\n\n**1-1 draw** — Trabzonspor edges it on chances but Jablonec's defense holds firm. Classic Conference League deadlock. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 64.6,
-        "pd": 19.6,
-        "pa": 15.7,
+        "ph": 65.0,
+        "pd": 19.7,
+        "pa": 15.3,
         "xhg": 1.75,
         "xag": 1.05,
-        "o25": 61.1,
-        "btts": 55.1,
-        "c95": 46.9,
+        "o25": 61.2,
+        "btts": 55.0,
+        "c95": 47.0,
         "score": "1-1",
         "conf": 0.65
       }
@@ -2336,22 +2352,22 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Eredivisie",
       "odds": {
-        "h": 3.95,
-        "d": 3.66,
-        "a": 1.82
+        "h": 3.62,
+        "d": 3.57,
+        "a": 1.93
       },
       "event_id": 601321,
       "round": 5,
       "btts": {
-        "yes": 1.57,
-        "no": 2.23
+        "yes": 1.54,
+        "no": 2.3
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.26,
-        "o25": 1.61,
+        "u15": 4.25,
+        "o25": 1.62,
         "u25": 2.17,
-        "o35": 2.5,
+        "o35": 2.51,
         "u35": 1.46
       },
       "venue": "Vejlby Stadion",
@@ -2362,16 +2378,16 @@ var FOOTYCUPS = {
       "ai_preview": "**AGF's flying form meets a Twente side struggling to find consistency** — this is a proper toss-up in the Conference League 🔥\n\nAGF have been absolutely relentless with four wins in their last five, while **Twente are limping along** at 2W-1D-2L. That said, Twente's quality shouldn't be underestimated, and this feels like a classic \"in-form team doesn't get the result\" scenario.\n\nKey storylines:\n\n- **AGF's attacking momentum** (three straight wins with 10 goals scored) vs Twente's shaky defense\n- **Wout Weghorst** leading the charge for Twente despite their recent wobbles\n- Injuries to both sides — **F. Tingager** out for AGF, Twente missing K. Kurowski\n\nExpected lineups:\n\n- **AGF**: J. Hansen, T. Mølgaard, D. Grétarsson, L. Callø, R. Carstensen, M. Knudsen, C. McCowatt, F. Emmery, K. Arnstad, J. Bogere, T. Bech\n- **FC Twente**: J. Drommel, A. Adelgaard, R. Pröpper, R. Nijstad, B. van Rooij, R. Zerrouki, D. Weidmann, S. Ørjasæter, Y. Taha, D. Rots, W. Weghorst\n\nPrediction:\n\n**1-1 draw** — both teams have enough quality to cancel each other out, but neither quite clicking enough to steal it. Classic midweek stalemate vibes.",
       "ai_pred": {
         "res": "A",
-        "ph": 23.7,
-        "pd": 25.5,
-        "pa": 50.8,
+        "ph": 25.7,
+        "pd": 26.1,
+        "pa": 48.2,
         "xhg": 1.43,
-        "xag": 1.6,
-        "o25": 57.5,
-        "btts": 58.7,
+        "xag": 1.59,
+        "o25": 57.3,
+        "btts": 59.7,
         "c95": 45.1,
         "score": "1-1",
-        "conf": 0.51
+        "conf": 0.48
       }
     },
     {
@@ -2387,14 +2403,14 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 1.49,
-        "d": 4.42,
-        "a": 5.6
+        "h": 1.47,
+        "d": 4.51,
+        "a": 5.85
       },
       "event_id": 601329,
       "round": 5,
       "btts": {
-        "yes": 1.65,
+        "yes": 1.66,
         "no": 2.08
       },
       "ou": {
@@ -2413,16 +2429,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Brighton host Monaco in a European battle where form favors the visitors — but Albion's resilience at home could nick a point.** 🏴󠁧󠁢󠁥󠁮󠁧󠁿\n\nBrighton are stuck in neutral (1W, 2D, 2L lately), while Monaco are flying with three straight wins and haven't lost in five. The Seagulls' injury pile is brutal — Mitoma, Dunk, O'Riley among the absentees — but they'll lean on home turf and a disciplined setup.\n\nKey storylines:\n\n- **Brighton's makeshift defense** faces a **Monaco attack finding form** (three goals in their last two away games)\n- **Pascal Groß and Yanis Ayari** must control midfield tempo against **Leland Camara and Dani Zakaria**'s experience\n- **Folarin Balogun's firepower** up front vs. a **Brighton backline missing key pieces**\n\nExpected lineups:\n\n- **Brighton & Hove Albion**: Verbruggen, De Cuyper, Vušković, Svoboda, Gómez, Groß, Ayari, Osman, Andrés, Costinha, Kostoulas\n- **AS Monaco**: Hrádecky, Nazinho, Sané, Dier, Vanderson, Camara, Zakaria, Detourbet, Golovin, Balogun, Abline\n\nPrediction:\n\n**1-1 draw** — Brighton scrappy but organized at home; Monaco create chances but can't quite finish the job. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 62.4,
-        "pd": 21.0,
-        "pa": 16.6,
+        "ph": 63.4,
+        "pd": 20.7,
+        "pa": 15.9,
         "xhg": 1.79,
         "xag": 1.14,
         "o25": 59.6,
-        "btts": 55.7,
-        "c95": 47.3,
+        "btts": 55.6,
+        "c95": 47.1,
         "score": "1-1",
-        "conf": 0.62
+        "conf": 0.63
       }
     },
     {
@@ -2438,22 +2454,22 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Belgium First Division A",
       "odds": {
-        "h": 3.48,
+        "h": 3.49,
         "d": 3.68,
-        "a": 1.94
+        "a": 1.93
       },
       "event_id": 601353,
       "round": 5,
       "btts": {
         "yes": 1.59,
-        "no": 2.19
+        "no": 2.2
       },
       "ou": {
         "o15": 1.2,
-        "u15": 4.0,
+        "u15": 4.03,
         "o25": 1.67,
-        "u25": 2.08,
-        "o35": 2.64,
+        "u25": 2.09,
+        "o35": 2.63,
         "u35": 1.42
       },
       "venue": "Stockhorn Arena",
@@ -2464,13 +2480,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Both sides are limping into this Conference League clash** — a pair of struggling European hopefuls clinging to the draw as their comfort zone. 🤔\n\nFC Thun have alternated wins and defeats in their last five, but got shredded 4-0 by Ajax and are dealing with a **lengthy injury list** including F. Saiz, G. Montolio, and four others. KAA Gent are equally hobbled — C. Burgess and M. Ngom sidelined — and haven't won since early in this sequence, rattled 3-1 away to Union Saint-Gilloise last time out.\n\nKey storylines:\n\n- **Thun's home-field cushion**: 2-0 win over St. Gallen shows they can lock it down at Stockhorn Arena, but inconsistency looms large\n- **Gent's defensive frame shift**: 3-4-2-1 shape leans on T. Araújo and M. Paskotsi at the back; can they weather Thun's front two?\n- **Injury weight**: Both squads gutted in depth; expect a slugfest rather than flowing football\n\nExpected lineups:\n\n- **FC Thun**: N. Steffen, O. Mambwa, F. Fehr, N. Bürgy, M. Bürki, J. Roth, M. Käit, N. Reichmuth, N. Zoukit, B. Labeau, F. Dursun\n- **KAA Gent**: D. Roef, T. Araújo, M. Paskotsi, S. Van Der Heyden, M. Volckaert, L. Lopes, M. Delorge, T. D. Vlieger, M. Sonko\n\nPrediction:\n\n**1-1 draw** — both teams too worn down to break through; expect a cagey, low-key affair where nobody's firing on all cylinders. ⚽",
       "ai_pred": {
         "res": "A",
-        "ph": 26.7,
-        "pd": 25.3,
-        "pa": 48.0,
+        "ph": 26.6,
+        "pd": 25.2,
+        "pa": 48.1,
         "xhg": 1.62,
         "xag": 1.43,
-        "o25": 55.6,
-        "btts": 58.0,
+        "o25": 55.7,
+        "btts": 58.1,
         "c95": 48.9,
         "score": "1-1",
         "conf": 0.48
@@ -2489,7 +2505,7 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 2.22,
+        "h": 2.24,
         "d": 3.41,
         "a": 2.98
       },
@@ -2497,15 +2513,15 @@ var FOOTYCUPS = {
       "round": 5,
       "btts": {
         "yes": 1.57,
-        "no": 2.23
+        "no": 2.24
       },
       "ou": {
-        "o15": 1.2,
-        "u15": 3.95,
-        "o25": 1.69,
-        "u25": 2.05,
-        "o35": 2.68,
-        "u35": 1.41
+        "o15": 1.21,
+        "u15": 3.94,
+        "o25": 1.7,
+        "u25": 2.04,
+        "o35": 2.69,
+        "u35": 1.4
       },
       "venue": "Stadion Poljud",
       "inj": {
@@ -2515,14 +2531,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Hajduk's hosting a Danish side that's been quietly solid lately** — but form matters less than defensive fitness in these Conference League scraps. 🔥\n\nSplit's been a mixed bag at home (2W, 1D, 2L), and they're missing M. Livaja through injury, which stings. Nordsjælland, though, have won three of their last five and look sharper on paper — just came off a wild 3-2 win over Panathinaikos.\n\nKey storylines:\n\n- **Hajduk's attack needs depth** without M. Livaja; M. Šego and Dali carrying the load is thin compared to Nordsjælland's three-pronged threat\n- **Nordsjælland's defense** (V. Nelsson, N. Markmann, M. Walker) has tightened lately, but Split's home crowd at Stadion Poljud is a real factor\n- **Set-piece vulnerability** could swing this — both sides have shown lapses in transition\n\nExpected lineups:\n\n- **HNK Hajduk Split**: T. Silić, Š. Hrgović, D. Marešić, R. Raçi, A. del Moral, K. Fayad, M. Šotiček, Dali, M. Šego\n- **FC Nordsjælland**: A. Hansen, N. Markmann, V. Nelsson, M. Walker, J. Lähteenmäki, T. Salquist, J. Janssen, I. Adel, A. Lind\n\nPrediction:\n\n**1-1 draw** — Hajduk edges it slightly at home, but Nordsjælland's resilience keeps them honest.",
       "ai_pred": {
         "res": "H",
-        "ph": 41.7,
-        "pd": 27.2,
-        "pa": 31.1,
+        "ph": 41.5,
+        "pd": 27.3,
+        "pa": 31.2,
         "xhg": 1.71,
         "xag": 1.39,
-        "o25": 55.0,
-        "btts": 58.7,
-        "c95": 41.7,
+        "o25": 54.9,
+        "btts": 58.8,
+        "c95": 41.5,
         "score": "1-1",
         "conf": 0.42
       }
@@ -2547,16 +2563,16 @@ var FOOTYCUPS = {
       "event_id": 601378,
       "round": 5,
       "btts": {
-        "yes": 1.61,
-        "no": 2.15
+        "yes": 1.63,
+        "no": 2.13
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.18,
-        "o25": 1.46,
-        "u25": 2.52,
-        "o35": 2.15,
-        "u35": 1.62
+        "u15": 5.03,
+        "o25": 1.47,
+        "u25": 2.48,
+        "o35": 2.19,
+        "u35": 1.6
       },
       "venue": "Tynecastle Park",
       "inj": {
@@ -2571,8 +2587,8 @@ var FOOTYCUPS = {
         "pa": 15.4,
         "xhg": 2.04,
         "xag": 1.22,
-        "o25": 63.2,
-        "btts": 57.3,
+        "o25": 62.7,
+        "btts": 56.9,
         "c95": 51.1,
         "score": "1-1",
         "conf": 0.64
@@ -2591,19 +2607,19 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.78,
+        "h": 1.77,
         "d": 3.63,
-        "a": 4.2
+        "a": 4.23
       },
       "event_id": 601388,
       "round": 5,
       "btts": {
         "yes": 1.69,
-        "no": 2.02
+        "no": 2.03
       },
       "ou": {
-        "o15": 1.22,
-        "u15": 3.72,
+        "o15": 1.23,
+        "u15": 3.73,
         "o25": 1.75,
         "u25": 1.97,
         "o35": 2.83,
@@ -2617,13 +2633,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Egnatia are quietly clicking in Europe — Žalgiris are spiraling.** This is a **confidence mismatch** that should show on the pitch at Arena Egnatia. 🏟️\n\nEgnatia are 1W-2D-2L in their last five but got the job done at home over Lincoln Red Imps and drew away at AGF — decent pedigree for a Conference League side. Žalgiris, meanwhile, are **1W-4L** in the same window, hammered 3-0 at Lugano and looking lost. The Lithuanians' only win came against Riga at home; Egnatia's setup and home advantage should exploit that fragility.\n\nKey storylines:\n\n- **Egnatia's 3-5-2** in their own backyard gives them midfield density to control tempo; Žalgiris will struggle to press or transition\n- **G. Jaime** and **K. Loukili** form the spine of Egnatia's engine — they'll dictate play\n- Žalgiris are without rhythm; **L. Kreković** and **G. Debeljuh** need service they're unlikely to get regularly\n\nExpected lineups:\n\n- **KF Egnatia**: M. Dajsinani, E. Bitri, E. Sota, G. Jaime, K. Loukili, A. Albanese, A. Kryeziu, I. Gruda, D. Adjessa\n- **FK Kauno Žalgiris**: T. Švedkauskas, N. Iyobosa Edokpolor, A. Hernández, A. Tolordava, J. Moutachy, Y. Karashima, F. Baldassarra, L. Kreković, G. Debeljuh\n\nPrediction:\n\n**Egnatia 2–0 Žalgiris** — Egnatia's home form and Žalgiris' meltdown align too neatly. ✅",
       "ai_pred": {
         "res": "H",
-        "ph": 52.2,
+        "ph": 52.5,
         "pd": 25.6,
-        "pa": 22.2,
+        "pa": 21.9,
         "xhg": 2.11,
         "xag": 0.9,
         "o25": 53.2,
-        "btts": 54.2,
+        "btts": 54.3,
         "c95": 51.3,
         "score": "2-0",
         "conf": 0.52
@@ -2650,15 +2666,15 @@ var FOOTYCUPS = {
       "round": 5,
       "btts": {
         "yes": 1.67,
-        "no": 2.05
+        "no": 2.06
       },
       "ou": {
-        "o15": 1.26,
-        "u15": 3.42,
+        "o15": 1.27,
+        "u15": 3.41,
         "o25": 1.86,
-        "u25": 1.86,
-        "o35": 3.1,
-        "u35": 1.32
+        "u25": 1.85,
+        "o35": 3.12,
+        "u35": 1.31
       },
       "venue": "Strandvallen",
       "inj": {
@@ -2668,14 +2684,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Mjällby's European dream gets real** — a draw might be the best either side can hope for in this Conference League thriller. 🏟️\n\nBoth teams are running on fumes in Europe. Mjällby have won just once in five, while Pafos are even rougher with one win in five and three losses to show for it. Home advantage at Strandvallen could be the difference-maker here.\n\nKey storylines:\n\n- **Mjällby's thin squad** — missing Stavitski and Dalsgaard, they'll need **A. Lundin** and the back line to stay sharp against a misfiring Pafos attack\n- **Pafos chasing results** — three straight defeats have them desperate, but **Lelê** and **Biel** haven't found the form needed to break down solid defenses\n- **Low-scoring affair brewing** — both teams look brittle defensively and blunt going forward, setting up a chess match rather than a thriller\n\nExpected lineups:\n\n- **Mjällby AIF**: A. Lundin, A. Norén, A. Iqbal, T. Miettinen, T. Pettersson, V. Granath, J. Gustavsson, V. Gustafson, R. Leandersson, J. Bergström, A. Youssef\n- **Pafos FC**: R. Majecki, N. Ioannou, D. Luiz, S. Mmaee, Bruno, A. Brito, I. Šunjić, Pêpê, Biel, Lelê, J. Correia\n\nPrediction:\n\n**1-1 draw**. Both sides are battling but lack the cutting edge to separate — a stalemate feels right on the form curve. 📋",
       "ai_pred": {
         "res": "H",
-        "ph": 37.6,
-        "pd": 27.9,
+        "ph": 37.5,
+        "pd": 28.0,
         "pa": 34.5,
         "xhg": 1.69,
         "xag": 1.12,
-        "o25": 50.1,
-        "btts": 55.0,
-        "c95": 46.4,
+        "o25": 50.0,
+        "btts": 55.1,
+        "c95": 46.3,
         "score": "1-1",
         "conf": 0.38
       }
@@ -2693,22 +2709,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Belgium First Division A",
       "away_tier_label": "Eredivisie",
       "odds": {
-        "h": 3.38,
+        "h": 3.36,
         "d": 3.67,
-        "a": 1.97
+        "a": 1.98
       },
       "event_id": 601410,
       "round": 5,
       "btts": {
         "yes": 1.47,
-        "no": 2.47
+        "no": 2.48
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.76,
+        "u15": 4.77,
         "o25": 1.52,
         "u25": 2.36,
-        "o35": 2.27,
+        "o35": 2.28,
         "u35": 1.56
       },
       "venue": "Stayen",
@@ -2719,13 +2735,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Sint-Truidden hosts Ajax in a Conference League showdown where home resilience meets Dutch firepower** — both teams are unbeaten in their last five, but only one's leaving Stayen with three points. 🔥\n\nSint-Truidden have been a stubborn unit at home, mixing wins and draws to stay compact. Ajax roll in hot off a **4-0 demolition of FC Thun**, though they hit a rare bump with a 1-1 draw at Feyenoord. This could be the moment the Belgian minnows make them sweat.\n\nKey storylines:\n\n- **Sint-Truidden's defensive solidity** will need to weather Ajax's creative midfield trio of **Klaassen, Bissouma, and Amrabat**\n- **Mbuku and Baždar** are the main creative outlets for the hosts; they'll need quick transitions to punish Ajax's traveling defense\n- Ajax have serious absences in defense and attack with **Mokio, Dolberg, Wijndal, and ter Stegen** all sidelined, leaving less margin for error\n\nExpected lineups:\n\n- **Sint-Truidense VV**: Kokubo, Taniguchi, Pupe, Musliu, Vanwesemael, Sissako, Merlen, Sebaoui, Araki, Mbuku, Baždar\n- **AFC Ajax**: Paes, Gloukh, Baas, Bouwman, Rosa, Amrabat, Klaassen, Bissouma, Ouazane, Arokodare, Brandt\n\nPrediction:\n\n**1-1 draw**. Ajax's injuries bite just enough that Sint-Truidden stay compact and snag a point at home—coin flip energy in Limburg. ⚽",
       "ai_pred": {
         "res": "A",
-        "ph": 27.5,
+        "ph": 27.7,
         "pd": 25.3,
-        "pa": 47.2,
+        "pa": 47.0,
         "xhg": 1.58,
         "xag": 1.64,
         "o25": 60.8,
-        "btts": 62.5,
+        "btts": 62.6,
         "c95": 49.4,
         "score": "1-1",
         "conf": 0.47
@@ -3097,19 +3113,38 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "odds": {
         "h": 1.1,
-        "d": 9.67,
-        "a": 17.4
+        "d": 9.58,
+        "a": 17.34
       },
       "event_id": 649358,
       "round": 27,
       "round_name": "Quarterfinals",
+      "btts": {
+        "yes": 1.9,
+        "no": 1.79
+      },
       "ou": {
-        "o25": 1.22,
-        "u25": 3.9,
+        "o15": 1.05,
+        "u15": 8.2,
+        "o25": 1.23,
+        "u25": 3.81,
         "o35": 1.61,
-        "u35": 2.22
+        "u35": 2.19
       },
       "venue": "Etihad Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 84.9,
+        "pd": 9.7,
+        "pa": 5.4,
+        "xhg": 1.66,
+        "xag": 1.26,
+        "o25": 74.8,
+        "btts": 49.3,
+        "c95": 56.8,
+        "score": "1-1",
+        "conf": 0.85
+      },
       "api_h2h": {
         "n": 2,
         "w": 1,
@@ -3156,11 +3191,15 @@ var FOOTYCUPS = {
       "round_name": "Quarterfinals",
       "ou": {
         "o25": 1.88,
-        "u25": 1.85,
+        "u25": 1.86,
         "o35": 3.35,
         "u35": 1.32
       },
       "venue": "Selhurst Park",
+      "inj": {
+        "h": 3,
+        "a": 6
+      },
       "api_h2h": {
         "n": 14,
         "w": 5,
@@ -3227,7 +3266,7 @@ var FOOTYCUPS = {
       "away_tier_label": "Premier League",
       "odds": {
         "h": 1.7,
-        "d": 3.95,
+        "d": 3.96,
         "a": 4.23
       },
       "event_id": 649359,
@@ -3239,7 +3278,11 @@ var FOOTYCUPS = {
         "o35": 2.85,
         "u35": 1.41
       },
-      "venue": "Anfield"
+      "venue": "Anfield",
+      "inj": {
+        "h": 5,
+        "a": 3
+      }
     },
     {
       "div": "ENL",
@@ -3368,6 +3411,18 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 1
       },
+      "ai_pred": {
+        "res": "A",
+        "ph": 15.0,
+        "pd": 16.9,
+        "pa": 68.2,
+        "xhg": 1.26,
+        "xag": 2.52,
+        "o25": 70.8,
+        "btts": 62.2,
+        "score": "1-2",
+        "conf": 0.68
+      },
       "api_h2h": {
         "n": 2,
         "w": 0,
@@ -3411,7 +3466,20 @@ var FOOTYCUPS = {
       "venue": "La Romareda",
       "inj": {
         "h": 0,
-        "a": 9
+        "a": 8
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 4.9,
+        "pd": 7.9,
+        "pa": 87.3,
+        "xhg": 1.01,
+        "xag": 3.53,
+        "o25": 80.6,
+        "btts": 58.8,
+        "c95": 55.1,
+        "score": "1-3",
+        "conf": 0.87
       },
       "api_h2h": {
         "n": 82,
@@ -3481,7 +3549,11 @@ var FOOTYCUPS = {
       "event_id": 656650,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Estadio Municipal Castalia"
+      "venue": "Estadio Municipal Castalia",
+      "inj": {
+        "h": 2,
+        "a": 1
+      }
     },
     {
       "div": "SPC",
@@ -3499,7 +3571,11 @@ var FOOTYCUPS = {
       "event_id": 656652,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Estadi Montilivi"
+      "venue": "Estadi Montilivi",
+      "inj": {
+        "h": 2,
+        "a": 5
+      }
     },
     {
       "div": "SPC",
@@ -3518,6 +3594,10 @@ var FOOTYCUPS = {
       "round": 6,
       "round_name": "Round of 32",
       "venue": "Estadio Municipal de Reus",
+      "inj": {
+        "h": 0,
+        "a": 2
+      },
       "api_h2h": {
         "n": 1,
         "w": 0,
@@ -3550,7 +3630,11 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656653,
       "round": 6,
-      "round_name": "Round of 32"
+      "round_name": "Round of 32",
+      "inj": {
+        "h": 0,
+        "a": 4
+      }
     },
     {
       "div": "SPC",
@@ -3568,7 +3652,11 @@ var FOOTYCUPS = {
       "event_id": 656654,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Estadio Municipal de Anduva"
+      "venue": "Estadio Municipal de Anduva",
+      "inj": {
+        "h": 0,
+        "a": 1
+      }
     },
     {
       "div": "SPC",
@@ -3587,6 +3675,10 @@ var FOOTYCUPS = {
       "round": 6,
       "round_name": "Round of 32",
       "venue": "Estadio Cerro del Espino",
+      "inj": {
+        "h": 0,
+        "a": 3
+      },
       "api_h2h": {
         "n": 2,
         "w": 0,
@@ -3627,7 +3719,11 @@ var FOOTYCUPS = {
       "event_id": 656656,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Estadi Narcís Sala"
+      "venue": "Estadi Narcís Sala",
+      "inj": {
+        "h": 0,
+        "a": 3
+      }
     },
     {
       "div": "SPC",
@@ -3714,21 +3810,42 @@ var FOOTYCUPS = {
       "home_tier_label": "Serie A",
       "away_tier_label": "Serie B",
       "odds": {
-        "h": 1.46,
+        "h": 1.48,
         "d": 4.14,
-        "a": 6.09
+        "a": 5.98
       },
       "event_id": 604410,
       "round": 5,
       "round_name": "Round of 16",
+      "btts": {
+        "yes": 1.85,
+        "no": 1.83
+      },
       "ou": {
-        "o25": 1.73,
-        "u25": 1.94
+        "o15": 1.22,
+        "u15": 3.8,
+        "o25": 1.74,
+        "u25": 1.98,
+        "o35": 2.88,
+        "u35": 1.36
       },
       "venue": "Renato Dall'Ara",
       "inj": {
         "h": 4,
         "a": 1
+      },
+      "ai_pred": {
+        "res": "H",
+        "ph": 62.3,
+        "pd": 22.3,
+        "pa": 15.4,
+        "xhg": 1.82,
+        "xag": 1.41,
+        "o25": 53.7,
+        "btts": 50.8,
+        "c95": 47.5,
+        "score": "1-1",
+        "conf": 0.62
       },
       "api_h2h": {
         "n": 22,
@@ -3795,8 +3912,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Serie A",
       "away_tier_label": "Serie A",
       "odds": {
-        "h": 1.71,
-        "d": 3.74,
+        "h": 1.72,
+        "d": 3.75,
         "a": 4.1
       },
       "event_id": 604421,
@@ -3806,7 +3923,11 @@ var FOOTYCUPS = {
         "o25": 1.7,
         "u25": 1.99
       },
-      "venue": "Stadio Diego Armando Maradona"
+      "venue": "Stadio Diego Armando Maradona",
+      "inj": {
+        "h": 5,
+        "a": 5
+      }
     },
     {
       "div": "FRC",
@@ -4677,7 +4798,11 @@ var FOOTYCUPS = {
       "event_id": 655520,
       "round": 5,
       "round_name": "Round 5",
-      "venue": "Estádio José Alvalade"
+      "venue": "Estádio José Alvalade",
+      "inj": {
+        "h": 2,
+        "a": 0
+      }
     },
     {
       "div": "PTC",
@@ -4886,6 +5011,24 @@ var FOOTYCUPS = {
       "round": 28,
       "round_name": "Semifinals",
       "venue": "Estádio do Dragão"
+    },
+    {
+      "div": "PTL",
+      "league": "Taça da Liga",
+      "is_cup": true,
+      "date": "06/01/2027",
+      "time": "20:15",
+      "home": "Sp Lisbon",
+      "away": "Famalicao",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Primeira Liga",
+      "away_tier_label": "Primeira Liga",
+      "odds": null,
+      "event_id": 649789,
+      "round": 28,
+      "round_name": "Semifinals",
+      "venue": "Estádio José Alvalade"
     },
     {
       "div": "TRC",
@@ -36423,6 +36566,153 @@ var FOOTYCUPS = {
       "htag": 1,
       "hc": 7,
       "ac": 3,
+      "tc": 10
+    },
+    {
+      "event_id": 601023,
+      "comp": "Champions League",
+      "div": "UCL",
+      "date": "08/12/2026",
+      "round": 6,
+      "home": "Barcelona",
+      "away": "Man City",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "La Liga",
+      "away_tier_label": "Premier League",
+      "fthg": 2,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 5,
+      "ac": 4,
+      "tc": 9
+    },
+    {
+      "event_id": 601053,
+      "comp": "Champions League",
+      "div": "UCL",
+      "date": "08/12/2026",
+      "round": 6,
+      "home": "Aston Villa",
+      "away": "Paris SG",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Ligue 1",
+      "fthg": 1,
+      "ftag": 1,
+      "ftr": "D",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 6,
+      "ac": 5,
+      "tc": 11
+    },
+    {
+      "event_id": 601057,
+      "comp": "Champions League",
+      "div": "UCL",
+      "date": "08/12/2026",
+      "round": 6,
+      "home": "Man United",
+      "away": "RB Leipzig",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Bundesliga",
+      "fthg": 1,
+      "ftag": 1,
+      "ftr": "D",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 2,
+      "ac": 5,
+      "tc": 7
+    },
+    {
+      "event_id": 601068,
+      "comp": "Champions League",
+      "div": "UCL",
+      "date": "08/12/2026",
+      "round": 6,
+      "home": "Bayern Munich",
+      "away": "SK Slavia Praha",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Bundesliga",
+      "away_tier_label": "UEFA Club",
+      "fthg": 3,
+      "ftag": 5,
+      "ftr": "A",
+      "hthg": 1,
+      "htag": 3,
+      "hc": 13,
+      "ac": 1,
+      "tc": 14
+    },
+    {
+      "event_id": 601075,
+      "comp": "Champions League",
+      "div": "UCL",
+      "date": "08/12/2026",
+      "round": 6,
+      "home": "Roma",
+      "away": "Sp Lisbon",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "Primeira Liga",
+      "fthg": 0,
+      "ftag": 0,
+      "ftr": "D",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 6,
+      "ac": 4,
+      "tc": 10
+    },
+    {
+      "event_id": 601104,
+      "comp": "Champions League",
+      "div": "UCL",
+      "date": "08/12/2026",
+      "round": 6,
+      "home": "AEK",
+      "away": "Galatasaray",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Super League Greece",
+      "away_tier_label": "Super Lig",
+      "fthg": 3,
+      "ftag": 3,
+      "ftr": "D",
+      "hthg": 1,
+      "htag": 1,
+      "hc": 5,
+      "ac": 5,
+      "tc": 10
+    },
+    {
+      "event_id": 601121,
+      "comp": "Champions League",
+      "div": "UCL",
+      "date": "08/12/2026",
+      "round": 6,
+      "home": "Napoli",
+      "away": "Club Brugge",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "Belgium First Division A",
+      "fthg": 2,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 1,
+      "htag": 1,
+      "hc": 4,
+      "ac": 6,
       "tc": 10
     }
   ]
