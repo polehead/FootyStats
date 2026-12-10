@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="text-scale" content="scale" />
     <title>FootyStats Analyser | Match Intelligence</title>
     <!-- .PWA. -->
     <link rel="manifest" href="manifest.json" />
@@ -27,6 +28,10 @@
             saved === "light" || saved === "dark" ? saved : "system";
           var tc = document.querySelector('meta[name="theme-color"]');
           if (tc) tc.content = isLight ? "#f2f0ea" : "#0a0e18";
+          var ts = localStorage.getItem("footystats_text_scale");
+          if (ts === "lg" || ts === "xl" || ts === "xxl") {
+            document.documentElement.dataset.textScale = ts;
+          }
         } catch (_) {}
       })();
     </script>
@@ -163,6 +168,69 @@
             </svg>
             <span class="welcome-trigger-label">About</span>
           </button>
+          <div class="text-scale-wrap" id="text-scale-wrap">
+            <button
+              type="button"
+              class="text-scale-trigger"
+              id="btn-text-scale"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="text-scale-menu"
+              aria-label="Text size: Auto (follow device)"
+              title="Adjust text size for readability"
+            >
+              <span class="text-scale-glyph" aria-hidden="true">Aa</span>
+              <span class="text-scale-badge" id="text-scale-badge" hidden></span>
+            </button>
+            <div
+              class="text-scale-menu"
+              id="text-scale-menu"
+              role="group"
+              aria-label="Text size"
+              hidden
+            >
+              <div class="text-scale-menu-head">
+                <span class="text-scale-menu-title">Text Size</span>
+                <span class="text-scale-menu-sub">OS scale supported</span>
+              </div>
+              <button
+                type="button"
+                class="text-scale-option active"
+                data-text-scale-choice="auto"
+                aria-pressed="true"
+              >
+                <span class="tso-main">Auto</span>
+                <span class="tso-meta">Device default</span>
+              </button>
+              <button
+                type="button"
+                class="text-scale-option"
+                data-text-scale-choice="lg"
+                aria-pressed="false"
+              >
+                <span class="tso-main">Large</span>
+                <span class="tso-meta">115%</span>
+              </button>
+              <button
+                type="button"
+                class="text-scale-option"
+                data-text-scale-choice="xl"
+                aria-pressed="false"
+              >
+                <span class="tso-main">Extra Large</span>
+                <span class="tso-meta">130%</span>
+              </button>
+              <button
+                type="button"
+                class="text-scale-option"
+                data-text-scale-choice="xxl"
+                aria-pressed="false"
+              >
+                <span class="tso-main">XXL</span>
+                <span class="tso-meta">150%</span>
+              </button>
+            </div>
+          </div>
           <div
             class="theme-switcher"
             id="theme-switcher"

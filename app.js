@@ -300,6 +300,154 @@ const FootyTheme = (function () {
   };
 })();
 
+// ── Accessible Text-Size Controller (OS-Native Auto + L / XL / XXL) ──
+const FootyTextScale = (function () {
+  "use strict";
+
+  const STORAGE_KEY = "footystats_text_scale";
+  const LABELS = {
+    auto: { badge: "", aria: "Text size: Auto (follow device)" },
+    lg: { badge: "L", aria: "Text size: Large (115%)" },
+    xl: { badge: "XL", aria: "Text size: Extra Large (130%)" },
+    xxl: { badge: "XXL", aria: "Text size: XXL (150%)" },
+  };
+  let initialized = false;
+
+  function normalize(pref) {
+    return pref === "lg" || pref === "xl" || pref === "xxl" ? pref : "auto";
+  }
+
+  function getStoredPreference() {
+    try {
+      return normalize(localStorage.getItem(STORAGE_KEY));
+    } catch (_) {
+      return "auto";
+    }
+  }
+
+  function syncUi(pref) {
+    const meta = LABELS[pref] || LABELS.auto;
+    const trigger = document.getElementById("btn-text-scale");
+    const badge = document.getElementById("text-scale-badge");
+    if (trigger) {
+      trigger.setAttribute("aria-label", meta.aria);
+      trigger.classList.toggle("has-override", pref !== "auto");
+    }
+    if (badge) {
+      badge.textContent = meta.badge;
+      badge.hidden = !meta.badge;
+    }
+    const menu = document.getElementById("text-scale-menu");
+    if (menu) {
+      const btns = menu.querySelectorAll(
+        ".text-scale-option[data-text-scale-choice]",
+      );
+      btns.forEach((btn) => {
+        const isActive = btn.dataset.textScaleChoice === pref;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+  }
+
+  function applyScale(pref, opts) {
+    const persist = Boolean(opts && opts.persist);
+    const normalized = normalize(pref);
+    if (persist) {
+      try {
+        if (normalized === "auto") {
+          localStorage.removeItem(STORAGE_KEY);
+        } else {
+          localStorage.setItem(STORAGE_KEY, normalized);
+        }
+      } catch (_) {}
+    }
+
+    if (normalized === "auto") {
+      delete document.documentElement.dataset.textScale;
+    } else {
+      document.documentElement.dataset.textScale = normalized;
+    }
+
+    syncUi(normalized);
+    return normalized;
+  }
+
+  function setPreference(pref) {
+    return applyScale(pref, { persist: true });
+  }
+
+  function setMenuOpen(open, opts) {
+    const trigger = document.getElementById("btn-text-scale");
+    const menu = document.getElementById("text-scale-menu");
+    if (!trigger || !menu) return false;
+    const next = Boolean(open);
+    menu.hidden = !next;
+    trigger.setAttribute("aria-expanded", String(next));
+    if (!next && opts && opts.restoreFocus && typeof trigger.focus === "function") {
+      try {
+        trigger.focus();
+      } catch (_) {}
+    }
+    return next;
+  }
+
+  function init() {
+    applyScale(getStoredPreference(), { persist: false });
+    if (initialized) return;
+    initialized = true;
+
+    const wrap = document.getElementById("text-scale-wrap");
+    const trigger = document.getElementById("btn-text-scale");
+    const menu = document.getElementById("text-scale-menu");
+
+    if (trigger && menu) {
+      trigger.addEventListener("click", (e) => {
+        if (e && typeof e.stopPropagation === "function") e.stopPropagation();
+        setMenuOpen(menu.hidden);
+      });
+
+      menu.addEventListener("click", (e) => {
+        const btn =
+          e && e.target && e.target.closest
+            ? e.target.closest(".text-scale-option[data-text-scale-choice]")
+            : null;
+        if (!btn) return;
+        setPreference(btn.dataset.textScaleChoice);
+        setMenuOpen(false, { restoreFocus: true });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (menu.hidden) return;
+        if (wrap && typeof wrap.contains === "function" && e && wrap.contains(e.target)) {
+          return;
+        }
+        setMenuOpen(false);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e && e.key === "Escape" && !menu.hidden) {
+          setMenuOpen(false, { restoreFocus: true });
+        }
+      });
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (!e || e.key === STORAGE_KEY || e.key === null) {
+        applyScale(getStoredPreference(), { persist: false });
+      }
+    });
+  }
+
+  return {
+    init,
+    applyScale,
+    setPreference,
+    getStoredPreference,
+    setMenuOpen,
+  };
+})();
+
 // ── Application Engine ─────────────────────────────────────────────
 (function () {
   "use strict";
@@ -3719,6 +3867,7 @@ const FootyTheme = (function () {
     $("dl-opps").appendChild(frag);
 
     FootyTheme.init();
+    FootyTextScale.init();
     bindEvents();
     render();
     if (!FootyWelcome.init()) {

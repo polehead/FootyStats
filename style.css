@@ -73,6 +73,7 @@
   --font-body: "Inter", system-ui, sans-serif;
   --font-metrics: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --fs-floor: 0.6875rem;
 
   --space-xs: 4px;
   --space-sm: 8px;
@@ -203,6 +204,32 @@
 html {
   scroll-behavior: smooth;
   accent-color: var(--neon-cyan);
+}
+
+/* Native iOS Dynamic Type scaling when in Auto mode (rem resolves against html;
+   body re-declares --font-body so custom web fonts stay active). */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html:not([data-text-scale="lg"]):not([data-text-scale="xl"]):not(
+      [data-text-scale="xxl"]
+    ) {
+    font: -apple-system-body;
+  }
+}
+
+/* Explicit accessible root text-size overrides (paired with <meta name="text-scale" content="scale">) */
+:root[data-text-scale="lg"] {
+  font-size: 115%;
+  --fs-floor: 0.72rem;
+}
+
+:root[data-text-scale="xl"] {
+  font-size: 130%;
+  --fs-floor: 0.75rem;
+}
+
+:root[data-text-scale="xxl"] {
+  font-size: 150%;
+  --fs-floor: 0.78rem;
 }
 
 @supports (scrollbar-color: auto) {
@@ -351,7 +378,7 @@ body::before {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
   font-family: var(--font-display);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
@@ -408,7 +435,7 @@ body::before {
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-display);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
@@ -456,7 +483,7 @@ body::before {
 .tab-btn {
   position: relative;
   font-family: var(--font-metrics);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.45px;
   text-transform: uppercase;
@@ -553,7 +580,7 @@ body::before {
   border-radius: 100px;
   background: rgba(6, 8, 13, 0.35);
   color: #06080d;
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-weight: 800;
   vertical-align: middle;
@@ -576,7 +603,7 @@ body::before {
   margin-left: 5px;
   border-radius: 100px;
   background: rgba(255, 255, 255, 0.2);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-weight: 700;
   vertical-align: middle;
@@ -615,7 +642,7 @@ body::before {
 
 .field-label {
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -671,7 +698,7 @@ body::before {
 
 .btn-reset {
   font-family: var(--font-display);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -773,7 +800,7 @@ body::before {
 
 .league-badge {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   padding: 2px 10px;
   border-radius: 100px;
   background: rgba(0, 240, 255, 0.1);
@@ -828,7 +855,7 @@ body::before {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 500;
   letter-spacing: 0.3px;
   text-transform: none;
@@ -853,12 +880,12 @@ body::before {
 
 .team-win2-frac {
   color: var(--text-muted);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
 }
 
 .venue-label {
   font-family: var(--font-display);
-  font-size: 0.55rem;
+  font-size: max(0.55rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 2.5px;
   text-transform: uppercase;
@@ -886,7 +913,7 @@ body::before {
 
 .match-table th {
   font-family: var(--font-display);
-  font-size: 0.55rem;
+  font-size: max(0.55rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -947,7 +974,7 @@ body::before {
   padding: 1px 8px;
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   font-weight: 600;
 }
 .bw {
@@ -1038,7 +1065,7 @@ body::before {
 
 .loading-text {
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -1047,7 +1074,7 @@ body::before {
 .site-footer {
   text-align: center;
   padding: var(--space-xl) var(--space-lg);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-muted);
   border-top: 1px solid var(--border-subtle);
 }
@@ -1093,21 +1120,21 @@ body::before {
     overflow-x: auto; /* fallback safety for ultra-narrow screens */
   }
   .match-table {
-    font-size: 0.68rem;
+    font-size: max(0.68rem, var(--fs-floor));
     width: 100%;
     min-width: 0; /* fit container fully without horizontal scroll */
   }
   .match-table th {
-    font-size: 0.48rem;
+    font-size: max(0.48rem, var(--fs-floor));
     letter-spacing: 0.5px;
     padding: 5px 2px;
   }
   .match-table td {
     padding: 5px 2px;
-    font-size: 0.68rem;
+    font-size: max(0.68rem, var(--fs-floor));
   }
   .match-table td:nth-child(2) {
-    font-size: 0.6rem;
+    font-size: max(0.6rem, var(--fs-floor));
     letter-spacing: -0.2px;
   }
   /* Optimized column widths to fit 100% on 360px-430px screens */
@@ -1175,7 +1202,7 @@ body::before {
 
 .filter-bar-title {
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -1183,7 +1210,7 @@ body::before {
 }
 
 .filter-bar-toggle {
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   color: var(--text-muted);
   margin-left: auto;
   transition: transform 0.3s var(--ease-out);
@@ -1212,7 +1239,7 @@ body::before {
 
 .filter-row-label {
   font-family: var(--font-display);
-  font-size: 0.55rem;
+  font-size: max(0.55rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -1343,7 +1370,7 @@ body::before {
 }
 .custom-result-banner-label {
   font-family: var(--font-display);
-  font-size: 0.55rem;
+  font-size: max(0.55rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -1372,7 +1399,7 @@ body::before {
 
 .score-input-label {
   font-family: var(--font-display);
-  font-size: 0.55rem;
+  font-size: max(0.55rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -1462,7 +1489,7 @@ body::before {
 
 .filter-count {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   padding: 1px 8px;
   border-radius: 100px;
   background: rgba(57, 255, 20, 0.15);
@@ -1472,7 +1499,7 @@ body::before {
 
 .filter-clear-chips {
   font-family: var(--font-display);
-  font-size: 0.55rem;
+  font-size: max(0.55rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -1510,7 +1537,7 @@ body::before {
   }
   .filter-row-label {
     min-width: unset;
-    font-size: 0.6rem;
+    font-size: max(0.6rem, var(--fs-floor));
     letter-spacing: 1.5px;
   }
   .score-input-group {
@@ -1526,13 +1553,15 @@ body::before {
     gap: 6px;
   }
   .score-input-label {
-    font-size: 0.55rem;
+    font-size: max(0.55rem, var(--fs-floor));
     letter-spacing: 1px;
   }
   .score-number-input {
-    width: 48px;
-    height: 38px;
-    font-size: 1rem;
+    min-width: 48px;
+    width: 3.2rem;
+    min-height: 38px;
+    height: auto;
+    font-size: max(1rem, 16px);
     padding: 4px;
   }
   .score-separator {
@@ -1541,11 +1570,11 @@ body::before {
   }
   .score-preview,
   .ht-score-preview {
-    font-size: 0.7rem;
+    font-size: max(0.7rem, var(--fs-floor));
     padding: 3px 10px;
   }
   .filter-clear-chips {
-    font-size: 0.55rem;
+    font-size: max(0.55rem, var(--fs-floor));
     padding: 4px 10px;
   }
   .btn-reset {
@@ -1557,7 +1586,7 @@ body::before {
   }
   .field-input,
   .field-select {
-    font-size: 16px; /* prevent iOS auto-zoom on focus */
+    font-size: max(1rem, 16px); /* prevent iOS auto-zoom on focus while scaling up */
     padding: 10px 12px;
   }
 }
@@ -1594,7 +1623,7 @@ body::before {
     display: none;
   }
   .tab-btn {
-    font-size: 0.68rem;
+    font-size: max(0.68rem, var(--fs-floor));
     padding: 7px 12px;
     letter-spacing: 0.4px;
     flex-shrink: 0;
@@ -1620,7 +1649,7 @@ body::before {
 
   /* Stats strip chip sizing (grid spacing defined in Section 22) */
   .stat-chip {
-    font-size: 0.72rem;
+    font-size: max(0.72rem, var(--fs-floor));
     padding: 4px 10px;
   }
 
@@ -1633,7 +1662,7 @@ body::before {
     font-size: 0.85rem;
   }
   .league-badge {
-    font-size: 0.62rem;
+    font-size: max(0.62rem, var(--fs-floor));
     padding: 2px 8px;
   }
   .league-toggle {
@@ -1665,24 +1694,24 @@ body::before {
   .season-tab-btn {
     flex-shrink: 0;
     padding: 5px 12px;
-    font-size: 0.62rem;
+    font-size: max(0.62rem, var(--fs-floor));
   }
 }
 
 /* ── Mobile: small phones ───────────────────────────────────────── */
 @media (max-width: 480px) {
   .team-win2-pill {
-    font-size: 0.62rem;
+    font-size: max(0.62rem, var(--fs-floor));
     padding: 2px 6px;
   }
   .fixture-stats-hint {
-    font-size: 0.65rem;
+    font-size: max(0.65rem, var(--fs-floor));
   }
 }
 
 @media (max-width: 400px) {
   .tab-btn {
-    font-size: 0.58rem;
+    font-size: max(0.58rem, var(--fs-floor));
     padding: 6px 10px;
   }
   .logo {
@@ -1731,7 +1760,7 @@ body::before {
 
 .season-tab-btn {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-weight: 500;
   letter-spacing: 0.5px;
   padding: 4px 14px;
@@ -1791,7 +1820,7 @@ body::before {
   gap: 6px;
   padding: 5px 12px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 600;
   letter-spacing: 0.4px;
   color: var(--text-secondary);
@@ -1908,13 +1937,15 @@ body::before {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  min-width: 24px;
+  min-height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   line-height: 1;
   transition:
     transform 0.25s ease,
@@ -2042,7 +2073,7 @@ dialog::backdrop {
 .pwa-banner-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -2050,13 +2081,13 @@ dialog::backdrop {
   white-space: nowrap;
 }
 .pwa-banner-sub {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-secondary);
   margin-top: 2px;
 }
 .pwa-install-btn {
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -2149,7 +2180,7 @@ dialog::backdrop {
 }
 
 .fixtures-league-header .league-badge {
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 600;
   padding: 2px 9px;
   border-radius: 4px;
@@ -2234,7 +2265,7 @@ dialog::backdrop {
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
@@ -2266,7 +2297,7 @@ dialog::backdrop {
 
 .fixture-tag {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -2339,7 +2370,7 @@ dialog::backdrop {
   background: rgba(15, 21, 36, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-display);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   font-weight: 700;
   color: #7c8aa3;
   letter-spacing: 1.4px;
@@ -2418,7 +2449,7 @@ dialog::backdrop {
 }
 
 .fixture-stats-hint {
-  font-size: 0.67rem;
+  font-size: max(0.67rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
@@ -2439,7 +2470,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.2px;
@@ -2472,7 +2503,7 @@ dialog::backdrop {
 
 .fixture-inj-tag {
   font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: max(0.59rem, var(--fs-floor));
   font-weight: 700;
   color: #ff7b93;
   background: rgba(255, 45, 85, 0.1);
@@ -2498,7 +2529,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-display);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1.1px;
   text-transform: uppercase;
@@ -2507,7 +2538,7 @@ dialog::backdrop {
 
 .fixture-market-hint {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   letter-spacing: 0.2px;
   text-transform: none;
   color: var(--text-muted);
@@ -2577,7 +2608,7 @@ dialog::backdrop {
 
 .fmt-code {
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.8px;
   color: #8493ad;
@@ -2589,7 +2620,7 @@ dialog::backdrop {
 
 .fmt-edge {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #52ff88;
@@ -2619,7 +2650,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #8d9cb5;
   margin-top: 1px;
@@ -2635,7 +2666,7 @@ dialog::backdrop {
 
 .fmt-check {
   display: none;
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 700;
   color: var(--neon-cyan);
 }
@@ -2703,7 +2734,7 @@ dialog::backdrop {
 
 .fixture-meter-label {
   font-family: var(--font-display);
-  font-size: 0.54rem;
+  font-size: max(0.54rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.7px;
   text-transform: uppercase;
@@ -2747,7 +2778,7 @@ dialog::backdrop {
   align-items: center;
   gap: 5px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #8694ae;
   background: rgba(7, 10, 18, 0.55);
@@ -2767,7 +2798,7 @@ dialog::backdrop {
   margin-left: 2px;
   padding: 1px 5px;
   border-radius: 3px;
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.25px;
   color: var(--neon-green);
@@ -2779,7 +2810,7 @@ dialog::backdrop {
 .fixture-h2h-summary-stat {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.2px;
@@ -2795,14 +2826,14 @@ dialog::backdrop {
 .h2h-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .h2h-table thead th {
   padding: 4px 6px;
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 1px;
@@ -2830,7 +2861,7 @@ dialog::backdrop {
 
 .h2h-date {
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
 }
 
 .h2h-date-year {
@@ -2856,7 +2887,7 @@ dialog::backdrop {
 }
 
 .h2h-ht-goal {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   font-weight: 700;
   color: #52ff88;
   background: rgba(57, 255, 20, 0.1);
@@ -2866,7 +2897,7 @@ dialog::backdrop {
 }
 
 .h2h-ht-nil {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -2879,7 +2910,7 @@ dialog::backdrop {
 }
 
 .h2h-c10-pill {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   color: var(--neon-cyan);
   background: rgba(0, 240, 255, 0.1);
   border: 1px solid rgba(0, 240, 255, 0.24);
@@ -2889,7 +2920,7 @@ dialog::backdrop {
 }
 
 .h2h-c10-sub {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -2899,7 +2930,7 @@ dialog::backdrop {
 
 .fixture-h2h-empty {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   color: var(--text-muted);
   padding: 5px 9px;
   border: 1px dashed rgba(255, 255, 255, 0.07);
@@ -2932,7 +2963,7 @@ dialog::backdrop {
   .fixture-vs {
     min-inline-size: 30px;
     padding: 3px 6px;
-    font-size: 0.54rem;
+    font-size: max(0.54rem, var(--fs-floor));
   }
 
   .fixture-meta-row {
@@ -2946,7 +2977,7 @@ dialog::backdrop {
   .fixture-team-crest-fallback {
     width: 22px;
     height: 22px;
-    font-size: 0.58rem;
+    font-size: 9px;
   }
 
   .fixture-market-tile {
@@ -2966,7 +2997,7 @@ dialog::backdrop {
   }
 
   .fixture-meter-label {
-    font-size: 0.49rem;
+    font-size: max(0.49rem, var(--fs-floor));
     letter-spacing: 0.35px;
   }
 
@@ -2998,7 +3029,7 @@ dialog::backdrop {
   .fixture-vs {
     min-inline-size: 30px;
     padding: 3px 6px;
-    font-size: 0.54rem;
+    font-size: max(0.54rem, var(--fs-floor));
   }
 
   .fixture-market-hint {
@@ -3070,7 +3101,7 @@ dialog::backdrop {
 
 .pwa-update-btn {
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -3293,7 +3324,7 @@ dialog::backdrop {
 }
 
 .coupon-headline-pill {
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-weight: 700;
   letter-spacing: 1px;
@@ -3435,7 +3466,7 @@ dialog::backdrop {
 
 .hot-picks-badge {
   font-family: var(--font-metrics);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -3448,7 +3479,7 @@ dialog::backdrop {
 
 .hot-picks-subtitle {
   font-family: var(--font-metrics);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
@@ -3496,7 +3527,7 @@ dialog::backdrop {
   align-items: center;
   gap: 5px;
   font-family: var(--font-metrics);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -3508,7 +3539,7 @@ dialog::backdrop {
 
 .hot-pick-date {
   font-family: var(--font-metrics);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -3533,7 +3564,7 @@ dialog::backdrop {
 
 .hot-pick-selection-title {
   font-family: var(--font-metrics);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
   font-weight: 600;
   color: var(--neon-green);
   display: flex;
@@ -3550,7 +3581,7 @@ dialog::backdrop {
   align-items: center;
   gap: 6px;
   font-family: var(--font-metrics);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
 }
 
 .hot-pick-edge-tag {
@@ -3560,7 +3591,7 @@ dialog::backdrop {
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 4px;
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
 }
 
 .hot-pick-btn {
@@ -3574,7 +3605,7 @@ dialog::backdrop {
   border-radius: var(--radius-sm);
   padding: 7px 12px;
   font-family: var(--font-metrics);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
   font-weight: 700;
   cursor: pointer;
   display: flex;
@@ -3684,7 +3715,7 @@ dialog::backdrop {
 
 .coupon-league-badge {
   font-family: var(--font-display);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -3699,7 +3730,7 @@ dialog::backdrop {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -3745,13 +3776,13 @@ dialog::backdrop {
 
 .coupon-team-sub {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
 .coupon-vs {
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   font-weight: 800;
   letter-spacing: 1px;
   color: var(--text-muted);
@@ -3775,7 +3806,7 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-family: var(--font-mono);
   color: var(--text-secondary);
   flex-wrap: wrap;
@@ -3820,7 +3851,7 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   color: var(--text-muted);
   font-family: var(--font-metrics);
 }
@@ -3836,7 +3867,7 @@ dialog::backdrop {
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 255, 255, 0.05);
   font-family: var(--font-metrics);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   box-sizing: border-box;
 }
 
@@ -3928,7 +3959,7 @@ dialog::backdrop {
 
 .outcome-pick-label {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-weight: 800;
   letter-spacing: 1px;
   color: var(--text-secondary);
@@ -3956,7 +3987,7 @@ dialog::backdrop {
   align-items: center;
   gap: 4px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
@@ -3970,7 +4001,7 @@ dialog::backdrop {
 
 .outcome-edge-chip {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 100px;
@@ -4028,7 +4059,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 800;
   line-height: 1;
   white-space: nowrap;
@@ -4047,7 +4078,7 @@ dialog::backdrop {
   border-radius: var(--radius-sm);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   padding: 3px 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -4158,7 +4189,7 @@ dialog::backdrop {
 
 .coupon-leg-pick-badge {
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 800;
   letter-spacing: 0.5px;
   color: var(--neon-blue);
@@ -4170,7 +4201,7 @@ dialog::backdrop {
 
 .coupon-leg-stats {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
@@ -4216,7 +4247,7 @@ dialog::backdrop {
 }
 
 .coupon-acc-prob-label {
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-family: var(--font-mono);
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -4267,7 +4298,7 @@ dialog::backdrop {
 }
 
 .coupon-metric-label {
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-family: var(--font-mono);
   color: var(--text-muted);
   text-transform: uppercase;
@@ -4295,7 +4326,7 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-family: var(--font-mono);
   color: var(--text-secondary);
 }
@@ -4347,7 +4378,7 @@ dialog::backdrop {
 
 .coupon-payout-label {
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -4369,7 +4400,7 @@ dialog::backdrop {
   border-radius: var(--radius-sm);
   padding: 10px;
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
@@ -4442,7 +4473,7 @@ dialog::backdrop {
 
 .fixture-ai-label {
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
@@ -4454,7 +4485,7 @@ dialog::backdrop {
 
 .fixture-ai-spark {
   color: var(--neon-purple);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
 }
 
 .fixture-ai-pick {
@@ -4474,7 +4505,7 @@ dialog::backdrop {
 
 .fixture-ai-score-pill {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--neon-cyan);
@@ -4487,7 +4518,7 @@ dialog::backdrop {
 
 .fixture-ai-rec-pill {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   color: #52ff88;
   background: rgba(57, 255, 20, 0.08);
@@ -4506,7 +4537,7 @@ dialog::backdrop {
 
 .fixture-ai-metric {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   color: #8493ad;
   background: rgba(6, 8, 13, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -4566,7 +4597,7 @@ dialog::backdrop {
   user-select: none;
   color: #8c9bb5;
   font-family: var(--font-display);
-  font-size: 0.59rem;
+  font-size: max(0.59rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.85px;
   text-transform: uppercase;
@@ -4614,7 +4645,7 @@ dialog::backdrop {
 
 .fixture-intel-pill {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.2px;
   text-transform: none;
@@ -4639,7 +4670,7 @@ dialog::backdrop {
   color: #93c5fd;
   background: rgba(0, 180, 255, 0.08);
   border: 1px solid rgba(0, 180, 255, 0.24);
-  font-size: 0.54rem;
+  font-size: max(0.54rem, var(--fs-floor));
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
@@ -4649,7 +4680,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   min-width: 18px;
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 700;
   border-radius: 3px;
   padding: 1px 4px;
@@ -4711,7 +4742,7 @@ dialog::backdrop {
 .fixture-funfacts-list li {
   position: relative;
   padding-left: 14px;
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -4748,7 +4779,7 @@ dialog::backdrop {
 
 .ai-preview-subhead {
   font-family: var(--font-display);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -4766,7 +4797,7 @@ dialog::backdrop {
 .ai-preview-list li {
   position: relative;
   padding-left: 13px;
-  font-size: 0.73rem;
+  font-size: max(0.73rem, var(--fs-floor));
   line-height: 1.45;
   color: var(--text-secondary);
 }
@@ -4777,7 +4808,7 @@ dialog::backdrop {
   left: 0;
   top: 0;
   color: var(--neon-purple);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
 }
 
 .ai-preview-list li strong {
@@ -4918,7 +4949,7 @@ dialog::backdrop {
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   padding: 3px 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -4992,7 +5023,7 @@ dialog::backdrop {
 
   .coupon-mobile-bar-badge {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: max(0.65rem, var(--fs-floor));
     font-weight: 800;
     background: var(--neon-blue);
     color: #06080d;
@@ -5021,7 +5052,7 @@ dialog::backdrop {
     border: 1px solid var(--neon-blue);
     color: var(--neon-blue);
     font-family: var(--font-display);
-    font-size: 0.68rem;
+    font-size: max(0.68rem, var(--fs-floor));
     font-weight: 800;
     letter-spacing: 1px;
     padding: 6px 12px;
@@ -5098,7 +5129,7 @@ dialog::backdrop {
 .team-header-crest-fallback {
   width: 26px;
   height: 26px;
-  font-size: 0.65rem;
+  font-size: 10px;
   border-color: rgba(255, 45, 85, 0.35);
   color: var(--neon-magenta);
 }
@@ -5136,7 +5167,7 @@ dialog::backdrop {
   width: 26px;
   height: 26px;
   flex-shrink: 0;
-  font-size: 0.62rem;
+  font-size: 10px;
 }
 
 /* 3. Coupon Cards & Bet Builder */
@@ -5170,7 +5201,7 @@ dialog::backdrop {
 .coupon-team-crest-fallback {
   width: 24px;
   height: 24px;
-  font-size: 0.65rem;
+  font-size: 10px;
 }
 
 .coupon-slip-team-badge,
@@ -5183,7 +5214,7 @@ dialog::backdrop {
 .coupon-slip-crest-fallback {
   width: 16px;
   height: 16px;
-  font-size: 0.55rem;
+  font-size: 9px;
   border-radius: 4px;
 }
 
@@ -5198,7 +5229,7 @@ dialog::backdrop {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: var(--text-secondary);
-  font-size: 0.65rem;
+  font-size: 10px;
   font-family: var(--font-metrics);
 }
 
@@ -5251,7 +5282,7 @@ dialog::backdrop {
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  font-size: 0.62rem;
+  font-size: 10px;
 }
 
 .coupon-league-logo,
@@ -5269,7 +5300,7 @@ dialog::backdrop {
   width: 17px;
   height: 17px;
   border-radius: 4px;
-  font-size: 0.5rem;
+  font-size: 8px;
 }
 
 @media (max-width: 560px) {
@@ -5320,10 +5351,10 @@ dialog::backdrop {
     line-height: 1.2;
   }
   .coupon-team-sub {
-    font-size: 0.65rem;
+    font-size: max(0.65rem, var(--fs-floor));
   }
   .coupon-vs {
-    font-size: 0.65rem;
+    font-size: max(0.65rem, var(--fs-floor));
     padding: 3px 6px;
   }
 }
@@ -5331,7 +5362,7 @@ dialog::backdrop {
 @media (max-width: 480px) {
   .stat-chip {
     font-family: var(--font-metrics);
-    font-size: 0.7rem;
+    font-size: max(0.7rem, var(--fs-floor));
     font-weight: 500;
     letter-spacing: 0.15px;
     padding: 4px 10px;
@@ -5349,7 +5380,7 @@ dialog::backdrop {
 
   .coupon-sub-metrics {
     padding: 4px 8px;
-    font-size: 0.66rem;
+    font-size: max(0.66rem, var(--fs-floor));
     gap: 4px;
     flex-wrap: wrap;
   }
@@ -5372,7 +5403,7 @@ dialog::backdrop {
   }
 
   .today-toggle-label {
-    font-size: 0.68rem;
+    font-size: max(0.68rem, var(--fs-floor));
   }
 
   .coupon-container {
@@ -5391,17 +5422,17 @@ dialog::backdrop {
   }
 
   .coupon-headline-pill {
-    font-size: 0.58rem;
+    font-size: max(0.58rem, var(--fs-floor));
     padding: 2px 6px;
   }
 
   .coupon-subtext {
-    font-size: 0.74rem;
+    font-size: max(0.74rem, var(--fs-floor));
     line-height: 1.4;
   }
 
   .coupon-xg-labels {
-    font-size: 0.68rem;
+    font-size: max(0.68rem, var(--fs-floor));
     flex-wrap: wrap;
     gap: 4px;
   }
@@ -5415,7 +5446,7 @@ dialog::backdrop {
   }
 
   .outcome-pick-label {
-    font-size: 0.62rem;
+    font-size: max(0.62rem, var(--fs-floor));
     letter-spacing: 0.5px;
   }
 
@@ -5424,11 +5455,11 @@ dialog::backdrop {
   }
 
   .outcome-odds-strip {
-    font-size: 0.6rem;
+    font-size: max(0.6rem, var(--fs-floor));
   }
 
   .outcome-edge-chip {
-    font-size: 0.55rem;
+    font-size: max(0.55rem, var(--fs-floor));
     padding: 1px 3px;
     margin-top: 1px;
   }
@@ -5447,7 +5478,7 @@ dialog::backdrop {
 
   .fixture-coupon-chip {
     padding: 2px 6px;
-    font-size: 0.65rem;
+    font-size: max(0.65rem, var(--fs-floor));
   }
 }
 
@@ -5608,7 +5639,7 @@ dialog::backdrop {
 }
 
 .results-kpi-label {
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-family: var(--font-display);
   font-weight: 700;
   text-transform: uppercase;
@@ -5646,7 +5677,7 @@ dialog::backdrop {
 }
 
 .results-kpi-meta {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
@@ -5663,7 +5694,7 @@ dialog::backdrop {
 }
 
 .results-kpi-submeta {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: #8493ad;
@@ -5728,7 +5759,7 @@ dialog::backdrop {
   -webkit-user-select: none;
   user-select: none;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: #9aa8c0;
   transition: background 0.18s var(--ease-out);
 }
@@ -5789,7 +5820,7 @@ dialog::backdrop {
 
 .mls-title {
   font-family: var(--font-display);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
@@ -5798,7 +5829,7 @@ dialog::backdrop {
 
 .mls-badge {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.5px;
   padding: 2px 6px;
@@ -5823,7 +5854,7 @@ dialog::backdrop {
 
 .mls-meta {
   margin-left: auto;
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   color: #7c8aa3;
   font-variant-numeric: tabular-nums;
 }
@@ -5862,7 +5893,7 @@ dialog::backdrop {
 
 .mls-market-name {
   font-family: var(--font-display);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -5871,7 +5902,7 @@ dialog::backdrop {
 
 .mls-status-pill {
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: max(0.54rem, var(--fs-floor));
   font-weight: 700;
   padding: 1px 5px;
   border-radius: 3px;
@@ -5896,7 +5927,7 @@ dialog::backdrop {
   flex-wrap: wrap;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #8493ad;
 }
@@ -5907,7 +5938,7 @@ dialog::backdrop {
 
 .mls-delta {
   font-style: normal;
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   color: #8493ad;
 }
 
@@ -5920,7 +5951,7 @@ dialog::backdrop {
   flex-direction: column;
   gap: 2px;
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: max(0.61rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
 }
@@ -5941,7 +5972,7 @@ dialog::backdrop {
 
 .mls-league-chip {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   color: #8d9cb5;
   background: rgba(12, 17, 30, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -5960,7 +5991,7 @@ dialog::backdrop {
   flex-wrap: wrap;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   color: #7c8aa3;
   padding-top: 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -5976,7 +6007,7 @@ dialog::backdrop {
   flex-wrap: wrap;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -5996,7 +6027,7 @@ dialog::backdrop {
 }
 
 .mls-note {
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   color: #8493ad;
 }
 
@@ -6049,7 +6080,7 @@ dialog::backdrop {
 }
 
 .results-filter-label {
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-family: var(--font-display);
   font-weight: 700;
   text-transform: uppercase;
@@ -6140,7 +6171,7 @@ dialog::backdrop {
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #8a98b0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   padding: 6px 11px;
@@ -6324,7 +6355,7 @@ dialog::backdrop {
 }
 
 .result-league-badge {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   font-family: var(--font-metrics);
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -6345,7 +6376,7 @@ dialog::backdrop {
 }
 
 .result-match-date {
-  font-size: 0.67rem;
+  font-size: max(0.67rem, var(--fs-floor));
   color: #8493ad;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -6353,7 +6384,7 @@ dialog::backdrop {
 }
 
 .result-highconf-badge {
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: #f6e076;
@@ -6370,7 +6401,7 @@ dialog::backdrop {
   align-items: center;
   gap: 4px;
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: max(0.67rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.7px;
   padding: 3px 8px;
@@ -6450,7 +6481,7 @@ dialog::backdrop {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--text-secondary);
-  font-size: 0.62rem;
+  font-size: 10px;
   font-family: var(--font-mono);
   font-weight: 700;
   flex-shrink: 0;
@@ -6481,7 +6512,7 @@ dialog::backdrop {
 
 .result-ht-score {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
   margin-top: 2px;
@@ -6517,7 +6548,7 @@ dialog::backdrop {
 
 .result-pred-tag {
   color: var(--text-muted);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   font-weight: 700;
   text-transform: uppercase;
   font-family: var(--font-display);
@@ -6532,7 +6563,7 @@ dialog::backdrop {
 
 .result-pred-pct {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   opacity: 0.9;
 }
@@ -6597,7 +6628,7 @@ dialog::backdrop {
   justify-content: center;
   gap: 4px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #7988a3;
   background: rgba(12, 17, 30, 0.65);
@@ -6633,7 +6664,7 @@ dialog::backdrop {
   gap: 6px;
   padding-top: 7px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -6670,7 +6701,7 @@ dialog::backdrop {
 
 .result-sub-item .sub-dim {
   color: var(--text-muted);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   text-transform: uppercase;
   font-family: var(--font-display);
   letter-spacing: 0.5px;
@@ -6678,7 +6709,7 @@ dialog::backdrop {
 }
 
 .res-sub-badge {
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   padding: 1px 4px;
   border-radius: 3px;
   font-family: var(--font-mono);
@@ -6795,7 +6826,7 @@ dialog::backdrop {
 
   .result-sub-item {
     padding: 4px 6px;
-    font-size: 0.64rem;
+    font-size: max(0.64rem, var(--fs-floor));
   }
 }
 
@@ -6842,7 +6873,7 @@ dialog::backdrop {
   }
 
   .results-kpi-label {
-    font-size: 0.56rem;
+    font-size: max(0.56rem, var(--fs-floor));
     letter-spacing: 0.5px;
   }
 
@@ -6873,7 +6904,7 @@ dialog::backdrop {
   .results-pill-btn {
     text-align: center;
     padding: 7px 6px;
-    font-size: 0.72rem;
+    font-size: max(0.72rem, var(--fs-floor));
     white-space: normal;
     line-height: 1.2;
   }
@@ -6899,7 +6930,7 @@ dialog::backdrop {
   .results-outcome-tab {
     text-align: center;
     padding: 7px 6px;
-    font-size: 0.71rem;
+    font-size: max(0.71rem, var(--fs-floor));
   }
 
   .results-search-wrap {
@@ -7019,7 +7050,7 @@ dialog::backdrop {
 
 .analytics-controls-label {
   font-family: var(--font-display);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1.3px;
   color: #7d8ca6;
@@ -7044,7 +7075,7 @@ dialog::backdrop {
   border: 1px solid transparent;
   color: #8b99b2;
   font-family: var(--font-metrics);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
   font-weight: 600;
   padding: 5px 11px;
   border-radius: 5px;
@@ -7095,7 +7126,7 @@ dialog::backdrop {
   border-radius: 6px;
   color: #93a1ba;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -7184,7 +7215,7 @@ dialog::backdrop {
 }
 
 .analytics-league-header .league-badge {
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 600;
   padding: 3px 9px;
   border-radius: 5px;
@@ -7314,7 +7345,7 @@ dialog::backdrop {
 .atc-crest-fallback {
   width: 28px;
   height: 28px;
-  font-size: 0.64rem;
+  font-size: 10px;
   border-color: var(--mode-accent-border, rgba(0, 240, 255, 0.35));
   color: var(--mode-accent-soft, var(--neon-cyan));
 }
@@ -7372,7 +7403,7 @@ dialog::backdrop {
 }
 
 .atc-primary-frac {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   color: #7c8aa3;
 }
 
@@ -7396,9 +7427,11 @@ dialog::backdrop {
 }
 
 .analytics-team-card .team-expand-toggle {
-  width: 22px;
-  height: 22px;
-  font-size: 0.56rem;
+  min-width: 24px;
+  min-height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: max(0.56rem, var(--fs-floor));
 }
 
 .analytics-team-card:hover .team-expand-toggle {
@@ -7441,7 +7474,7 @@ dialog::backdrop {
 
 .analytics-meter-label {
   font-family: var(--font-display);
-  font-size: 0.52rem;
+  font-size: max(0.52rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.65px;
   text-transform: uppercase;
@@ -7468,7 +7501,7 @@ dialog::backdrop {
 }
 
 .analytics-meter-frac {
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -7521,7 +7554,7 @@ dialog::backdrop {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
   min-inline-size: 0;
@@ -7531,7 +7564,7 @@ dialog::backdrop {
 }
 
 .analytics-baseline .ab-label {
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: var(--text-muted);
@@ -7574,7 +7607,7 @@ dialog::backdrop {
 
 .analytics-expand-hint {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -7636,7 +7669,7 @@ dialog::backdrop {
   border: 1px solid transparent;
   color: #8a98b0;
   font-family: var(--font-metrics);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 4px;
@@ -7660,7 +7693,7 @@ dialog::backdrop {
 
 .tdc-cnt {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   opacity: 0.75;
 }
 
@@ -7673,7 +7706,7 @@ dialog::backdrop {
 
 .tdc-showing {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
 }
@@ -7743,7 +7776,7 @@ dialog::backdrop {
 
 .am-date {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   color: #8291ab;
   white-space: nowrap;
 }
@@ -7758,7 +7791,7 @@ dialog::backdrop {
 
 .am-venue-pill {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.5px;
   padding: 2px 5px;
@@ -7781,13 +7814,13 @@ dialog::backdrop {
   min-width: 20px;
   height: 18px;
   line-height: 18px;
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   padding: 0 5px;
 }
 
 .am-qual-chip {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.4px;
   padding: 2px 6px;
@@ -7834,7 +7867,7 @@ dialog::backdrop {
 .am-team-logo-fallback {
   width: 18px;
   height: 18px;
-  font-size: 0.5rem;
+  font-size: 8px;
 }
 
 .am-team-name {
@@ -7874,7 +7907,7 @@ dialog::backdrop {
 }
 
 .am-ht-num {
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   color: var(--text-muted);
   min-inline-size: 22px;
   text-align: right;
@@ -7888,14 +7921,14 @@ dialog::backdrop {
   padding-top: 6px;
   border-top: 1px solid rgba(255, 255, 255, 0.055);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #8291ab;
 }
 
 .am-crn-label {
   font-family: var(--font-display);
-  font-size: 0.52rem;
+  font-size: max(0.52rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.7px;
   color: var(--text-muted);
@@ -7918,7 +7951,7 @@ dialog::backdrop {
   padding: 18px 12px;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
   color: #7c8aa3;
   background: rgba(12, 17, 30, 0.6);
   border: 1px dashed rgba(255, 255, 255, 0.1);
@@ -7947,7 +7980,7 @@ dialog::backdrop {
   .analytics-sort-pill {
     text-align: center;
     padding: 7px 6px;
-    font-size: 0.72rem;
+    font-size: max(0.72rem, var(--fs-floor));
   }
 
   .analytics-qual-toggle {
@@ -8088,7 +8121,7 @@ dialog::backdrop {
 
 .stat-kpi-label {
   display: block;
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-family: var(--font-display);
   font-weight: 700;
   text-transform: uppercase;
@@ -8124,7 +8157,7 @@ dialog::backdrop {
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
@@ -8275,12 +8308,12 @@ dialog::backdrop {
   }
 
   .stat-kpi-label {
-    font-size: 0.55rem;
+    font-size: max(0.55rem, var(--fs-floor));
     letter-spacing: 0.55px;
   }
 
   .stat-kpi-meta {
-    font-size: 0.64rem;
+    font-size: max(0.64rem, var(--fs-floor));
   }
 }
 
@@ -8323,7 +8356,7 @@ dialog::backdrop {
   align-items: center;
   gap: 7px;
   font-family: var(--font-display);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -8360,7 +8393,7 @@ dialog::backdrop {
 
 .cup-subnav-count {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   padding: 1px 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
@@ -8391,7 +8424,7 @@ dialog::backdrop {
 
 .cup-badge-active-hint {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -8422,7 +8455,7 @@ dialog::backdrop {
 
 .cup-badge-group-label {
   font-family: var(--font-display);
-  font-size: 0.59rem;
+  font-size: max(0.59rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -8439,7 +8472,7 @@ dialog::backdrop {
 
 .cup-badge-group-total {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 999px;
@@ -8469,7 +8502,7 @@ dialog::backdrop {
   background: rgba(20, 27, 45, 0.85);
   color: var(--text-secondary);
   font-family: var(--font-metrics);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
@@ -8589,7 +8622,7 @@ dialog::backdrop {
 .cup-comp-pill-logo-fallback {
   width: 17px;
   height: 17px;
-  font-size: 0.48rem;
+  font-size: 8px;
 }
 
 .cup-comp-pill-name {
@@ -8598,7 +8631,7 @@ dialog::backdrop {
 
 .cup-comp-pill-count {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 999px;
@@ -8616,7 +8649,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.57rem;
+  font-size: max(0.57rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1.25;
@@ -8674,7 +8707,7 @@ dialog::backdrop {
 
 .cup-group-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.57rem;
+  font-size: max(0.57rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -8707,7 +8740,7 @@ dialog::backdrop {
 
 .cup-group-divider-meta {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -8825,7 +8858,7 @@ dialog::backdrop {
   }
 
   .cup-comp-pill {
-    font-size: 0.69rem;
+    font-size: max(0.69rem, var(--fs-floor));
     padding: 4px 8px 4px 7px;
   }
 }
@@ -8834,7 +8867,7 @@ dialog::backdrop {
   display: inline-block;
   vertical-align: middle;
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: max(0.61rem, var(--fs-floor));
   font-weight: 600;
   letter-spacing: 0.2px;
   padding: 1px 6px;
@@ -8903,7 +8936,7 @@ dialog::backdrop {
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.025);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
@@ -8925,7 +8958,7 @@ dialog::backdrop {
 
 .cup-sg-code {
   font-family: var(--font-display);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -8938,11 +8971,11 @@ dialog::backdrop {
 
 .cup-sg-pct {
   color: var(--text-primary);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
 }
 
 .cup-sg-risk {
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   padding: 1px 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
@@ -8956,7 +8989,7 @@ dialog::backdrop {
 
 .cup-sg-reasons {
   color: var(--text-muted);
-  font-size: 0.63rem;
+  font-size: max(0.63rem, var(--fs-floor));
 }
 
 /* Completed Cup Model Insights Banner */
@@ -8983,7 +9016,7 @@ dialog::backdrop {
 
 .cup-insights-title {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -8992,7 +9025,7 @@ dialog::backdrop {
 
 .cup-insights-tag {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid rgba(57, 255, 20, 0.3);
@@ -9018,7 +9051,7 @@ dialog::backdrop {
 
 .cup-insight-lbl {
   font-family: var(--font-display);
-  font-size: 0.54rem;
+  font-size: max(0.54rem, var(--fs-floor));
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -9031,14 +9064,14 @@ dialog::backdrop {
 }
 
 .cup-insight-delta {
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 500;
   color: var(--neon-green);
 }
 
 .cup-insight-sub {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
@@ -9054,12 +9087,12 @@ dialog::backdrop {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
 }
 
 .cup-results-table thead th {
   font-family: var(--font-display);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: var(--text-muted);
@@ -9111,7 +9144,7 @@ dialog::backdrop {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  font-size: 0.52rem;
+  font-size: 8px;
 }
 
 .cup-res-tname {
@@ -9121,7 +9154,7 @@ dialog::backdrop {
 }
 
 .cup-res-tier {
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -9141,7 +9174,7 @@ dialog::backdrop {
 .cup-res-et {
   display: inline-block;
   margin-block-start: 3px;
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
   color: #fbbf24;
@@ -9159,7 +9192,7 @@ dialog::backdrop {
     flex: 1;
     justify-content: center;
     padding: 7px 8px;
-    font-size: 0.58rem;
+    font-size: max(0.58rem, var(--fs-floor));
   }
 }
 
@@ -9320,7 +9353,7 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   font-family: var(--font-metrics);
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.45px;
   text-transform: uppercase;
@@ -9335,7 +9368,7 @@ dialog::backdrop {
 .standouts-sub {
   margin: 0;
   font-family: var(--font-metrics);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   color: #8493ad;
   line-height: 1.3;
 }
@@ -9365,7 +9398,7 @@ dialog::backdrop {
   background: transparent;
   color: #8493ad;
   font-family: var(--font-metrics);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.35px;
   text-transform: uppercase;
@@ -9399,13 +9432,16 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  width: auto;
+  height: auto;
+  padding: 0.25rem 0.45rem;
   border-radius: 7px;
   background: rgba(7, 10, 18, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: #8493ad;
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   cursor: pointer;
   transition:
     transform 0.2s var(--ease-out),
@@ -9492,7 +9528,7 @@ dialog::backdrop {
   align-items: center;
   gap: 3px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   padding: 2px 8px;
@@ -9525,7 +9561,7 @@ dialog::backdrop {
   gap: 5px;
   min-inline-size: 0;
   font-family: var(--font-metrics);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 600;
   color: #8d9cb5;
 }
@@ -9536,7 +9572,7 @@ dialog::backdrop {
   height: 15px;
   flex-shrink: 0;
   border-radius: 3px;
-  font-size: 0.45rem;
+  font-size: 8px;
 }
 
 .so-league-txt {
@@ -9574,7 +9610,7 @@ dialog::backdrop {
 
 .so-podium-crest-fallback {
   display: inline-flex;
-  font-size: 0.7rem;
+  font-size: 11px;
 }
 
 .so-podium-name-wrap {
@@ -9597,7 +9633,7 @@ dialog::backdrop {
 
 .so-podium-frac {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: #8493ad;
@@ -9622,7 +9658,7 @@ dialog::backdrop {
 
 .so-podium-scope {
   font-family: var(--font-metrics);
-  font-size: 0.56rem;
+  font-size: max(0.56rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -9666,7 +9702,7 @@ dialog::backdrop {
 
 .so-split-pill {
   font-family: var(--font-mono);
-  font-size: 0.63rem;
+  font-size: max(0.63rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #8493ad;
   background: rgba(7, 10, 18, 0.58);
@@ -9737,7 +9773,7 @@ dialog::backdrop {
 
 .so-row-rank {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
@@ -9759,7 +9795,7 @@ dialog::backdrop {
 
 .so-row-crest-fallback {
   display: inline-flex;
-  font-size: 0.58rem;
+  font-size: 9px;
 }
 
 .so-row-info {
@@ -9787,7 +9823,7 @@ dialog::backdrop {
   gap: 4px;
   min-inline-size: 0;
   font-family: var(--font-mono);
-  font-size: 0.61rem;
+  font-size: max(0.61rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
 }
@@ -9836,7 +9872,7 @@ dialog::backdrop {
 
 .so-row-frac {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   color: #7c8aa3;
 }
@@ -9985,7 +10021,7 @@ dialog::backdrop {
   padding: 3px 9px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -10077,7 +10113,7 @@ dialog::backdrop {
 }
 
 .today-collapse-arrow {
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   transition: transform 0.2s ease;
 }
 
@@ -10103,7 +10139,7 @@ dialog::backdrop {
 
 .today-subgroup-meta {
   font-family: var(--font-body);
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
   font-weight: 500;
   color: var(--text-secondary);
   margin-left: 2px;
@@ -10117,7 +10153,7 @@ dialog::backdrop {
   padding: 3px 8px;
   border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.04em;
   border: 1px solid transparent;
@@ -10165,7 +10201,7 @@ dialog::backdrop {
   background: rgba(0, 240, 255, 0.08);
   border: 1px solid rgba(0, 240, 255, 0.22);
   color: #cbd5e1;
-  font-size: 0.67rem;
+  font-size: max(0.67rem, var(--fs-floor));
   font-weight: 600;
   line-height: 1.25;
 }
@@ -10208,7 +10244,7 @@ dialog::backdrop {
 
 .upcoming-divider-meta {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--fs-floor));
   color: var(--text-muted);
 }
 
@@ -10230,7 +10266,7 @@ dialog::backdrop {
   .today-group-btn {
     flex: 1;
     padding: 6px 8px;
-    font-size: 0.73rem;
+    font-size: max(0.73rem, var(--fs-floor));
     text-align: center;
   }
 
@@ -10306,7 +10342,7 @@ dialog::backdrop {
   background: rgba(245, 158, 11, 0.22);
   color: #fde68a;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -10314,7 +10350,7 @@ dialog::backdrop {
 
 .fds-metrics {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
@@ -10478,7 +10514,7 @@ dialog::backdrop {
   align-items: center;
   gap: 7px;
   font-family: var(--font-display);
-  font-size: 0.58rem;
+  font-size: max(0.58rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1.8px;
   text-transform: uppercase;
@@ -10503,7 +10539,7 @@ dialog::backdrop {
 
 .welcome-model-pill {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: max(0.6rem, var(--fs-floor));
   font-weight: 600;
   letter-spacing: 0.5px;
   padding: 3px 9px;
@@ -10594,7 +10630,7 @@ dialog::backdrop {
 }
 
 .welcome-brand-sub {
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-secondary);
   letter-spacing: 0.2px;
 }
@@ -10681,7 +10717,7 @@ dialog::backdrop {
 
 .welcome-stat-label {
   font-family: var(--font-display);
-  font-size: 0.5rem;
+  font-size: max(0.5rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 0.9px;
   text-transform: uppercase;
@@ -10716,7 +10752,7 @@ dialog::backdrop {
 
 .welcome-pillar-num {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--neon-cyan);
@@ -10739,7 +10775,7 @@ dialog::backdrop {
 }
 
 .welcome-pillar-desc {
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--fs-floor));
   line-height: 1.5;
   color: #9ba8bd;
 }
@@ -10771,7 +10807,7 @@ dialog::backdrop {
   );
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 800;
   letter-spacing: 1.1px;
   text-transform: uppercase;
@@ -10822,7 +10858,7 @@ dialog::backdrop {
 }
 
 .welcome-disclaimer {
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--fs-floor));
   line-height: 1.45;
   color: var(--text-secondary);
   text-align: right;
@@ -10889,6 +10925,215 @@ dialog::backdrop {
   .welcome-disclaimer {
     text-align: center;
     max-width: none;
+  }
+}
+
+/* ── Accessible Text-Size Control (Aa) & High-Scale Reflow ── */
+.text-scale-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.text-scale-trigger {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-user-select: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-inline-size: 38px;
+  min-block-size: 36px;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 20, 34, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  font-family: var(--font-metrics);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.16s var(--ease-out),
+    background 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out);
+}
+
+.text-scale-trigger:hover {
+  color: var(--text-primary);
+  border-color: rgba(0, 240, 255, 0.36);
+  background: rgba(20, 28, 48, 0.96);
+}
+
+.text-scale-trigger:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+.text-scale-trigger.has-override,
+.text-scale-trigger[aria-expanded="true"] {
+  color: var(--neon-cyan);
+  border-color: rgba(0, 240, 255, 0.48);
+  background: rgba(0, 240, 255, 0.12);
+}
+
+.text-scale-glyph {
+  letter-spacing: -0.02em;
+}
+
+.text-scale-badge {
+  font-family: var(--font-mono);
+  font-size: max(0.625rem, var(--fs-floor));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.text-scale-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 260;
+  min-inline-size: 196px;
+  max-inline-size: calc(100vw - 24px);
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: #0f1422;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.text-scale-menu-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 6px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.text-scale-menu-title {
+  font-family: var(--font-display);
+  font-size: max(0.6rem, var(--fs-floor));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.text-scale-menu-sub {
+  font-family: var(--font-mono);
+  font-size: max(0.56rem, var(--fs-floor));
+  color: var(--text-muted);
+}
+
+.text-scale-option {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-user-select: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-block-size: 36px;
+  padding: 6px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.14s var(--ease-out),
+    border-color 0.14s var(--ease-out),
+    color 0.14s var(--ease-out);
+}
+
+.text-scale-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.text-scale-option:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 1px;
+}
+
+.text-scale-option.active {
+  background: rgba(0, 240, 255, 0.14);
+  border-color: rgba(0, 240, 255, 0.45);
+  color: var(--neon-cyan);
+}
+
+.tso-meta {
+  font-family: var(--font-mono);
+  font-size: max(0.66rem, var(--fs-floor));
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.text-scale-option.active .tso-meta {
+  color: #e8faff;
+}
+
+/* Variable text-size reflow safeguards (WCAG 2.2 SC 1.4.4 / 1.4.10) */
+.fixture-team-name,
+.result-team-name,
+.cup-res-tname {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .cup-comp-pill-name {
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+@media (max-height: 540px) {
+  .site-header {
+    position: relative;
+  }
+}
+
+@media (max-width: 768px) {
+  .text-scale-trigger {
+    min-inline-size: 38px;
+    min-block-size: 38px;
+    padding: 5px 8px;
+  }
+
+  :root[data-text-scale="xl"] .site-header,
+  :root[data-text-scale="xxl"] .site-header {
+    position: relative;
+  }
+
+  :root[data-text-scale="xl"] .fixtures-grid,
+  :root[data-text-scale="xxl"] .fixtures-grid,
+  :root[data-text-scale="xl"] .fixture-meters-grid,
+  :root[data-text-scale="xxl"] .fixture-meters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  :root[data-text-scale="lg"] .cup-comp-pill-name,
+  :root[data-text-scale="xl"] .cup-comp-pill-name,
+  :root[data-text-scale="xxl"] .cup-comp-pill-name {
+    white-space: normal;
+    text-align: left;
   }
 }
 
@@ -13046,6 +13291,59 @@ dialog::backdrop {
   color: #55534c;
 }
 
+/* 24.9F Accessible Text-Size Control (Aa) — Editorial Paper Light */
+:root[data-theme="light"] .text-scale-trigger {
+  background: #fbfaf7;
+  border-color: #d8d4c8;
+  box-shadow: none;
+  color: #3b3a35;
+}
+
+:root[data-theme="light"] .text-scale-trigger:hover {
+  background: #f2f0ea;
+  border-color: #14130f;
+  color: #14130f;
+}
+
+:root[data-theme="light"] .text-scale-trigger.has-override,
+:root[data-theme="light"] .text-scale-trigger[aria-expanded="true"] {
+  background: #14130f;
+  border-color: #14130f;
+  color: #fbfaf7;
+}
+
+:root[data-theme="light"] .text-scale-menu {
+  background: #fbfaf7;
+  border-color: #14130f;
+  box-shadow: 0 10px 24px -12px rgba(20, 19, 15, 0.35);
+}
+
+:root[data-theme="light"] .text-scale-menu-head {
+  border-bottom-color: #e7e3d8;
+}
+
+:root[data-theme="light"] .text-scale-option {
+  color: #14130f;
+}
+
+:root[data-theme="light"] .text-scale-option:hover {
+  background: #f2f0ea;
+}
+
+:root[data-theme="light"] .text-scale-option.active {
+  background: #14130f;
+  border-color: #14130f;
+  color: #fbfaf7;
+}
+
+:root[data-theme="light"] .text-scale-option .tso-meta {
+  color: #55534c;
+}
+
+:root[data-theme="light"] .text-scale-option.active .tso-meta {
+  color: #e7e3d8;
+}
+
 /* 24.10 Forced Colors Mode (Windows High Contrast) */
 @media (forced-colors: active) {
   .theme-btn.active,
@@ -13056,12 +13354,16 @@ dialog::backdrop {
   .results-pill-btn.active,
   .analytics-sort-pill.active,
   .cup-comp-pill.is-active,
+  .text-scale-trigger.has-override,
+  .text-scale-option.active,
   .tdc-pill.active {
     outline: 2px solid Highlight;
     outline-offset: 1px;
   }
 
   .theme-switcher,
+  .text-scale-trigger,
+  .text-scale-menu,
   .cup-badge-groups,
   .welcome-trigger-btn,
   .welcome-sheet,

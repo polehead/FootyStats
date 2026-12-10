@@ -8,6 +8,7 @@
       {
         "ignore": [
           "meta[name=theme-color]",
+          "meta[name=text-scale]",
           "dialog[popover]"
         ]
       }
