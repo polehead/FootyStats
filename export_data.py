@@ -254,6 +254,11 @@ def safe_int(val: str) -> int:
         return 0
 
 
+CANONICAL_TEAM_RENAMES: dict[str, str] = {
+    "Oud-Heverlee Leuven": "OH Leuven",
+}
+
+
 def match_to_compact(row: dict[str, str]) -> list:
     """Return a compact array instead of object to save space.
     Index: 0=date, 1=home, 2=away, 3=fthg, 4=ftag, 5=ftr,
@@ -265,11 +270,13 @@ def match_to_compact(row: dict[str, str]) -> list:
     fthg = safe_int(row.get("FTHG", "0"))
     ftag = safe_int(row.get("FTAG", "0"))
     ftr = row.get("FTR", "").strip()
+    home = row.get("HomeTeam", "").strip()
+    away = row.get("AwayTeam", "").strip()
 
     return [
-        row.get("Date", ""),               # 0
-        row.get("HomeTeam", "").strip(),   # 1
-        row.get("AwayTeam", "").strip(),   # 2
+        row.get("Date", ""),                     # 0
+        CANONICAL_TEAM_RENAMES.get(home, home),  # 1
+        CANONICAL_TEAM_RENAMES.get(away, away),  # 2
         fthg,                              # 3
         ftag,                              # 4
         ftr,                               # 5

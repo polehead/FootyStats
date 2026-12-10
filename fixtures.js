@@ -29,7 +29,7 @@ var FOOTYFIXTURES = {
       "date": "11/12/2026",
       "time": "19:45",
       "home": "Genk",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "odds": {
         "h": 1.53,
         "d": 4.34,
@@ -560,7 +560,7 @@ var FOOTYFIXTURES = {
       "date": "18/12/2026",
       "time": "19:45",
       "home": "Antwerp",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "odds": null,
       "event_id": 212848,
       "round": 15,

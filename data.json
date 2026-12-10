@@ -1079,7 +1079,7 @@
       "Genk",
       "Gent",
       "Mechelen",
-      "Oud-Heverlee Leuven",
+      "OH Leuven",
       "RAAL La Louviere",
       "St Truiden",
       "St. Gilloise",
@@ -1099,7 +1099,7 @@
       "Gent",
       "Kortrijk",
       "Mechelen",
-      "Oud-Heverlee Leuven",
+      "OH Leuven",
       "St Truiden",
       "St. Gilloise",
       "Standard",
@@ -1116,7 +1116,7 @@
       "Gent",
       "Kortrijk",
       "Mechelen",
-      "Oud-Heverlee Leuven",
+      "OH Leuven",
       "RWD Molenbeek",
       "St Truiden",
       "St. Gilloise",
@@ -1513,7 +1513,7 @@
     "Olympiakos",
     "Osasuna",
     "Osnabruck",
-    "Oud-Heverlee Leuven",
+    "OH Leuven",
     "Oviedo",
     "Oxford",
     "PAOK",
@@ -302956,7 +302956,7 @@
     },
     {
       "date": "27/07/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Charleroi",
       "fthg": 2,
       "ftag": 2,
@@ -303110,7 +303110,7 @@
     {
       "date": "03/08/2025",
       "home": "St. Gilloise",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 5,
       "ftag": 0,
       "ftr": "H",
@@ -303263,7 +303263,7 @@
     {
       "date": "10/08/2025",
       "home": "Antwerp",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 3,
       "ftag": 1,
       "ftr": "H",
@@ -303279,7 +303279,7 @@
     },
     {
       "date": "15/08/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Genk",
       "fthg": 1,
       "ftag": 2,
@@ -303484,7 +303484,7 @@
     {
       "date": "24/08/2025",
       "home": "Dender",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 1,
       "ftr": "A",
@@ -303585,7 +303585,7 @@
     },
     {
       "date": "31/08/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Standard",
       "fthg": 1,
       "ftag": 0,
@@ -303654,7 +303654,7 @@
     {
       "date": "13/09/2025",
       "home": "Waregem",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 0,
       "ftr": "H",
@@ -303806,7 +303806,7 @@
     },
     {
       "date": "20/09/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "RAAL La Louviere",
       "fthg": 1,
       "ftag": 2,
@@ -303959,7 +303959,7 @@
     },
     {
       "date": "26/09/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Anderlecht",
       "fthg": 1,
       "ftag": 1,
@@ -304215,7 +304215,7 @@
     {
       "date": "05/10/2025",
       "home": "Westerlo",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 0,
       "ftr": "H",
@@ -304248,7 +304248,7 @@
     },
     {
       "date": "18/10/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Club Brugge",
       "fthg": 0,
       "ftag": 1,
@@ -304402,7 +304402,7 @@
     {
       "date": "25/10/2025",
       "home": "Mechelen",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -304588,7 +304588,7 @@
     },
     {
       "date": "02/11/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Gent",
       "fthg": 4,
       "ftag": 0,
@@ -304657,7 +304657,7 @@
     {
       "date": "08/11/2025",
       "home": "Cercle Brugge",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 2,
       "ftr": "A",
@@ -304894,7 +304894,7 @@
     },
     {
       "date": "23/11/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "St Truiden",
       "fthg": 1,
       "ftag": 2,
@@ -304997,7 +304997,7 @@
     {
       "date": "30/11/2025",
       "home": "Genk",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 1,
       "ftr": "H",
@@ -305166,7 +305166,7 @@
     },
     {
       "date": "07/12/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Waregem",
       "fthg": 1,
       "ftag": 1,
@@ -305184,7 +305184,7 @@
     {
       "date": "12/12/2025",
       "home": "Standard",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 1,
       "ftr": "A",
@@ -305438,7 +305438,7 @@
     },
     {
       "date": "21/12/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Cercle Brugge",
       "fthg": 0,
       "ftag": 2,
@@ -305541,7 +305541,7 @@
     {
       "date": "27/12/2025",
       "home": "RAAL La Louviere",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 0,
       "ftr": "D",
@@ -305711,7 +305711,7 @@
     {
       "date": "18/01/2026",
       "home": "St Truiden",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 0,
       "ftr": "H",
@@ -305778,7 +305778,7 @@
     },
     {
       "date": "24/01/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "St. Gilloise",
       "fthg": 0,
       "ftag": 0,
@@ -305982,7 +305982,7 @@
     },
     {
       "date": "01/02/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Mechelen",
       "fthg": 2,
       "ftag": 2,
@@ -306051,7 +306051,7 @@
     {
       "date": "07/02/2026",
       "home": "Gent",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 3,
       "ftr": "A",
@@ -306152,7 +306152,7 @@
     },
     {
       "date": "14/02/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Dender",
       "fthg": 3,
       "ftag": 2,
@@ -306306,7 +306306,7 @@
     {
       "date": "21/02/2026",
       "home": "Club Brugge",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 1,
       "ftr": "H",
@@ -306459,7 +306459,7 @@
     {
       "date": "28/02/2026",
       "home": "Anderlecht",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 5,
       "ftag": 1,
       "ftr": "H",
@@ -306560,7 +306560,7 @@
     },
     {
       "date": "07/03/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Westerlo",
       "fthg": 0,
       "ftag": 1,
@@ -306697,7 +306697,7 @@
     {
       "date": "14/03/2026",
       "home": "Charleroi",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 2,
       "ftr": "A",
@@ -306866,7 +306866,7 @@
     },
     {
       "date": "22/03/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Antwerp",
       "fthg": 1,
       "ftag": 0,
@@ -306985,7 +306985,7 @@
     },
     {
       "date": "04/04/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Standard",
       "fthg": 1,
       "ftag": 3,
@@ -307173,7 +307173,7 @@
     {
       "date": "12/04/2026",
       "home": "Genk",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 0,
       "ftr": "D",
@@ -307224,7 +307224,7 @@
     {
       "date": "18/04/2026",
       "home": "Antwerp",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 0,
       "ftr": "H",
@@ -307376,7 +307376,7 @@
     },
     {
       "date": "21/04/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Westerlo",
       "fthg": 0,
       "ftag": 2,
@@ -307478,7 +307478,7 @@
     },
     {
       "date": "25/04/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Charleroi",
       "fthg": 0,
       "ftag": 2,
@@ -307615,7 +307615,7 @@
     {
       "date": "02/05/2026",
       "home": "Westerlo",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 3,
       "ftag": 3,
       "ftr": "D",
@@ -307717,7 +307717,7 @@
     {
       "date": "08/05/2026",
       "home": "Standard",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 1,
       "ftr": "H",
@@ -307852,7 +307852,7 @@
     },
     {
       "date": "15/05/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Antwerp",
       "fthg": 3,
       "ftag": 0,
@@ -307955,7 +307955,7 @@
     {
       "date": "19/05/2026",
       "home": "Charleroi",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -308073,7 +308073,7 @@
     },
     {
       "date": "23/05/2026",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Genk",
       "fthg": 0,
       "ftag": 2,
@@ -308176,7 +308176,7 @@
     {
       "date": "27/07/2024",
       "home": "Beerschot VA",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 0,
       "ftr": "D",
@@ -308328,7 +308328,7 @@
     },
     {
       "date": "03/08/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Genk",
       "fthg": 3,
       "ftag": 1,
@@ -308482,7 +308482,7 @@
     {
       "date": "10/08/2024",
       "home": "Anderlecht",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -308651,7 +308651,7 @@
     },
     {
       "date": "18/08/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Cercle Brugge",
       "fthg": 1,
       "ftag": 1,
@@ -308703,7 +308703,7 @@
     {
       "date": "24/08/2024",
       "home": "Westerlo",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -308855,7 +308855,7 @@
     },
     {
       "date": "31/08/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Standard",
       "fthg": 2,
       "ftag": 0,
@@ -309026,7 +309026,7 @@
     {
       "date": "15/09/2024",
       "home": "St Truiden",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 1,
       "ftr": "H",
@@ -309212,7 +309212,7 @@
     },
     {
       "date": "22/09/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Kortrijk",
       "fthg": 1,
       "ftag": 1,
@@ -309349,7 +309349,7 @@
     {
       "date": "29/09/2024",
       "home": "Gent",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 3,
       "ftag": 0,
       "ftr": "H",
@@ -309400,7 +309400,7 @@
     {
       "date": "05/10/2024",
       "home": "Mechelen",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 5,
       "ftag": 0,
       "ftr": "H",
@@ -309603,7 +309603,7 @@
     },
     {
       "date": "20/10/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Antwerp",
       "fthg": 1,
       "ftag": 1,
@@ -309672,7 +309672,7 @@
     {
       "date": "26/10/2024",
       "home": "Charleroi",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 2,
       "ftr": "A",
@@ -309824,7 +309824,7 @@
     },
     {
       "date": "02/11/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Club Brugge",
       "fthg": 0,
       "ftag": 1,
@@ -309961,7 +309961,7 @@
     {
       "date": "09/11/2024",
       "home": "Dender",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -310147,7 +310147,7 @@
     },
     {
       "date": "24/11/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "St. Gilloise",
       "fthg": 1,
       "ftag": 1,
@@ -310283,7 +310283,7 @@
     },
     {
       "date": "01/12/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Anderlecht",
       "fthg": 0,
       "ftag": 0,
@@ -310369,7 +310369,7 @@
     {
       "date": "07/12/2024",
       "home": "Standard",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -310504,7 +310504,7 @@
     },
     {
       "date": "14/12/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Charleroi",
       "fthg": 1,
       "ftag": 0,
@@ -310726,7 +310726,7 @@
     {
       "date": "22/12/2024",
       "home": "Cercle Brugge",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 0,
       "ftr": "H",
@@ -310827,7 +310827,7 @@
     },
     {
       "date": "27/12/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Beerschot VA",
       "fthg": 2,
       "ftag": 0,
@@ -310913,7 +310913,7 @@
     {
       "date": "11/01/2025",
       "home": "Genk",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 0,
       "ftr": "H",
@@ -311100,7 +311100,7 @@
     {
       "date": "19/01/2025",
       "home": "St. Gilloise",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 0,
       "ftr": "H",
@@ -311269,7 +311269,7 @@
     },
     {
       "date": "26/01/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Gent",
       "fthg": 0,
       "ftag": 0,
@@ -311286,7 +311286,7 @@
     },
     {
       "date": "31/01/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Mechelen",
       "fthg": 1,
       "ftag": 0,
@@ -311440,7 +311440,7 @@
     {
       "date": "08/02/2025",
       "home": "Club Brugge",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 0,
       "ftr": "H",
@@ -311575,7 +311575,7 @@
     },
     {
       "date": "15/02/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Dender",
       "fthg": 3,
       "ftag": 2,
@@ -311746,7 +311746,7 @@
     {
       "date": "22/02/2025",
       "home": "Antwerp",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 2,
       "ftr": "D",
@@ -311949,7 +311949,7 @@
     },
     {
       "date": "02/03/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Westerlo",
       "fthg": 0,
       "ftag": 0,
@@ -311984,7 +311984,7 @@
     {
       "date": "08/03/2025",
       "home": "Kortrijk",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 0,
       "ftr": "H",
@@ -312204,7 +312204,7 @@
     },
     {
       "date": "16/03/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "St Truiden",
       "fthg": 3,
       "ftag": 2,
@@ -312238,7 +312238,7 @@
     },
     {
       "date": "28/03/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Charleroi",
       "fthg": 0,
       "ftag": 0,
@@ -312409,7 +312409,7 @@
     {
       "date": "05/04/2025",
       "home": "Westerlo",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 2,
       "ftr": "D",
@@ -312596,7 +312596,7 @@
     {
       "date": "13/04/2025",
       "home": "Mechelen",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -312646,7 +312646,7 @@
     },
     {
       "date": "19/04/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Dender",
       "fthg": 4,
       "ftag": 4,
@@ -312783,7 +312783,7 @@
     {
       "date": "22/04/2025",
       "home": "Standard",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 1,
       "ftr": "A",
@@ -312867,7 +312867,7 @@
     },
     {
       "date": "26/04/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Standard",
       "fthg": 1,
       "ftag": 1,
@@ -313054,7 +313054,7 @@
     },
     {
       "date": "03/05/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Mechelen",
       "fthg": 1,
       "ftag": 2,
@@ -313242,7 +313242,7 @@
     {
       "date": "11/05/2025",
       "home": "Dender",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 5,
       "ftag": 0,
       "ftr": "H",
@@ -313258,7 +313258,7 @@
     },
     {
       "date": "16/05/2025",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Westerlo",
       "fthg": 0,
       "ftag": 2,
@@ -313361,7 +313361,7 @@
     {
       "date": "24/05/2025",
       "home": "Charleroi",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 2,
       "ftag": 1,
       "ftr": "H",
@@ -313497,7 +313497,7 @@
     {
       "date": "29/07/2023",
       "home": "Charleroi",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -313649,7 +313649,7 @@
     },
     {
       "date": "05/08/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "RWD Molenbeek",
       "fthg": 1,
       "ftag": 2,
@@ -313769,7 +313769,7 @@
     {
       "date": "12/08/2023",
       "home": "St. Gilloise",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 5,
       "ftag": 1,
       "ftr": "H",
@@ -313870,7 +313870,7 @@
     },
     {
       "date": "18/08/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Antwerp",
       "fthg": 1,
       "ftag": 1,
@@ -314024,7 +314024,7 @@
     {
       "date": "26/08/2023",
       "home": "Eupen",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 3,
       "ftag": 1,
       "ftr": "H",
@@ -314091,7 +314091,7 @@
     },
     {
       "date": "01/09/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Kortrijk",
       "fthg": 3,
       "ftag": 0,
@@ -314329,7 +314329,7 @@
     },
     {
       "date": "17/09/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Gent",
       "fthg": 1,
       "ftag": 1,
@@ -314398,7 +314398,7 @@
     {
       "date": "23/09/2023",
       "home": "Mechelen",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 2,
       "ftr": "A",
@@ -314584,7 +314584,7 @@
     },
     {
       "date": "30/09/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Standard",
       "fthg": 1,
       "ftag": 2,
@@ -314704,7 +314704,7 @@
     {
       "date": "07/10/2023",
       "home": "Cercle Brugge",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 3,
       "ftag": 2,
       "ftr": "H",
@@ -314941,7 +314941,7 @@
     },
     {
       "date": "22/10/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "St Truiden",
       "fthg": 4,
       "ftag": 0,
@@ -315010,7 +315010,7 @@
     {
       "date": "28/10/2023",
       "home": "Anderlecht",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 5,
       "ftag": 1,
       "ftr": "H",
@@ -315128,7 +315128,7 @@
     },
     {
       "date": "04/11/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Westerlo",
       "fthg": 0,
       "ftag": 2,
@@ -315316,7 +315316,7 @@
     {
       "date": "12/11/2023",
       "home": "Genk",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 3,
       "ftag": 1,
       "ftr": "H",
@@ -315451,7 +315451,7 @@
     },
     {
       "date": "26/11/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Club Brugge",
       "fthg": 0,
       "ftag": 1,
@@ -315554,7 +315554,7 @@
     {
       "date": "02/12/2023",
       "home": "Antwerp",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 0,
       "ftr": "H",
@@ -315673,7 +315673,7 @@
     {
       "date": "09/12/2023",
       "home": "St Truiden",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -315791,7 +315791,7 @@
     },
     {
       "date": "16/12/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Cercle Brugge",
       "fthg": 1,
       "ftag": 2,
@@ -315945,7 +315945,7 @@
     {
       "date": "21/12/2023",
       "home": "Gent",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 4,
       "ftag": 0,
       "ftr": "H",
@@ -316080,7 +316080,7 @@
     },
     {
       "date": "26/12/2023",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Eupen",
       "fthg": 3,
       "ftag": 0,
@@ -316284,7 +316284,7 @@
     },
     {
       "date": "21/01/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Anderlecht",
       "fthg": 1,
       "ftag": 1,
@@ -316336,7 +316336,7 @@
     {
       "date": "27/01/2024",
       "home": "Kortrijk",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 0,
       "ftr": "D",
@@ -316505,7 +316505,7 @@
     },
     {
       "date": "31/01/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Genk",
       "fthg": 2,
       "ftag": 1,
@@ -316625,7 +316625,7 @@
     {
       "date": "03/02/2024",
       "home": "Westerlo",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 3,
       "ftr": "A",
@@ -316744,7 +316744,7 @@
     {
       "date": "10/02/2024",
       "home": "Standard",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 0,
       "ftr": "H",
@@ -316896,7 +316896,7 @@
     },
     {
       "date": "17/02/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Charleroi",
       "fthg": 0,
       "ftag": 0,
@@ -317016,7 +317016,7 @@
     {
       "date": "24/02/2024",
       "home": "RWD Molenbeek",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -317168,7 +317168,7 @@
     },
     {
       "date": "02/03/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "St. Gilloise",
       "fthg": 0,
       "ftag": 2,
@@ -317356,7 +317356,7 @@
     {
       "date": "10/03/2024",
       "home": "Club Brugge",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 3,
       "ftag": 1,
       "ftr": "H",
@@ -317508,7 +317508,7 @@
     },
     {
       "date": "17/03/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Mechelen",
       "fthg": 1,
       "ftag": 0,
@@ -317559,7 +317559,7 @@
     },
     {
       "date": "30/03/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Mechelen",
       "fthg": 2,
       "ftag": 3,
@@ -317679,7 +317679,7 @@
     {
       "date": "06/04/2024",
       "home": "Standard",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 0,
       "ftr": "D",
@@ -317899,7 +317899,7 @@
     },
     {
       "date": "14/04/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Gent",
       "fthg": 2,
       "ftag": 1,
@@ -317916,7 +317916,7 @@
     },
     {
       "date": "20/04/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "St Truiden",
       "fthg": 1,
       "ftag": 0,
@@ -318087,7 +318087,7 @@
     {
       "date": "23/04/2024",
       "home": "Westerlo",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -318172,7 +318172,7 @@
     {
       "date": "27/04/2024",
       "home": "Mechelen",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 3,
       "ftag": 0,
       "ftr": "H",
@@ -318375,7 +318375,7 @@
     },
     {
       "date": "05/05/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Standard",
       "fthg": 3,
       "ftag": 1,
@@ -318478,7 +318478,7 @@
     {
       "date": "12/05/2024",
       "home": "Gent",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 0,
       "ftag": 1,
       "ftr": "A",
@@ -318546,7 +318546,7 @@
     {
       "date": "17/05/2024",
       "home": "St Truiden",
-      "away": "Oud-Heverlee Leuven",
+      "away": "OH Leuven",
       "fthg": 1,
       "ftag": 1,
       "ftr": "D",
@@ -318681,7 +318681,7 @@
     },
     {
       "date": "25/05/2024",
-      "home": "Oud-Heverlee Leuven",
+      "home": "OH Leuven",
       "away": "Westerlo",
       "fthg": 1,
       "ftag": 2,
