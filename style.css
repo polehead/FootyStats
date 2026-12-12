@@ -202,6 +202,7 @@
 }
 
 html {
+  background-color: var(--bg-deep);
   scroll-behavior: smooth;
   accent-color: var(--neon-cyan);
 }
@@ -1097,7 +1098,8 @@ body::before {
 
 .site-footer {
   text-align: center;
-  padding: var(--space-xl) var(--space-lg);
+  padding: var(--space-xl) var(--space-lg)
+    max(var(--space-xl), env(safe-area-inset-bottom));
   font-size: max(0.7rem, var(--fs-floor));
   color: var(--text-muted);
   border-top: 1px solid var(--border-subtle);
@@ -1627,13 +1629,14 @@ body::before {
   .search-panel,
   .stats-strip,
   .main-content {
-    padding-left: var(--space-md);
-    padding-right: var(--space-md);
+    padding-left: max(var(--space-md), env(safe-area-inset-left));
+    padding-right: max(var(--space-md), env(safe-area-inset-right));
   }
 
   /* Header: ultra-slim auto-hiding mobile bar (logo + menu sheet pill) */
   .site-header {
-    padding: 8px var(--space-md);
+    padding: 8px max(var(--space-md), env(safe-area-inset-right)) 8px
+      max(var(--space-md), env(safe-area-inset-left));
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .site-header.is-nav-hidden {
@@ -11761,6 +11764,7 @@ dialog::backdrop {
    ═══════════════════════════════════════════════════════════════════ */
 
 /* 24.0 Daylight Base Surface & Editorial Focus Ring */
+html[data-theme="light"],
 :root[data-theme="light"] body {
   background-color: #f2f0ea;
 }

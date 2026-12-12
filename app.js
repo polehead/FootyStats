@@ -169,7 +169,7 @@ const FootyTheme = (function () {
   "use strict";
 
   const STORAGE_KEY = "color-scheme";
-  const THEME_COLOR_LIGHT = "#f2f0ea";
+  const THEME_COLOR_LIGHT = "#fbfaf7";
   const THEME_COLOR_DARK = "#0a0e18";
   let initialized = false;
   let mediaQuery = null;

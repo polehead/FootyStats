@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta name="text-scale" content="scale" />
     <title>FootyStats Analyser | Match Intelligence</title>
     <!-- .PWA. -->
@@ -27,7 +30,7 @@
           document.documentElement.dataset.themePref =
             saved === "light" || saved === "dark" ? saved : "system";
           var tc = document.querySelector('meta[name="theme-color"]');
-          if (tc) tc.content = isLight ? "#f2f0ea" : "#0a0e18";
+          if (tc) tc.content = isLight ? "#fbfaf7" : "#0a0e18";
           var ts = localStorage.getItem("footystats_text_scale");
           if (ts === "lg" || ts === "xl" || ts === "xxl") {
             document.documentElement.dataset.textScale = ts;
@@ -36,10 +39,7 @@
       })();
     </script>
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="FootyStats" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <meta
