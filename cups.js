@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-11T02:28:39Z",
+  "updated": "2026-12-12T02:20:11Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -152,23 +152,39 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Eredivisie",
       "away_tier_label": "La Liga",
-      "odds": null,
+      "odds": {
+        "h": 1.66,
+        "d": 3.84,
+        "a": 4.53
+      },
       "event_id": 601318,
       "round": 6,
+      "btts": {
+        "yes": 1.64,
+        "no": 2.1
+      },
+      "ou": {
+        "o15": 1.18,
+        "u15": 4.12,
+        "o25": 1.63,
+        "u25": 2.12,
+        "o35": 2.54,
+        "u35": 1.44
+      },
       "venue": "Johan Cruijff Arena",
       "inj": {
         "h": 6,
-        "a": 7
+        "a": 6
       },
       "ai_pred": {
         "res": "H",
-        "ph": 56.0,
-        "pd": 24.2,
-        "pa": 19.8,
-        "xhg": 1.78,
+        "ph": 55.6,
+        "pd": 24.0,
+        "pa": 20.4,
+        "xhg": 1.77,
         "xag": 1.04,
-        "o25": 53.0,
-        "btts": 53.1,
+        "o25": 56.3,
+        "btts": 55.9,
         "c95": 47.3,
         "score": "1-1",
         "conf": 0.56
@@ -209,9 +225,25 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Serie A",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.19,
+        "d": 6.44,
+        "a": 12.42
+      },
       "event_id": 601328,
       "round": 6,
+      "btts": {
+        "yes": 2.02,
+        "no": 1.69
+      },
+      "ou": {
+        "o15": 1.12,
+        "u15": 5.24,
+        "o25": 1.43,
+        "u25": 2.57,
+        "o35": 2.11,
+        "u35": 1.63
+      },
       "venue": "New Balance Arena",
       "inj": {
         "h": 3,
@@ -219,16 +251,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 90.7,
-        "pd": 6.9,
-        "pa": 2.4,
+        "ph": 78.1,
+        "pd": 14.4,
+        "pa": 7.5,
         "xhg": 3.16,
         "xag": 0.55,
-        "o25": 69.6,
-        "btts": 43.0,
+        "o25": 64.5,
+        "btts": 45.3,
         "c95": 48.5,
         "score": "3-0",
-        "conf": 0.91
+        "conf": 0.78
       }
     },
     {
@@ -243,9 +275,17 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.88,
+        "d": 3.54,
+        "a": 3.68
+      },
       "event_id": 601334,
       "round": 6,
+      "ou": {
+        "o25": 1.75,
+        "u25": 2.01
+      },
       "venue": "Balgarska Armiya Stadium",
       "inj": {
         "h": 0,
@@ -253,16 +293,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 54.5,
-        "pd": 21.7,
-        "pa": 23.8,
+        "ph": 49.0,
+        "pd": 26.0,
+        "pa": 25.0,
         "xhg": 2.04,
         "xag": 1.36,
-        "o25": 64.4,
+        "o25": 54.1,
         "btts": 61.3,
-        "c95": 48.6,
+        "c95": 48.5,
         "score": "1-1",
-        "conf": 0.55
+        "conf": 0.49
       }
     },
     {
@@ -277,23 +317,39 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Belgium First Division A",
-      "odds": null,
+      "odds": {
+        "h": 2.15,
+        "d": 3.4,
+        "a": 3.11
+      },
       "event_id": 601345,
       "round": 6,
+      "btts": {
+        "yes": 1.6,
+        "no": 2.16
+      },
+      "ou": {
+        "o15": 1.22,
+        "u15": 3.75,
+        "o25": 1.73,
+        "u25": 1.97,
+        "o35": 2.78,
+        "u35": 1.37
+      },
       "venue": "AIL Arena",
       "inj": {
         "h": 1,
         "a": 0
       },
       "ai_pred": {
-        "res": "A",
-        "ph": 32.3,
-        "pd": 24.9,
-        "pa": 42.8,
+        "res": "H",
+        "ph": 43.0,
+        "pd": 27.2,
+        "pa": 29.8,
         "xhg": 1.44,
         "xag": 1.63,
-        "o25": 58.1,
-        "btts": 58.8,
+        "o25": 53.5,
+        "btts": 57.6,
         "c95": 44.5,
         "score": "1-1",
         "conf": 0.43
@@ -311,26 +367,42 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.89,
+        "d": 3.57,
+        "a": 3.67
+      },
       "event_id": 601348,
       "round": 6,
+      "btts": {
+        "yes": 1.5,
+        "no": 2.35
+      },
+      "ou": {
+        "o15": 1.16,
+        "u15": 4.45,
+        "o25": 1.56,
+        "u25": 2.24,
+        "o35": 2.36,
+        "u35": 1.51
+      },
       "venue": "MCH Arena",
       "inj": {
-        "h": 2,
+        "h": 0,
         "a": 2
       },
       "ai_pred": {
         "res": "H",
-        "ph": 77.6,
-        "pd": 14.2,
-        "pa": 8.2,
-        "xhg": 2.58,
-        "xag": 0.87,
-        "o25": 65.3,
-        "btts": 53.0,
+        "ph": 48.9,
+        "pd": 25.9,
+        "pa": 25.2,
+        "xhg": 2.57,
+        "xag": 0.88,
+        "o25": 59.3,
+        "btts": 60.3,
         "c95": 43.4,
         "score": "2-0",
-        "conf": 0.78
+        "conf": 0.49
       }
     },
     {
@@ -345,22 +417,38 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.12,
+        "d": 7.51,
+        "a": 17.07
+      },
       "event_id": 601351,
       "round": 6,
+      "btts": {
+        "yes": 2.36,
+        "no": 1.51
+      },
+      "ou": {
+        "o15": 1.11,
+        "u15": 5.32,
+        "o25": 1.43,
+        "u25": 2.6,
+        "o35": 2.09,
+        "u35": 1.65
+      },
       "venue": "Right to Dream Park",
       "ai_pred": {
         "res": "H",
-        "ph": 80.5,
-        "pd": 13.7,
-        "pa": 5.8,
-        "xhg": 2.46,
-        "xag": 0.65,
-        "o25": 59.0,
-        "btts": 45.6,
+        "ph": 82.3,
+        "pd": 12.3,
+        "pa": 5.4,
+        "xhg": 2.45,
+        "xag": 0.66,
+        "o25": 64.2,
+        "btts": 39.7,
         "c95": 43.8,
         "score": "2-0",
-        "conf": 0.8
+        "conf": 0.82
       }
     },
     {
@@ -375,26 +463,42 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.98,
+        "d": 3.57,
+        "a": 3.38
+      },
       "event_id": 601361,
       "round": 6,
+      "btts": {
+        "yes": 1.63,
+        "no": 2.11
+      },
+      "ou": {
+        "o15": 1.21,
+        "u15": 3.76,
+        "o25": 1.72,
+        "u25": 1.98,
+        "o35": 2.77,
+        "u35": 1.37
+      },
       "venue": "Gradski Stadion",
       "inj": {
-        "h": 2,
-        "a": 3
+        "h": 0,
+        "a": 1
       },
       "ai_pred": {
         "res": "H",
-        "ph": 50.0,
-        "pd": 23.7,
-        "pa": 26.4,
+        "ph": 46.7,
+        "pd": 25.9,
+        "pa": 27.4,
         "xhg": 1.82,
         "xag": 1.32,
-        "o25": 59.6,
-        "btts": 58.9,
-        "c95": 49.4,
+        "o25": 53.8,
+        "btts": 56.7,
+        "c95": 49.5,
         "score": "1-1",
-        "conf": 0.5
+        "conf": 0.47
       }
     },
     {
@@ -409,26 +513,42 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Super Lig",
-      "odds": null,
+      "odds": {
+        "h": 2.47,
+        "d": 3.29,
+        "a": 2.66
+      },
       "event_id": 601363,
       "round": 6,
+      "btts": {
+        "yes": 1.52,
+        "no": 2.32
+      },
+      "ou": {
+        "o15": 1.19,
+        "u15": 4.09,
+        "o25": 1.65,
+        "u25": 2.09,
+        "o35": 2.59,
+        "u35": 1.43
+      },
       "venue": "Stadium Rajko Mitić",
       "inj": {
         "h": 2,
         "a": 2
       },
       "ai_pred": {
-        "res": "A",
-        "ph": 16.8,
-        "pd": 21.8,
-        "pa": 61.4,
+        "res": "H",
+        "ph": 37.3,
+        "pd": 28.0,
+        "pa": 34.7,
         "xhg": 1.03,
-        "xag": 1.96,
-        "o25": 56.5,
-        "btts": 54.2,
-        "c95": 49.8,
+        "xag": 1.95,
+        "o25": 55.9,
+        "btts": 59.8,
+        "c95": 49.7,
         "score": "1-1",
-        "conf": 0.61
+        "conf": 0.37
       },
       "api_h2h": {
         "n": 2,
@@ -466,26 +586,38 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.41,
+        "d": 4.68,
+        "a": 6.28
+      },
       "event_id": 601367,
       "round": 6,
-      "venue": "Stadion Střelnice",
-      "inj": {
-        "h": 2,
-        "a": 0
+      "btts": {
+        "yes": 1.74,
+        "no": 1.96
       },
+      "ou": {
+        "o15": 1.15,
+        "u15": 4.5,
+        "o25": 1.55,
+        "u25": 2.27,
+        "o35": 2.38,
+        "u35": 1.49
+      },
+      "venue": "Stadion Střelnice",
       "ai_pred": {
         "res": "H",
-        "ph": 73.6,
-        "pd": 18.0,
-        "pa": 8.4,
-        "xhg": 2.12,
+        "ph": 65.6,
+        "pd": 19.8,
+        "pa": 14.7,
+        "xhg": 2.11,
         "xag": 0.68,
-        "o25": 52.5,
-        "btts": 45.4,
-        "c95": 43.4,
+        "o25": 59.1,
+        "btts": 52.2,
+        "c95": 43.5,
         "score": "2-0",
-        "conf": 0.74
+        "conf": 0.66
       }
     },
     {
@@ -500,9 +632,25 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Bundesliga",
-      "odds": null,
+      "odds": {
+        "h": 10.6,
+        "d": 5.8,
+        "a": 1.23
+      },
       "event_id": 601368,
       "round": 6,
+      "btts": {
+        "yes": 2.09,
+        "no": 1.64
+      },
+      "ou": {
+        "o15": 1.16,
+        "u15": 4.52,
+        "o25": 1.55,
+        "u25": 2.28,
+        "o35": 2.39,
+        "u35": 1.5
+      },
       "venue": "Steponas Darius and Stasys Girenas",
       "inj": {
         "h": 0,
@@ -510,16 +658,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 6.6,
-        "pd": 14.5,
-        "pa": 78.8,
+        "ph": 8.7,
+        "pd": 16.0,
+        "pa": 75.3,
         "xhg": 0.69,
-        "xag": 2.4,
-        "o25": 58.6,
-        "btts": 46.7,
+        "xag": 2.39,
+        "o25": 59.5,
+        "btts": 44.2,
         "c95": 39.8,
         "score": "0-2",
-        "conf": 0.79
+        "conf": 0.75
       }
     },
     {
@@ -534,9 +682,25 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Belgium First Division A",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.74,
+        "d": 3.57,
+        "a": 4.35
+      },
       "event_id": 601384,
       "round": 6,
+      "btts": {
+        "yes": 1.71,
+        "no": 1.98
+      },
+      "ou": {
+        "o15": 1.23,
+        "u15": 3.63,
+        "o25": 1.78,
+        "u25": 1.94,
+        "o35": 2.88,
+        "u35": 1.36
+      },
       "venue": "Planet Group Arena",
       "inj": {
         "h": 2,
@@ -544,16 +708,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 57.8,
-        "pd": 23.1,
-        "pa": 19.1,
+        "ph": 53.0,
+        "pd": 25.8,
+        "pa": 21.1,
         "xhg": 1.87,
         "xag": 1.06,
-        "o25": 55.4,
-        "btts": 54.3,
-        "c95": 49.6,
+        "o25": 52.3,
+        "btts": 53.7,
+        "c95": 49.5,
         "score": "1-1",
-        "conf": 0.58
+        "conf": 0.53
       }
     },
     {
@@ -568,9 +732,25 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 7.49,
+        "d": 4.82,
+        "a": 1.35
+      },
       "event_id": 601382,
       "round": 6,
+      "btts": {
+        "yes": 1.81,
+        "no": 1.87
+      },
+      "ou": {
+        "o15": 1.15,
+        "u15": 4.5,
+        "o25": 1.56,
+        "u25": 2.26,
+        "o35": 2.37,
+        "u35": 1.5
+      },
       "venue": "Estadi de la FAF",
       "inj": {
         "h": 0,
@@ -578,16 +758,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 21.7,
-        "pd": 23.0,
-        "pa": 55.3,
-        "xhg": 1.19,
+        "ph": 12.3,
+        "pd": 19.2,
+        "pa": 68.5,
+        "xhg": 1.2,
         "xag": 1.88,
-        "o25": 58.3,
-        "btts": 57.1,
+        "o25": 59.1,
+        "btts": 51.4,
         "c95": 45.3,
         "score": "1-1",
-        "conf": 0.55
+        "conf": 0.68
       }
     },
     {
@@ -602,26 +782,42 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Ligue 1",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.03,
+        "d": 14.31,
+        "a": 41.61
+      },
       "event_id": 601324,
       "round": 6,
+      "btts": {
+        "yes": 3.04,
+        "no": 1.32
+      },
+      "ou": {
+        "o15": 1.05,
+        "u15": 7.5,
+        "o25": 1.24,
+        "u25": 3.62,
+        "o35": 1.64,
+        "u35": 2.12
+      },
       "venue": "Stade Louis II",
       "inj": {
-        "h": 3,
+        "h": 2,
         "a": 0
       },
       "ai_pred": {
         "res": "H",
-        "ph": 93.5,
-        "pd": 5.1,
-        "pa": 1.5,
-        "xhg": 3.39,
+        "ph": 91.2,
+        "pd": 6.6,
+        "pa": 2.3,
+        "xhg": 3.4,
         "xag": 0.47,
-        "o25": 72.0,
-        "btts": 39.8,
+        "o25": 74.4,
+        "btts": 31.2,
         "c95": 50.8,
         "score": "3-0",
-        "conf": 0.93
+        "conf": 0.91
       }
     },
     {
@@ -636,9 +832,25 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Scottish Premiership",
-      "odds": null,
+      "odds": {
+        "h": 1.89,
+        "d": 3.62,
+        "a": 3.58
+      },
       "event_id": 601396,
       "round": 6,
+      "btts": {
+        "yes": 1.53,
+        "no": 2.3
+      },
+      "ou": {
+        "o15": 1.17,
+        "u15": 4.35,
+        "o25": 1.59,
+        "u25": 2.2,
+        "o35": 2.45,
+        "u35": 1.48
+      },
       "venue": "Stelios Kyriakidis",
       "inj": {
         "h": 0,
@@ -646,16 +858,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 38.2,
-        "pd": 24.9,
-        "pa": 36.9,
-        "xhg": 1.57,
-        "xag": 1.53,
-        "o25": 58.8,
-        "btts": 59.4,
+        "ph": 48.8,
+        "pd": 25.5,
+        "pa": 25.8,
+        "xhg": 1.58,
+        "xag": 1.52,
+        "o25": 58.1,
+        "btts": 60.0,
         "c95": 48.4,
         "score": "1-1",
-        "conf": 0.38
+        "conf": 0.49
       }
     },
     {
@@ -670,26 +882,42 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Super League Greece",
       "away_tier_label": "Premier League",
-      "odds": null,
+      "odds": {
+        "h": 3.35,
+        "d": 3.46,
+        "a": 2.02
+      },
       "event_id": 601398,
       "round": 6,
+      "btts": {
+        "yes": 1.7,
+        "no": 2.0
+      },
+      "ou": {
+        "o15": 1.26,
+        "u15": 3.43,
+        "o25": 1.84,
+        "u25": 1.86,
+        "o35": 3.09,
+        "u35": 1.31
+      },
       "venue": "Apostolos Nikolaidis Stadium",
       "inj": {
         "h": 5,
-        "a": 5
+        "a": 3
       },
       "ai_pred": {
         "res": "A",
-        "ph": 24.7,
-        "pd": 25.5,
-        "pa": 49.8,
+        "ph": 27.6,
+        "pd": 26.7,
+        "pa": 45.7,
         "xhg": 1.17,
         "xag": 1.65,
-        "o25": 53.1,
-        "btts": 54.6,
+        "o25": 50.4,
+        "btts": 54.1,
         "c95": 46.8,
         "score": "1-1",
-        "conf": 0.5
+        "conf": 0.46
       }
     },
     {
@@ -704,9 +932,25 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Primeira Liga",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.25,
+        "d": 5.57,
+        "a": 9.97
+      },
       "event_id": 601415,
       "round": 6,
+      "btts": {
+        "yes": 1.93,
+        "no": 1.76
+      },
+      "ou": {
+        "o15": 1.13,
+        "u15": 4.9,
+        "o25": 1.49,
+        "u25": 2.41,
+        "o35": 2.23,
+        "u35": 1.57
+      },
       "venue": "Estádio Municipal de Braga",
       "inj": {
         "h": 1,
@@ -714,16 +958,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 77.3,
-        "pd": 15.1,
-        "pa": 7.6,
-        "xhg": 2.41,
-        "xag": 0.75,
-        "o25": 59.9,
-        "btts": 48.9,
-        "c95": 47.8,
+        "ph": 74.1,
+        "pd": 16.6,
+        "pa": 9.3,
+        "xhg": 2.4,
+        "xag": 0.76,
+        "o25": 61.7,
+        "btts": 47.8,
+        "c95": 47.7,
         "score": "2-0",
-        "conf": 0.77
+        "conf": 0.74
       }
     },
     {
@@ -738,26 +982,42 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Eredivisie",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 1.21,
+        "d": 6.26,
+        "a": 11.22
+      },
       "event_id": 601357,
       "round": 6,
+      "btts": {
+        "yes": 1.99,
+        "no": 1.71
+      },
+      "ou": {
+        "o15": 1.13,
+        "u15": 5.0,
+        "o25": 1.47,
+        "u25": 2.47,
+        "o35": 2.19,
+        "u35": 1.59
+      },
       "venue": "De Grolsch Veste",
       "inj": {
-        "h": 2,
+        "h": 1,
         "a": 1
       },
       "ai_pred": {
         "res": "H",
-        "ph": 90.6,
-        "pd": 7.2,
-        "pa": 2.2,
-        "xhg": 3.04,
+        "ph": 76.9,
+        "pd": 14.9,
+        "pa": 8.3,
+        "xhg": 3.05,
         "xag": 0.49,
-        "o25": 66.7,
-        "btts": 40.3,
-        "c95": 47.4,
+        "o25": 62.9,
+        "btts": 45.6,
+        "c95": 47.5,
         "score": "3-0",
-        "conf": 0.91
+        "conf": 0.77
       }
     },
     {
@@ -772,26 +1032,1262 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
-      "odds": null,
+      "odds": {
+        "h": 2.18,
+        "d": 3.4,
+        "a": 3.02
+      },
       "event_id": 601419,
       "round": 6,
+      "btts": {
+        "yes": 1.66,
+        "no": 2.06
+      },
+      "ou": {
+        "o15": 1.24,
+        "u15": 3.54,
+        "o25": 1.81,
+        "u25": 1.89,
+        "o35": 2.98,
+        "u35": 1.33
+      },
       "venue": "Stadionul Ion Oblemenco",
       "inj": {
-        "h": 1,
-        "a": 4
+        "h": 0,
+        "a": 2
       },
       "ai_pred": {
-        "res": "A",
-        "ph": 30.8,
-        "pd": 26.2,
-        "pa": 43.0,
+        "res": "H",
+        "ph": 42.3,
+        "pd": 27.1,
+        "pa": 30.6,
         "xhg": 1.31,
-        "xag": 1.54,
-        "o25": 53.6,
-        "btts": 55.8,
+        "xag": 1.53,
+        "o25": 51.2,
+        "btts": 55.4,
         "c95": 36.8,
         "score": "1-1",
-        "conf": 0.43
+        "conf": 0.42
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Aston Villa",
+      "away": "Bristol City",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656699,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Villa Park",
+      "api_h2h": {
+        "n": 7,
+        "w": 4,
+        "d": 2,
+        "l": 1,
+        "m": [
+          [
+            "24/09/2020",
+            0,
+            0,
+            3,
+            "W"
+          ],
+          [
+            "13/04/2019",
+            1,
+            2,
+            1,
+            "W"
+          ],
+          [
+            "28/09/2018",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "01/01/2018",
+            1,
+            5,
+            0,
+            "W"
+          ],
+          [
+            "25/08/2017",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "28/02/2017",
+            1,
+            2,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 3.0
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Barnet",
+      "away": "York",
+      "home_tier": 4,
+      "away_tier": 4,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League Two",
+      "odds": null,
+      "event_id": 656709,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "The Hive Stadium"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Blackburn",
+      "away": "Newcastle",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656708,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Ewood Park",
+      "api_h2h": {
+        "n": 40,
+        "w": 17,
+        "d": 11,
+        "l": 12,
+        "m": [
+          [
+            "27/02/2024",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "15/09/2020",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "15/01/2019",
+            1,
+            2,
+            4,
+            "L"
+          ],
+          [
+            "05/01/2019",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "02/01/2017",
+            1,
+            1,
+            0,
+            "W"
+          ],
+          [
+            "26/11/2016",
+            0,
+            0,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 2.55
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Blackpool",
+      "away": "QPR",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "League One",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656711,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Bloomfield Road"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Bolton",
+      "away": "Burnley",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656722,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Toughsheet Community Stadium",
+      "api_h2h": {
+        "n": 9,
+        "w": 2,
+        "d": 2,
+        "l": 5,
+        "m": [
+          [
+            "27/02/2016",
+            1,
+            1,
+            2,
+            "L"
+          ],
+          [
+            "17/10/2015",
+            0,
+            2,
+            0,
+            "L"
+          ],
+          [
+            "11/02/2014",
+            1,
+            0,
+            1,
+            "L"
+          ],
+          [
+            "03/08/2013",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "09/02/2013",
+            1,
+            2,
+            1,
+            "W"
+          ],
+          [
+            "18/08/2012",
+            0,
+            2,
+            0,
+            "L"
+          ]
+        ],
+        "ag": 1.89
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Bradford",
+      "away": "Arsenal",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "League One",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656716,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Valley Parade",
+      "api_h2h": {
+        "n": 5,
+        "w": 1,
+        "d": 2,
+        "l": 2,
+        "m": [
+          [
+            "11/12/2012",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "30/01/2001",
+            0,
+            2,
+            0,
+            "L"
+          ],
+          [
+            "09/09/2000",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "05/02/2000",
+            1,
+            2,
+            1,
+            "W"
+          ],
+          [
+            "25/08/1999",
+            0,
+            2,
+            0,
+            "L"
+          ]
+        ],
+        "ag": 2.2
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Brentford",
+      "away": "Hull",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656693,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Brentford Community Stadium",
+      "api_h2h": {
+        "n": 10,
+        "w": 3,
+        "d": 3,
+        "l": 4,
+        "m": [
+          [
+            "25/10/2026",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "01/02/2020",
+            0,
+            1,
+            5,
+            "W"
+          ],
+          [
+            "17/08/2019",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "23/02/2019",
+            1,
+            5,
+            1,
+            "W"
+          ],
+          [
+            "15/12/2018",
+            0,
+            2,
+            0,
+            "L"
+          ],
+          [
+            "06/05/2018",
+            1,
+            1,
+            1,
+            "D"
+          ]
+        ],
+        "ag": 3.2
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Charlton",
+      "away": "Rotherham",
+      "home_tier": 2,
+      "away_tier": 4,
+      "home_tier_label": "Championship",
+      "away_tier_label": "League Two",
+      "odds": null,
+      "event_id": 656718,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "The Valley"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Chelsea",
+      "away": "Man United",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656719,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Stamford Bridge"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Coventry",
+      "away": "Barrow",
+      "home_tier": 1,
+      "away_tier": 5,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "National League",
+      "odds": null,
+      "event_id": 656710,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Coventry Building Society Arena"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Crewe",
+      "away": "Notts County",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League One",
+      "odds": null,
+      "event_id": 656726,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Alexandra Stadium"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Crewe",
+      "away": "Guiseley AFC",
+      "home_tier": 4,
+      "away_tier": 7,
+      "home_tier_label": "League Two",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 656717,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Alexandra Stadium"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Exeter",
+      "away": "Man City",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "League Two",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656713,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "St James Park",
+      "api_h2h": {
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "10/01/2026",
+            0,
+            10,
+            1,
+            "L"
+          ]
+        ],
+        "ag": 11.0
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Fulham",
+      "away": "Brighton",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656721,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Craven Cottage"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Grimsby",
+      "away": "Reading",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League One",
+      "odds": null,
+      "event_id": 656706,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Blundell Park"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Ipswich",
+      "away": "Bournemouth",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656694,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Portman Road Stadium",
+      "api_h2h": {
+        "n": 7,
+        "w": 1,
+        "d": 4,
+        "l": 2,
+        "m": [
+          [
+            "08/11/2026",
+            1,
+            1,
+            2,
+            "L"
+          ],
+          [
+            "02/04/2025",
+            0,
+            1,
+            2,
+            "W"
+          ],
+          [
+            "08/12/2024",
+            1,
+            1,
+            2,
+            "L"
+          ],
+          [
+            "03/04/2015",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "22/11/2014",
+            0,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "21/04/2014",
+            1,
+            2,
+            2,
+            "D"
+          ]
+        ],
+        "ag": 3.0
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Leeds",
+      "away": "Crystal Palace",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656695,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Elland Road"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Leicester",
+      "away": "Wigan",
+      "home_tier": 3,
+      "away_tier": 3,
+      "home_tier_label": "League One",
+      "away_tier_label": "League One",
+      "odds": null,
+      "event_id": 656707,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "King Power Stadium",
+      "api_h2h": {
+        "n": 4,
+        "w": 3,
+        "d": 1,
+        "l": 0,
+        "m": [
+          [
+            "27/10/2026",
+            1,
+            3,
+            0,
+            "W"
+          ],
+          [
+            "04/01/2020",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "01/04/2014",
+            0,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "14/09/2013",
+            1,
+            2,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 2.75
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Leyton Orient",
+      "away": "Chesterfield",
+      "home_tier": 3,
+      "away_tier": 4,
+      "home_tier_label": "League One",
+      "away_tier_label": "League Two",
+      "odds": null,
+      "event_id": 656702,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Matchroom Stadium",
+      "api_h2h": {
+        "n": 7,
+        "w": 3,
+        "d": 2,
+        "l": 2,
+        "m": [
+          [
+            "03/12/2023",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "22/12/2018",
+            1,
+            3,
+            1,
+            "W"
+          ],
+          [
+            "01/09/2018",
+            0,
+            0,
+            1,
+            "W"
+          ],
+          [
+            "14/02/2015",
+            0,
+            2,
+            3,
+            "W"
+          ],
+          [
+            "09/08/2014",
+            1,
+            1,
+            2,
+            "L"
+          ],
+          [
+            "14/01/2012",
+            1,
+            1,
+            1,
+            "D"
+          ]
+        ],
+        "ag": 2.29
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Luton",
+      "away": "Portsmouth",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "League One",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656703,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Kenilworth Road",
+      "api_h2h": {
+        "n": 11,
+        "w": 3,
+        "d": 3,
+        "l": 5,
+        "m": [
+          [
+            "01/03/2025",
+            1,
+            1,
+            0,
+            "W"
+          ],
+          [
+            "17/08/2024",
+            0,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "29/01/2019",
+            1,
+            3,
+            2,
+            "W"
+          ],
+          [
+            "04/08/2018",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "04/11/2017",
+            1,
+            1,
+            0,
+            "W"
+          ],
+          [
+            "02/01/2017",
+            0,
+            1,
+            0,
+            "L"
+          ]
+        ],
+        "ag": 1.82
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Mansfield",
+      "away": "Tottenham",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "League One",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656712,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "One Call Stadium"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Milton Keynes Dons",
+      "away": "Cardiff",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "League One",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656715,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Stadium MK",
+      "api_h2h": {
+        "n": 6,
+        "w": 2,
+        "d": 2,
+        "l": 2,
+        "m": [
+          [
+            "06/02/2016",
+            0,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "26/12/2015",
+            1,
+            2,
+            1,
+            "W"
+          ],
+          [
+            "25/08/2015",
+            1,
+            2,
+            1,
+            "W"
+          ],
+          [
+            "26/08/2008",
+            0,
+            2,
+            1,
+            "L"
+          ],
+          [
+            "01/05/2004",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "22/11/2003",
+            1,
+            0,
+            1,
+            "L"
+          ]
+        ],
+        "ag": 2.0
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Newport County",
+      "away": "Swansea",
+      "home_tier": 4,
+      "away_tier": 2,
+      "home_tier_label": "League Two",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656714,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Rodney Parade",
+      "api_h2h": {
+        "n": 1,
+        "w": 1,
+        "d": 0,
+        "l": 0,
+        "m": [
+          [
+            "05/09/2020",
+            1,
+            2,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 2.0
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Norwich",
+      "away": "Derby",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656705,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Carrow Road"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Nott'm Forest",
+      "away": "Liverpool",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656697,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "City Ground"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Preston",
+      "away": "West Ham",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656698,
+      "round": 3,
+      "round_name": "Round 3",
+      "api_h2h": {
+        "n": 3,
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "m": [
+          [
+            "21/11/2026",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "10/01/2004",
+            0,
+            1,
+            2,
+            "W"
+          ],
+          [
+            "09/08/2003",
+            1,
+            1,
+            2,
+            "L"
+          ]
+        ],
+        "ag": 2.67
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Sheffield United",
+      "away": "Lincoln",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656696,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Bramall Lane",
+      "api_h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 1,
+        "l": 0,
+        "m": [
+          [
+            "10/10/2026",
+            1,
+            3,
+            0,
+            "W"
+          ],
+          [
+            "30/08/2023",
+            1,
+            0,
+            0,
+            "D"
+          ]
+        ],
+        "ag": 1.5
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Shrewsbury",
+      "away": "Birmingham",
+      "home_tier": 4,
+      "away_tier": 2,
+      "home_tier_label": "League Two",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656704,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Croud Meadow",
+      "api_h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "29/03/2025",
+            0,
+            4,
+            1,
+            "L"
+          ],
+          [
+            "23/11/2024",
+            1,
+            3,
+            2,
+            "W"
+          ]
+        ],
+        "ag": 5.0
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Southampton",
+      "away": "Millwall",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656700,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "St. Mary's Stadium"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Sunderland",
+      "away": "Middlesbrough",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656691,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Stadium of Light"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "West Brom",
+      "away": "Stoke",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656720,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "The Hawthorns"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Wolves",
+      "away": "Everton",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656701,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Molineux Stadium"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "15:00",
+      "home": "Wrexham",
+      "away": "Watford",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656692,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Racecourse Ground",
+      "api_h2h": {
+        "n": 3,
+        "w": 0,
+        "d": 2,
+        "l": 1,
+        "m": [
+          [
+            "22/08/2026",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "17/03/2026",
+            0,
+            3,
+            1,
+            "L"
+          ],
+          [
+            "13/12/2025",
+            1,
+            2,
+            2,
+            "D"
+          ]
+        ],
+        "ag": 3.33
       }
     },
     {
@@ -808,34 +2304,34 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "odds": {
         "h": 1.1,
-        "d": 9.69,
-        "a": 17.41
+        "d": 9.87,
+        "a": 17.46
       },
       "event_id": 649358,
       "round": 27,
       "round_name": "Quarterfinals",
       "btts": {
-        "yes": 1.91,
-        "no": 1.79
+        "yes": 1.92,
+        "no": 1.78
       },
       "ou": {
         "o15": 1.05,
-        "u15": 8.2,
+        "u15": 8.25,
         "o25": 1.22,
-        "u25": 3.81,
+        "u25": 3.83,
         "o35": 1.6,
         "u35": 2.19
       },
       "venue": "Etihad Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 85.0,
-        "pd": 9.6,
-        "pa": 5.3,
-        "xhg": 2.24,
+        "ph": 85.1,
+        "pd": 9.5,
+        "pa": 5.4,
+        "xhg": 2.23,
         "xag": 0.88,
-        "o25": 75.0,
-        "btts": 48.7,
+        "o25": 75.1,
+        "btts": 48.5,
         "c95": 56.9,
         "score": "2-0",
         "conf": 0.85
@@ -879,7 +2375,7 @@ var FOOTYCUPS = {
       "odds": {
         "h": 2.04,
         "d": 3.43,
-        "a": 3.37
+        "a": 3.38
       },
       "event_id": 649360,
       "round": 27,
@@ -890,27 +2386,27 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.41,
+        "u15": 3.42,
         "o25": 1.87,
-        "u25": 1.84,
-        "o35": 3.16,
+        "u25": 1.85,
+        "o35": 3.17,
         "u35": 1.31
       },
       "venue": "Selhurst Park",
       "inj": {
         "h": 2,
-        "a": 6
+        "a": 4
       },
       "ai_pred": {
         "res": "H",
         "ph": 45.5,
-        "pd": 27.0,
+        "pd": 27.1,
         "pa": 27.5,
         "xhg": 1.69,
         "xag": 1.39,
-        "o25": 50.1,
+        "o25": 50.2,
         "btts": 54.3,
-        "c95": 46.8,
+        "c95": 46.9,
         "score": "1-1",
         "conf": 0.45
       },
@@ -979,7 +2475,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 1.69,
+        "h": 1.7,
         "d": 3.96,
         "a": 4.23
       },
@@ -995,8 +2491,8 @@ var FOOTYCUPS = {
         "u15": 4.1,
         "o25": 1.66,
         "u25": 2.11,
-        "o35": 2.63,
-        "u35": 1.42
+        "o35": 2.64,
+        "u35": 1.43
       },
       "venue": "Anfield",
       "inj": {
@@ -1005,14 +2501,14 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 54.8,
+        "ph": 54.6,
         "pd": 23.4,
         "pa": 21.9,
         "xhg": 1.81,
         "xag": 1.55,
         "o25": 56.4,
         "btts": 56.2,
-        "c95": 55.9,
+        "c95": 55.8,
         "score": "1-1",
         "conf": 0.55
       }
@@ -1030,7 +2526,7 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 10.32,
+        "h": 10.34,
         "d": 5.74,
         "a": 1.24
       },
@@ -1058,9 +2554,9 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 9.0,
         "pd": 16.2,
-        "pa": 74.8,
+        "pa": 74.9,
         "xhg": 0.91,
-        "xag": 2.2,
+        "xag": 2.22,
         "o25": 58.8,
         "btts": 44.7,
         "c95": 55.4,
@@ -1110,7 +2606,7 @@ var FOOTYCUPS = {
       "venue": "Nou Sardenya",
       "inj": {
         "h": 0,
-        "a": 3
+        "a": 4
       }
     },
     {
@@ -1131,7 +2627,7 @@ var FOOTYCUPS = {
       "round_name": "Round of 32",
       "inj": {
         "h": 0,
-        "a": 5
+        "a": 6
       }
     },
     {
@@ -1153,7 +2649,7 @@ var FOOTYCUPS = {
       "venue": "Estadio El Mauli",
       "inj": {
         "h": 0,
-        "a": 5
+        "a": 4
       }
     },
     {
@@ -1175,17 +2671,17 @@ var FOOTYCUPS = {
       "venue": "Cartagonova",
       "inj": {
         "h": 0,
-        "a": 3
+        "a": 2
       },
       "ai_pred": {
         "res": "A",
         "ph": 5.7,
         "pd": 9.7,
-        "pa": 84.5,
-        "xhg": 0.94,
-        "xag": 3.17,
-        "o25": 75.5,
-        "btts": 56.5,
+        "pa": 84.6,
+        "xhg": 0.93,
+        "xag": 3.15,
+        "o25": 75.0,
+        "btts": 56.0,
         "score": "0-3",
         "conf": 0.85
       },
@@ -1225,27 +2721,35 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "La Liga",
-      "odds": null,
+      "odds": {
+        "h": 14.27,
+        "d": 7.97,
+        "a": 1.12
+      },
       "event_id": 656648,
       "round": 6,
       "round_name": "Round of 32",
+      "ou": {
+        "o35": 1.57,
+        "u35": 2.2
+      },
       "venue": "La Romareda",
       "inj": {
         "h": 0,
-        "a": 8
+        "a": 9
       },
       "ai_pred": {
         "res": "A",
-        "ph": 1.4,
-        "pd": 3.1,
-        "pa": 95.5,
+        "ph": 6.4,
+        "pd": 11.5,
+        "pa": 82.0,
         "xhg": 0.74,
-        "xag": 4.37,
-        "o25": 86.1,
-        "btts": 51.3,
+        "xag": 4.39,
+        "o25": 86.2,
+        "btts": 51.1,
         "c95": 55.3,
         "score": "0-4",
-        "conf": 0.96
+        "conf": 0.82
       },
       "api_h2h": {
         "n": 82,
@@ -1322,14 +2826,14 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 42.3,
-        "pd": 22.5,
-        "pa": 35.2,
-        "xhg": 1.85,
-        "xag": 1.68,
-        "o25": 66.7,
-        "btts": 64.4,
-        "c95": 53.3,
+        "ph": 41.9,
+        "pd": 22.3,
+        "pa": 35.8,
+        "xhg": 1.87,
+        "xag": 1.72,
+        "o25": 67.7,
+        "btts": 65.1,
+        "c95": 53.6,
         "score": "1-1",
         "conf": 0.42
       }
@@ -1353,19 +2857,19 @@ var FOOTYCUPS = {
       "venue": "Estadi Montilivi",
       "inj": {
         "h": 3,
-        "a": 5
+        "a": 4
       },
       "ai_pred": {
         "res": "A",
-        "ph": 9.8,
-        "pd": 14.6,
-        "pa": 75.7,
+        "ph": 9.6,
+        "pd": 14.4,
+        "pa": 76.0,
         "xhg": 1.0,
-        "xag": 2.62,
-        "o25": 68.3,
-        "btts": 56.8,
+        "xag": 2.64,
+        "o25": 68.4,
+        "btts": 56.6,
         "c95": 47.1,
-        "score": "1-2",
+        "score": "0-2",
         "conf": 0.76
       }
     },
@@ -1388,7 +2892,7 @@ var FOOTYCUPS = {
       "venue": "Estadio Municipal de Reus",
       "inj": {
         "h": 0,
-        "a": 2
+        "a": 3
       },
       "api_h2h": {
         "n": 1,
@@ -1425,7 +2929,7 @@ var FOOTYCUPS = {
       "round_name": "Round of 32",
       "inj": {
         "h": 0,
-        "a": 4
+        "a": 3
       }
     },
     {
@@ -1451,13 +2955,13 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 6.9,
-        "pd": 10.3,
-        "pa": 82.8,
-        "xhg": 1.06,
-        "xag": 3.19,
-        "o25": 77.2,
-        "btts": 59.6,
+        "ph": 6.7,
+        "pd": 10.2,
+        "pa": 83.1,
+        "xhg": 1.05,
+        "xag": 3.2,
+        "o25": 77.3,
+        "btts": 59.4,
         "c95": 55.6,
         "score": "1-3",
         "conf": 0.83
@@ -1619,16 +3123,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 7.7,
-        "pd": 12.9,
-        "pa": 79.4,
+        "ph": 7.5,
+        "pd": 12.8,
+        "pa": 79.7,
         "xhg": 0.91,
-        "xag": 2.73,
-        "o25": 68.5,
-        "btts": 54.6,
+        "xag": 2.75,
+        "o25": 68.7,
+        "btts": 54.4,
         "c95": 52.6,
         "score": "0-2",
-        "conf": 0.79
+        "conf": 0.8
       }
     },
     {
@@ -1667,23 +3171,23 @@ var FOOTYCUPS = {
       "away_tier_label": "Serie B",
       "odds": {
         "h": 1.49,
-        "d": 4.17,
-        "a": 5.82
+        "d": 4.21,
+        "a": 5.85
       },
       "event_id": 604410,
       "round": 5,
       "round_name": "Round of 16",
       "btts": {
-        "yes": 1.84,
-        "no": 1.85
+        "yes": 1.86,
+        "no": 1.84
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.8,
-        "o25": 1.74,
-        "u25": 1.97,
-        "o35": 2.89,
-        "u35": 1.36
+        "u15": 3.76,
+        "o25": 1.75,
+        "u25": 1.96,
+        "o35": 2.9,
+        "u35": 1.35
       },
       "venue": "Renato Dall'Ara",
       "inj": {
@@ -1692,15 +3196,15 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 62.0,
-        "pd": 22.1,
-        "pa": 15.9,
+        "ph": 62.2,
+        "pd": 22.0,
+        "pa": 15.8,
         "xhg": 2.45,
         "xag": 1.0,
-        "o25": 53.8,
-        "btts": 50.7,
+        "o25": 53.5,
+        "btts": 50.4,
         "c95": 47.7,
-        "score": "2-0",
+        "score": "2-1",
         "conf": 0.62
       },
       "api_h2h": {
@@ -1769,38 +3273,38 @@ var FOOTYCUPS = {
       "away_tier_label": "Serie A",
       "odds": {
         "h": 1.73,
-        "d": 3.8,
-        "a": 4.14
+        "d": 3.77,
+        "a": 4.17
       },
       "event_id": 604421,
       "round": 5,
       "round_name": "Round of 16",
       "btts": {
         "yes": 1.63,
-        "no": 2.13
+        "no": 2.12
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.12,
-        "o25": 1.66,
-        "u25": 2.08,
-        "o35": 2.63,
+        "u15": 4.06,
+        "o25": 1.67,
+        "u25": 2.07,
+        "o35": 2.65,
         "u35": 1.42
       },
       "venue": "Stadio Diego Armando Maradona",
       "inj": {
         "h": 5,
-        "a": 5
+        "a": 4
       },
       "ai_pred": {
         "res": "H",
         "ph": 53.4,
-        "pd": 24.3,
-        "pa": 22.3,
+        "pd": 24.5,
+        "pa": 22.1,
         "xhg": 2.21,
         "xag": 1.12,
-        "o25": 56.0,
-        "btts": 56.8,
+        "o25": 55.8,
+        "btts": 56.6,
         "c95": 50.6,
         "score": "2-1",
         "conf": 0.53
@@ -1818,14 +3322,39 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
-      "odds": null,
+      "odds": {
+        "h": 7.24,
+        "d": 4.69,
+        "a": 1.33
+      },
       "event_id": 656593,
       "round": 32,
       "round_name": "Round of 64",
+      "btts": {
+        "yes": 1.89,
+        "no": 1.78
+      },
+      "ou": {
+        "o15": 1.19,
+        "u15": 4.13,
+        "o25": 1.61,
+        "u25": 2.14,
+        "o35": 2.5,
+        "u35": 1.45
+      },
       "venue": "Stade Didier Deschamps",
       "inj": {
         "h": 0,
         "a": 3
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 12.5,
+        "pd": 19.3,
+        "pa": 68.2,
+        "o25": 57.1,
+        "btts": 48.5,
+        "conf": 0.68
       }
     },
     {
@@ -1841,18 +3370,39 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 2",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 3.12,
-        "d": 3.33,
-        "a": 2.1
+        "h": 3.08,
+        "d": 3.27,
+        "a": 2.07
       },
       "event_id": 656594,
       "round": 32,
       "round_name": "Round of 64",
-      "ou": {
-        "o25": 2.01,
-        "u25": 1.8
+      "btts": {
+        "yes": 1.76,
+        "no": 1.92
       },
-      "venue": "Stade Gabriel Montpied"
+      "ou": {
+        "o15": 1.3,
+        "u15": 3.19,
+        "o25": 1.96,
+        "u25": 1.75,
+        "o35": 3.36,
+        "u35": 1.28
+      },
+      "venue": "Stade Gabriel Montpied",
+      "ai_pred": {
+        "res": "A",
+        "ph": 29.2,
+        "pd": 27.5,
+        "pa": 43.4,
+        "xhg": 1.17,
+        "xag": 2.15,
+        "o25": 48.0,
+        "btts": 52.8,
+        "c95": 45.4,
+        "score": "1-2",
+        "conf": 0.43
+      }
     },
     {
       "div": "FRC",
@@ -1868,17 +3418,38 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 2",
       "odds": {
         "h": 3.11,
-        "d": 3.19,
-        "a": 2.16
+        "d": 3.16,
+        "a": 2.13
       },
       "event_id": 656591,
       "round": 32,
       "round_name": "Round of 64",
-      "ou": {
-        "o25": 2.02,
-        "u25": 1.85
+      "btts": {
+        "yes": 1.73,
+        "no": 1.94
       },
-      "venue": "Montbauron Stadium"
+      "ou": {
+        "o15": 1.29,
+        "u15": 3.22,
+        "o25": 1.95,
+        "u25": 1.76,
+        "o35": 3.32,
+        "u35": 1.28
+      },
+      "venue": "Montbauron Stadium",
+      "ai_pred": {
+        "res": "A",
+        "ph": 29.0,
+        "pd": 28.6,
+        "pa": 42.4,
+        "xhg": 1.61,
+        "xag": 1.62,
+        "o25": 48.2,
+        "btts": 53.7,
+        "c95": 44.1,
+        "score": "1-1",
+        "conf": 0.42
+      }
     },
     {
       "div": "FRC",
@@ -1893,21 +3464,42 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 1",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 2.1,
-        "d": 3.55,
-        "a": 2.95
+        "h": 2.12,
+        "d": 3.51,
+        "a": 2.89
       },
       "event_id": 656578,
       "round": 32,
       "round_name": "Round of 64",
+      "btts": {
+        "yes": 1.53,
+        "no": 2.3
+      },
       "ou": {
-        "o25": 1.64,
-        "u25": 2.25
+        "o15": 1.18,
+        "u15": 4.15,
+        "o25": 1.61,
+        "u25": 2.16,
+        "o35": 2.52,
+        "u35": 1.45
       },
       "venue": "Allianz Riviera",
       "inj": {
         "h": 4,
-        "a": 2
+        "a": 1
+      },
+      "ai_pred": {
+        "res": "H",
+        "ph": 42.8,
+        "pd": 25.8,
+        "pa": 31.4,
+        "xhg": 1.21,
+        "xag": 2.04,
+        "o25": 57.5,
+        "btts": 59.9,
+        "c95": 49.3,
+        "score": "1-1",
+        "conf": 0.43
       }
     },
     {
@@ -1923,20 +3515,37 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 22.62,
-        "d": 11.72,
+        "h": 18.83,
+        "d": 10.41,
         "a": 1.05
       },
       "event_id": 656592,
       "round": 32,
       "round_name": "Round of 64",
+      "btts": {
+        "yes": 2.28,
+        "no": 1.53
+      },
       "ou": {
-        "o35": 1.7,
-        "u35": 2.16
+        "o15": 1.05,
+        "u15": 8.24,
+        "o25": 1.23,
+        "u25": 3.64,
+        "o35": 1.62,
+        "u35": 2.12
       },
       "inj": {
         "h": 0,
         "a": 2
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 4.8,
+        "pd": 8.7,
+        "pa": 86.5,
+        "o25": 74.7,
+        "btts": 40.2,
+        "conf": 0.86
       }
     },
     {
@@ -1951,13 +3560,38 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
-      "odds": null,
+      "odds": {
+        "h": 31.22,
+        "d": 13.65,
+        "a": 1.02
+      },
       "event_id": 656608,
       "round": 32,
       "round_name": "Round of 64",
+      "btts": {
+        "yes": 3.06,
+        "no": 1.34
+      },
+      "ou": {
+        "o15": 1.03,
+        "u15": 11.42,
+        "o25": 1.14,
+        "u25": 4.93,
+        "o35": 1.38,
+        "u35": 2.78
+      },
       "inj": {
         "h": 0,
-        "a": 5
+        "a": 4
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 2.9,
+        "pd": 6.8,
+        "pa": 90.3,
+        "o25": 81.2,
+        "btts": 30.4,
+        "conf": 0.9
       },
       "api_h2h": {
         "n": 1,
@@ -1989,16 +3623,33 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 9.24,
-        "d": 5.4,
-        "a": 1.25
+        "h": 9.69,
+        "d": 5.29,
+        "a": 1.23
       },
       "event_id": 656588,
       "round": 32,
       "round_name": "Round of 64",
+      "btts": {
+        "yes": 1.95,
+        "no": 1.73
+      },
       "ou": {
-        "o25": 1.59,
-        "u25": 2.35
+        "o15": 1.14,
+        "u15": 4.75,
+        "o25": 1.51,
+        "u25": 2.33,
+        "o35": 2.26,
+        "u35": 1.54
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 9.3,
+        "pd": 17.1,
+        "pa": 73.6,
+        "o25": 60.7,
+        "btts": 47.0,
+        "conf": 0.74
       }
     },
     {
@@ -2013,10 +3664,18 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
-      "odds": null,
+      "odds": {
+        "h": 5.9,
+        "d": 4.54,
+        "a": 1.37
+      },
       "event_id": 656599,
       "round": 32,
-      "round_name": "Round of 64"
+      "round_name": "Round of 64",
+      "ou": {
+        "o35": 2.12,
+        "u35": 1.72
+      }
     },
     {
       "div": "FRC",
@@ -2030,10 +3689,18 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
-      "odds": null,
+      "odds": {
+        "h": 2.48,
+        "d": 3.0,
+        "a": 2.55
+      },
       "event_id": 656605,
       "round": 32,
-      "round_name": "Round of 64"
+      "round_name": "Round of 64",
+      "ou": {
+        "o25": 2.05,
+        "u25": 1.76
+      }
     },
     {
       "div": "FRC",
@@ -2047,10 +3714,18 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Lower Tier",
-      "odds": null,
+      "odds": {
+        "h": 1.9,
+        "d": 3.18,
+        "a": 3.51
+      },
       "event_id": 656597,
       "round": 32,
       "round_name": "Round of 64",
+      "ou": {
+        "o25": 1.93,
+        "u25": 1.74
+      },
       "venue": "Stade Pierre Brisson"
     },
     {
@@ -2065,10 +3740,18 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
-      "odds": null,
+      "odds": {
+        "h": 3.9,
+        "d": 3.5,
+        "a": 1.66
+      },
       "event_id": 656577,
       "round": 32,
-      "round_name": "Round of 64"
+      "round_name": "Round of 64",
+      "ou": {
+        "o25": 1.84,
+        "u25": 2.12
+      }
     },
     {
       "div": "FRC",
@@ -2104,6 +3787,10 @@ var FOOTYCUPS = {
       "event_id": 656579,
       "round": 32,
       "round_name": "Round of 64",
+      "ou": {
+        "o25": 1.93,
+        "u25": 1.86
+      },
       "venue": "Stade des Costieres",
       "api_h2h": {
         "n": 2,
@@ -2141,10 +3828,18 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "Ligue 2",
       "away_tier_label": "Lower Tier",
-      "odds": null,
+      "odds": {
+        "h": 1.57,
+        "d": 3.78,
+        "a": 4.98
+      },
       "event_id": 656600,
       "round": 32,
       "round_name": "Round of 64",
+      "ou": {
+        "o25": 1.78,
+        "u25": 2.0
+      },
       "venue": "Stade Auguste Delaune",
       "api_h2h": {
         "n": 2,
@@ -2182,10 +3877,18 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier (Hist)",
-      "odds": null,
+      "odds": {
+        "h": 5.07,
+        "d": 4.23,
+        "a": 1.5
+      },
       "event_id": 656581,
       "round": 32,
       "round_name": "Round of 64",
+      "ou": {
+        "o25": 1.96,
+        "u25": 1.82
+      },
       "api_h2h": {
         "n": 1,
         "w": 1,
@@ -2215,10 +3918,22 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
-      "odds": null,
+      "odds": {
+        "h": 9.1,
+        "d": 6.04,
+        "a": 1.21
+      },
       "event_id": 656583,
       "round": 32,
-      "round_name": "Round of 64"
+      "round_name": "Round of 64",
+      "ou": {
+        "o35": 2.37,
+        "u35": 1.59
+      },
+      "inj": {
+        "h": 0,
+        "a": 2
+      }
     },
     {
       "div": "FRC",
@@ -2235,7 +3950,11 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656586,
       "round": 32,
-      "round_name": "Round of 64"
+      "round_name": "Round of 64",
+      "inj": {
+        "h": 0,
+        "a": 6
+      }
     },
     {
       "div": "FRC",
@@ -2252,7 +3971,11 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656589,
       "round": 32,
-      "round_name": "Round of 64"
+      "round_name": "Round of 64",
+      "inj": {
+        "h": 0,
+        "a": 5
+      }
     },
     {
       "div": "FRC",
@@ -2266,10 +3989,22 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
-      "odds": null,
+      "odds": {
+        "h": 4.91,
+        "d": 3.82,
+        "a": 1.58
+      },
       "event_id": 656607,
       "round": 32,
       "round_name": "Round of 64",
+      "ou": {
+        "o25": 1.75,
+        "u25": 1.98
+      },
+      "inj": {
+        "h": 0,
+        "a": 3
+      },
       "api_h2h": {
         "n": 4,
         "w": 2,
@@ -2320,10 +4055,18 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
-      "odds": null,
+      "odds": {
+        "h": 22.5,
+        "d": 11.9,
+        "a": 1.04
+      },
       "event_id": 656587,
       "round": 32,
-      "round_name": "Round of 64"
+      "round_name": "Round of 64",
+      "inj": {
+        "h": 0,
+        "a": 5
+      }
     },
     {
       "div": "FRC",
@@ -2337,10 +4080,18 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
-      "odds": null,
+      "odds": {
+        "h": 32.67,
+        "d": 19.71,
+        "a": 1.02
+      },
       "event_id": 656596,
       "round": 32,
-      "round_name": "Round of 64"
+      "round_name": "Round of 64",
+      "inj": {
+        "h": 0,
+        "a": 3
+      }
     },
     {
       "div": "FRC",
@@ -2668,16 +4419,16 @@ var FOOTYCUPS = {
       "round_name": "Round 5",
       "ai_pred": {
         "res": "H",
-        "ph": 46.9,
-        "pd": 22.0,
-        "pa": 31.1,
-        "xhg": 1.97,
-        "xag": 1.61,
-        "o25": 67.5,
-        "btts": 64.6,
-        "c95": 52.2,
+        "ph": 45.0,
+        "pd": 22.2,
+        "pa": 32.9,
+        "xhg": 1.93,
+        "xag": 1.65,
+        "o25": 67.4,
+        "btts": 64.7,
+        "c95": 51.3,
         "score": "1-1",
-        "conf": 0.47
+        "conf": 0.45
       }
     },
     {
@@ -2697,15 +4448,19 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round 5",
       "venue": "Estadio do Maritimo",
+      "inj": {
+        "h": 1,
+        "a": 0
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 37.8,
+        "ph": 37.6,
         "pd": 24.9,
-        "pa": 37.3,
+        "pa": 37.5,
         "xhg": 1.56,
         "xag": 1.54,
         "o25": 58.8,
-        "btts": 59.3,
+        "btts": 59.4,
         "c95": 45.6,
         "score": "1-1",
         "conf": 0.38
@@ -2764,14 +4519,14 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 48.4,
-        "pd": 24.5,
-        "pa": 27.0,
-        "xhg": 1.74,
+        "ph": 48.3,
+        "pd": 24.6,
+        "pa": 27.2,
+        "xhg": 1.73,
         "xag": 1.29,
         "o25": 57.3,
-        "btts": 57.5,
-        "c95": 49.6,
+        "btts": 57.6,
+        "c95": 49.7,
         "score": "1-1",
         "conf": 0.48
       }
@@ -2794,11 +4549,11 @@ var FOOTYCUPS = {
       "round_name": "Round 5",
       "inj": {
         "h": 0,
-        "a": 3
+        "a": 1
       },
       "ai_pred": {
         "res": "A",
-        "ph": 25.3,
+        "ph": 25.4,
         "pd": 23.5,
         "pa": 51.1,
         "xhg": 1.31,
@@ -2884,12 +4639,12 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 66.8,
+        "ph": 66.7,
         "pd": 18.8,
-        "pa": 14.4,
-        "xhg": 2.26,
+        "pa": 14.5,
+        "xhg": 2.25,
         "xag": 1.07,
-        "o25": 63.1,
+        "o25": 63.0,
         "btts": 56.8,
         "c95": 55.2,
         "score": "2-1",
