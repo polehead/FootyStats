@@ -325,6 +325,42 @@
             </button>
           </div>
         </div>
+        <button
+          type="button"
+          class="mobile-nav-trigger"
+          id="btn-mobile-nav"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="mobile-nav-dialog"
+          aria-label="Open navigation menu"
+        >
+          <span class="mobile-nav-dot" aria-hidden="true"></span>
+          <span class="mobile-nav-current" id="mobile-nav-current-label"
+            >Upcoming</span
+          >
+          <span
+            class="mobile-nav-trigger-badge"
+            id="mobile-nav-trigger-badge"
+            hidden
+            >0</span
+          >
+          <span class="mobile-nav-trigger-sep" aria-hidden="true"></span>
+          <svg
+            class="mobile-nav-trigger-icon"
+            viewBox="0 0 24 24"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="6.5" x2="20" y2="6.5" />
+            <line x1="8" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17.5" x2="20" y2="17.5" />
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -579,6 +615,332 @@
       closedby="any"
       aria-label="Bet Slip"
     ></dialog>
+
+    <!-- Mobile Navigation Bottom Sheet Dialog -->
+    <dialog
+      id="mobile-nav-dialog"
+      class="mobile-nav-dialog"
+      closedby="any"
+      aria-labelledby="mobile-nav-title"
+    >
+      <div class="mobile-nav-sheet">
+        <div class="mobile-nav-handle" aria-hidden="true"></div>
+        <div class="mobile-nav-head">
+          <div class="mobile-nav-head-title">
+            <h2 class="mobile-nav-title" id="mobile-nav-title">Navigation</h2>
+            <span class="mobile-nav-subtitle">Select analysis view</span>
+          </div>
+          <button
+            type="button"
+            class="mobile-nav-close-btn"
+            id="mobile-nav-close-btn"
+            aria-label="Close navigation menu"
+          >
+            &#x2715;
+          </button>
+        </div>
+
+        <nav class="mobile-nav-list" aria-label="Mobile sections">
+          <button
+            type="button"
+            class="mobile-nav-item active"
+            data-tab="fixtures"
+            aria-current="page"
+          >
+            <svg
+              class="mobile-nav-item-icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span class="mobile-nav-item-label">Upcoming Fixtures</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-nav-item"
+            data-tab="cups"
+            aria-current="false"
+          >
+            <svg
+              class="mobile-nav-item-icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+            <span class="mobile-nav-item-label">Cup Fixtures</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-nav-item"
+            data-tab="results"
+            aria-current="false"
+          >
+            <svg
+              class="mobile-nav-item-icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            <span class="mobile-nav-item-label">Results</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-nav-item"
+            data-tab="wins"
+            aria-current="false"
+          >
+            <svg
+              class="mobile-nav-item-icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+            <span class="mobile-nav-item-label">Wins 2+ Goals</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-nav-item"
+            data-tab="corners"
+            aria-current="false"
+          >
+            <svg
+              class="mobile-nav-item-icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+              <line x1="4" y1="22" x2="4" y2="15" />
+            </svg>
+            <span class="mobile-nav-item-label">10+ Corners</span>
+          </button>
+
+          <button
+            type="button"
+            class="mobile-nav-item"
+            data-tab="custom"
+            aria-current="false"
+          >
+            <svg
+              class="mobile-nav-item-icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="21" x2="4" y2="14" />
+              <line x1="4" y1="10" x2="4" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12" y2="3" />
+              <line x1="20" y1="21" x2="20" y2="16" />
+              <line x1="20" y1="12" x2="20" y2="3" />
+              <line x1="1" y1="14" x2="7" y2="14" />
+              <line x1="9" y1="8" x2="15" y2="8" />
+              <line x1="17" y1="16" x2="23" y2="16" />
+            </svg>
+            <span class="mobile-nav-item-label">Custom</span>
+            <span class="mobile-nav-count is-custom" id="mobile-nav-custom-badge"
+              >0</span
+            >
+          </button>
+
+          <button
+            type="button"
+            class="mobile-nav-item"
+            data-tab="coupon"
+            aria-current="false"
+          >
+            <svg
+              class="mobile-nav-item-icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+              <path d="M13 5v2" />
+              <path d="M13 17v2" />
+              <path d="M13 11v2" />
+            </svg>
+            <span class="mobile-nav-item-label">Coupon</span>
+            <span
+              class="mobile-nav-count is-coupon"
+              id="mobile-nav-coupon-badge"
+              hidden
+              >0</span
+            >
+          </button>
+        </nav>
+
+        <div class="mobile-nav-divider" aria-hidden="true"></div>
+
+        <div class="mobile-nav-utilities">
+          <div class="mobile-nav-util-row">
+            <span class="mobile-nav-util-label">Theme</span>
+            <div
+              class="mobile-util-seg"
+              id="mobile-theme-switcher"
+              role="group"
+              aria-label="Color theme"
+            >
+              <button
+                type="button"
+                class="mobile-util-seg-btn theme-btn"
+                data-theme-choice="system"
+                aria-pressed="true"
+              >
+                Auto
+              </button>
+              <button
+                type="button"
+                class="mobile-util-seg-btn theme-btn"
+                data-theme-choice="light"
+                aria-pressed="false"
+              >
+                Light
+              </button>
+              <button
+                type="button"
+                class="mobile-util-seg-btn theme-btn"
+                data-theme-choice="dark"
+                aria-pressed="false"
+              >
+                Dark
+              </button>
+            </div>
+          </div>
+
+          <div class="mobile-nav-util-row">
+            <span class="mobile-nav-util-label">Text Size</span>
+            <div
+              class="mobile-util-seg"
+              id="mobile-text-scale-group"
+              role="group"
+              aria-label="Text size"
+            >
+              <button
+                type="button"
+                class="mobile-util-seg-btn mobile-scale-btn active"
+                data-text-scale-choice="auto"
+                aria-pressed="true"
+              >
+                Auto
+              </button>
+              <button
+                type="button"
+                class="mobile-util-seg-btn mobile-scale-btn"
+                data-text-scale-choice="lg"
+                aria-pressed="false"
+              >
+                L
+              </button>
+              <button
+                type="button"
+                class="mobile-util-seg-btn mobile-scale-btn"
+                data-text-scale-choice="xl"
+                aria-pressed="false"
+              >
+                XL
+              </button>
+              <button
+                type="button"
+                class="mobile-util-seg-btn mobile-scale-btn"
+                data-text-scale-choice="xxl"
+                aria-pressed="false"
+              >
+                XXL
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="mobile-nav-about-btn"
+            id="mobile-btn-open-welcome"
+          >
+            <svg
+              class="mobile-nav-about-icon"
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>About FootyStats &amp; Model Briefing</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Welcome & Match Intelligence Briefing Modal -->
     <dialog

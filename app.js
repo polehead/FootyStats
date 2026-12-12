@@ -199,10 +199,10 @@ const FootyTheme = (function () {
   }
 
   function syncButtons(pref, sysScheme) {
-    const switcher = document.getElementById("theme-switcher");
-    if (!switcher) return;
+    const btns = document.querySelectorAll(".theme-btn[data-theme-choice]");
+    if (!btns || !btns.length) return;
     const sysLabel = sysScheme === "light" ? "Light" : "Dark";
-    switcher.querySelectorAll(".theme-btn").forEach((btn) => {
+    btns.forEach((btn) => {
       const choice = btn.dataset.themeChoice;
       const isActive = choice === pref;
       btn.classList.toggle("active", isActive);
@@ -257,8 +257,9 @@ const FootyTheme = (function () {
     if (initialized) return;
     initialized = true;
 
-    const switcher = document.getElementById("theme-switcher");
-    if (switcher) {
+    ["theme-switcher", "mobile-theme-switcher"].forEach((id) => {
+      const switcher = document.getElementById(id);
+      if (!switcher) return;
       switcher.addEventListener("click", (e) => {
         const btn =
           e.target && e.target.closest
@@ -267,7 +268,7 @@ const FootyTheme = (function () {
         if (!btn) return;
         setPreference(btn.dataset.themeChoice);
       });
-    }
+    });
 
     // Track live OS theme changes without erasing an explicit user override
     if (window.matchMedia) {
@@ -337,17 +338,16 @@ const FootyTextScale = (function () {
       badge.textContent = meta.badge;
       badge.hidden = !meta.badge;
     }
-    const menu = document.getElementById("text-scale-menu");
-    if (menu) {
-      const btns = menu.querySelectorAll(
-        ".text-scale-option[data-text-scale-choice]",
-      );
+    ["text-scale-menu", "mobile-text-scale-group"].forEach((id) => {
+      const container = document.getElementById(id);
+      if (!container || typeof container.querySelectorAll !== "function") return;
+      const btns = container.querySelectorAll("[data-text-scale-choice]");
       btns.forEach((btn) => {
         const isActive = btn.dataset.textScaleChoice === pref;
         btn.classList.toggle("active", isActive);
         btn.setAttribute("aria-pressed", String(isActive));
       });
-    }
+    });
   }
 
   function applyScale(pref, opts) {
@@ -429,6 +429,18 @@ const FootyTextScale = (function () {
         if (e && e.key === "Escape" && !menu.hidden) {
           setMenuOpen(false, { restoreFocus: true });
         }
+      });
+    }
+
+    const mobileScaleGroup = document.getElementById("mobile-text-scale-group");
+    if (mobileScaleGroup) {
+      mobileScaleGroup.addEventListener("click", (e) => {
+        const btn =
+          e && e.target && e.target.closest
+            ? e.target.closest(".mobile-scale-btn[data-text-scale-choice]")
+            : null;
+        if (!btn) return;
+        setPreference(btn.dataset.textScaleChoice);
       });
     }
 
@@ -2912,11 +2924,15 @@ const FootyTextScale = (function () {
   }
 
   function updateCouponBadge() {
-    var badge = document.getElementById("coupon-count-badge");
-    if (!badge) return;
     var count = COUPON_SLIP.length;
-    badge.textContent = count;
-    badge.hidden = count === 0;
+    ["coupon-count-badge", "mobile-nav-coupon-badge", "mobile-nav-trigger-badge"].forEach(
+      function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = count;
+        el.hidden = count === 0;
+      },
+    );
   }
 
   function getCouponLeg(matchId) {
@@ -3825,6 +3841,285 @@ const FootyTextScale = (function () {
     return { init, open, close };
   })();
 
+  // ── Mobile Slim Auto-Hide Bar & Native Bottom Navigation Sheet ──
+  const FootyMobileNav = (function () {
+    const TAB_META = {
+      fixtures: { short: "Upcoming", full: "Upcoming Fixtures" },
+      cups: { short: "Cups", full: "Cup Fixtures" },
+      results: { short: "Results", full: "Results" },
+      wins: { short: "Wins 2+", full: "Wins 2+ Goals" },
+      corners: { short: "10+ Corners", full: "10+ Corners" },
+      custom: { short: "Custom", full: "Custom" },
+      coupon: { short: "Coupon", full: "Coupon" },
+    };
+
+    let initialized = false;
+    let handoffToWelcome = false;
+    let openedByKeyboard = false;
+    let headerHidden = false;
+
+    function getHeader() {
+      return document.querySelector(".site-header");
+    }
+
+    function isMobileViewport() {
+      return Boolean(
+        window.matchMedia && window.matchMedia("(max-width: 768px)").matches,
+      );
+    }
+
+    function hasKeyboardFocusInHeader(header) {
+      const active = document.activeElement;
+      if (!active || !header.contains(active)) return false;
+      if (typeof active.matches === "function") {
+        try {
+          return active.matches(":focus-visible");
+        } catch (_) {}
+      }
+      return true;
+    }
+
+    function setHeaderHidden(hidden) {
+      const header = getHeader();
+      if (!header) return;
+      const dlg = $("mobile-nav-dialog");
+      const shouldHide =
+        Boolean(hidden) &&
+        isMobileViewport() &&
+        !(dlg && FootyDialogs.isOpen(dlg)) &&
+        !hasKeyboardFocusInHeader(header) &&
+        typeof window.getComputedStyle === "function" &&
+        window.getComputedStyle(header).position === "sticky";
+      if (
+        shouldHide &&
+        document.activeElement &&
+        header.contains(document.activeElement) &&
+        typeof document.activeElement.blur === "function"
+      ) {
+        try {
+          document.activeElement.blur();
+        } catch (_) {}
+      }
+      if (shouldHide === headerHidden) return;
+      headerHidden = shouldHide;
+      header.classList.toggle("is-nav-hidden", shouldHide);
+    }
+
+    function syncActiveTab(tabKey) {
+      const meta = TAB_META[tabKey] || { short: "Menu", full: "Navigation" };
+      const labelEl = $("mobile-nav-current-label");
+      const triggerBtn = $("btn-mobile-nav");
+      if (labelEl) labelEl.textContent = meta.short;
+      if (triggerBtn) {
+        triggerBtn.setAttribute(
+          "aria-label",
+          "Open navigation menu — current section: " + meta.full,
+        );
+      }
+      document
+        .querySelectorAll(".mobile-nav-item[data-tab]")
+        .forEach((item) => {
+          const isActive = item.dataset.tab === tabKey;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-current", isActive ? "page" : "false");
+        });
+    }
+
+    function open(fromKeyboard) {
+      const dlg = $("mobile-nav-dialog");
+      const triggerBtn = $("btn-mobile-nav");
+      if (!dlg || typeof dlg.showModal !== "function") return false;
+      handoffToWelcome = false;
+      openedByKeyboard = Boolean(fromKeyboard);
+      setHeaderHidden(false);
+      syncActiveTab(activeTab);
+      FootyDialogs.enhanceModal(dlg);
+      FootyDialogs.open(dlg, { modal: true });
+      if (triggerBtn) triggerBtn.setAttribute("aria-expanded", "true");
+      if (openedByKeyboard) {
+        const activeItem =
+          dlg.querySelector(".mobile-nav-item.active") ||
+          $("mobile-nav-close-btn");
+        if (activeItem && typeof activeItem.focus === "function") {
+          try {
+            activeItem.focus();
+          } catch (_) {}
+        }
+      }
+      return true;
+    }
+
+    function close() {
+      const dlg = $("mobile-nav-dialog");
+      if (!dlg) return Promise.resolve();
+      return Promise.resolve(FootyDialogs.close(dlg));
+    }
+
+    function initScrollAutoHide() {
+      let lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      let anchorY = lastY;
+      let lastDir = 0; // 1 = down, -1 = up
+      let rafId = 0;
+
+      const onFrame = () => {
+        rafId = 0;
+        if (!isMobileViewport()) {
+          setHeaderHidden(false);
+          return;
+        }
+        const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        if (y <= 56) {
+          setHeaderHidden(false);
+          lastY = y;
+          anchorY = y;
+          lastDir = 0;
+          return;
+        }
+        const delta = y - lastY;
+        if (Math.abs(delta) < 2) return;
+
+        if (delta > 0) {
+          if (lastDir !== 1) {
+            anchorY = lastY;
+            lastDir = 1;
+          }
+          if (y > 72 && y - anchorY >= 18) {
+            setHeaderHidden(true);
+          }
+        } else {
+          if (lastDir !== -1) {
+            anchorY = lastY;
+            lastDir = -1;
+          }
+          if (anchorY - y >= 10) {
+            setHeaderHidden(false);
+          }
+        }
+        lastY = y;
+      };
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (rafId) return;
+          if (typeof window.requestAnimationFrame === "function") {
+            rafId = window.requestAnimationFrame(onFrame);
+          } else {
+            onFrame();
+          }
+        },
+        { passive: true },
+      );
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia("(max-width: 768px)");
+        const onViewportChange = () => {
+          if (!mq.matches) {
+            setHeaderHidden(false);
+            const dlg = $("mobile-nav-dialog");
+            if (dlg && FootyDialogs.isOpen(dlg)) {
+              close();
+            }
+          }
+        };
+        if (typeof mq.addEventListener === "function") {
+          mq.addEventListener("change", onViewportChange);
+        } else if (typeof mq.addListener === "function") {
+          mq.addListener(onViewportChange);
+        }
+      }
+    }
+
+    function init() {
+      if (initialized) return;
+      initialized = true;
+
+      const triggerBtn = $("btn-mobile-nav");
+      const dlg = $("mobile-nav-dialog");
+      const closeBtn = $("mobile-nav-close-btn");
+      const aboutBtn = $("mobile-btn-open-welcome");
+
+      if (triggerBtn) {
+        triggerBtn.addEventListener("click", (e) => {
+          if (dlg && FootyDialogs.isOpen(dlg)) {
+            close();
+          } else {
+            const isKeyboard = Boolean(e && e.detail === 0);
+            open(isKeyboard);
+          }
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => close());
+      }
+
+      if (dlg) {
+        dlg.addEventListener("click", (e) => {
+          const item =
+            e.target && e.target.closest
+              ? e.target.closest(".mobile-nav-item[data-tab]")
+              : null;
+          if (!item) return;
+          const tabKey = item.dataset.tab;
+          const canonicalBtn = document.querySelector(
+            '.tab-btn[data-tab="' + tabKey + '"]',
+          );
+          if (canonicalBtn && typeof canonicalBtn.click === "function") {
+            canonicalBtn.click();
+          }
+          close();
+          setHeaderHidden(false);
+          try {
+            const reduced =
+              window.matchMedia &&
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({
+              top: 0,
+              behavior: reduced ? "auto" : "smooth",
+            });
+          } catch (_) {}
+        });
+
+        dlg.addEventListener("close", () => {
+          const restoreKeyboardFocus = openedByKeyboard;
+          openedByKeyboard = false;
+          if (triggerBtn) triggerBtn.setAttribute("aria-expanded", "false");
+          if (handoffToWelcome) {
+            handoffToWelcome = false;
+            FootyWelcome.open(restoreKeyboardFocus && triggerBtn ? triggerBtn : null);
+            return;
+          }
+          if (restoreKeyboardFocus && triggerBtn && typeof triggerBtn.focus === "function") {
+            try {
+              triggerBtn.focus();
+            } catch (_) {}
+          } else if (
+            triggerBtn &&
+            document.activeElement === triggerBtn &&
+            typeof triggerBtn.blur === "function"
+          ) {
+            try {
+              triggerBtn.blur();
+            } catch (_) {}
+          }
+        });
+      }
+
+      if (aboutBtn) {
+        aboutBtn.addEventListener("click", () => {
+          handoffToWelcome = true;
+          close();
+        });
+      }
+
+      syncActiveTab(activeTab);
+      initScrollAutoHide();
+    }
+
+    return { init, open, close, syncActiveTab, setHeaderHidden };
+  })();
+
   // ── Init ──────────────────────────────────────────────────────
   (function init() {
     computeTeamStats();
@@ -3869,6 +4164,7 @@ const FootyTextScale = (function () {
     FootyTheme.init();
     FootyTextScale.init();
     bindEvents();
+    FootyMobileNav.init();
     render();
     if (!FootyWelcome.init()) {
       initMobileNavPeek();
@@ -3888,6 +4184,8 @@ const FootyTextScale = (function () {
         btn.setAttribute("aria-selected", "true");
         if ($main && btn.id) $main.setAttribute("aria-labelledby", btn.id);
         activeTab = btn.dataset.tab;
+        FootyMobileNav.syncActiveTab(activeTab);
+        FootyMobileNav.setHeaderHidden(false);
         const nowIsCup = activeTab === "cups";
         if (prevIsCup !== nowIsCup) {
           fLeague = "";
@@ -5427,6 +5725,8 @@ const FootyTextScale = (function () {
 
     // Update custom badge
     $customBadge.textContent = nCustom;
+    const $mobileCustomBadge = $("mobile-nav-custom-badge");
+    if ($mobileCustomBadge) $mobileCustomBadge.textContent = nCustom;
     const hasCriteria = isCustom && hasCustomScorelineCriteria();
     if (isCustom) {
       $customBanner.classList.toggle("visible", hasCriteria);
