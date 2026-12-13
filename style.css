@@ -2335,7 +2335,7 @@ dialog::backdrop {
   border-color: rgba(255, 106, 0, 0.34);
 }
 
-/* ── Row 2: Dead-Center Scoreboard Matchup Stage ────────────────── */
+/* ── Row 2: Broadcast Symmetric Scoreboard Matchup Stage ────────── */
 .fixture-teams {
   display: flex;
   flex-direction: column;
@@ -2343,57 +2343,51 @@ dialog::backdrop {
   background: rgba(7, 10, 18, 0.64);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 6px;
-  padding: 10px 12px;
+  padding: 11px 10px 10px;
 }
 
 .fixture-scoreboard-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
+  align-items: start;
+  column-gap: 8px;
 }
 
 .fixture-team {
   min-inline-size: 0;
   display: flex;
-  align-items: center;
-}
-
-.fixture-team.home {
-  justify-content: flex-end;
-  text-align: right;
-}
-
-.fixture-team.away {
-  justify-content: flex-start;
-  text-align: left;
+  justify-content: center;
+  text-align: center;
 }
 
 .fixture-team-name {
   font-family: var(--font-metrics);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: clamp(0.76rem, 3.5cqi, 0.9rem);
   color: #f3f7fc;
-  letter-spacing: -0.01em;
-  line-height: 1.22;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
   overflow-wrap: break-word;
   min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .fixture-vs {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 36px;
-  padding: 4px 8px;
+  align-self: center;
+  min-inline-size: 28px;
+  padding: 3px 6px;
   border-radius: 5px;
   background: rgba(15, 21, 36, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-metrics);
-  font-size: max(0.58rem, var(--fs-floor));
+  font-size: max(0.56rem, var(--fs-floor));
   font-weight: 700;
   color: #7c8aa3;
-  letter-spacing: 1.4px;
+  letter-spacing: 1px;
   line-height: 1;
   flex-shrink: 0;
 }
@@ -2401,71 +2395,53 @@ dialog::backdrop {
 .fixture-meta-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-  align-items: start;
+  align-items: center;
+  row-gap: 5px;
   column-gap: 10px;
   padding-block-start: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.055);
 }
 
 .fixture-meta-divider {
+  grid-column: 2;
+  grid-row: 1;
   align-self: stretch;
   background: rgba(255, 255, 255, 0.06);
 }
 
-.fixture-team-meta {
+.fixture-meta-row.has-two-rows .fixture-meta-divider {
+  grid-row: 1 / span 2;
+}
+
+.fixture-meta-cell {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 4px 5px;
   min-inline-size: 0;
   max-inline-size: 100%;
+  text-align: center;
 }
 
-.fixture-team-meta.home,
-.fixture-team.home .fixture-team-meta {
-  flex-direction: row-reverse;
-  justify-content: flex-start;
-  text-align: right;
+.fixture-meta-cell.home {
+  grid-column: 1;
 }
 
-.fixture-team-meta.away,
-.fixture-team.away .fixture-team-meta {
-  flex-direction: row;
-  justify-content: flex-start;
-  text-align: left;
+.fixture-meta-cell.away {
+  grid-column: 3;
 }
 
-.fixture-meta-row.is-cup .fixture-team-meta {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  gap: 4px;
+.fixture-meta-cell.is-badges {
+  grid-row: 1;
 }
 
-.fixture-meta-row.is-cup .fixture-team-meta.home {
-  align-items: flex-end;
+.fixture-meta-cell.is-stats {
+  grid-row: 2;
 }
 
-.fixture-meta-row.is-cup .fixture-team-meta.away {
-  align-items: flex-start;
-}
-
-.fixture-meta-badges {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 5px;
-  max-inline-size: 100%;
-  min-inline-size: 0;
-}
-
-.fixture-team-meta.home .fixture-meta-badges {
-  flex-direction: row-reverse;
-  justify-content: flex-start;
-}
-
-.fixture-team-meta.away .fixture-meta-badges {
-  flex-direction: row;
-  justify-content: flex-start;
+.fixture-meta-row:not(.has-badges) .fixture-meta-cell.is-stats {
+  grid-row: 1;
 }
 
 .fixture-stats-hint {
@@ -2970,25 +2946,25 @@ dialog::backdrop {
 /* Container-query adaptive card typography & density */
 @container fixture-card (max-width: 350px) {
   .fixture-teams {
-    padding: 9px 10px;
+    padding: 9px 8px;
     gap: 7px;
   }
 
   .fixture-scoreboard-row {
-    gap: 8px;
+    column-gap: 6px;
   }
 
   .fixture-team-row {
-    gap: 6px;
+    gap: 5px;
   }
 
   .fixture-team-name {
-    font-size: 0.82rem;
+    font-size: clamp(0.74rem, 3.6cqi, 0.84rem);
   }
 
   .fixture-vs {
-    min-inline-size: 30px;
-    padding: 3px 6px;
+    min-inline-size: 26px;
+    padding: 3px 5px;
     font-size: max(0.54rem, var(--fs-floor));
   }
 
@@ -3001,9 +2977,9 @@ dialog::backdrop {
   .fixture-team-crest,
   .fixture-team-badge-fallback,
   .fixture-team-crest-fallback {
-    width: 22px;
-    height: 22px;
-    font-size: 9px;
+    width: 26px;
+    height: 26px;
+    font-size: 10px;
   }
 
   .fixture-market-tile {
@@ -3040,21 +3016,21 @@ dialog::backdrop {
   }
 
   .fixture-teams {
-    padding: 9px 10px;
+    padding: 9px 8px;
     gap: 7px;
   }
 
   .fixture-scoreboard-row {
-    gap: 8px;
+    column-gap: 6px;
   }
 
   .fixture-team-name {
-    font-size: 0.82rem;
+    font-size: clamp(0.74rem, 3.6cqi, 0.84rem);
   }
 
   .fixture-vs {
-    min-inline-size: 30px;
-    padding: 3px 6px;
+    min-inline-size: 26px;
+    padding: 3px 5px;
     font-size: max(0.54rem, var(--fs-floor));
   }
 
@@ -5190,28 +5166,23 @@ dialog::backdrop {
   color: var(--neon-magenta);
 }
 
-/* 2. Fixtures Cards */
+/* 2. Fixtures Cards (Broadcast Symmetric Stage: Crest Above Name) */
 .fixture-team-row {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
-}
-
-.fixture-team.home .fixture-team-row {
-  justify-content: flex-end;
-}
-
-.fixture-team.away .fixture-team-row {
-  justify-content: flex-start;
 }
 
 .fixture-team-badge,
 .fixture-team-crest {
   display: block;
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   aspect-ratio: 1 / 1;
   object-fit: contain;
   flex-shrink: 0;
@@ -5220,10 +5191,10 @@ dialog::backdrop {
 
 .fixture-team-badge-fallback,
 .fixture-team-crest-fallback {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 /* 3. Coupon Cards & Bet Builder */
@@ -5369,10 +5340,6 @@ dialog::backdrop {
     height: 22px;
   }
 
-  .fixture-team-badge,
-  .fixture-team-crest,
-  .fixture-team-badge-fallback,
-  .fixture-team-crest-fallback,
   .coupon-team-badge,
   .coupon-team-crest,
   .coupon-team-badge-fallback,
@@ -10285,7 +10252,7 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  max-width: 158px;
+  max-width: min(220px, 100%);
   padding: 2px 7px;
   border-radius: 999px;
   background: rgba(0, 240, 255, 0.08);
@@ -11192,7 +11159,6 @@ dialog::backdrop {
 }
 
 /* Variable text-size reflow safeguards (WCAG 2.2 SC 1.4.4 / 1.4.10) */
-.fixture-team-name,
 .result-team-name,
 .cup-res-tname {
   min-width: 0;

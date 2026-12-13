@@ -9403,28 +9403,38 @@ const FootyTextScale = (function () {
     var venueTitle = fix.venue ? String(fix.venue).trim() : "";
     var homeBadgesHtml = homeRankHtml + homeInjHtml;
     var awayBadgesHtml = awayRankHtml + awayInjHtml;
-    var homeMetaHtml = isCup
-      ? (homeBadgesHtml
-          ? '<div class="fixture-meta-badges">' + homeBadgesHtml + "</div>"
-          : "") + homeStats
-      : homeRankHtml + homeStats + homeInjHtml;
-    var awayMetaHtml = isCup
-      ? (awayBadgesHtml
-          ? '<div class="fixture-meta-badges">' + awayBadgesHtml + "</div>"
-          : "") + awayStats
-      : awayRankHtml + awayStats + awayInjHtml;
+    var hasBadgesRow = Boolean(homeBadgesHtml || awayBadgesHtml);
+    var hasStatsRow = Boolean(homeStats || awayStats);
+    var metaRowClasses = "fixture-meta-row";
+    if (isCup) metaRowClasses += " is-cup";
+    if (hasBadgesRow) metaRowClasses += " has-badges";
+    if (hasBadgesRow && hasStatsRow) metaRowClasses += " has-two-rows";
     var fixtureMetaRowHtml =
-      homeMetaHtml || awayMetaHtml
-        ? '<div class="fixture-meta-row' +
-          (isCup ? " is-cup" : "") +
+      hasBadgesRow || hasStatsRow
+        ? '<div class="' +
+          metaRowClasses +
           '">' +
-          '<div class="fixture-team-meta home">' +
-          homeMetaHtml +
-          "</div>" +
+          (hasBadgesRow
+            ? '<div class="fixture-meta-cell is-badges home">' +
+              homeBadgesHtml +
+              "</div>"
+            : "") +
+          (hasStatsRow
+            ? '<div class="fixture-meta-cell is-stats home">' +
+              homeStats +
+              "</div>"
+            : "") +
           '<span class="fixture-meta-divider" aria-hidden="true"></span>' +
-          '<div class="fixture-team-meta away">' +
-          awayMetaHtml +
-          "</div>" +
+          (hasBadgesRow
+            ? '<div class="fixture-meta-cell is-badges away">' +
+              awayBadgesHtml +
+              "</div>"
+            : "") +
+          (hasStatsRow
+            ? '<div class="fixture-meta-cell is-stats away">' +
+              awayStats +
+              "</div>"
+            : "") +
           "</div>"
         : "";
 
@@ -9466,10 +9476,10 @@ const FootyTextScale = (function () {
       '<div class="fixture-scoreboard-row">' +
       '<div class="fixture-team home">' +
       '<div class="fixture-team-row">' +
+      getTeamBadgeHtml(home, "fixture-team-badge") +
       '<span class="fixture-team-name">' +
       esc(home) +
       "</span>" +
-      getTeamBadgeHtml(home, "fixture-team-badge") +
       "</div>" +
       "</div>" +
       '<div class="fixture-vs" aria-hidden="true">VS</div>' +
