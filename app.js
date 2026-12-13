@@ -8451,11 +8451,11 @@ const FootyTextScale = (function () {
       `<span class="result-verdict-text">${verdictText}</span>` +
       `</div>` +
       `</div>` +
-      // Dead-center grid scoreboard
+      // Broadcast symmetric scoreboard (crest above team name)
       `<div class="result-scoreboard">` +
       `<div class="result-team home">` +
-      `<span class="result-team-name">${esc(res.home)}</span>` +
       homeCrestHtml +
+      `<span class="result-team-name">${esc(res.home)}</span>` +
       `</div>` +
       `<div class="result-score-block">` +
       `<div class="result-ft-score">${res.fthg}–${res.ftag}</div>` +
