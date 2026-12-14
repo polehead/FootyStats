@@ -57,6 +57,7 @@ MODEL_WEIGHTS_JS = "model_weights.js"
 SEASON_2627 = "26/27"
 
 EPS = 1e-6
+BTTS_QUAL_THRESH = 0.58
 
 
 # ── Utilities & Math Helpers ───────────────────────────────────────
@@ -2289,16 +2290,16 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         "ht05": binary_metrics(base_ht05, y_ht05, 0.65),
         "ht15": binary_metrics(base_ht15, y_ht15, 0.45),
         "c10": binary_metrics(base_c10[c_mask], y_c10[c_mask], 0.50),
-        "btts": binary_metrics(base_btts, y_btts, 0.60),
+        "btts": binary_metrics(base_btts, y_btts, BTTS_QUAL_THRESH),
     }
     m_chal = {
         "1x2": multiclass_metrics(chal_1x2, y_1x2),
         "ht05": binary_metrics(chal_ht05, y_ht05, 0.65),
         "ht15": binary_metrics(chal_ht15, y_ht15, 0.45),
         "c10": binary_metrics(chal_c10[c_mask], y_c10[c_mask], 0.50),
-        "btts": binary_metrics(chal_btts, y_btts, 0.60),
+        "btts": binary_metrics(chal_btts, y_btts, BTTS_QUAL_THRESH),
     }
-    m_btts_legacy = binary_metrics(legacy_btts_arr, y_btts, 0.60)
+    m_btts_legacy = binary_metrics(legacy_btts_arr, y_btts, BTTS_QUAL_THRESH)
 
     # Champion vs Challenger Gate (per-market!)
     prev_markets = (champion or {}).get("markets") or {}
@@ -2348,7 +2349,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
     print(
         f"  [BTTS ref] Flat team/H2H LL={m_btts_legacy['ll']:.4f} Brier={m_btts_legacy['brier']:.4f} | "
         f"Actual={m_chal['btts']['actual']:.1f}% MeanP={m_chal['btts']['mean_p']:.1f}% "
-        f">=60% Hit={m_chal['btts']['q_hit']:.1f}% ({m_chal['btts']['q_n']})"
+        f">={int(round(BTTS_QUAL_THRESH * 100))}% Hit={m_chal['btts']['q_hit']:.1f}% ({m_chal['btts']['q_n']})"
     )
 
     # ── Fit Final Full-History Models (19/20 - Today) for Upcoming Fixtures ──
@@ -2497,8 +2498,8 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
             m_cup_raw_ht05 = binary_metrics(p_raw_ht05, y_c_ht05, 0.65)
             m_cup_safe_ht05 = binary_metrics(p_safe_ht05, y_c_ht05, 0.65)
             m_cup_safe_ht15 = binary_metrics(p_safe_ht15, y_c_ht15, 0.45)
-            m_cup_raw_btts = binary_metrics(p_raw_btts, y_c_btts, 0.60)
-            m_cup_safe_btts = binary_metrics(p_safe_btts, y_c_btts, 0.60)
+            m_cup_raw_btts = binary_metrics(p_raw_btts, y_c_btts, BTTS_QUAL_THRESH)
+            m_cup_safe_btts = binary_metrics(p_safe_btts, y_c_btts, BTTS_QUAL_THRESH)
 
             # Cross-tier subset metrics (where domestic vs lower-tier safeguard really shines)
             ct_idx = [idx for idx, r in enumerate(cup_res_safe_samples) if r["home_tier"] != r["away_tier"]]
@@ -2538,7 +2539,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
             )
             print(
                 f"  [BTTS YES ] Raw LL={m_cup_raw_btts['ll']:.4f}  -->  Cup-Aware LL={m_cup_safe_btts['ll']:.4f} "
-                f"(Actual {m_cup_safe_btts['actual']:.1f}%, MeanP {m_cup_safe_btts['mean_p']:.1f}%, >=60% Hit {m_cup_safe_btts['q_hit']:.1f}% [{m_cup_safe_btts['q_n']}])"
+                f"(Actual {m_cup_safe_btts['actual']:.1f}%, MeanP {m_cup_safe_btts['mean_p']:.1f}%, >={int(round(BTTS_QUAL_THRESH * 100))}% Hit {m_cup_safe_btts['q_hit']:.1f}% [{m_cup_safe_btts['q_n']}])"
             )
 
     # Compact causal OOF Tier 3 ML predictions for completed 26/27 Results verification

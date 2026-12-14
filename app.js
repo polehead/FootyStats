@@ -2019,6 +2019,9 @@ const FootyTextScale = (function () {
     };
   }
 
+  // Unified BTTS Yes qualifying & high-signal threshold (aligned with train_model.py BTTS_QUAL_THRESH)
+  const BTTS_PICK_THRESH = 58;
+
   // Exact closed-form Dixon-Coles P(H >= 1 and A >= 1), matching train_model.py
   function dixonColesBtts(lam, mu, rho) {
     lam = Math.max(0.25, Math.min(4.2, lam));
@@ -6493,11 +6496,11 @@ const FootyTextScale = (function () {
         '<span class="sub-metric-divider">·</span>' +
         '<div class="coupon-sub-metric" title="Self-learning Both Teams to Score (Yes) probability">' +
         '<span class="sub-metric-dot' +
-        (bttsPct !== null && bttsPct >= 60 ? " high" : "") +
+        (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH ? " high" : "") +
         '"></span>' +
         '<span class="sub-metric-label">BTTS:</span>' +
         '<strong class="sub-metric-val' +
-        (bttsPct !== null && bttsPct >= 60 ? " high" : "") +
+        (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH ? " high" : "") +
         '">' +
         (bttsPct !== null ? bttsPct + "%" : "—") +
         "</strong>" +
@@ -6800,11 +6803,11 @@ const FootyTextScale = (function () {
                 '<span class="sub-metric-divider">·</span>' +
                 '<div class="coupon-sub-metric" title="Both Teams to Score (Yes) probability">' +
                 '<span class="sub-metric-dot' +
-                (bttsPct !== null && bttsPct >= 60 ? " high" : "") +
+                (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH ? " high" : "") +
                 '"></span>' +
                 '<span class="sub-metric-label">BTTS:</span> ' +
                 '<strong class="sub-metric-val' +
-                (bttsPct !== null && bttsPct >= 60 ? " high" : "") +
+                (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH ? " high" : "") +
                 '">' +
                 (bttsPct !== null ? bttsPct + "%" : "—") +
                 "</strong>" +
@@ -7686,7 +7689,7 @@ const FootyTextScale = (function () {
           : "") +
         (bttsm
           ? `<div class="cup-insight-box">` +
-            `<span class="cup-insight-lbl">BTTS Yes (&ge;60%)</span>` +
+            `<span class="cup-insight-lbl">BTTS Yes (&ge;${bttsm.thresh || BTTS_PICK_THRESH}%)</span>` +
             `<strong class="cup-insight-val">${bttsm.q_n ? bttsm.q_hit + "% Hit" : "—"}</strong>` +
             `<span class="cup-insight-sub">Actual ${bttsm.actual}% vs Model ${bttsm.mean_p}% &middot; LL ${bttsm.ll}</span>` +
             `</div>`
@@ -7941,7 +7944,7 @@ const FootyTextScale = (function () {
       const actualC10 = hasCorners && (m[M.C10] === 1 || totalCorners >= 10);
 
       const bttsProb = pred.probBtts != null ? pred.probBtts : 0;
-      const bttsPick = bttsProb >= 60;
+      const bttsPick = bttsProb >= BTTS_PICK_THRESH;
       const actualBtts = (m[M.FTHG] || 0) >= 1 && (m[M.FTAG] || 0) >= 1;
 
       let actualLabel = "Draw";
@@ -8079,10 +8082,10 @@ const FootyTextScale = (function () {
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill magenta" style="width:${htO15Picks.length ? Math.min(100, Math.max(5, Number(htO15Pct))) : 0}%"></div></div>` +
       `</div>` +
       // KPI 6: BTTS Yes Hit Rate
-      `<div class="results-kpi-card accent-blue" title="Zero-lookahead Both Teams to Score (Yes) hit rate on ≥60% self-learning model picks">` +
+      `<div class="results-kpi-card accent-blue" title="Zero-lookahead Both Teams to Score (Yes) hit rate on ≥${BTTS_PICK_THRESH}% self-learning model picks">` +
       `<div class="results-kpi-label">BTTS Yes Hit Rate</div>` +
       `<div class="results-kpi-val">${bttsPicks.length ? bttsPct + "%" : "—"}</div>` +
-      `<div class="results-kpi-meta"><span class="kpi-count">${bttsHits} ${bttsHits === 1 ? "Hit" : "Hits"}</span> / ${bttsPicks.length} Qualified (≥60%)</div>` +
+      `<div class="results-kpi-meta"><span class="kpi-count">${bttsHits} ${bttsHits === 1 ? "Hit" : "Hits"}</span> / ${bttsPicks.length} Qualified (≥${BTTS_PICK_THRESH}%)</div>` +
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill blue" style="width:${bttsPicks.length ? Math.min(100, Math.max(5, Number(bttsPct))) : 0}%"></div></div>` +
       `</div>`;
 
@@ -9164,7 +9167,7 @@ const FootyTextScale = (function () {
           : Math.round((100 - bttsVal) * 10) / 10;
       var bttsPctM = Math.round(bttsVal);
       var bttsColor =
-        bttsVal >= 60
+        bttsVal >= BTTS_PICK_THRESH
           ? "var(--neon-green)"
           : bttsVal >= 48
             ? "var(--neon-yellow)"
