@@ -213,6 +213,11 @@ const FootyTheme = (function () {
         btn.setAttribute("aria-label", autoTip);
       }
     });
+    const mobileSwitcher = document.getElementById("mobile-theme-switcher");
+    if (mobileSwitcher) {
+      const activeIdx = pref === "light" ? 1 : pref === "dark" ? 2 : 0;
+      mobileSwitcher.setAttribute("data-active-index", String(activeIdx));
+    }
   }
 
   function applyTheme(pref, opts) {
@@ -348,6 +353,12 @@ const FootyTextScale = (function () {
         btn.setAttribute("aria-pressed", String(isActive));
       });
     });
+    const mobileScaleGroup = document.getElementById("mobile-text-scale-group");
+    if (mobileScaleGroup) {
+      const scaleIdx =
+        pref === "lg" ? 1 : pref === "xl" ? 2 : pref === "xxl" ? 3 : 0;
+      mobileScaleGroup.setAttribute("data-active-index", String(scaleIdx));
+    }
   }
 
   function applyScale(pref, opts) {
