@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-15T00:59:44Z",
+  "updated": "2026-12-15T06:24:51Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -153,9 +153,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Eredivisie",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 1.45,
-        "d": 4.53,
-        "a": 5.98
+        "h": 1.44,
+        "d": 4.6,
+        "a": 6.15
       },
       "event_id": 601318,
       "round": 6,
@@ -165,11 +165,11 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.52,
-        "o25": 1.55,
-        "u25": 2.3,
-        "o35": 2.38,
-        "u35": 1.51
+        "u15": 4.6,
+        "o25": 1.54,
+        "u25": 2.32,
+        "o35": 2.35,
+        "u35": 1.52
       },
       "venue": "Johan Cruijff Arena",
       "inj": {
@@ -179,16 +179,16 @@ var FOOTYCUPS = {
       "ai_preview": "**AFC Ajax bring the heat at home, but Getafe are scrappy enough to make life difficult** 🔥 The Dutch giants are flying high in Conference League form, while the Madrid outfit are limping in with just one win in five.\n\nAjax sit pretty with three wins in their last five, though they've suffered a couple of hiccups. Getafe, meanwhile, are all over the place — one win, one draw, three losses in that stretch, and they've conceded nine goals in three straight defeats. That's the kind of defensive fragility that gets exposed on European nights.\n\nKey storylines:\n\n- **Ajax's attacking depth** — with Berghuis, Brandt, and Arokodare all firing, they should carve out chances despite injuries to key players like Mokio and Dolberg.\n\n- **Getafe's defensive crisis** — missing Carvajal, Djené, and Femenía leaves a threadbare backline that will struggle to contain Ajax's wide play.\n\n- **Set-piece battle** — both teams light up the stats sheet here; expect Blind and Baas to test Getafe's aerial organization.\n\nExpected lineups:\n\n- **AFC Ajax**: M. Paes, Y. Baas, D. Janse, D. Blind, L. Rosa, O. Gloukh, S. Amrabat, D. Klaassen, T. Arokodare, J. Brandt, S. Berghuis\n\n- **Getafe**: D. Soria, A. García, N. Gudelj, S. Boselli, J. Mojica, M. Martín, F. Serrano, A. Risco, M. M. Soumano, M. Satriano, E. Ünal\n\nPrediction:\n\n**1-1 draw** — Ajax dominate the ball but Getafe's compact shape and Soria's saves frustrate the hosts.",
       "ai_pred": {
         "res": "H",
-        "ph": 63.6,
-        "pd": 20.6,
-        "pa": 15.8,
+        "ph": 64.7,
+        "pd": 20.2,
+        "pa": 15.1,
         "xhg": 1.78,
-        "xag": 1.03,
-        "o25": 59.3,
+        "xag": 1.04,
+        "o25": 59.7,
         "btts": 54.5,
         "c95": 46.7,
         "score": "1-1",
-        "conf": 0.64
+        "conf": 0.65
       },
       "api_h2h": {
         "n": 2,
@@ -228,8 +228,8 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.18,
-        "d": 6.98,
-        "a": 12.01
+        "d": 7.02,
+        "a": 11.87
       },
       "event_id": 601328,
       "round": 6,
@@ -239,9 +239,9 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.46,
+        "u15": 6.5,
         "o25": 1.32,
-        "u25": 3.08,
+        "u25": 3.09,
         "o35": 1.83,
         "u35": 1.87
       },
@@ -253,13 +253,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Atalanta are rolling, and Mjällby are barely hanging on** — this is as mismatched as Conference League round 6 gets. 🔴⚫\n\nThe Italians have won four of their last five with a commanding 6-1 demolition of Riga; the Swedish side? Three losses in their last five with a combined -4 goal difference. Home fortress advantage, elite finishing, and a defensive wall versus a team just trying to survive.\n\nKey storylines:\n\n- **Atalanta's attack is clinical** — they've scored 11 in three games and **De Ketelaere**, **Krstović**, and **Rowe** will feast on a leaky Mjällby backline\n- **Mjällby's injury crisis deepens** — without **Stavitski** and **Dalsgaard**, the defensive structure crumbles further\n- **Third straight dominant performance** — Atalanta are chasing rhythm and rhythm breeds ruthlessness\n\nExpected lineups:\n\n- **Atalanta**: Sportiello, Scalvini, Bellanova, Kolašinac, Kristensen, Zalewski, Zappacosta, De Ketelaere, Gaetano, Krstović, Rowe\n\n- **Mjällby AIF**: Lundin, Norén, Iqbal, Miettinen, Pettersson, Granath, Gustavsson, Gustafson, Enggård, Youssef, Bergström\n\nPrediction:\n\n**Atalanta 3–0 Mjällby AIF**\n\nOne-sided affair in Bergamo. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 79.0,
+        "ph": 78.9,
         "pd": 13.3,
-        "pa": 7.7,
-        "xhg": 3.2,
+        "pa": 7.8,
+        "xhg": 3.19,
         "xag": 0.54,
-        "o25": 70.0,
-        "btts": 49.1,
+        "o25": 70.1,
+        "btts": 49.8,
         "c95": 47.7,
         "score": "3-0",
         "conf": 0.79
@@ -280,7 +280,7 @@ var FOOTYCUPS = {
       "odds": {
         "h": 1.67,
         "d": 3.97,
-        "a": 4.5
+        "a": 4.48
       },
       "event_id": 601334,
       "round": 6,
@@ -298,9 +298,9 @@ var FOOTYCUPS = {
       "ai_preview": "**CSKA Sofia's rolling at home, but Thun's injury crisis is real** — this Conference League clash has all the makings of a grinding European battle. 🏟️\n\nSofia's on a three-game winning streak (1-0, 1-0, then a loss to Trabzonspor), while Thun is limping in with one win in five and no depth left in the squad. Five missing bodies is brutal prep for a road trip.\n\nKey storylines:\n\n- **CSKA Sofia's** home form and attack firepower should put them on the front foot against an injury-ravaged Thun side\n- **FC Thun** missing five starters (Saiz, Montolio, Bamert, Dähler, Christoffersson) will shuffle their entire XI; expect defensive vulnerability\n- **L. Godoy** and **I. Pittas** lead Sofia's forward press; Thun's makeshift backline will struggle to handle the tempo\n\nExpected lineups:\n\n- **CSKA Sofia**: F. Lapoukhov, Á. Martino, F. Rodríguez, D. Almeida, T. Ouorou, B. Jordão, M. Ebong, L. Pereira, J. Gbamin, I. Pittas, L. Godoy\n- **FC Thun**: N. Steffen, F. Fehr, M. Bürki, N. Bürgy, O. Mambwa, N. Reichmuth, M. Käit, J. Roth, N. Zoukit, B. Labeau, N. Maier\n\nPrediction:\n\n**1-1 draw.** Sofia should dominate possession and territory, but Thun's compact shape and grit keeps them in it — a stalemate feels most likely. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 55.6,
+        "ph": 55.8,
         "pd": 23.5,
-        "pa": 20.9,
+        "pa": 20.8,
         "xhg": 2.03,
         "xag": 1.35,
         "o25": 58.3,
@@ -324,8 +324,8 @@ var FOOTYCUPS = {
       "away_tier_label": "Belgium First Division A",
       "odds": {
         "h": 2.09,
-        "d": 3.63,
-        "a": 3.07
+        "d": 3.64,
+        "a": 3.08
       },
       "event_id": 601345,
       "round": 6,
@@ -342,16 +342,12 @@ var FOOTYCUPS = {
         "u35": 1.57
       },
       "venue": "AIL Arena",
-      "inj": {
-        "h": 1,
-        "a": 0
-      },
       "ai_preview": "**A Conference League stalemate waiting to happen** — two teams caught between drawing and scrapping, with Lugano's home turf the only real edge. 🏟️\n\nLugano are stuck in a groove of draws (3D in their last 5), while Sint-Truidense are just as cagey, unbeaten across their last five but rarely closing out wins. This screams 1-1.\n\nKey storylines:\n\n- **Lugano's draw curse** continues to haunt them at home; they'll need **A. Ajeti** and **R. Steffen** to find the breakthrough\n- **Sint-Truidense's watertight defense** (0L in 5) tests a Lugano attack missing **K. Behrens**\n- **S. Baždar** and **I. Sebaoui** anchor the visitors' midfield, designed to frustrate and snatch on the counter\n\nExpected lineups:\n\n- **FC Lugano**: D. von Ballmoos, L. Mai, A. Papadopoulos, H. Delcroix, M. Zanotti, M. Marques, A. Grgić, U. Bislimi, Y. Cimignani, R. Steffen, A. Ajeti\n- **Sint-Truidense VV**: L. Kokubo, J. Pupe, N. Ishiwatari, V. Musliu, S. Taniguchi, A. Sissako, I. Sebaoui, S. Baždar, N. Mbuku, S. Shinkawa, R. Vanwesemael\n\nPrediction:\n\n**Lugano edge the tactical battle, but neither side breaks through cleanly. A draw feels most likely, with the hosts finding it tough to convert their home advantage into three points.**",
       "ai_pred": {
         "res": "H",
-        "ph": 44.3,
+        "ph": 44.4,
         "pd": 25.5,
-        "pa": 30.2,
+        "pa": 30.1,
         "xhg": 1.43,
         "xag": 1.63,
         "o25": 60.5,
@@ -426,8 +422,8 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.13,
-        "d": 8.28,
-        "a": 15.51
+        "d": 8.34,
+        "a": 15.92
       },
       "event_id": 601351,
       "round": 6,
@@ -437,9 +433,9 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.07,
-        "u15": 6.62,
+        "u15": 6.67,
         "o25": 1.31,
-        "u25": 3.15,
+        "u25": 3.16,
         "o35": 1.8,
         "u35": 1.88
       },
@@ -451,12 +447,12 @@ var FOOTYCUPS = {
       "ai_preview": "**FC Nordsjælland are rolling, and KuPS are limping.** This Conference League clash shapes up as a mismatch on paper — the Danes are **in form**, while the Finns have won just once in five. 🔥\n\nNordsjælland's **3W-1D-1L** run includes a stunning 4-0 demolition of Hajduk Split away. KuPS, meanwhile, got battered 0-4 by Braga and are struggling badly. The hosts smell blood.\n\nKey storylines:\n\n- **FC Nordsjælland's** attack needs to capitalize early; KuPS's defense is wide open this week without **P. Pennanen** (suspension)\n- **I. Adel** and **H. Rasmussen** can run riot on the flanks if Nordsjælland dictates tempo from midfield\n- **KuPS's** lone bright spot was the 2-1 win over Kauno Žalgiris, but that feels like an outlier in a rough stretch\n\nExpected lineups:\n\n- **FC Nordsjælland**: A. Hansen, N. Markmann, V. Nelsson, T. Salquist, J. Lähteenmäki, P. Ankersen, J. Janssen, M. Brink, I. Adel, A. Lind, H. Rasmussen\n- **Kuopion Palloseura**: J. Kreidl, C. Antwi, A. Lötjönen, T. Hämäläinen, S. Savolainen, V. Gasc, S. Pasanen, A. Aiki, J. Eskesen, J. Luyeye-Lutumba, P. Parzyszek\n\nPrediction:\n\n**Nordsjælland 2-0 KuPS.** The gap in form and personnel is just too wide.",
       "ai_pred": {
         "res": "H",
-        "ph": 82.7,
-        "pd": 11.3,
-        "pa": 6.0,
-        "xhg": 2.45,
-        "xag": 0.66,
-        "o25": 70.0,
+        "ph": 82.9,
+        "pd": 11.2,
+        "pa": 5.9,
+        "xhg": 2.46,
+        "xag": 0.65,
+        "o25": 70.1,
         "btts": 45.2,
         "c95": 43.1,
         "score": "2-0",
@@ -477,8 +473,8 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 2.02,
-        "d": 3.54,
-        "a": 3.32
+        "d": 3.55,
+        "a": 3.31
       },
       "event_id": 601361,
       "round": 6,
@@ -503,8 +499,8 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "H",
         "ph": 45.9,
-        "pd": 26.2,
-        "pa": 27.9,
+        "pd": 26.1,
+        "pa": 28.0,
         "xhg": 1.82,
         "xag": 1.32,
         "o25": 57.4,
@@ -527,9 +523,9 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Super Lig",
       "odds": {
-        "h": 2.3,
+        "h": 2.32,
         "d": 3.48,
-        "a": 2.8
+        "a": 2.78
       },
       "event_id": 601363,
       "round": 6,
@@ -553,12 +549,12 @@ var FOOTYCUPS = {
       "ai_preview": "**A Conference League battle in Belgrade where form collides with momentum** — Crvena zvezda's steady run meets Trabzonspor's red-hot Turkish outfit looking to prove something on the road. 🔴\n\nCrvena zvezda sitting pretty at home with a mixed recent record (2W-2D-1L), while Trabzonspor arrives on a tear with four wins in their last five. The head-to-head is deadlocked, so expect this to be tighter than the xG suggests.\n\nKey storylines:\n\n- **Trabzonspor's attacking teeth**: with P. Onuachu leading the line and E. Muçi on the wing, they're generating serious chances (1.9 xG) and won't back down in hostile territory\n- **Crvena zvezda's defensive tweaks**: missing A. Avdić hurts depth, but D. Luckassen and Y. Nakayama anchoring the back three should hold firm at the Rajko Mitić\n- **Midfield battle**: S. Gudelj and M. Veljković need to control the tempo against N. Saviolo and B. Bouchouari's press\n\nExpected lineups:\n\n- **FK Crvena zvezda**: Matheus, D. Luckassen, Y. Nakayama, S. Gudelj, R. Krunić, T. Händel, O. Bukari, A. B. Dieng\n- **Trabzonspor**: O. Çevikkan, W. Pina, C. Nwaiwu, N. Saviolo, B. Mendy, P. Onuachu, A. Onana, E. Muçi\n\nPrediction:\n\n**1-1 draw** — both sides have enough quality to find the net, but neither quite breaks through. It's a coin flip that leans slightly Crvena zvezda's home advantage. ⚪",
       "ai_pred": {
         "res": "H",
-        "ph": 40.3,
-        "pd": 26.6,
-        "pa": 33.1,
+        "ph": 40.0,
+        "pd": 26.7,
+        "pa": 33.4,
         "xhg": 1.06,
         "xag": 1.94,
-        "o25": 58.1,
+        "o25": 58.2,
         "btts": 61.1,
         "c95": 49.6,
         "score": "1-1",
@@ -603,7 +599,7 @@ var FOOTYCUPS = {
       "odds": {
         "h": 1.4,
         "d": 4.66,
-        "a": 6.83
+        "a": 6.89
       },
       "event_id": 601367,
       "round": 6,
@@ -613,11 +609,11 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.34,
+        "u15": 4.33,
         "o25": 1.6,
-        "u25": 2.21,
-        "o35": 2.48,
-        "u35": 1.47
+        "u25": 2.2,
+        "o35": 2.49,
+        "u35": 1.46
       },
       "venue": "Stadion Střelnice",
       "inj": {
@@ -627,12 +623,12 @@ var FOOTYCUPS = {
       "ai_preview": "**FK Jablonec are heavy favorites to end their Conference League campaign with a statement win**, and Iberia 1999 look overmatched in this Czech fortress. 🔥\n\nJablonec's bounced back nicely after the Trabzonspor hammering — three wins in their last five including a clean sheet at home vs Pardubice. Iberia, meanwhile, have won just once in five and lost twice to genuine heavyweights (Crvena zvezda, København), so this is a step up in class they'll struggle with.\n\nKey storylines:\n\n- **FK Jablonec's home form** will be the foundation here; they've tightened up at Stadion Střelnice and expect a free-flowing attacking display\n- **Iberia's shaky defense** faces a creative midfield trio of **S. Nebyla**, **G. Kuol**, and **F. Zorvan** who can punish soft backlines\n- **L. Jawo** up top will likely feast on loose possession given Iberia's recent struggles in transition\n\nExpected lineups:\n\n- **FK Jablonec**: K. Mihelak, J. Sláma, N. Tekijaški, D. Pavlović, V. Chanturishvili, R. Sedláček, S. Nebyla, G. Kuol, F. Zorvan, S. A. Moubarak, L. Jawo\n- **FC Iberia 1999**: G. Makaridze, J. Jinjolava, V. Selimović, A. Amisulashvili, G. Kobuladze, G. Kutsia, B. Kardava, N. Dadiani, Z. Natchkebia, N. Sikharulishvili, S. Ende\n\nPrediction:\n\n**FK Jablonec 2–0 FC Iberia 1999**\n\nJablonec's clear class and home advantage should deliver a routine victory.",
       "ai_pred": {
         "res": "H",
-        "ph": 66.8,
-        "pd": 19.7,
-        "pa": 13.4,
-        "xhg": 2.1,
-        "xag": 0.69,
-        "o25": 58.2,
+        "ph": 66.5,
+        "pd": 20.0,
+        "pa": 13.5,
+        "xhg": 2.11,
+        "xag": 0.68,
+        "o25": 57.6,
         "btts": 50.5,
         "c95": 43.5,
         "score": "2-0",
@@ -652,9 +648,9 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Bundesliga",
       "odds": {
-        "h": 10.3,
-        "d": 5.77,
-        "a": 1.25
+        "h": 10.55,
+        "d": 5.88,
+        "a": 1.24
       },
       "event_id": 601368,
       "round": 6,
@@ -664,11 +660,11 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.6,
-        "o25": 1.54,
-        "u25": 2.33,
-        "o35": 2.34,
-        "u35": 1.52
+        "u15": 4.61,
+        "o25": 1.53,
+        "u25": 2.34,
+        "o35": 2.33,
+        "u35": 1.53
       },
       "venue": "Steponas Darius and Stasys Girenas",
       "inj": {
@@ -678,16 +674,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Freiburg come to Kaunas as the **heavy favorites** in what looks like a one-sided European night.** The Germans have won three of their last five and are clicking; Žalgiris are spiraling at 1W-4L and will be without suspended captain L. Kastrati. 🔴\n\nFreiburg's form is genuinely sharp — they've put up back-to-back wins and drew with Hoffenheim. Žalgiris, meanwhile, are leaking goals on the road and can't find consistent wins at home either. This feels like a mismatch in every way.\n\nKey storylines:\n\n- **Freiburg's attacking momentum** has them scoring freely; expect K. Goto and Y. Suzuki to feast against a patchy Žalgiris backline\n- **L. Kastrati's absence** via suspension weakens Žalgiris' midfield steel when they need it most\n- **Home disadvantage** — Žalgiris' form at the Steponas Darius makes this a poisoned chalice rather than any real edge\n\nExpected lineups:\n\n- **FK Kauno Žalgiris**: T. Švedkauskas, N. Iyobosa Edokpolor, A. Hernández, R. Lekiatas, J. Moutachy, V. Slivka, F. Baldassarra, A. Kalik, Y. Karashima, M. Burba, G. Debeljuh\n- **SC Freiburg**: M. Backhaus, M. Ginter, P. Lienhart, L. Kübler, P. Treu, M. Eggestein, Y. Engelhardt, I. Matanović, Y. Suzuki, L. Höler, K. Goto\n\nPrediction:\n\n**Freiburg win 0-2**. Dominant performance on the road; Žalgiris simply don't have the firepower or shape to threaten. 🇩🇪",
       "ai_pred": {
         "res": "A",
-        "ph": 9.2,
-        "pd": 16.3,
-        "pa": 74.4,
-        "xhg": 0.71,
-        "xag": 2.35,
-        "o25": 60.1,
-        "btts": 46.8,
+        "ph": 8.8,
+        "pd": 15.9,
+        "pa": 75.3,
+        "xhg": 0.72,
+        "xag": 2.34,
+        "o25": 60.3,
+        "btts": 45.7,
         "c95": 39.9,
         "score": "0-2",
-        "conf": 0.74
+        "conf": 0.75
       }
     },
     {
@@ -704,14 +700,14 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.63,
-        "d": 4.13,
-        "a": 4.5
+        "d": 4.12,
+        "a": 4.51
       },
       "event_id": 601384,
       "round": 6,
       "btts": {
         "yes": 1.54,
-        "no": 2.29
+        "no": 2.3
       },
       "ou": {
         "o15": 1.14,
@@ -729,13 +725,13 @@ var FOOTYCUPS = {
       "ai_preview": "**A draw in the making** — both sides have the firepower to nick one, but injuries and inconsistency suggest a cagey stalemate in Gent. 🔥\n\nGent's bouncing between wins and losses (1W-2D-2L lately), while Brann is struggling road form and just dropped 0-2 at home to Aalesunds. This has classic Conference League vibes: neither team firing on all cylinders, both missing key players.\n\nKey storylines:\n\n- **Gent's attack hinges on M. Balikwisha and M. Sonko** with C. Burgess sidelined; can they break down a Brann side missing five squad players?\n- **Brann's defense is stretched** — J. Soltvedt and L. Cornic have to hold the line without S. Tronstad and others, but N. Castro offers some punch up front\n- **Home advantage matters, but injuries pile up** — Gent missing three starters (Burgess, Ngom, D. Vlieger) makes this less dominant than it should feel\n\nExpected lineups:\n\n- **KAA Gent**: D. Roef, S. Van Der Heyden, T. Araújo, M. Volckaert, L. Bénes, M. Delorge, M. Balikwisha, H. Goore\n- **SK Brann**: S. V. Nilsen, N. Kasanwirjo, L. Cornic, J. Soltvedt, K. Eriksen, N. Castro, N. Holm\n\nPrediction:\n\n**1-1 draw** — both teams scrappy and leaky enough to concede, sharp enough to avoid defeat.",
       "ai_pred": {
         "res": "H",
-        "ph": 57.1,
-        "pd": 22.4,
-        "pa": 20.5,
+        "ph": 56.9,
+        "pd": 22.5,
+        "pa": 20.6,
         "xhg": 1.87,
         "xag": 1.06,
         "o25": 61.4,
-        "btts": 59.2,
+        "btts": 59.3,
         "c95": 50.6,
         "score": "1-1",
         "conf": 0.57
@@ -754,7 +750,7 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 5.37,
+        "h": 5.34,
         "d": 4.36,
         "a": 1.52
       },
@@ -762,7 +758,7 @@ var FOOTYCUPS = {
       "round": 6,
       "btts": {
         "yes": 1.64,
-        "no": 2.09
+        "no": 2.1
       },
       "ou": {
         "o15": 1.16,
@@ -780,13 +776,13 @@ var FOOTYCUPS = {
       "ai_preview": "**AGF rolls into Andorra with **serious** momentum, and Escaldes are in freefall** — this is a potential upset alert if the Danish side keeps their heads. 🔴\n\nEscaldes just got hammered 4-1 at Getafe but bounced back to thump København at home, so they can go toe-to-toe. AGF, though, are on a **four-win streak** and have been ruthless in attack. The gap in form is real.\n\nKey storylines:\n\n- **AGF's firepower** vs a leaky Escaldes defense that's given up 2+ goals in three of their last four\n- Escaldes' **home comfort** at Estadi de la FAF — they proved they can win here against København\n- **F. Tingager and N. Poulsen out** for AGF removes key defensive and attacking options, but the squad is still clicking\n\nExpected lineups:\n\n- **Inter Club d'Escaldes**: J. Díaz, J. Torres, A. Hernández, Á. Sánchez, M. Pochettino, L. Diaby, P. Molina, D. López, S. Sidibe, F. Chouaib, J. Camara\n- **AGF**: J. Hansen, E. Kahl, C. Rösler, T. Mølgaard, J. Andersen, M. Solbakken, K. Arnstad, M. Knudsen, C. McCowatt, T. Bech, S. Jørgensen\n\nPrediction:\n\n**1-1 draw** — a scrappy Andorran night where Escaldes dig in and AGF can't quite break through despite the talent gap. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 17.2,
+        "ph": 17.4,
         "pd": 21.3,
-        "pa": 61.5,
+        "pa": 61.2,
         "xhg": 1.2,
         "xag": 1.88,
         "o25": 59.7,
-        "btts": 56.1,
+        "btts": 56.2,
         "c95": 45.0,
         "score": "1-1",
         "conf": 0.61
@@ -806,20 +802,20 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.03,
-        "d": 16.15,
-        "a": 40.37
+        "d": 16.1,
+        "a": 40.39
       },
       "event_id": 601324,
       "round": 6,
       "btts": {
-        "yes": 2.61,
+        "yes": 2.6,
         "no": 1.42
       },
       "ou": {
         "o15": 1.03,
         "u15": 9.55,
         "o25": 1.15,
-        "u25": 4.59,
+        "u25": 4.6,
         "o35": 1.45,
         "u35": 2.54
       },
@@ -831,16 +827,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Monaco are ready to put on a clinic here.** The Ligue 1 side bring serious attacking intent to the Conference League, and Lincoln are limping in after four losses in five. 🔥\n\nMonaco's form is streaky but potent — they've scored in every recent outing, even when losing. Lincoln, meanwhile, have shipped goals for fun and barely created anything against stronger opposition. This should be a one-way street.\n\nKey storylines:\n\n- **F. Balogun and A. Golovin** lead Monaco's attacking press against a Red Imps defence that's crumbled repeatedly this run\n- **Lincoln's isolation**: down to their last chance in the group, they'll struggle to build from the back against Monaco's high press\n- **Monaco's rotational depth**: even without Salisu, Vanderson, and Brunner, the squad is comfortably stronger than their visitors\n\nExpected lineups:\n\n- **AS Monaco**: L. Hrádecký, S. Sané, E. Dier, F. Nazinho, C. Mawissa, D. Zakaria, J. Teze, L. Camara, M. Abline, F. Balogun, A. Golovin\n- **Lincoln Red Imps**: J. Hankins, C. Rutjens, B. Lopes, Joe, Nano, J. Eersteling, T. García, G. Torrilla, Mandi, K. Gómez, A. Romero\n\nPrediction:\n\n**Monaco 3-0 Lincoln.** A routine dismissal on home soil — the visitors have no answer for this pace and precision up top.",
       "ai_pred": {
         "res": "H",
-        "ph": 91.4,
-        "pd": 6.2,
-        "pa": 2.4,
+        "ph": 91.8,
+        "pd": 5.9,
+        "pa": 2.3,
         "xhg": 3.39,
         "xag": 0.48,
-        "o25": 78.5,
-        "btts": 35.7,
+        "o25": 79.6,
+        "btts": 35.8,
         "c95": 51.7,
         "score": "3-0",
-        "conf": 0.91
+        "conf": 0.92
       }
     },
     {
@@ -856,23 +852,23 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Scottish Premiership",
       "odds": {
-        "h": 2.15,
+        "h": 2.16,
         "d": 3.63,
-        "a": 2.95
+        "a": 2.93
       },
       "event_id": 601396,
       "round": 6,
       "btts": {
-        "yes": 1.5,
-        "no": 2.4
+        "yes": 1.49,
+        "no": 2.41
       },
       "ou": {
-        "o15": 1.17,
-        "u15": 4.41,
-        "o25": 1.58,
-        "u25": 2.23,
-        "o35": 2.43,
-        "u35": 1.49
+        "o15": 1.16,
+        "u15": 4.5,
+        "o25": 1.57,
+        "u25": 2.26,
+        "o35": 2.39,
+        "u35": 1.5
       },
       "venue": "Stelios Kyriakidis",
       "inj": {
@@ -882,13 +878,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Pafos rolls into this one as slight favorites on home soil**, but Hearts are absolutely flying right now — this could be a proper tactical chess match. 🎯\n\nPafos are inconsistent (1W-1D-3L lately) and leaky at the back, while Hearts have strung together five straight wins and look genuinely sharp. The wrinkle? Cyprus isn't a gimme, and Hearts are missing five key players to injury.\n\nKey storylines:\n\n- **Pafos need their defense to hold** after conceding three to Twente and two to Midtjylland — Ioannou and Luiz have work to do\n- **Hearts' winning streak meets their worst fixture list** — this is their first real road test since the injuries piled up\n- **Set pieces could be decisive** with both sides thin in key areas and looking for edges\n\nExpected lineups:\n\n- **Pafos FC**: R. Majecki, N. Ioannou, D. Luiz, S. Mmaee, Bruno, A. Brito, Pêpê, I. Šunjić, K. Sema, Lelê, J. Correia\n- **Heart of Midlothian**: B. Reus, J. Altena, J. McCart, O. McEntee, S. Findlay, L. Mendy, J. McPake, T. Magnusson, L. Kabashi, C. Braga, S. Kerjota\n\nPrediction:\n\n**1-1 draw** — both sides leave with their unbeaten run intact, but neither finding the breakthrough they need.",
       "ai_pred": {
         "res": "H",
-        "ph": 43.0,
-        "pd": 25.6,
-        "pa": 31.5,
-        "xhg": 1.56,
+        "ph": 42.9,
+        "pd": 25.5,
+        "pa": 31.6,
+        "xhg": 1.55,
         "xag": 1.53,
-        "o25": 58.5,
-        "btts": 61.2,
+        "o25": 59.0,
+        "btts": 61.5,
         "c95": 48.6,
         "score": "1-1",
         "conf": 0.43
@@ -909,7 +905,7 @@ var FOOTYCUPS = {
       "odds": {
         "h": 3.96,
         "d": 3.6,
-        "a": 1.83
+        "a": 1.82
       },
       "event_id": 601398,
       "round": 6,
@@ -933,8 +929,8 @@ var FOOTYCUPS = {
       "ai_preview": "**Panathinaikos host Brighton in a Conference League showdown where both sides are dealing with serious injury headaches** — this could be a scrappy, low-scoring affair in Athens. 🇬🇷\n\nPanathinaikos have won 3 of their last 5 and look sharp at home, but Brighton's draw habit (3 of 5 recent games) and experience abroad make them a tough proposition. Both squads are missing key defenders and midfielders, which could leave the door open for chaos.\n\nKey storylines:\n\n- **Panathinaikos** attacking through **Louza** and **García** while **De Vrij** anchors a depleted backline\n- **Brighton** leaning on proven Premier League depth with **Groß** and **Kadıoğlu** running the midfield show\n- Five injuries for each team mean this is a squad-depth battle as much as a tactical one 🔄\n\nExpected lineups:\n\n- **Panathinaikos FC**: Peña, Calabria, de Vrij, Kyriakopoulos, Palmer Brown, Kangwa, Camara, Kontouris, Louza, García, Tetteh\n- **Brighton & Hove Albion**: Verbruggen, Vušković, De Cuyper, Andrés, Kadıoğlu, Groß, Gómez, Osman, Ayari, Kostoulas, Rutter\n\nPrediction:\n\n**1-1 draw**. Brighton's resilience and Panathinaikos' home edge cancel each other out in a tightly contested European scrap.",
       "ai_pred": {
         "res": "A",
-        "ph": 23.3,
-        "pd": 25.8,
+        "ph": 23.4,
+        "pd": 25.7,
         "pa": 50.9,
         "xhg": 1.17,
         "xag": 1.66,
@@ -958,42 +954,42 @@ var FOOTYCUPS = {
       "home_tier_label": "Primeira Liga",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.22,
-        "d": 6.06,
-        "a": 11.28
+        "h": 1.21,
+        "d": 6.11,
+        "a": 11.48
       },
       "event_id": 601415,
       "round": 6,
       "btts": {
-        "yes": 1.99,
-        "no": 1.71
+        "yes": 2.01,
+        "no": 1.7
       },
       "ou": {
         "o15": 1.13,
-        "u15": 4.94,
-        "o25": 1.49,
-        "u25": 2.44,
-        "o35": 2.22,
-        "u35": 1.58
+        "u15": 5.0,
+        "o25": 1.48,
+        "u25": 2.46,
+        "o35": 2.2,
+        "u35": 1.59
       },
       "venue": "Estádio Municipal de Braga",
       "inj": {
-        "h": 1,
+        "h": 0,
         "a": 1
       },
       "ai_preview": "**Braga's hunting for Conference League knockout gold, and Egnatia just walked into the wrong stadium.** This is a clash of ambition levels — the Portuguese hosts are eyeing Europe's third tier seriously, while the Albanian visitors are gatecrashing the party 🔥\n\nBraga's domestic form is mixed but they've got enough firepower at home; Egnatia's holding their own in Europe with a solid record, but traveling to Estádio Municipal is a different beast. The xG gap tells the whole story here.\n\nKey storylines:\n\n- **Braga's attacking depth** with P. Víctor, R. Horta, and Gabriel Silva will test Egnatia's 3-man backline relentlessly\n- **Egnatia's resilience** — they're 2W-2D in their last 5, but missing S. Bakayoko (cruciate ligament injury) weakens the spine\n- **Home fortress mentality** — expect Braga to control tempo and territory with J. Moutinho orchestrating from midfield\n\nExpected lineups:\n\n- **Sporting Braga**: B. Fontes, G. Martínez, A. L. Barišić, G. Lagerbielke, J. Moutinho, Gabriel Silva, R. Horta, P. Víctor\n- **KF Egnatia**: M. Dajsinani, E. Bitri, N. Ajetovikj, G. Jaime, F. Medeiros, D. Adjessa, I. Gruda\n\nPrediction:\n\n**Sporting Braga 2-0 KF Egnatia**\n\nBraga should cruise this one — the home advantage, Egnatia's injury woes, and the quality gap make the Portuguese side a clear favorite 👌",
       "ai_pred": {
         "res": "H",
-        "ph": 76.4,
-        "pd": 15.4,
-        "pa": 8.2,
+        "ph": 76.7,
+        "pd": 15.2,
+        "pa": 8.1,
         "xhg": 2.3,
         "xag": 0.83,
-        "o25": 61.9,
-        "btts": 46.7,
+        "o25": 62.3,
+        "btts": 46.3,
         "c95": 47.9,
         "score": "2-0",
-        "conf": 0.76
+        "conf": 0.77
       }
     },
     {
@@ -1010,7 +1006,7 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.17,
-        "d": 7.18,
+        "d": 7.19,
         "a": 12.23
       },
       "event_id": 601357,
@@ -1021,11 +1017,11 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.51,
-        "o25": 1.33,
-        "u25": 3.06,
+        "u15": 6.54,
+        "o25": 1.32,
+        "u25": 3.07,
         "o35": 1.85,
-        "u35": 1.84
+        "u35": 1.85
       },
       "venue": "De Grolsch Veste",
       "inj": {
@@ -1035,12 +1031,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Twente's looking to boss this one at home** — Kairat are wounded and far from their best, while the Dutch side should have enough firepower to grind out a win. 🔴⚪\n\nTwente have been hot-and-cold lately (2W in their last 5), but they're playing at De Grolsch Veste where they've got every advantage. Kairat, meanwhile, are limping in after a 3-0 hammering by Craiova and they're missing Jorginho to a cruciate ligament injury — that's a brutal blow for a side struggling to click.\n\nKey storylines:\n\n- **Wout Weghorst** leads the Twente attack and should feast on a Kairat backline missing key bodies\n- **FC Twente's home edge** in Enschede could be the difference in what looks like a mismatch on paper\n- Kairat's **creativity gap** without Jorginho looms large — Oksanen and Mendonça will have to do heavy lifting\n\nExpected lineups:\n\n- **FC Twente**: J. Drommel, A. Adelgaard, R. Pröpper, R. Nijstad, B. van Rooij, R. Zerrouki, D. Weidmann, S. Ørjasæter, Y. Taha, D. Rots, W. Weghorst\n- **FC Kairat Almaty**: T. Anarbekov, L. Mata, A. Shirobokov, A. Martynovich, A. Mrynskiy, J. Oksanen, G. Mendonça, O. Jukkola, A. Tuyakbayev, Edmilson, M. Gual\n\nPrediction:\n\n**Twente 2-0 Kairat** — the Dutch side should dominate this one at home. 💪",
       "ai_pred": {
         "res": "H",
-        "ph": 79.4,
-        "pd": 13.0,
+        "ph": 79.5,
+        "pd": 12.9,
         "pa": 7.6,
         "xhg": 2.94,
         "xag": 0.52,
-        "o25": 69.5,
+        "o25": 69.7,
         "btts": 48.9,
         "c95": 48.5,
         "score": "2-0",
@@ -1067,16 +1063,16 @@ var FOOTYCUPS = {
       "event_id": 601419,
       "round": 6,
       "btts": {
-        "yes": 1.72,
-        "no": 1.98
+        "yes": 1.71,
+        "no": 1.99
       },
       "ou": {
-        "o15": 1.29,
-        "u15": 3.25,
+        "o15": 1.28,
+        "u15": 3.27,
         "o25": 1.92,
         "u25": 1.79,
-        "o35": 3.28,
-        "u35": 1.28
+        "o35": 3.26,
+        "u35": 1.29
       },
       "venue": "Stadionul Ion Oblemenco",
       "inj": {
@@ -1087,15 +1083,70 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "H",
         "ph": 37.9,
-        "pd": 28.2,
-        "pa": 33.9,
+        "pd": 28.1,
+        "pa": 34.0,
         "xhg": 1.31,
         "xag": 1.54,
-        "o25": 48.2,
-        "btts": 53.7,
+        "o25": 48.5,
+        "btts": 54.0,
         "c95": 38.5,
         "score": "1-1",
         "conf": 0.38
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "08/01/2027",
+      "time": "19:30",
+      "home": "Leicester",
+      "away": "Wigan",
+      "home_tier": 3,
+      "away_tier": 3,
+      "home_tier_label": "League One",
+      "away_tier_label": "League One",
+      "odds": null,
+      "event_id": 656707,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "King Power Stadium",
+      "api_h2h": {
+        "n": 4,
+        "w": 3,
+        "d": 1,
+        "l": 0,
+        "m": [
+          [
+            "27/10/2026",
+            1,
+            3,
+            0,
+            "W"
+          ],
+          [
+            "04/01/2020",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "01/04/2014",
+            0,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "14/09/2013",
+            1,
+            2,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 2.75
       }
     },
     {
@@ -1158,6 +1209,75 @@ var FOOTYCUPS = {
           ]
         ],
         "ag": 2.2
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "12:15",
+      "home": "Bolton",
+      "away": "Burnley",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Championship",
+      "away_tier_label": "Championship",
+      "odds": null,
+      "event_id": 656722,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Toughsheet Community Stadium",
+      "api_h2h": {
+        "n": 9,
+        "w": 2,
+        "d": 2,
+        "l": 5,
+        "m": [
+          [
+            "27/02/2016",
+            1,
+            1,
+            2,
+            "L"
+          ],
+          [
+            "17/10/2015",
+            0,
+            2,
+            0,
+            "L"
+          ],
+          [
+            "11/02/2014",
+            1,
+            0,
+            1,
+            "L"
+          ],
+          [
+            "03/08/2013",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "09/02/2013",
+            1,
+            2,
+            1,
+            "W"
+          ],
+          [
+            "18/08/2012",
+            0,
+            2,
+            0,
+            "L"
+          ]
+        ],
+        "ag": 1.89
       }
     },
     {
@@ -1289,144 +1409,6 @@ var FOOTYCUPS = {
       "is_cup": true,
       "date": "09/01/2027",
       "time": "15:00",
-      "home": "Bolton",
-      "away": "Burnley",
-      "home_tier": 2,
-      "away_tier": 2,
-      "home_tier_label": "Championship",
-      "away_tier_label": "Championship",
-      "odds": null,
-      "event_id": 656722,
-      "round": 3,
-      "round_name": "Round 3",
-      "venue": "Toughsheet Community Stadium",
-      "api_h2h": {
-        "n": 9,
-        "w": 2,
-        "d": 2,
-        "l": 5,
-        "m": [
-          [
-            "27/02/2016",
-            1,
-            1,
-            2,
-            "L"
-          ],
-          [
-            "17/10/2015",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "11/02/2014",
-            1,
-            0,
-            1,
-            "L"
-          ],
-          [
-            "03/08/2013",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "09/02/2013",
-            1,
-            2,
-            1,
-            "W"
-          ],
-          [
-            "18/08/2012",
-            0,
-            2,
-            0,
-            "L"
-          ]
-        ],
-        "ag": 1.89
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "09/01/2027",
-      "time": "15:00",
-      "home": "Brentford",
-      "away": "Hull",
-      "home_tier": 1,
-      "away_tier": 1,
-      "home_tier_label": "Premier League",
-      "away_tier_label": "Premier League",
-      "odds": null,
-      "event_id": 656693,
-      "round": 3,
-      "round_name": "Round 3",
-      "venue": "Brentford Community Stadium",
-      "api_h2h": {
-        "n": 10,
-        "w": 3,
-        "d": 3,
-        "l": 4,
-        "m": [
-          [
-            "25/10/2026",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "01/02/2020",
-            0,
-            1,
-            5,
-            "W"
-          ],
-          [
-            "17/08/2019",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "23/02/2019",
-            1,
-            5,
-            1,
-            "W"
-          ],
-          [
-            "15/12/2018",
-            0,
-            2,
-            0,
-            "L"
-          ],
-          [
-            "06/05/2018",
-            1,
-            1,
-            1,
-            "D"
-          ]
-        ],
-        "ag": 3.2
-      }
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "09/01/2027",
-      "time": "15:00",
       "home": "Charlton",
       "away": "Rotherham",
       "home_tier": 2,
@@ -1492,24 +1474,6 @@ var FOOTYCUPS = {
       "round": 3,
       "round_name": "Round 3",
       "venue": "Craven Cottage"
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "09/01/2027",
-      "time": "15:00",
-      "home": "Grimsby",
-      "away": "Reading",
-      "home_tier": 4,
-      "away_tier": 3,
-      "home_tier_label": "League Two",
-      "away_tier_label": "League One",
-      "odds": null,
-      "event_id": 656706,
-      "round": 3,
-      "round_name": "Round 3",
-      "venue": "Blundell Park"
     },
     {
       "div": "ENC",
@@ -1597,61 +1561,6 @@ var FOOTYCUPS = {
       "round": 3,
       "round_name": "Round 3",
       "venue": "Elland Road"
-    },
-    {
-      "div": "ENC",
-      "league": "FA Cup",
-      "is_cup": true,
-      "date": "09/01/2027",
-      "time": "15:00",
-      "home": "Leicester",
-      "away": "Wigan",
-      "home_tier": 3,
-      "away_tier": 3,
-      "home_tier_label": "League One",
-      "away_tier_label": "League One",
-      "odds": null,
-      "event_id": 656707,
-      "round": 3,
-      "round_name": "Round 3",
-      "venue": "King Power Stadium",
-      "api_h2h": {
-        "n": 4,
-        "w": 3,
-        "d": 1,
-        "l": 0,
-        "m": [
-          [
-            "27/10/2026",
-            1,
-            3,
-            0,
-            "W"
-          ],
-          [
-            "04/01/2020",
-            1,
-            2,
-            0,
-            "W"
-          ],
-          [
-            "01/04/2014",
-            0,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "14/09/2013",
-            1,
-            2,
-            0,
-            "W"
-          ]
-        ],
-        "ag": 2.75
-      }
     },
     {
       "div": "ENC",
@@ -2236,6 +2145,93 @@ var FOOTYCUPS = {
       "league": "FA Cup",
       "is_cup": true,
       "date": "10/01/2027",
+      "time": "14:30",
+      "home": "Brentford",
+      "away": "Hull",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 656693,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Brentford Community Stadium",
+      "api_h2h": {
+        "n": 10,
+        "w": 3,
+        "d": 3,
+        "l": 4,
+        "m": [
+          [
+            "25/10/2026",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "01/02/2020",
+            0,
+            1,
+            5,
+            "W"
+          ],
+          [
+            "17/08/2019",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "23/02/2019",
+            1,
+            5,
+            1,
+            "W"
+          ],
+          [
+            "15/12/2018",
+            0,
+            2,
+            0,
+            "L"
+          ],
+          [
+            "06/05/2018",
+            1,
+            1,
+            1,
+            "D"
+          ]
+        ],
+        "ag": 3.2
+      }
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "10/01/2027",
+      "time": "14:30",
+      "home": "Grimsby",
+      "away": "Reading",
+      "home_tier": 4,
+      "away_tier": 3,
+      "home_tier_label": "League Two",
+      "away_tier_label": "League One",
+      "odds": null,
+      "event_id": 656706,
+      "round": 3,
+      "round_name": "Round 3",
+      "venue": "Blundell Park"
+    },
+    {
+      "div": "ENC",
+      "league": "FA Cup",
+      "is_cup": true,
+      "date": "10/01/2027",
       "time": "16:30",
       "home": "Chelsea",
       "away": "Man United",
@@ -2332,21 +2328,21 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "odds": {
         "h": 1.1,
-        "d": 10.11,
-        "a": 18.14
+        "d": 10.13,
+        "a": 18.21
       },
       "event_id": 649358,
       "round": 27,
       "round_name": "Quarterfinals",
       "btts": {
-        "yes": 1.91,
+        "yes": 1.92,
         "no": 1.8
       },
       "ou": {
         "o15": 1.05,
-        "u15": 8.4,
+        "u15": 8.42,
         "o25": 1.22,
-        "u25": 3.86,
+        "u25": 3.88,
         "o35": 1.61,
         "u35": 2.21
       },
@@ -2363,16 +2359,16 @@ var FOOTYCUPS = {
       "ai_preview": "**City's heavyweight cup rotation faces a Bradford side riding a perfect streak.** The Cityzens have been leaky lately (draws to Chelsea and Brentford), but the Carabao Cup is their playground — time to remind the lower league visitors what the Etihad feels like. 🔵\n\nManchester City are mixing star power with youth here, while Bradford roll in unbeaten in their last five and hungry for the upset. Cup magic happens, but this talent gap is real.\n\nKey storylines:\n\n- **Erling Haaland** returns to the squad after a brief absence and will be licking his lips at Bradford's defensive setup\n- **City's midfield experiment**: E. Anderson and E. Fernández holding in the middle against K. Morgan and I. Touray's tireless pressing\n- **Bradford's resilience**: S. Humphrys and A. Sarcevic have been clinical in the league — they'll need every bit of that efficiency to nick something here\n\nExpected lineups:\n\n- **Manchester City**: G. Donnarumma, M. Guéhi, A. Khusanov, M. Nunes, J. Gvardiol, E. Anderson, E. Fernández, E. Haaland, J. Doku, R. McAidoo, I. Ndiaye\n- **Bradford City**: J. McCracken, M. Pennington, A. Baldwin, R. Welch, M. Gillesphey, C. Connolly, I. Touray, K. Morgan, K. Jackson, S. Humphrys, A. Sarcevic\n\nPrediction:\n\n**Manchester City 2-0 Bradford City**\n\nCity's depth and home advantage seal it, but expect Bradford to stay compact and make them work for it. 💪",
       "ai_pred": {
         "res": "H",
-        "ph": 85.4,
-        "pd": 9.4,
+        "ph": 85.5,
+        "pd": 9.3,
         "pa": 5.2,
-        "xhg": 2.26,
+        "xhg": 2.25,
         "xag": 0.89,
         "o25": 75.1,
-        "btts": 48.9,
-        "c95": 56.1,
+        "btts": 49.0,
+        "c95": 56.2,
         "score": "2-0",
-        "conf": 0.85
+        "conf": 0.86
       },
       "api_h2h": {
         "n": 2,
@@ -2420,11 +2416,11 @@ var FOOTYCUPS = {
       "round_name": "Quarterfinals",
       "btts": {
         "yes": 1.75,
-        "no": 1.97
+        "no": 1.96
       },
       "ou": {
         "o15": 1.29,
-        "u15": 3.34,
+        "u15": 3.33,
         "o25": 1.91,
         "u25": 1.82,
         "o35": 3.25,
@@ -2444,7 +2440,7 @@ var FOOTYCUPS = {
         "xhg": 1.71,
         "xag": 1.41,
         "o25": 49.4,
-        "btts": 53.7,
+        "btts": 53.4,
         "c95": 45.0,
         "score": "1-1",
         "conf": 0.46
@@ -2514,24 +2510,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 1.81,
-        "d": 3.83,
-        "a": 3.84
+        "h": 1.82,
+        "d": 3.84,
+        "a": 3.8
       },
       "event_id": 649359,
       "round": 27,
       "round_name": "Quarterfinals",
       "btts": {
-        "yes": 1.62,
-        "no": 2.16
+        "yes": 1.59,
+        "no": 2.2
       },
       "ou": {
-        "o15": 1.2,
-        "u15": 4.12,
-        "o25": 1.65,
-        "u25": 2.13,
-        "o35": 2.63,
-        "u35": 1.43
+        "o15": 1.19,
+        "u15": 4.22,
+        "o25": 1.64,
+        "u25": 2.16,
+        "o35": 2.57,
+        "u35": 1.45
       },
       "venue": "Anfield",
       "inj": {
@@ -2541,13 +2537,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Liverpool hobble into the Carabao Cup quarters against a Bournemouth side that's genuinely fragile right now.** Neither team's exactly firing, but Anfield's still Anfield. 🔴\n\nLiverpool's form is patchy—they've dropped points at home to Leeds and lost badly at Chelsea—while Bournemouth are spiraling with just one win in five and a 1-4 thrashing by Arsenal fresh in the memory. This screams setup for a scrappy cup tie.\n\nKey storylines:\n\n- **Liverpool's injury crisis** at the back has them reshuffling, but V. van Dijk and R. Araújo should still anchor a solid defensive base\n- **Bournemouth's attack is misfiring**; Evanilson and D. Jebbison haven't found rhythm, and they've conceded 2-3 goals in recent outings\n- **A. Isak** leads the Liverpool charge upfront, but creative support from midfielders like D. Szoboszlai and F. Wirtz will be crucial to break down a compact away defense\n\nExpected lineups:\n\n- **Liverpool FC**: Alisson, J. Jacquet, A. Mac Allister, V. van Dijk, R. Araújo, F. Wirtz, D. Szoboszlai, B. Barcola, T. Nyoni, A. Isak, R. Ngumoha\n- **Bournemouth**: Đ. Petrović, A. Silva, J. Hill, H. William, A. Truffert, T. Adams, Rayan, Evanilson, M. Tavernier, D. Jebbison, Á. Rodriguez\n\nPrediction:\n\n**Liverpool 1-1 Bournemouth**. Scrappy draw feels right—Liverpool laboring through a midweek tie, Bournemouth nicking a rare point on the road. ⚪",
       "ai_pred": {
         "res": "H",
-        "ph": 51.4,
-        "pd": 24.4,
-        "pa": 24.2,
+        "ph": 51.2,
+        "pd": 24.3,
+        "pa": 24.5,
         "xhg": 1.86,
         "xag": 1.53,
-        "o25": 56.8,
-        "btts": 57.7,
+        "o25": 57.3,
+        "btts": 58.5,
         "c95": 55.7,
         "score": "1-1",
         "conf": 0.51
@@ -2566,7 +2562,7 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 10.62,
+        "h": 10.61,
         "d": 5.76,
         "a": 1.24
       },
@@ -2579,7 +2575,7 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.39,
+        "u15": 4.4,
         "o25": 1.58,
         "u25": 2.25,
         "o35": 2.47,
@@ -2595,10 +2591,10 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 8.8,
         "pd": 16.2,
-        "pa": 75.0,
-        "xhg": 0.93,
-        "xag": 2.17,
-        "o25": 58.7,
+        "pa": 75.1,
+        "xhg": 0.91,
+        "xag": 2.19,
+        "o25": 58.8,
         "btts": 44.6,
         "c95": 53.9,
         "score": "0-2",
@@ -2642,22 +2638,22 @@ var FOOTYCUPS = {
       "away_tier_label": "La Liga",
       "odds": {
         "h": 3.05,
-        "d": 3.42,
-        "a": 2.16
+        "d": 3.44,
+        "a": 2.14
       },
       "event_id": 656644,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.59,
-        "no": 2.2
+        "yes": 1.58,
+        "no": 2.22
       },
       "ou": {
         "o15": 1.2,
         "u15": 3.95,
         "o25": 1.69,
         "u25": 2.03,
-        "o35": 2.69,
+        "o35": 2.68,
         "u35": 1.4
       },
       "venue": "Nou Sardenya",
@@ -2672,10 +2668,10 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 30.2,
-        "pd": 26.9,
-        "pa": 42.9,
-        "o25": 54.4,
-        "btts": 58.2,
+        "pd": 26.8,
+        "pa": 43.0,
+        "o25": 54.6,
+        "btts": 58.4,
         "conf": 0.43
       }
     },
@@ -2692,24 +2688,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 7.01,
-        "d": 4.74,
-        "a": 1.38
+        "h": 7.15,
+        "d": 4.85,
+        "a": 1.36
       },
       "event_id": 656645,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.78,
-        "no": 1.91
+        "yes": 1.8,
+        "no": 1.9
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.48,
-        "o25": 1.56,
-        "u25": 2.26,
-        "o35": 2.4,
-        "u35": 1.49
+        "u15": 4.54,
+        "o25": 1.55,
+        "u25": 2.29,
+        "o35": 2.37,
+        "u35": 1.5
       },
       "venue": "Estadio Rute de la Plata",
       "inj": {
@@ -2724,12 +2720,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Zamora's dream run meets Betis reality check** — the Segunda Division underdogs are absolutely flying, but stepping into the Copa del Rey ring with a bruised (if still dangerous) La Liga side is a different beast altogether. 🔥\n\nZamora haven't dropped a match in five, hammering Coruxo and grinding past Atlético Madrileño on the road. Betis, though, are battle-tested despite injury chaos: they've posted 1W 2D in their last three and that wild 6-5 demolition of Atlético Madrid shows they can go full throttle when it matters.\n\nKey storylines:\n\n- **Zamora's defensive steel vs Betis creative firepower**: The hosts have been a wall (zero losses, one clean sheet), but Isco, Ezzalzouli and Parrott are built to unlock it.\n- **Betis' walking wounded**: Antony, Ceballos, Lo Celso, Bellerín and Natan out is brutal, but depth says Roca and Deossa can hold midfield.\n- **Home cup advantage in an underdog spotlight**: Zamora will be hungry and organized; Betis won't take kindly to sweat equity.\n\nExpected lineups:\n\n- **Zamora CF**: F. Árbol, L. Luengo, A. Gorjón, I. Indias, D. Moreno, F. Urzain, C. Ramos, Isaiah, M. C. Bueso, P. Mascaró, J. Carbonell\n- **Real Betis**: Á. Valles, F. Garcia, D. Llorente, M. Bartra, Á. Ortiz, M. Roca, N. Deossa, A. Ezzalzouli, Isco, J. Morante, T. Parrott\n\nPrediction:\n\n**Betis edge it 2-1**, but Zamora will make them earn it. The injury list stings, yet quality tells in the knockout round. 🎯",
       "ai_pred": {
         "res": "A",
-        "ph": 13.2,
-        "pd": 19.4,
-        "pa": 67.4,
-        "o25": 59.1,
-        "btts": 51.8,
-        "conf": 0.67
+        "ph": 12.9,
+        "pd": 19.1,
+        "pa": 68.0,
+        "o25": 59.6,
+        "btts": 51.3,
+        "conf": 0.68
       }
     },
     {
@@ -2745,24 +2741,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 6.41,
-        "d": 4.69,
-        "a": 1.4
+        "h": 6.63,
+        "d": 4.74,
+        "a": 1.39
       },
       "event_id": 656647,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.7,
-        "no": 2.01
+        "yes": 1.72,
+        "no": 2.0
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.72,
+        "u15": 4.75,
         "o25": 1.52,
         "u25": 2.36,
-        "o35": 2.29,
-        "u35": 1.54
+        "o35": 2.28,
+        "u35": 1.55
       },
       "venue": "Estadio El Mauli",
       "inj": {
@@ -2776,12 +2772,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Villarreal rolls into the Copa del Rey with a perfect five-game streak — time to see if Antequera's home form can even dent the Yellow Submarine's armor.** 🟡\n\nAntequera have been sharp at home lately (back-to-back 2-0s), but Villarreal are in a different stratosphere right now, breezing through everyone with five consecutive wins. This is basically a La Liga heavyweight testing the lower-league challenger.\n\nKey storylines:\n\n- **Villarreal's ruthless form** keeps rolling with big wins over Real Sociedad and Rayo Vallecano — they're humming\n- **Antequera's home fortress** has two clean sheets in their last two, but facing a clinical Villarreal side is a whole new test\n- **Missing bodies at Villarreal** (Diatta, Saliba, Veiga, Buchanan out) won't stop the express train, though depth will be tested\n\nExpected lineups:\n\n- **Antequera**: F. Perez, D. Cuenca, A. Quintana, I. P. Cuevas, J. Antón, L. Gutiérrez, R. Diz, J. Aspra, Agüero, A. Gené, D. Ilahude\n- **Villarreal**: P. Gulácsi, L. Costa, S. Mouriño, A. Freeman, C. Romero, P. Gueye, S. Comesaña, C. Macia, A. Moleiro, G. Mikautadze, T. Oluwaseyi\n\nPrediction:\n\n**Villarreal 2–0 Antequera.** Yellow Submarine cruises past a stubborn but outgunned host. 🚁",
       "ai_pred": {
         "res": "A",
-        "ph": 14.4,
-        "pd": 19.6,
-        "pa": 66.0,
+        "ph": 14.0,
+        "pd": 19.5,
+        "pa": 66.5,
         "o25": 60.8,
-        "btts": 54.2,
-        "conf": 0.66
+        "btts": 53.8,
+        "conf": 0.67
       }
     },
     {
@@ -2797,23 +2793,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 5.42,
-        "d": 4.32,
-        "a": 1.51
+        "h": 5.23,
+        "d": 4.25,
+        "a": 1.53
       },
       "event_id": 656646,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.65,
-        "no": 2.09
+        "yes": 1.64,
+        "no": 2.11
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.6,
+        "u15": 4.59,
         "o25": 1.54,
-        "u25": 2.31,
-        "o35": 2.34,
+        "u25": 2.29,
+        "o35": 2.35,
         "u35": 1.52
       },
       "venue": "Cartagonova",
@@ -2829,16 +2825,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Sevilla roll into Cartagena as heavy favorites** — the defending Copa side are barely breaking a sweat against lower-league opposition. 🔥\n\nCartagena's been hot in the Segunda (3W from 5), but this is a different beast. Sevilla just demolished CD Atlético Paso 8-1 and crushed Málaga 6-1 in cup ties. The gulf in class is real.\n\nKey storylines:\n\n- **Sevilla's attacking firepower** continues to look genuinely scary, with **L. Stassin** and **R. Vargas** leading a prolific front line\n- **Cartagena's home form** (4-3 vs Elche, 2-1 vs Deportiva Minera) won't scare a Sevilla side that's won all three Copa matches\n- Missing **A. González** and **J. Á. Carmona** could nudge Sevilla's defense, but the attacking load will likely bury Cartagena\n\nExpected lineups:\n\n- **FC Cartagena**: J. Reyes, N. Martínez, I. Baz, R. Serrano, M. Jurado, P. Clavería, J. Jules Mvondo, B. Ramírez, T. Villa\n- **Sevilla**: O. Vlachodimos, G. Suazo, K. Salas, A. Castrin, J. Iglesias, L. Agoumé, Y. Fofana, F. Correia, R. Vargas, L. Stassin\n\nPrediction:\n\n**Sevilla win 0-3** — Cartagena's local noise won't stop the visitors' cutting edge. This one gets away quick. 💔",
       "ai_pred": {
         "res": "A",
-        "ph": 17.0,
-        "pd": 21.4,
-        "pa": 61.6,
-        "xhg": 0.93,
-        "xag": 3.14,
-        "o25": 61.0,
-        "btts": 55.9,
+        "ph": 17.7,
+        "pd": 21.8,
+        "pa": 60.6,
+        "xhg": 0.92,
+        "xag": 3.15,
+        "o25": 60.8,
+        "btts": 56.2,
         "c95": 47.7,
         "score": "0-3",
-        "conf": 0.62
+        "conf": 0.61
       },
       "api_h2h": {
         "n": 2,
@@ -2877,24 +2873,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 15.24,
-        "d": 9.15,
+        "h": 15.94,
+        "d": 9.59,
         "a": 1.11
       },
       "event_id": 656648,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.8,
-        "no": 1.91
+        "yes": 1.77,
+        "no": 1.93
       },
       "ou": {
         "o15": 1.04,
-        "u15": 9.14,
-        "o25": 1.19,
-        "u25": 4.09,
-        "o35": 1.53,
-        "u35": 2.31
+        "u15": 9.26,
+        "o25": 1.18,
+        "u25": 4.18,
+        "o35": 1.52,
+        "u35": 2.35
       },
       "venue": "Estadio Ibercaja",
       "inj": {
@@ -2909,13 +2905,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Barcelona roll into the Copa with absurd firepower**, while Zaragoza's cupboard is nowhere near as stacked. This is a classic David-vs-Goliath Copa moment, except Goliath just beat Manchester City and shows zero signs of slowing down. 🔥\n\nZaragoza have been brilliant in the league lately — four wins in five — but the quality gulf here is canyon-sized. Barcelona are **5-0 unbeaten** and averaging north of 4 goals a game. This isn't about Zaragoza's form; it's about playing a team that's basically impossible to stop right now.\n\nKey storylines:\n\n- **Barcelona's attack is running hot** — Raphinha, K. Adeyemi, and G. Jesus are all clicking, and Zaragoza's backline has never faced this tempo\n- **Zaragoza defending on a shoestring** — no real elite-level defenders to handle Barcelona's width and pressing\n- **Copa usually favors the big dogs** — Barcelona own this head-to-head across 82 meetings, and they've got nothing to prove\n\nExpected lineups:\n\n- **Real Zaragoza**: A. Peña, H. Pinilla, Y. Saidu, J. Gabilondo, P. Sans, T. Lucas, D. Monzón, J. Delgado, J. Tobajas, M. Cuenca, L. Torres\n- **FC Barcelona**: J. García, P. Cubarsí, G. Martín, J. Koundé, E. García, Raphinha, F. López, Rodri, A. Gordon, K. Adeyemi, G. Jesus\n\nPrediction:\n\n**Barcelona win 0-4**. Zaragoza will scrap, but Barcelona's machine is in overdrive. This gets ugly fast.",
       "ai_pred": {
         "res": "A",
-        "ph": 6.1,
-        "pd": 10.2,
-        "pa": 83.7,
-        "xhg": 0.73,
-        "xag": 4.43,
+        "ph": 5.9,
+        "pd": 9.8,
+        "pa": 84.3,
+        "xhg": 0.72,
+        "xag": 4.46,
         "o25": 78.1,
-        "btts": 51.3,
+        "btts": 51.8,
         "c95": 57.8,
         "score": "0-4",
         "conf": 0.84
@@ -2986,21 +2982,21 @@ var FOOTYCUPS = {
       "away_tier_label": "La Liga 2",
       "odds": {
         "h": 1.51,
-        "d": 4.23,
-        "a": 5.35
+        "d": 4.22,
+        "a": 5.37
       },
       "event_id": 656650,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.69,
-        "no": 2.03
+        "yes": 1.7,
+        "no": 2.02
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.28,
+        "u15": 4.23,
         "o25": 1.6,
-        "u25": 2.17,
+        "u25": 2.16,
         "o35": 2.47,
         "u35": 1.46
       },
@@ -3017,8 +3013,8 @@ var FOOTYCUPS = {
         "pa": 17.2,
         "xhg": 1.93,
         "xag": 1.71,
-        "o25": 58.2,
-        "btts": 55.2,
+        "o25": 58.1,
+        "btts": 55.4,
         "c95": 54.2,
         "score": "1-1",
         "conf": 0.61
@@ -3038,8 +3034,8 @@ var FOOTYCUPS = {
       "away_tier_label": "La Liga",
       "odds": {
         "h": 2.74,
-        "d": 3.38,
-        "a": 2.37
+        "d": 3.39,
+        "a": 2.36
       },
       "event_id": 656652,
       "round": 6,
@@ -3051,9 +3047,9 @@ var FOOTYCUPS = {
       "ou": {
         "o15": 1.24,
         "u15": 3.61,
-        "o25": 1.79,
+        "o25": 1.78,
         "u25": 1.91,
-        "o35": 2.93,
+        "o35": 2.92,
         "u35": 1.34
       },
       "venue": "Estadi Montilivi",
@@ -3065,14 +3061,14 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 33.7,
-        "pd": 27.3,
-        "pa": 39.0,
-        "xhg": 1.0,
-        "xag": 2.64,
+        "pd": 27.2,
+        "pa": 39.1,
+        "xhg": 0.99,
+        "xag": 2.65,
         "o25": 52.7,
         "btts": 56.1,
         "c95": 49.2,
-        "score": "1-2",
+        "score": "0-2",
         "conf": 0.39
       }
     },
@@ -3089,15 +3085,15 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 8.94,
-        "d": 5.96,
-        "a": 1.24
+        "h": 8.97,
+        "d": 5.92,
+        "a": 1.25
       },
       "event_id": 656651,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.86,
+        "yes": 1.87,
         "no": 1.84
       },
       "ou": {
@@ -3117,10 +3113,10 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 10.3,
-        "pd": 15.4,
-        "pa": 74.2,
+        "pd": 15.6,
+        "pa": 74.1,
         "o25": 63.8,
-        "btts": 49.7,
+        "btts": 49.6,
         "conf": 0.74
       },
       "api_h2h": {
@@ -3153,23 +3149,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 14.83,
-        "d": 8.21,
-        "a": 1.13
+        "h": 14.67,
+        "d": 8.19,
+        "a": 1.12
       },
       "event_id": 656653,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.99,
-        "no": 1.71
+        "yes": 2.01,
+        "no": 1.7
       },
       "ou": {
         "o15": 1.07,
-        "u15": 6.82,
+        "u15": 6.74,
         "o25": 1.3,
         "u25": 3.16,
-        "o35": 1.81,
+        "o35": 1.8,
         "u35": 1.87
       },
       "venue": "Estadio Municipal da Lomba",
@@ -3181,10 +3177,10 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 6.3,
-        "pd": 11.2,
+        "pd": 11.3,
         "pa": 82.5,
         "o25": 70.9,
-        "btts": 46.5,
+        "btts": 45.8,
         "conf": 0.82
       }
     },
@@ -3201,22 +3197,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 3.68,
-        "d": 3.61,
-        "a": 1.87
+        "h": 3.51,
+        "d": 3.58,
+        "a": 1.92
       },
       "event_id": 656654,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.59,
-        "no": 2.18
+        "yes": 1.58,
+        "no": 2.21
       },
       "ou": {
-        "o15": 1.18,
-        "u15": 4.12,
-        "o25": 1.64,
-        "u25": 2.1,
+        "o15": 1.19,
+        "u15": 4.08,
+        "o25": 1.65,
+        "u25": 2.09,
         "o35": 2.57,
         "u35": 1.43
       },
@@ -3228,16 +3224,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Mirandés host Deportivo in a midweek Copa del Rey clash that's shaping up as a classic David vs. Goliath moment** — except the visitors are quietly humming on the road. 🔴\n\nMirandés are flying in form (3W from their last 5) but that demolition by Logroñés shows they can leak goals in a hurry. Deportivo, meanwhile, have won their last two on the road and look sharp despite missing N. Carrillo to injury.\n\nKey storylines:\n\n- **Mirandés' attack vs. Deportivo's road resilience** — the hosts love to score but can't afford another defensive horror show like Logroñés\n- **P. Aubameyang and B. Nsongo's threat on the counter** — Deportivo's away form suggests they'll hit on transitions\n- **A. Rodrigo's creative pull** — Mirandés' playmaker will be key to unlocking a Deportivo defense that's tightened up in recent weeks\n\nExpected lineups:\n\n- **Mirandés**: J. Ruiz Suarez, P. Pérez, A. Arambarri, C. Navarro, A. Verde, P. Rodríguez, A. Uzkudun, R. d. Moraes, A. Rodrigo, R. Puertolas\n- **Deportivo de A Coruña**: L. Román, M. Loureiro, J. M. Giménez, B. Ede, A. Altimira, M. Soriano, Yayo, R. López, L. Amatucci, B. Nsongo, P. Aubameyang\n\nPrediction:\n\n**Deportivo de A Coruña 3–1 Mirandés**. The visitors' road form and clinical finishing edge the hosts' home advantage. 🎯",
       "ai_pred": {
         "res": "A",
-        "ph": 24.5,
-        "pd": 25.4,
-        "pa": 50.1,
-        "xhg": 1.06,
-        "xag": 3.16,
-        "o25": 57.4,
-        "btts": 57.9,
-        "c95": 55.5,
+        "ph": 26.8,
+        "pd": 25.9,
+        "pa": 47.3,
+        "xhg": 1.05,
+        "xag": 3.18,
+        "o25": 57.2,
+        "btts": 58.4,
+        "c95": 55.4,
         "score": "1-3",
-        "conf": 0.5
+        "conf": 0.47
       }
     },
     {
@@ -3253,16 +3249,16 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 4.28,
-        "d": 3.96,
-        "a": 1.67
+        "h": 4.2,
+        "d": 3.91,
+        "a": 1.7
       },
       "event_id": 656655,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
         "yes": 1.62,
-        "no": 2.13
+        "no": 2.14
       },
       "ou": {
         "o15": 1.18,
@@ -3280,12 +3276,12 @@ var FOOTYCUPS = {
       "ai_preview": "**David vs Goliath never gets old** — Rayo Majadahonda host a LaLiga side in the Copa del Rey, and Osasuna are coming off a proper hammering at the Bernabéu. 🔴\n\nRayo sit at 2W-1D-2L over their last five, while Osasuna are 3W-1D-1L overall — but that 0-5 shellacking to Real Madrid last time out stings. The head-to-head is tight: one draw and one Osasuna win across the last two meetings.\n\nKey storylines:\n\n- **Osasuna's injury pile**: Missing Bretones, Fernández, Gómez, and Yeboah — depth is being tested hard right now\n- **Rayo's home form**: They've taken points at home recently (drew 1-1 vs Mallorca), so they won't roll over for a top-flight side\n- **Cup mentality**: Osasuna will want to shake off the Madrid loss and cruise through, but Rayo have history of causing upsets in this competition\n\nExpected lineups:\n\n- **Rayo Majadahonda**: M. Prieto, Ó. Mesa, D. Ramos, A. D. Salomón, Amaro, J. Cambra, M. Gonzaga, N. Celorio, Y. Yoshimura\n- **Osasuna**: S. Herrera, D. Rico, A. Catena, E. Boyomo, V. Rosier, J. Moncayola, L. Torró, R. Moro, A. Oroz, A. Budimir\n\nPrediction:\n\nOsasuna's quality and experience edge this one out, even battered. **Osasuna 1-0** — a tidy, businesslike win to dust off Madrid and move on. ✅",
       "ai_pred": {
         "res": "A",
-        "ph": 21.5,
-        "pd": 23.3,
-        "pa": 55.2,
+        "ph": 22.0,
+        "pd": 23.6,
+        "pa": 54.4,
         "o25": 57.0,
-        "btts": 56.5,
-        "conf": 0.55
+        "btts": 56.9,
+        "conf": 0.54
       },
       "api_h2h": {
         "n": 2,
@@ -3324,9 +3320,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 3.99,
-        "d": 3.59,
-        "a": 1.8
+        "h": 3.89,
+        "d": 3.56,
+        "a": 1.83
       },
       "event_id": 656656,
       "round": 6,
@@ -3336,12 +3332,12 @@ var FOOTYCUPS = {
         "no": 2.02
       },
       "ou": {
-        "o15": 1.22,
-        "u15": 3.72,
-        "o25": 1.74,
-        "u25": 1.96,
-        "o35": 2.83,
-        "u35": 1.36
+        "o15": 1.23,
+        "u15": 3.67,
+        "o25": 1.76,
+        "u25": 1.94,
+        "o35": 2.86,
+        "u35": 1.35
       },
       "venue": "Estadio Municipal Marismas",
       "inj": {
@@ -3351,12 +3347,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Sant Andreu's riding high, but Valencia are the class act here** — the lower-tier Catalan side just demolished Eibar at home, though we're about to see if that buzz can hold up in a Copa del Rey clash against La Liga talent. 🔥\n\nBoth teams have been sharp lately: Sant Andreu are 3W-2D in their last five, while Valencia match that form exactly. The difference is pedigree and depth — Valencia are missing some bodies (Dieng, López, Vázquez, v. Oevelen out) but still field a lineup built for another level.\n\nKey storylines:\n\n- **Sant Andreu's home fortress** vs Valencia's composure: the hosts haven't lost in five and will lean on that energy, but Valencia's draw habit suggests they won't panic under pressure\n- **Pepelu and G. Rodríguez** orchestrating midfield against a Sant Andreu press that just shut down Eibar\n- **A. Danjuma and U. Sadiq** spearheading an attack that should find space against a secondary-tier defense\n\nExpected lineups:\n\n- **UE Sant Andreu**: I. Álvarez, E. Lucas, C. Blanco, J. Gómez, J. Méndez, Albertito, P. Darbra, D. Torices, S. Serrano, A. García, J. d. León\n- **Valencia**: S. Dimitrievski, C. Tárrega, J. L. Gayà, I. Córdoba, A. Martínez, R. Sato, J. Guerra, G. Rodríguez, Pepelu, A. Danjuma, U. Sadiq\n\nPrediction:\n\n**Valencia 2–1 Sant Andreu.** Class tells in the Cup; Valencia's missing depth hurts, but they've got the edge in quality and experience.",
       "ai_pred": {
         "res": "A",
-        "ph": 23.1,
-        "pd": 25.7,
-        "pa": 51.2,
-        "o25": 52.8,
+        "ph": 23.7,
+        "pd": 25.9,
+        "pa": 50.4,
+        "o25": 52.4,
         "btts": 54.4,
-        "conf": 0.51
+        "conf": 0.5
       }
     },
     {
@@ -3384,7 +3380,7 @@ var FOOTYCUPS = {
         "pa": 59.5,
         "xhg": 1.36,
         "xag": 2.21,
-        "o25": 67.4,
+        "o25": 67.5,
         "btts": 62.4,
         "c95": 47.8,
         "score": "1-2",
@@ -3451,16 +3447,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Athletic Club rolls into Granada hunting a Copa del Rey statement** — the visitors are on a tear with three straight wins and zero losses in their last five, while the hosts have been inconsistent and leaky. 🔴\n\nGranada's drawn a blank in two of their last three and are missing defensive options with Jimenez and Rodelas sidelined. Athletic Club, meanwhile, demolished Rayo 5-0 recently and held Real Madrid to a stalemate, so they've got offensive juice and are shaping up nicely for a road test.\n\nKey storylines:\n\n- **Granada's backline is stretched** — injuries to key defenders mean A. Flores, D. Pampín, and M. L. Maroto will have to hold the line against a hungry Athletic side\n- **Athletic Club's attack has found form** — N. Williams and Á. Berenguer in a creative setup gives them serious edge in the final third\n- **Copa del Rey knockout intensity** — this is knockout footy; mistakes punish you, and Athletic's solidity (0 losses in 5) suggests they're built for it\n\nExpected lineups:\n\n- **Granada**: A. Flores, D. Pampín, M. L. Maroto, J. Flores, S. Lopez, G. Gumbau, R. Alcaraz, K. Bamba, J. Pascual, J. M. Arnáiz, O. Emeka\n- **Athletic Club**: U. Simón, Y. Berchiche, A. Laporte, B. Gerenabarrena, A. Paredes, Á. Berenguer, I. Williams, C. I. Mitogo, N. Williams, M. Sannadi, J. V. Hurtado\n\nPrediction:\n\n**Athletic Club 2-0 Granada**. The visitors are the lean here — better form, sturdier defense, and Granada's injury troubles make for a comfortable away win. ⚪",
       "ai_pred": {
         "res": "A",
-        "ph": 7.8,
-        "pd": 12.8,
-        "pa": 79.4,
+        "ph": 7.5,
+        "pd": 12.6,
+        "pa": 79.8,
         "xhg": 0.89,
-        "xag": 2.7,
-        "o25": 67.7,
-        "btts": 53.8,
+        "xag": 2.71,
+        "o25": 67.8,
+        "btts": 53.7,
         "c95": 54.1,
         "score": "0-2",
-        "conf": 0.79
+        "conf": 0.8
       }
     },
     {
@@ -3499,24 +3495,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Serie A",
       "away_tier_label": "Serie B",
       "odds": {
-        "h": 1.56,
-        "d": 4.03,
-        "a": 5.4
+        "h": 1.59,
+        "d": 3.95,
+        "a": 5.18
       },
       "event_id": 604410,
       "round": 5,
       "round_name": "Round of 16",
       "btts": {
-        "yes": 1.85,
-        "no": 1.85
+        "yes": 1.84,
+        "no": 1.87
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.66,
-        "o25": 1.78,
-        "u25": 1.93,
-        "o35": 2.94,
-        "u35": 1.35
+        "u15": 3.64,
+        "o25": 1.8,
+        "u25": 1.91,
+        "o35": 2.97,
+        "u35": 1.34
       },
       "venue": "Renato Dall'Ara",
       "inj": {
@@ -3531,16 +3527,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Bologna's flying high, and Palermo are crashing the party.** The Rossoblu have got momentum in Serie A, while Coppa Italia presents a chance to flex depth against a side that's yet to taste defeat this competition round. 🔴\n\nBologna are shaky defensively — missing **Holm** and **Vitík** hurts — but **Bernardeschi** and **Cambiaghi** up top give them creative juice. **Palermo** haven't dropped a game in five, though their recent draws show they can go cold. It's about whether **Bologna** can break through before **Perin** gets comfortable between the sticks.\n\nKey storylines:\n\n- **Bologna** need to avoid defensive lapses; Palermo's attack is leaner than the stats suggest, but set pieces remain a threat\n- **Bernardeschi** carries the creative load with half the squad sidelined; **Pohjanpalo** will hunt any loose balls for **Palermo**\n- Cup football favors the team with fresher legs — **Bologna** have rotation depth to exploit\n\nExpected lineups:\n\n- **Bologna**: Skorupski, Casale, Theate, Heggem, Miranda, Zortea, Ferguson, Pobega, Cambiaghi, Piccoli, Bernardeschi\n- **Palermo**: Perin, Cassandro, Peda, Bani, Ceccaroni, Augello, Ranocchia, Johnsen, Hernani, Pohjanpalo, Vavassori\n\nPrediction:\n\n**Bologna 2-1 Palermo.** The Rossoblu edge it on home soil and expected chances; **Palermo's** unbeaten run meets a side hungry for cup progression.",
       "ai_pred": {
         "res": "H",
-        "ph": 60.1,
-        "pd": 22.9,
-        "pa": 17.1,
-        "xhg": 2.43,
-        "xag": 1.0,
-        "o25": 52.9,
-        "btts": 50.6,
+        "ph": 58.5,
+        "pd": 23.5,
+        "pa": 18.0,
+        "xhg": 2.42,
+        "xag": 1.01,
+        "o25": 52.2,
+        "btts": 50.8,
         "c95": 48.1,
         "score": "2-1",
-        "conf": 0.6
+        "conf": 0.58
       },
       "api_h2h": {
         "n": 22,
@@ -3609,7 +3605,7 @@ var FOOTYCUPS = {
       "odds": {
         "h": 1.73,
         "d": 3.83,
-        "a": 4.12
+        "a": 4.14
       },
       "event_id": 604421,
       "round": 5,
@@ -3620,10 +3616,10 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.2,
+        "u15": 4.21,
         "o25": 1.63,
         "u25": 2.14,
-        "o35": 2.54,
+        "o35": 2.55,
         "u35": 1.45
       },
       "venue": "Stadio Diego Armando Maradona",
@@ -3634,7 +3630,7 @@ var FOOTYCUPS = {
       "ai_preview": "**Napoli host a wounded Fiorentina side in the Coppa Italia round of 16**, and the hosts should be favorites despite their own injury headaches. 🏆\n\nNapoli are streaky—three draws sandwiched between a win and a loss—but they're at home and have the edge in the head-to-head over the last century-plus. Fiorentina are limping in on a rough run: just one win in five and losses in their last three away games.\n\nKey storylines:\n\n- **Napoli's midfield depth** gets tested without Lobotka; McTominay and Anguissa will need to anchor against a Fiorentina press\n- **De Gea's distribution** is crucial—he'll be Fiorentina's first line of buildup with injuries piling up across the backline\n- **Højlund and Politano** up front carry Napoli's creative load in a competition where the hosts usually get after it\n\nExpected lineups:\n\n- **SSC Napoli**: Milinković-Savić, Di Lorenzo, Rrahmani, Beukema, Olivera, McTominay, Anguissa, Gilmour, Politano, Højlund, Lang\n- **Fiorentina**: De Gea, Mário, Drăguşin, Jiménez, Ranieri, Brescianini, Ndour, Oulaï, Pellegrino, Gonçalves, Mastantuono\n\nPrediction:\n\n**Napoli 2-1 Fiorentina**. The hosts lean on familiarity and home comfort to edge past a Viola side short on rhythm. ⚪",
       "ai_pred": {
         "res": "H",
-        "ph": 53.4,
+        "ph": 53.5,
         "pd": 24.2,
         "pa": 22.4,
         "xhg": 2.19,
@@ -3677,7 +3673,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 1",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 2.05,
+        "h": 2.04,
         "d": 3.61,
         "a": 3.05
       },
@@ -3690,11 +3686,11 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.42,
-        "o25": 1.57,
-        "u25": 2.22,
+        "u15": 4.41,
+        "o25": 1.56,
+        "u25": 2.23,
         "o35": 2.42,
-        "u35": 1.48
+        "u35": 1.49
       },
       "venue": "Allianz Riviera",
       "inj": {
@@ -3704,13 +3700,13 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "H",
         "ph": 44.6,
-        "pd": 25.3,
-        "pa": 30.1,
+        "pd": 25.4,
+        "pa": 30.0,
         "xhg": 1.2,
         "xag": 2.05,
-        "o25": 59.0,
+        "o25": 58.8,
         "btts": 60.9,
-        "c95": 49.7,
+        "c95": 49.6,
         "score": "1-2",
         "conf": 0.45
       }
@@ -3728,9 +3724,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 3.05,
-        "d": 3.2,
-        "a": 2.11
+        "h": 3.06,
+        "d": 3.14,
+        "a": 2.06
       },
       "event_id": 656579,
       "round": 32,
@@ -3750,16 +3746,16 @@ var FOOTYCUPS = {
       "venue": "Stade des Costieres",
       "ai_pred": {
         "res": "A",
-        "ph": 16.1,
-        "pd": 22.8,
-        "pa": 61.1,
-        "xhg": 0.91,
+        "ph": 29.4,
+        "pd": 28.0,
+        "pa": 42.5,
+        "xhg": 0.92,
         "xag": 1.81,
-        "o25": 49.2,
-        "btts": 50.2,
-        "c95": 47.2,
+        "o25": 50.4,
+        "btts": 54.9,
+        "c95": 47.3,
         "score": "0-1",
-        "conf": 0.61
+        "conf": 0.43
       },
       "api_h2h": {
         "n": 2,
@@ -3798,35 +3794,35 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 2",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 1.63,
-        "d": 3.5,
-        "a": 4.99
+        "h": 1.64,
+        "d": 3.43,
+        "a": 5.11
       },
       "event_id": 656600,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.8,
-        "no": 1.88
+        "yes": 1.81,
+        "no": 1.86
       },
       "ou": {
-        "o15": 1.25,
-        "u15": 3.51,
-        "o25": 1.83,
-        "u25": 1.86,
-        "o35": 3.0,
-        "u35": 1.34
+        "o15": 1.26,
+        "u15": 3.47,
+        "o25": 1.85,
+        "u25": 1.84,
+        "o35": 3.05,
+        "u35": 1.33
       },
       "venue": "Stade Auguste Delaune",
       "ai_pred": {
         "res": "H",
-        "ph": 55.5,
-        "pd": 26.1,
-        "pa": 18.4,
-        "xhg": 1.24,
-        "xag": 1.77,
-        "o25": 51.3,
-        "btts": 51.8,
+        "ph": 55.8,
+        "pd": 26.0,
+        "pa": 18.2,
+        "xhg": 1.25,
+        "xag": 1.76,
+        "o25": 50.8,
+        "btts": 51.7,
         "c95": 42.5,
         "score": "1-1",
         "conf": 0.56
@@ -3868,24 +3864,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 5.44,
-        "d": 4.0,
-        "a": 1.51
+        "h": 5.21,
+        "d": 3.93,
+        "a": 1.54
       },
       "event_id": 656593,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.91,
+        "yes": 1.92,
         "no": 1.76
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.36,
+        "u15": 3.33,
         "o25": 1.85,
         "u25": 1.84,
-        "o35": 3.12,
-        "u35": 1.31
+        "o35": 3.15,
+        "u35": 1.3
       },
       "venue": "Stade Didier Deschamps",
       "inj": {
@@ -3894,12 +3890,12 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 15.4,
-        "pd": 22.4,
-        "pa": 62.1,
-        "o25": 50.5,
+        "ph": 17.1,
+        "pd": 23.1,
+        "pa": 59.8,
+        "o25": 49.9,
         "btts": 48.0,
-        "conf": 0.62
+        "conf": 0.6
       }
     },
     {
@@ -3916,7 +3912,7 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 2",
       "odds": {
         "h": 3.07,
-        "d": 3.28,
+        "d": 3.26,
         "a": 2.15
       },
       "event_id": 656594,
@@ -3937,13 +3933,13 @@ var FOOTYCUPS = {
       "venue": "Stade Gabriel Montpied",
       "ai_pred": {
         "res": "A",
-        "ph": 29.7,
-        "pd": 27.9,
+        "ph": 29.6,
+        "pd": 28.0,
         "pa": 42.4,
         "xhg": 1.14,
         "xag": 2.14,
-        "o25": 48.6,
-        "btts": 52.8,
+        "o25": 48.5,
+        "btts": 53.0,
         "c95": 45.5,
         "score": "1-2",
         "conf": 0.42
@@ -3975,23 +3971,23 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.29,
-        "u15": 3.2,
+        "u15": 3.21,
         "o25": 1.93,
         "u25": 1.76,
-        "o35": 3.25,
+        "o35": 3.26,
         "u35": 1.28
       },
       "venue": "Montbauron Stadium",
       "ai_pred": {
         "res": "A",
-        "ph": 29.4,
-        "pd": 28.8,
-        "pa": 41.8,
+        "ph": 29.6,
+        "pd": 28.7,
+        "pa": 41.7,
         "xhg": 1.6,
-        "xag": 1.56,
+        "xag": 1.57,
         "o25": 48.4,
-        "btts": 53.8,
-        "c95": 44.1,
+        "btts": 53.9,
+        "c95": 44.2,
         "score": "1-1",
         "conf": 0.42
       }
@@ -4009,24 +4005,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 21.77,
-        "d": 12.23,
+        "h": 22.45,
+        "d": 12.15,
         "a": 1.05
       },
       "event_id": 656592,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.24,
-        "no": 1.55
+        "yes": 2.22,
+        "no": 1.56
       },
       "ou": {
         "o15": 1.05,
-        "u15": 7.91,
+        "u15": 7.93,
         "o25": 1.23,
         "u25": 3.73,
-        "o35": 1.62,
-        "u35": 2.14
+        "o35": 1.61,
+        "u35": 2.15
       },
       "inj": {
         "h": 0,
@@ -4034,12 +4030,12 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 4.5,
-        "pd": 8.5,
-        "pa": 87.0,
-        "o25": 75.0,
-        "btts": 41.3,
-        "conf": 0.87
+        "ph": 4.2,
+        "pd": 7.6,
+        "pa": 88.2,
+        "o25": 75.2,
+        "btts": 40.9,
+        "conf": 0.88
       }
     },
     {
@@ -4068,9 +4064,9 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.03,
-        "u15": 11.44,
+        "u15": 11.42,
         "o25": 1.13,
-        "u25": 4.88,
+        "u25": 4.94,
         "o35": 1.37,
         "u35": 2.79
       },
@@ -4081,10 +4077,10 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 2.5,
-        "pd": 6.4,
-        "pa": 91.1,
-        "o25": 80.7,
-        "btts": 31.1,
+        "pd": 6.5,
+        "pa": 91.0,
+        "o25": 81.2,
+        "btts": 32.5,
         "conf": 0.91
       },
       "api_h2h": {
@@ -4117,7 +4113,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 9.09,
+        "h": 9.28,
         "d": 5.44,
         "a": 1.25
       },
@@ -4125,24 +4121,24 @@ var FOOTYCUPS = {
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.94,
+        "yes": 1.95,
         "no": 1.74
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 4.74,
+        "o15": 1.15,
+        "u15": 4.68,
         "o25": 1.52,
         "u25": 2.34,
-        "o35": 2.27,
-        "u35": 1.55
+        "o35": 2.29,
+        "u35": 1.54
       },
       "ai_pred": {
         "res": "A",
-        "ph": 9.9,
-        "pd": 17.2,
-        "pa": 72.9,
-        "o25": 60.5,
-        "btts": 47.5,
+        "ph": 9.8,
+        "pd": 16.9,
+        "pa": 73.3,
+        "o25": 60.6,
+        "btts": 47.3,
         "conf": 0.73
       }
     },
@@ -4174,17 +4170,17 @@ var FOOTYCUPS = {
         "o15": 1.31,
         "u15": 3.11,
         "o25": 1.97,
-        "u25": 1.72,
+        "u25": 1.73,
         "o35": 3.43,
         "u35": 1.26
       },
       "ai_pred": {
         "res": "H",
-        "ph": 36.1,
-        "pd": 29.2,
-        "pa": 34.7,
+        "ph": 36.0,
+        "pd": 29.3,
+        "pa": 34.6,
         "o25": 46.6,
-        "btts": 52.0,
+        "btts": 52.4,
         "conf": 0.36
       }
     },
@@ -4203,31 +4199,31 @@ var FOOTYCUPS = {
       "odds": {
         "h": 1.86,
         "d": 3.33,
-        "a": 3.75
+        "a": 3.76
       },
       "event_id": 656597,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
         "yes": 1.83,
-        "no": 1.84
+        "no": 1.83
       },
       "ou": {
-        "o15": 1.3,
-        "u15": 3.14,
-        "o25": 1.96,
-        "u25": 1.73,
-        "o35": 3.41,
-        "u35": 1.27
+        "o15": 1.31,
+        "u15": 3.11,
+        "o25": 1.98,
+        "u25": 1.72,
+        "o35": 3.43,
+        "u35": 1.26
       },
       "venue": "Stade Pierre Brisson",
       "ai_pred": {
         "res": "H",
-        "ph": 48.5,
+        "ph": 48.7,
         "pd": 27.2,
-        "pa": 24.3,
-        "o25": 47.1,
-        "btts": 50.3,
+        "pa": 24.1,
+        "o25": 46.9,
+        "btts": 50.1,
         "conf": 0.49
       }
     },
@@ -4244,8 +4240,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 6.4,
-        "d": 4.78,
+        "h": 6.39,
+        "d": 4.76,
         "a": 1.36
       },
       "event_id": 656599,
@@ -4257,19 +4253,19 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.11,
-        "u15": 5.47,
+        "u15": 5.39,
         "o25": 1.41,
-        "u25": 2.64,
-        "o35": 2.03,
-        "u35": 1.67
+        "u25": 2.62,
+        "o35": 2.05,
+        "u35": 1.66
       },
       "ai_pred": {
         "res": "A",
-        "ph": 14.3,
+        "ph": 14.1,
         "pd": 19.0,
-        "pa": 66.7,
-        "o25": 65.4,
-        "btts": 57.2,
+        "pa": 67.0,
+        "o25": 65.2,
+        "btts": 57.0,
         "conf": 0.67
       }
     },
@@ -4286,7 +4282,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 4.22,
+        "h": 4.23,
         "d": 3.77,
         "a": 1.67
       },
@@ -4302,17 +4298,17 @@ var FOOTYCUPS = {
         "u15": 3.84,
         "o25": 1.69,
         "u25": 2.01,
-        "o35": 2.71,
+        "o35": 2.72,
         "u35": 1.39
       },
       "ai_pred": {
         "res": "A",
-        "ph": 21.4,
-        "pd": 24.0,
-        "pa": 54.5,
-        "o25": 54.2,
-        "btts": 54.1,
-        "conf": 0.55
+        "ph": 21.5,
+        "pd": 24.1,
+        "pa": 54.4,
+        "o25": 54.3,
+        "btts": 54.2,
+        "conf": 0.54
       }
     },
     {
@@ -4329,8 +4325,8 @@ var FOOTYCUPS = {
       "away_tier_label": "Lower Tier",
       "odds": {
         "h": 1.04,
-        "d": 14.39,
-        "a": 22.91
+        "d": 14.32,
+        "a": 22.61
       },
       "event_id": 656585,
       "round": 32,
@@ -4343,19 +4339,19 @@ var FOOTYCUPS = {
         "o15": 1.04,
         "u15": 9.31,
         "o25": 1.2,
-        "u25": 3.87,
+        "u25": 3.86,
         "o35": 1.54,
-        "u35": 2.24
+        "u35": 2.23
       },
       "venue": "Stade de la Mosson",
       "ai_pred": {
         "res": "H",
-        "ph": 89.9,
-        "pd": 6.0,
+        "ph": 89.5,
+        "pd": 6.5,
         "pa": 4.1,
-        "o25": 76.6,
-        "btts": 37.9,
-        "conf": 0.9
+        "o25": 76.3,
+        "btts": 38.0,
+        "conf": 0.89
       }
     },
     {
@@ -4371,8 +4367,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier (Hist)",
       "odds": {
-        "h": 4.93,
-        "d": 4.05,
+        "h": 4.96,
+        "d": 4.06,
         "a": 1.54
       },
       "event_id": 656581,
@@ -4388,16 +4384,16 @@ var FOOTYCUPS = {
         "o25": 1.91,
         "u25": 1.77,
         "o35": 3.32,
-        "u35": 1.27
+        "u35": 1.28
       },
       "ai_pred": {
         "res": "A",
-        "ph": 17.8,
-        "pd": 22.4,
-        "pa": 59.9,
+        "ph": 18.3,
+        "pd": 22.5,
+        "pa": 59.2,
         "o25": 48.1,
-        "btts": 45.0,
-        "conf": 0.6
+        "btts": 45.8,
+        "conf": 0.59
       },
       "api_h2h": {
         "n": 1,
@@ -4429,8 +4425,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 8.89,
-        "d": 5.99,
+        "h": 9.01,
+        "d": 6.02,
         "a": 1.23
       },
       "event_id": 656583,
@@ -4445,7 +4441,7 @@ var FOOTYCUPS = {
         "u15": 5.15,
         "o25": 1.44,
         "u25": 2.53,
-        "o35": 2.14,
+        "o35": 2.15,
         "u35": 1.61
       },
       "inj": {
@@ -4456,9 +4452,9 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 10.3,
         "pd": 15.3,
-        "pa": 74.3,
-        "o25": 63.1,
-        "btts": 47.5,
+        "pa": 74.4,
+        "o25": 63.7,
+        "btts": 48.8,
         "conf": 0.74
       }
     },
@@ -4492,7 +4488,7 @@ var FOOTYCUPS = {
         "o25": 1.02,
         "u25": 11.4,
         "o35": 1.15,
-        "u35": 4.55
+        "u35": 4.56
       },
       "inj": {
         "h": 0,
@@ -4500,9 +4496,9 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 4.1,
-        "pd": 4.4,
-        "pa": 91.5,
+        "ph": 3.4,
+        "pd": 4.5,
+        "pa": 92.2,
         "o25": 91.8,
         "btts": 28.2,
         "conf": 0.92
@@ -4542,7 +4538,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 4.41,
+        "h": 4.37,
         "d": 3.79,
         "a": 1.66
       },
@@ -4550,12 +4546,12 @@ var FOOTYCUPS = {
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.68,
-        "no": 2.02
+        "yes": 1.67,
+        "no": 2.04
       },
       "ou": {
         "o15": 1.2,
-        "u15": 4.01,
+        "u15": 4.02,
         "o25": 1.67,
         "u25": 2.07,
         "o35": 2.64,
@@ -4567,12 +4563,12 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 19.5,
-        "pd": 24.0,
-        "pa": 56.5,
-        "o25": 54.6,
-        "btts": 53.4,
-        "conf": 0.56
+        "ph": 20.8,
+        "pd": 24.1,
+        "pa": 55.1,
+        "o25": 55.4,
+        "btts": 54.6,
+        "conf": 0.55
       },
       "api_h2h": {
         "n": 4,
@@ -4626,23 +4622,23 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 1",
       "odds": {
         "h": 21.65,
-        "d": 14.31,
+        "d": 14.36,
         "a": 1.04
       },
       "event_id": 656587,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.03,
+        "yes": 2.02,
         "no": 1.69
       },
       "ou": {
         "o15": 1.03,
-        "u15": 11.63,
+        "u15": 11.69,
         "o25": 1.13,
-        "u25": 5.09,
+        "u25": 5.14,
         "o35": 1.37,
-        "u35": 2.81
+        "u35": 2.8
       },
       "inj": {
         "h": 0,
@@ -4650,12 +4646,12 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 3.6,
-        "pd": 6.6,
-        "pa": 89.8,
-        "o25": 82.1,
-        "btts": 43.7,
-        "conf": 0.9
+        "ph": 4.3,
+        "pd": 6.5,
+        "pa": 89.2,
+        "o25": 82.0,
+        "btts": 45.4,
+        "conf": 0.89
       }
     },
     {
@@ -4671,8 +4667,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 49.14,
-        "d": 20.87,
+        "h": 48.22,
+        "d": 20.8,
         "a": 1.01
       },
       "event_id": 656596,
@@ -4686,17 +4682,17 @@ var FOOTYCUPS = {
         "o15": 1.02,
         "u15": 12.82,
         "o25": 1.09,
-        "u25": 6.18,
+        "u25": 6.19,
         "o35": 1.29,
-        "u35": 3.27
+        "u35": 3.28
       },
       "ai_pred": {
         "res": "A",
         "ph": 2.0,
-        "pd": 4.7,
-        "pa": 93.3,
-        "o25": 83.8,
-        "btts": 27.1,
+        "pd": 4.6,
+        "pa": 93.5,
+        "o25": 85.0,
+        "btts": 27.4,
         "conf": 0.93
       }
     },
@@ -4714,8 +4710,8 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 2",
       "odds": {
         "h": 1.31,
-        "d": 4.94,
-        "a": 7.83
+        "d": 4.93,
+        "a": 7.84
       },
       "event_id": 656601,
       "round": 32,
@@ -4728,7 +4724,7 @@ var FOOTYCUPS = {
         "o15": 1.19,
         "u15": 4.14,
         "o25": 1.63,
-        "u25": 2.11,
+        "u25": 2.12,
         "o35": 2.58,
         "u35": 1.43
       },
@@ -4739,16 +4735,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 69.3,
+        "ph": 69.8,
         "pd": 18.5,
-        "pa": 12.2,
+        "pa": 11.7,
         "xhg": 1.83,
         "xag": 1.34,
-        "o25": 57.5,
+        "o25": 56.6,
         "btts": 48.1,
         "c95": 48.4,
         "score": "1-1",
-        "conf": 0.69
+        "conf": 0.7
       },
       "api_h2h": {
         "n": 53,
@@ -4817,21 +4813,21 @@ var FOOTYCUPS = {
       "odds": {
         "h": 1.18,
         "d": 6.48,
-        "a": 11.29
+        "a": 11.35
       },
       "event_id": 656602,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.93,
+        "yes": 1.94,
         "no": 1.75
       },
       "ou": {
         "o15": 1.1,
-        "u15": 5.62,
-        "o25": 1.39,
-        "u25": 2.69,
-        "o35": 2.01,
+        "u15": 5.58,
+        "o25": 1.4,
+        "u25": 2.66,
+        "o35": 2.02,
         "u35": 1.68
       },
       "venue": "Stade Jean Bouin",
@@ -4842,13 +4838,13 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "H",
         "ph": 77.8,
-        "pd": 14.0,
-        "pa": 8.2,
-        "xhg": 1.89,
-        "xag": 1.04,
-        "o25": 65.8,
-        "btts": 48.5,
-        "c95": 47.0,
+        "pd": 14.1,
+        "pa": 8.1,
+        "xhg": 1.83,
+        "xag": 1.01,
+        "o25": 65.3,
+        "btts": 48.1,
+        "c95": 46.7,
         "score": "1-1",
         "conf": 0.78
       }
@@ -4866,20 +4862,20 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 18.07,
-        "d": 8.7,
+        "h": 18.14,
+        "d": 8.73,
         "a": 1.09
       },
       "event_id": 656595,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.22,
+        "yes": 2.21,
         "no": 1.55
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.2,
+        "u15": 6.23,
         "o25": 1.32,
         "u25": 3.03,
         "o35": 1.82,
@@ -4891,11 +4887,11 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 5.3,
-        "pd": 10.7,
-        "pa": 84.0,
-        "o25": 69.8,
-        "btts": 41.7,
+        "ph": 5.1,
+        "pd": 10.5,
+        "pa": 84.4,
+        "o25": 69.7,
+        "btts": 41.1,
         "conf": 0.84
       }
     },
@@ -4920,7 +4916,7 @@ var FOOTYCUPS = {
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.97,
+        "yes": 1.98,
         "no": 1.71
       },
       "ou": {
@@ -4937,12 +4933,12 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 5.0,
-        "pd": 10.2,
-        "pa": 84.8,
-        "o25": 75.4,
-        "btts": 47.3,
-        "conf": 0.85
+        "ph": 4.6,
+        "pd": 9.4,
+        "pa": 86.0,
+        "o25": 76.4,
+        "btts": 46.5,
+        "conf": 0.86
       }
     },
     {
@@ -4958,8 +4954,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 8.52,
-        "d": 5.45,
+        "h": 8.56,
+        "d": 5.44,
         "a": 1.26
       },
       "event_id": 656606,
@@ -4972,9 +4968,9 @@ var FOOTYCUPS = {
       "ou": {
         "o15": 1.16,
         "u15": 4.51,
-        "o25": 1.54,
+        "o25": 1.55,
         "u25": 2.27,
-        "o35": 2.37,
+        "o35": 2.38,
         "u35": 1.5
       },
       "venue": "Stade du Hainaut",
@@ -4985,12 +4981,12 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 10.7,
-        "pd": 16.6,
-        "pa": 72.6,
-        "xhg": 0.71,
+        "pd": 16.8,
+        "pa": 72.5,
+        "xhg": 0.7,
         "xag": 2.69,
-        "o25": 60.0,
-        "btts": 47.6,
+        "o25": 59.7,
+        "btts": 47.1,
         "c95": 44.5,
         "score": "0-2",
         "conf": 0.73
@@ -5069,11 +5065,11 @@ var FOOTYCUPS = {
       "round_name": "Round of 64",
       "btts": {
         "yes": 1.67,
-        "no": 2.02
+        "no": 2.03
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.91,
+        "u15": 3.9,
         "o25": 1.65,
         "u25": 2.05,
         "o35": 2.64,
@@ -5081,10 +5077,10 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 22.2,
-        "pd": 23.8,
-        "pa": 54.0,
-        "o25": 55.3,
+        "ph": 22.1,
+        "pd": 23.6,
+        "pa": 54.2,
+        "o25": 55.4,
         "btts": 54.7,
         "conf": 0.54
       }
@@ -5102,9 +5098,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier (Hist)",
       "odds": {
-        "h": 2.27,
-        "d": 3.1,
-        "a": 2.94
+        "h": 2.3,
+        "d": 3.08,
+        "a": 2.89
       },
       "event_id": 656603,
       "round": 32,
@@ -5115,21 +5111,21 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.3,
-        "u15": 3.14,
+        "u15": 3.13,
         "o25": 1.96,
-        "u25": 1.73,
-        "o35": 3.35,
+        "u25": 1.72,
+        "o35": 3.36,
         "u35": 1.27
       },
       "ai_pred": {
         "res": "H",
         "ph": 39.9,
-        "pd": 29.1,
-        "pa": 30.9,
+        "pd": 29.2,
+        "pa": 30.8,
         "xhg": 1.29,
-        "xag": 2.02,
-        "o25": 47.9,
-        "btts": 53.3,
+        "xag": 2.01,
+        "o25": 47.8,
+        "btts": 53.4,
         "c95": 46.2,
         "score": "1-1",
         "conf": 0.4
@@ -5189,11 +5185,11 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 3.2,
-        "pd": 5.9,
-        "pa": 90.8,
-        "o25": 82.5,
-        "btts": 33.3,
+        "ph": 3.0,
+        "pd": 5.7,
+        "pa": 91.3,
+        "o25": 82.1,
+        "btts": 33.5,
         "conf": 0.91
       }
     },
@@ -5223,20 +5219,20 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.92,
+        "u15": 3.95,
         "o25": 1.63,
-        "u25": 2.11,
-        "o35": 2.55,
-        "u35": 1.42
+        "u25": 2.12,
+        "o35": 2.58,
+        "u35": 1.43
       },
       "ai_pred": {
         "res": "A",
-        "ph": 19.4,
-        "pd": 20.1,
-        "pa": 60.5,
-        "o25": 56.3,
-        "btts": 52.7,
-        "conf": 0.6
+        "ph": 18.9,
+        "pd": 20.3,
+        "pa": 60.7,
+        "o25": 56.4,
+        "btts": 53.0,
+        "conf": 0.61
       }
     },
     {
@@ -5253,31 +5249,31 @@ var FOOTYCUPS = {
       "away_tier_label": "Lower Tier",
       "odds": {
         "h": 3.59,
-        "d": 3.59,
+        "d": 3.58,
         "a": 1.82
       },
       "event_id": 656604,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.58,
-        "no": 2.19
+        "yes": 1.59,
+        "no": 2.18
       },
       "ou": {
-        "o15": 1.17,
-        "u15": 4.27,
-        "o25": 1.6,
-        "u25": 2.14,
-        "o35": 2.49,
-        "u35": 1.46
+        "o15": 1.18,
+        "u15": 4.13,
+        "o25": 1.62,
+        "u25": 2.1,
+        "o35": 2.55,
+        "u35": 1.44
       },
       "ai_pred": {
         "res": "A",
-        "ph": 25.4,
-        "pd": 24.6,
-        "pa": 49.9,
-        "o25": 57.7,
-        "btts": 58.6,
+        "ph": 25.2,
+        "pd": 25.2,
+        "pa": 49.6,
+        "o25": 56.5,
+        "btts": 58.1,
         "conf": 0.5
       }
     },
@@ -5294,22 +5290,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 37.43,
-        "d": 12.74,
+        "h": 37.25,
+        "d": 12.85,
         "a": 1.02
       },
       "event_id": 656598,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 3.64,
-        "no": 1.24
+        "yes": 3.84,
+        "no": 1.22
       },
       "ou": {
         "o15": 1.05,
-        "u15": 8.58,
+        "u15": 8.35,
         "o25": 1.21,
-        "u25": 3.81,
+        "u25": 3.78,
         "o35": 1.56,
         "u35": 2.21
       },
@@ -5319,11 +5315,11 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 2.7,
-        "pd": 7.5,
-        "pa": 89.8,
-        "o25": 75.8,
-        "btts": 24.6,
+        "ph": 2.5,
+        "pd": 7.2,
+        "pa": 90.3,
+        "o25": 75.9,
+        "btts": 25.4,
         "conf": 0.9
       }
     },
@@ -5347,16 +5343,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Taça de Portugal vibes are peaking** — both sides roll in hot, but Vianense's unbeaten streak (3W 2D) looks slightly sharper than Mafra's wobblier form. 🔥\n\nVianense haven't dropped a match in five, though they've drawn twice. Mafra won three straight before back-to-back losses, so inconsistency might bite them here. Classic cup upset energy brewing though — never sleep on underdog hunger.\n\nKey storylines:\n\n- **Vianense's midfield control** through R. Silva and B. Silva will be crucial to dictating tempo and keeping Mafra's attack at arm's length.\n- **Mafra's counter threat**: A. Ngom and M. Niang form a tricky front two that can punish if Vianense push too hard.\n- **Set-piece battles**: Both defenses (Vianense's L. Morais and H. Brito vs Mafra's M. Camara and J. Silva) could decide tighter moments.\n\nExpected lineups:\n\n- **SC Vianense**: N. Silva, L. Morais, H. Brito, Y. P. d. Souza, Gaby, R. Silva, B. Silva, R. Melro, P. Soares, M. Conceiçao, Rashid\n- **CD Mafra**: F. Lemos, M. Camara, J. Silva, K. Alves, C. Raposo, F. Ferreira, B. Sambú, L. Alves, M. Niang, R. Matos, A. Ngom\n\nPrediction:\n\n**1-1 draw** — edge to Vianense's consistency, but Mafra's danger up front keeps it honest.",
       "ai_pred": {
         "res": "H",
-        "ph": 47.5,
+        "ph": 47.6,
         "pd": 21.7,
         "pa": 30.8,
         "xhg": 1.96,
         "xag": 1.58,
-        "o25": 66.8,
-        "btts": 63.9,
+        "o25": 66.9,
+        "btts": 64.0,
         "c95": 51.9,
         "score": "1-1",
-        "conf": 0.47
+        "conf": 0.48
       }
     },
     {
@@ -5383,16 +5379,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Marítimo's in freefall, but the Cup's a crapshoot.** A five-game winless drought meets a Lourosa side absolutely rolling — this feels like a classic trap game on paper. 📺\n\nMarítimo have dropped four of their last five and look genuinely leaky at the back. Lourosa, meanwhile, are 4W-1D and just smashed Tondela 4-0. The H2H leans Marítimo's way, but form tells a different story here.\n\nKey storylines:\n\n- **CS Marítimo's defense** has been breached repeatedly; stopping **Lourosa's attack** is the only path to survival\n- **A. Butzke** and **R. Guzzo** need to control the midfield or Marítimo get run over\n- **Lusitânia Lourosa** are the in-form side, but Cup football always bites teams in the backside\n\nExpected lineups:\n\n- **CS Marítimo**: F. Vieites, G. Szalai, P. Henrique, R. Correia, I. Julião, M. Tejón, R. Guzzo, A. Butzke, R. Andrade, S. Bamba, M. Bassouamina\n- **Lusitânia Lourosa**: B. Araújo, F. Machado, B. Faria, Guilherme, L. Rocha, A. Montez, A. Nunes, I. Moreira, D. Paulo, J. Santos, J. Silva\n\nPrediction:\n\n**1-1 draw.** Marítimo nick one on the break, Lourosa equalize in a tense, cagey affair. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 31.5,
+        "ph": 31.8,
         "pd": 23.9,
-        "pa": 44.5,
-        "xhg": 1.44,
+        "pa": 44.2,
+        "xhg": 1.45,
         "xag": 1.69,
         "o25": 59.4,
         "btts": 59.3,
         "c95": 46.2,
         "score": "1-1",
-        "conf": 0.45
+        "conf": 0.44
       },
       "api_h2h": {
         "n": 3,
@@ -5450,8 +5446,8 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "H",
         "ph": 63.1,
-        "pd": 20.2,
-        "pa": 16.8,
+        "pd": 20.1,
+        "pa": 16.7,
         "xhg": 2.09,
         "xag": 1.08,
         "o25": 60.2,
@@ -5484,11 +5480,11 @@ var FOOTYCUPS = {
       "ai_preview": "**Porto's on a rampage and Leiria are massive underdogs** — the Dragons have won four of their last five and absolutely own this matchup over the past decade. 🔵\n\nLeiria are holding their own in the league (mixed recent form) but stepping up to face a Porto side that just beat Liverpool? That's a different beast. Porto are clicking, even without S. Giménez out through injury.\n\nKey storylines:\n\n- **FC Porto's attacking depth** will be on full display with Pepê, B. Sainz, and S. Aghehowa running the show\n- **Leiria's defensive solidity** tested by one of Portugal's sharpest frontlines — C. Sanchez will need a career performance\n- **H2H reality check**: Porto have won 9 of the last 10 head-to-heads; expect more of the same\n\nExpected lineups:\n\n- **União de Leiria**: C. Sanchez, H. Masaki, Maga, M. Baró, Q. Candundu, D. Loppy, D. Amado, D. Martins, K. Eboue, J. d. Silva, P. Fernández\n- **FC Porto**: D. Costa, J. Bednarek, J. Kiwior, D. Prpić, A. Costa, G. Veiga, V. Froholdt, P. Rosario, Pepê, S. Aghehowa, B. Sainz\n\nPrediction:\n\n**FC Porto 2–1 União de Leiria**. Porto cruise through but Leiria nick a goal on the break to keep it respectable. 🎯",
       "ai_pred": {
         "res": "A",
-        "ph": 17.0,
-        "pd": 20.1,
-        "pa": 62.8,
+        "ph": 16.8,
+        "pd": 20.0,
+        "pa": 63.1,
         "xhg": 1.1,
-        "xag": 2.09,
+        "xag": 2.1,
         "o25": 60.6,
         "btts": 56.5,
         "c95": 49.2,
@@ -5571,13 +5567,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Benfica are overwhelming favorites here, and honestly—they should be.** A heavyweight Primeira Liga club hosting a mid-table visitor in a cup tie, with form that screams \"I'm here to win trophies.\" 🏆\n\nBenfica's on a tear (4W in last 5), including a clinical 6-1 demolition of OFI Crete at home. Tondela? They've been shaky—dropped two draws lately and got hammered 0-4 on the road. The head-to-head is basically a coronation: 14 wins to 1 in the last 17.\n\nKey storylines:\n\n- **Benfica's midfield engine** in J. Palhinha and F. Aursnes should control the tempo against Tondela's H. Tavares and H. Félix\n- **V. Pavlidis** hungry to add to the goal tally after a prolific run; Tondela's defense (Bebeto, C. Marques, I. Kamga) will have their hands full\n- Cup tie angle: Benfica can't afford complacency, but Tondela need a miracle to get anything\n\nExpected lineups:\n\n- **Benfica**: A. Trubin, S. Dahl, T. Araújo, A. Bah, J. Palhinha, F. Aursnes, A. Schjelderup, C. Echeverri, V. Pavlidis\n- **Tondela**: L. Cañizares, Bebeto, C. Marques, I. Kamga, H. Tavares, H. Félix, A. Van Der Heide, Cascavel, J. Lima\n\nPrediction:\n\n**Benfica 2-1 Tondela**. Home side cruises through, though Tondela nick one on the counter.",
       "ai_pred": {
         "res": "H",
-        "ph": 73.7,
-        "pd": 15.5,
-        "pa": 10.8,
-        "xhg": 2.49,
+        "ph": 74.0,
+        "pd": 15.4,
+        "pa": 10.6,
+        "xhg": 2.5,
         "xag": 0.98,
         "o25": 65.6,
-        "btts": 55.5,
+        "btts": 55.4,
         "c95": 57.6,
         "score": "2-0",
         "conf": 0.74
