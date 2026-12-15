@@ -64,7 +64,7 @@ PREDICTION_ENDPOINTS = [
     f"{BASE_URL}/api/predictions/",
 ]
 
-# Verified 19 / 20 FootyStats leagues available in BSD API (Scottish League One excluded for 26/27)
+# Verified 20 / 21 FootyStats leagues available in BSD API (Scottish League One excluded for 26/27)
 AVAILABLE_LEAGUE_IDS: dict[int, str] = {
     1: "Premier League",
     12: "Championship",
@@ -81,6 +81,7 @@ AVAILABLE_LEAGUE_IDS: dict[int, str] = {
     6: "Ligue 1",
     89: "Ligue 2",
     10: "Eredivisie",
+    108: "Eerste Divisie",
     2: "Primeira Liga",
     14: "Belgium First Division A",
     11: "Super Lig",
@@ -105,6 +106,7 @@ LEAGUE_ID_TO_DIV: dict[int, str] = {
     6: "F1",
     89: "F2",
     10: "N1",
+    108: "N2",
     2: "P1",
     14: "B1",
     11: "T1",
@@ -128,6 +130,7 @@ BASE_LEAGUE_TO_COUNTRY: dict[str, str] = {
     "Ligue 1": "france",
     "Ligue 2": "france",
     "Eredivisie": "netherlands",
+    "Eerste Divisie": "netherlands",
     "Primeira Liga": "portugal",
     "Belgium First Division A": "belgium",
     "Super Lig": "turkey",
@@ -159,6 +162,7 @@ EURO_TIER_3_LEAGUES: tuple[str, ...] = (
     "Bundesliga 2",
     "Serie B",
     "Ligue 2",
+    "Eerste Divisie",
 )
 EURO_TIER_4_LEAGUES: tuple[str, ...] = (
     "League One",
@@ -268,7 +272,7 @@ CUP_COMPETITIONS: dict[int, dict[str, Any]] = {
 for _cup_cfg in CUP_COMPETITIONS.values():
     BASE_LEAGUE_TO_COUNTRY[_cup_cfg["name"]] = _cup_cfg["country"]
 
-# All 20 base leagues tracked in export_data.py (used for --leagues audit mode)
+# All 21 base leagues tracked (used for --leagues audit mode)
 TRACKED_LEAGUES: list[dict[str, Any]] = [
     {"name": "Premier League", "countries": ["england", "united kingdom", "uk", "gb"], "aliases": ["premier league", "english premier league", "epl"]},
     {"name": "Championship", "countries": ["england", "united kingdom", "uk", "gb"], "aliases": ["championship", "efl championship", "english championship"]},
@@ -286,6 +290,7 @@ TRACKED_LEAGUES: list[dict[str, Any]] = [
     {"name": "Ligue 1", "countries": ["france"], "aliases": ["ligue 1", "ligue 1 mcdonalds", "ligue 1 uber eats"]},
     {"name": "Ligue 2", "countries": ["france"], "aliases": ["ligue 2", "ligue 2 bkt"]},
     {"name": "Eredivisie", "countries": ["netherlands", "holland"], "aliases": ["eredivisie"]},
+    {"name": "Eerste Divisie", "countries": ["netherlands", "holland"], "aliases": ["eerste divisie", "keuken kampioen divisie"]},
     {"name": "Primeira Liga", "countries": ["portugal"], "aliases": ["primeira liga", "liga portugal", "liga portugal betclic"]},
     {"name": "Belgium First Division A", "countries": ["belgium"], "aliases": ["belgium first division a", "first division a", "pro league", "jupiler pro league", "belgian pro league"]},
     {"name": "Super Lig", "countries": ["turkey", "turkiye"], "aliases": ["super lig", "trendyol super lig"]},
@@ -612,6 +617,24 @@ BSD_TEAM_ALIASES: dict[str, str] = {
     "fc volendam": "Volendam",
     "fc emmen": "FC Emmen",
     "ado den haag": "Den Haag",
+    "vvv-venlo": "VVV Venlo",
+    "vvv venlo": "VVV Venlo",
+    "de graafschap": "De Graafschap",
+    "fc den bosch": "FC Den Bosch",
+    "fc dordrecht": "FC Dordrecht",
+    "fc eindhoven": "FC Eindhoven",
+    "helmond sport": "Helmond Sport",
+    "mvv maastricht": "MVV Maastricht",
+    "roda jc kerkrade": "Roda JC",
+    "roda jc": "Roda JC",
+    "top oss": "TOP Oss",
+    "jong ajax": "Jong Ajax",
+    "jong az alkmaar": "Jong AZ",
+    "jong az": "Jong AZ",
+    "jong fc utrecht": "Jong Utrecht",
+    "jong utrecht": "Jong Utrecht",
+    "jong psv eindhoven": "Jong PSV",
+    "jong psv": "Jong PSV",
     # Portugal
     "sporting cp": "Sp Lisbon",
     "sporting lisbon": "Sp Lisbon",
@@ -1607,6 +1630,43 @@ def sync_bsd_2627_results_cache(
                 fin_count += 1
             print(f"  [{lg_id:>3}] {lg_name:<25} -> {fin_count} finished matches")
     else:
+        present_lg_ids = {
+            ev.get("league_id") for ev in cached_events.values() if ev.get("league_id") is not None
+        }
+        missing_lgs = [
+            (lg_id, lg_name)
+            for lg_id, lg_name in AVAILABLE_LEAGUE_IDS.items()
+            if lg_id not in present_lg_ids
+        ]
+        if missing_lgs:
+            print(
+                f"Backfilling {len(missing_lgs)} newly tracked league(s) "
+                f"({SEASON_START_DATE} -> {today_iso})..."
+            )
+            for lg_id, lg_name in missing_lgs:
+                _, m_evs = fetch_paginated(
+                    EVENT_ENDPOINTS,
+                    api_key,
+                    params={
+                        "league_id": str(lg_id),
+                        "date_from": SEASON_START_DATE,
+                        "date_to": today_iso,
+                    },
+                )
+                fin_count = 0
+                for ev in m_evs:
+                    if not is_finished(ev):
+                        continue
+                    ev_id = ev.get("id")
+                    if ev_id is None:
+                        continue
+                    eid_str = str(ev_id)
+                    cached_events[eid_str] = merge_slim_bsd_event(
+                        cached_events.get(eid_str), slim_bsd_event(ev)
+                    )
+                    fin_count += 1
+                print(f"  [{lg_id:>3}] {lg_name:<25} -> {fin_count} finished matches")
+
         start_iso = (today - dt.timedelta(days=lookback_days)).isoformat()
         print(f"Incremental BSD 26/27 sync ({start_iso} -> {today_iso})...")
         _, evs = fetch_paginated(
@@ -1685,7 +1745,7 @@ def run_export_results(
             leagues_order.append(lg_name)
         return seen_leagues[lg_name]
 
-    # Build league order matching export_data.py: 26/27 first (for 19 BSD leagues), then historical seasons
+    # Build league order matching export_data.py + any BSD-only 26/27 leagues (e.g. Eerste Divisie)
     base_order_all: list[str] = []
     hist_seasons_by_base: dict[str, list[str]] = {}
     for _, lg_full in export_data.LEAGUE_FILES.items():
@@ -1694,6 +1754,18 @@ def run_export_results(
             base_order_all.append(bl)
         if not lg_full.endswith(SEASON_LABEL):
             hist_seasons_by_base.setdefault(bl, []).append(lg_full)
+    for bl in LEAGUE_ORDER:
+        if bl not in base_order_all:
+            country = BASE_LEAGUE_TO_COUNTRY.get(bl)
+            insert_at = None
+            if country:
+                for idx, existing in enumerate(base_order_all):
+                    if BASE_LEAGUE_TO_COUNTRY.get(existing) == country:
+                        insert_at = idx + 1
+            if insert_at is not None:
+                base_order_all.insert(insert_at, bl)
+            else:
+                base_order_all.append(bl)
 
     bsd_match_total = 0
     finished_by_id: dict[str, dict[str, Any]] = {}

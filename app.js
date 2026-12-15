@@ -753,10 +753,18 @@ const FootyTextScale = (function () {
       countryCode: "FRA",
       countryRank: 5,
     },
+    "Eerste Divisie": {
+      tier: 2,
+      tierLabel: "Second Division",
+      rank: 17,
+      country: "Netherlands",
+      countryCode: "NED",
+      countryRank: 6,
+    },
     "League One": {
       tier: 3,
       tierLabel: "Lower Divisions",
-      rank: 17,
+      rank: 18,
       country: "England",
       countryCode: "ENG",
       countryRank: 1,
@@ -764,7 +772,7 @@ const FootyTextScale = (function () {
     "Scottish League One": {
       tier: 3,
       tierLabel: "Lower Divisions",
-      rank: 18,
+      rank: 19,
       country: "Scotland",
       countryCode: "SCO",
       countryRank: 10,
@@ -772,7 +780,7 @@ const FootyTextScale = (function () {
     "League Two": {
       tier: 3,
       tierLabel: "Lower Divisions",
-      rank: 19,
+      rank: 20,
       country: "England",
       countryCode: "ENG",
       countryRank: 1,
@@ -780,7 +788,7 @@ const FootyTextScale = (function () {
     "National League": {
       tier: 3,
       tierLabel: "Lower Divisions",
-      rank: 20,
+      rank: 21,
       country: "England",
       countryCode: "ENG",
       countryRank: 1,
