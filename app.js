@@ -345,7 +345,8 @@ const FootyTextScale = (function () {
     }
     ["text-scale-menu", "mobile-text-scale-group"].forEach((id) => {
       const container = document.getElementById(id);
-      if (!container || typeof container.querySelectorAll !== "function") return;
+      if (!container || typeof container.querySelectorAll !== "function")
+        return;
       const btns = container.querySelectorAll("[data-text-scale-choice]");
       btns.forEach((btn) => {
         const isActive = btn.dataset.textScaleChoice === pref;
@@ -395,7 +396,12 @@ const FootyTextScale = (function () {
     const next = Boolean(open);
     menu.hidden = !next;
     trigger.setAttribute("aria-expanded", String(next));
-    if (!next && opts && opts.restoreFocus && typeof trigger.focus === "function") {
+    if (
+      !next &&
+      opts &&
+      opts.restoreFocus &&
+      typeof trigger.focus === "function"
+    ) {
       try {
         trigger.focus();
       } catch (_) {}
@@ -430,7 +436,12 @@ const FootyTextScale = (function () {
 
       document.addEventListener("click", (e) => {
         if (menu.hidden) return;
-        if (wrap && typeof wrap.contains === "function" && e && wrap.contains(e.target)) {
+        if (
+          wrap &&
+          typeof wrap.contains === "function" &&
+          e &&
+          wrap.contains(e.target)
+        ) {
           return;
         }
         setMenuOpen(false);
@@ -2947,14 +2958,16 @@ const FootyTextScale = (function () {
 
   function updateCouponBadge() {
     var count = COUPON_SLIP.length;
-    ["coupon-count-badge", "mobile-nav-coupon-badge", "mobile-nav-trigger-badge"].forEach(
-      function (id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = count;
-        el.hidden = count === 0;
-      },
-    );
+    [
+      "coupon-count-badge",
+      "mobile-nav-coupon-badge",
+      "mobile-nav-trigger-badge",
+    ].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = count;
+      el.hidden = count === 0;
+    });
   }
 
   function getCouponLeg(matchId) {
@@ -3866,11 +3879,11 @@ const FootyTextScale = (function () {
   // ── Mobile Slim Auto-Hide Bar & Native Bottom Navigation Sheet ──
   const FootyMobileNav = (function () {
     const TAB_META = {
-      fixtures: { short: "Upcoming", full: "Upcoming Fixtures" },
+      fixtures: { short: "Fixtures", full: "Upcoming Fixtures" },
       cups: { short: "Cups", full: "Cup Fixtures" },
       results: { short: "Results", full: "Results" },
       wins: { short: "Wins 2+", full: "Wins 2+ Goals" },
-      corners: { short: "10+ Corners", full: "10+ Corners" },
+      corners: { short: "Corners", full: "10+ Corners" },
       custom: { short: "Custom", full: "Custom" },
       coupon: { short: "Coupon", full: "Coupon" },
     };
@@ -4109,10 +4122,16 @@ const FootyTextScale = (function () {
           if (triggerBtn) triggerBtn.setAttribute("aria-expanded", "false");
           if (handoffToWelcome) {
             handoffToWelcome = false;
-            FootyWelcome.open(restoreKeyboardFocus && triggerBtn ? triggerBtn : null);
+            FootyWelcome.open(
+              restoreKeyboardFocus && triggerBtn ? triggerBtn : null,
+            );
             return;
           }
-          if (restoreKeyboardFocus && triggerBtn && typeof triggerBtn.focus === "function") {
+          if (
+            restoreKeyboardFocus &&
+            triggerBtn &&
+            typeof triggerBtn.focus === "function"
+          ) {
             try {
               triggerBtn.focus();
             } catch (_) {}
@@ -5680,7 +5699,7 @@ const FootyTextScale = (function () {
   function render() {
     const isResults = activeTab === "results";
     if ($searchPanel) {
-      $searchPanel.style.display = isResults ? "none" : "";
+      $searchPanel.hidden = isResults || activeTab === "fixtures";
     }
     if ($stats) {
       $stats.style.display = isResults ? "none" : "";
@@ -6811,11 +6830,15 @@ const FootyTextScale = (function () {
                 '<span class="sub-metric-divider">·</span>' +
                 '<div class="coupon-sub-metric" title="Both Teams to Score (Yes) probability">' +
                 '<span class="sub-metric-dot' +
-                (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH ? " high" : "") +
+                (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH
+                  ? " high"
+                  : "") +
                 '"></span>' +
                 '<span class="sub-metric-label">BTTS:</span> ' +
                 '<strong class="sub-metric-val' +
-                (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH ? " high" : "") +
+                (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH
+                  ? " high"
+                  : "") +
                 '">' +
                 (bttsPct !== null ? bttsPct + "%" : "—") +
                 "</strong>" +
@@ -7182,26 +7205,6 @@ const FootyTextScale = (function () {
       "/" +
       _now.getFullYear();
 
-    const baseFiltered = rawFixtures.filter((fix) => {
-      if (fLeague && fix.league !== fLeague) return false;
-      const h = fix.home.toLowerCase();
-      const a = fix.away.toLowerCase();
-
-      if (fTeam) {
-        const matchHome = h.includes(fTeam);
-        const matchAway = a.includes(fTeam);
-        if (!matchHome && !matchAway) return false;
-      }
-
-      if (fOpp) {
-        const matchHome = h.includes(fOpp);
-        const matchAway = a.includes(fOpp);
-        if (!matchHome && !matchAway) return false;
-      }
-
-      return true;
-    });
-
     const getFixtureDrawSignal = (fix) => {
       if (isCup) return null;
       const h2h = getH2HAtHome(fix.home, fix.away);
@@ -7217,17 +7220,42 @@ const FootyTextScale = (function () {
       return pred ? pred.drawSignal : null;
     };
 
+    const drawSigByFix = !isCup ? new Map() : null;
+    if (drawSigByFix) {
+      rawFixtures.forEach((fix) => {
+        const sig = getFixtureDrawSignal(fix);
+        if (sig) drawSigByFix.set(fix, sig);
+      });
+    }
+
+    const baseFiltered = rawFixtures.filter((fix) => {
+      if (fLeague && fix.league !== fLeague) return false;
+      if (isCup) {
+        const h = fix.home.toLowerCase();
+        const a = fix.away.toLowerCase();
+
+        if (fTeam) {
+          const matchHome = h.includes(fTeam);
+          const matchAway = a.includes(fTeam);
+          if (!matchHome && !matchAway) return false;
+        }
+
+        if (fOpp) {
+          const matchHome = h.includes(fOpp);
+          const matchAway = a.includes(fOpp);
+          if (!matchHome && !matchAway) return false;
+        }
+      }
+
+      return true;
+    });
+
     let drawStrongCount = 0;
     let drawTotalCount = 0;
-    const drawSigByFix = !isCup ? new Map() : null;
     if (drawSigByFix) {
       const scopeForCounts = fTodayOnly
         ? baseFiltered.filter((fix) => fix.date === _todayStr)
         : baseFiltered;
-      baseFiltered.forEach((fix) => {
-        const sig = getFixtureDrawSignal(fix);
-        if (sig) drawSigByFix.set(fix, sig);
-      });
       scopeForCounts.forEach((fix) => {
         const sig = drawSigByFix.get(fix);
         if (sig) {
@@ -7252,6 +7280,36 @@ const FootyTextScale = (function () {
     // when Today's Fixtures is collapsed or Today Only is active.
     const showTodaySection = !isCup && todayList.length > 0;
     const leagueListSource = filtered;
+
+    // Pre-league-filter counts for Upcoming Fixtures League Dropdown so switching
+    // leagues keeps every league's live fixture count visible (respecting Today / Draw filters).
+    let fixturesLeagueBarHtml = "";
+    if (!isCup) {
+      const leagueCountsMap = {};
+      const allFeedLeaguesSet = new Set();
+      let allLeaguesFilteredTotal = 0;
+      rawFixtures.forEach((fix) => {
+        const lgName = fix.league || "";
+        if (!lgName) return;
+        allFeedLeaguesSet.add(lgName);
+        if (fDrawOnly && drawSigByFix && !drawSigByFix.has(fix)) return;
+        if (fTodayOnly && fix.date !== _todayStr) return;
+        leagueCountsMap[lgName] = (leagueCountsMap[lgName] || 0) + 1;
+        allLeaguesFilteredTotal++;
+      });
+      if (fLeague && !allFeedLeaguesSet.has(fLeague)) {
+        allFeedLeaguesSet.add(fLeague);
+      }
+      fixturesLeagueBarHtml = renderFixturesLeagueBarHtml(
+        Array.from(allFeedLeaguesSet),
+        leagueCountsMap,
+        allLeaguesFilteredTotal,
+        fLeague,
+        filtered.length,
+        fTodayOnly,
+        fDrawOnly,
+      );
+    }
 
     // Pre-league-filter counts for Cup Competition Badge Groups so switching
     // between UCL / UEL / UECL / domestic cups keeps every badge count visible.
@@ -7415,20 +7473,26 @@ const FootyTextScale = (function () {
     }
 
     if (!filtered.length) {
+      const resetLeagueBtnHtml =
+        !isCup && fLeague
+          ? '<button type="button" class="fixtures-league-empty-reset" id="btn-empty-clear-fixtures-league">Show All Leagues</button>'
+          : "";
       $main.innerHTML =
         cupSubNavHtml +
         cupBadgeGroupsHtml +
+        fixturesLeagueBarHtml +
         (!isCup && fDrawOnly
-          ? '<div class="empty-state"><h2>No draw potential matches</h2><p>No fixtures match the Draw Potential criteria (Draw % &ge; 25% with similar 26/27 xG &amp; xGA) in the current filters.</p></div>'
+          ? `<div class="empty-state"><h2>No draw potential matches</h2><p>No fixtures match the Draw Potential criteria (Draw % &ge; 25% with similar 26/27 xG &amp; xGA) in the current filters.</p>${resetLeagueBtnHtml}</div>`
           : fTodayOnly
-            ? '<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p></div>'
-            : '<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the team or competition filter.</p></div>');
+            ? `<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p>${resetLeagueBtnHtml}</div>`
+            : `<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the team or competition filter.</p>${resetLeagueBtnHtml}</div>`);
       if (isCup) bindCupSubNavEvents();
+      if (!isCup) bindFixturesLeagueBarEvents();
       return;
     }
 
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const initialCollapse = isMobile ? " collapsed" : "";
+    const initialCollapse = isMobile && !fLeague ? " collapsed" : "";
 
     const parts = [];
     if (showTodaySection) {
@@ -7516,9 +7580,151 @@ const FootyTextScale = (function () {
       );
     });
 
-    $main.innerHTML = cupSubNavHtml + cupBadgeGroupsHtml + parts.join("");
+    $main.innerHTML =
+      cupSubNavHtml +
+      cupBadgeGroupsHtml +
+      fixturesLeagueBarHtml +
+      parts.join("");
     if (isCup) bindCupSubNavEvents();
+    if (!isCup) bindFixturesLeagueBarEvents();
     if (showTodaySection) bindTodayFixturesEvents();
+  }
+
+  function renderFixturesLeagueBarHtml(
+    leaguesList,
+    countsMap,
+    totalCount,
+    activeLeague,
+    visibleCount,
+    todayOnly,
+    drawOnly,
+  ) {
+    const ordered = leaguesList.slice().sort((a, b) => {
+      const ma = getFixtureLeagueMeta(a);
+      const mb = getFixtureLeagueMeta(b);
+      if (ma.tier !== mb.tier) return ma.tier - mb.tier;
+      if (ma.rank !== mb.rank) return ma.rank - mb.rank;
+      return a.localeCompare(b);
+    });
+
+    const tierGroups = new Map();
+    ordered.forEach((lgName) => {
+      const meta = getFixtureLeagueMeta(lgName);
+      const label = meta.tierLabel || "Other Leagues";
+      if (!tierGroups.has(label)) tierGroups.set(label, []);
+      tierGroups.get(label).push(lgName);
+    });
+
+    const renderOption = (lgName) => {
+      const cnt = countsMap[lgName] || 0;
+      const logoUrl =
+        typeof LEAGUE_LOGOS !== "undefined" && LEAGUE_LOGOS
+          ? LEAGUE_LOGOS[lgName]
+          : null;
+      const crestHtml = logoUrl
+        ? `<img class="fixtures-league-opt-crest" src="${esc(logoUrl)}" alt="" width="18" height="18" decoding="async">`
+        : "";
+      return (
+        `<option value="${esc(lgName)}"${activeLeague === lgName ? " selected" : ""}>` +
+        crestHtml +
+        `<span class="fixtures-league-opt-name">${esc(lgName)}</span>` +
+        `<span class="fixtures-league-opt-count"> (${cnt})</span>` +
+        `</option>`
+      );
+    };
+
+    const allOptionHtml =
+      `<option value=""${!activeLeague ? " selected" : ""}>` +
+      `<svg class="fixtures-league-opt-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>` +
+      `<span class="fixtures-league-opt-name">All Leagues</span>` +
+      `<span class="fixtures-league-opt-count"> (${totalCount})</span>` +
+      `</option>`;
+
+    const optgroupsHtml = Array.from(tierGroups.entries())
+      .map(
+        ([tierLabel, list]) =>
+          `<optgroup label="${esc(tierLabel)}">${list.map(renderOption).join("")}</optgroup>`,
+      )
+      .join("");
+
+    const activeLeaguesWithMatches = ordered.filter(
+      (lgName) => (countsMap[lgName] || 0) > 0,
+    ).length;
+    const scopeParts = [];
+    if (todayOnly) scopeParts.push("Today");
+    if (drawOnly) scopeParts.push("Draw Potential");
+    const scopeSuffix = scopeParts.length
+      ? ` &middot; ${scopeParts.join(" &middot; ")}`
+      : "";
+
+    const summaryHtml = activeLeague
+      ? `Showing <strong>${esc(activeLeague)}</strong> &middot; ${visibleCount} ${visibleCount === 1 ? "match" : "matches"}${scopeSuffix}`
+      : `${activeLeaguesWithMatches} ${activeLeaguesWithMatches === 1 ? "league" : "leagues"} &middot; ${totalCount} ${totalCount === 1 ? "match" : "matches"}${scopeSuffix}`;
+
+    const clearBtnHtml = activeLeague
+      ? `<button type="button" class="fixtures-league-clear-btn" id="btn-clear-fixtures-league" aria-label="Clear league filter and show all leagues">` +
+        `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>` +
+        `<span>All Leagues</span>` +
+        `</button>`
+      : "";
+
+    return (
+      `<section class="fixtures-league-bar${activeLeague ? " is-filtered" : ""}" id="fixtures-league-bar" aria-label="League filter">` +
+      `<div class="fixtures-league-bar-info">` +
+      `<span class="fixtures-league-bar-icon" aria-hidden="true">` +
+      `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>` +
+      `</span>` +
+      `<div class="fixtures-league-bar-text">` +
+      `<label class="fixtures-league-label" for="fixtures-league-select">League Filter</label>` +
+      `<span class="fixtures-league-summary">${summaryHtml}</span>` +
+      `</div>` +
+      `</div>` +
+      `<div class="fixtures-league-bar-controls">` +
+      `<div class="fixtures-league-select-wrap">` +
+      `<select class="fixtures-league-select" id="fixtures-league-select" name="fixtures-league">` +
+      `<button type="button"><selectedcontent></selectedcontent></button>` +
+      allOptionHtml +
+      optgroupsHtml +
+      `</select>` +
+      `<svg class="fixtures-league-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>` +
+      `</div>` +
+      clearBtnHtml +
+      `</div>` +
+      `</section>`
+    );
+  }
+
+  function bindFixturesLeagueBarEvents() {
+    const $sel = document.getElementById("fixtures-league-select");
+    if ($sel) {
+      $sel.addEventListener("change", () => {
+        const wasFocused = document.activeElement === $sel;
+        fLeague = $sel.value;
+        if ($lg && $lg.value !== fLeague) $lg.value = fLeague;
+        render();
+        if (wasFocused) {
+          const nextSel = document.getElementById("fixtures-league-select");
+          if (nextSel && typeof nextSel.focus === "function") {
+            nextSel.focus({ preventScroll: true });
+          }
+        }
+      });
+    }
+    const clearLeague = () => {
+      fLeague = "";
+      if ($lg) $lg.value = "";
+      render();
+      const nextSel = document.getElementById("fixtures-league-select");
+      if (nextSel && typeof nextSel.focus === "function") {
+        nextSel.focus({ preventScroll: true });
+      }
+    };
+    const $clearBtn = document.getElementById("btn-clear-fixtures-league");
+    if ($clearBtn) $clearBtn.addEventListener("click", clearLeague);
+    const $emptyClearBtn = document.getElementById(
+      "btn-empty-clear-fixtures-league",
+    );
+    if ($emptyClearBtn) $emptyClearBtn.addEventListener("click", clearLeague);
   }
 
   function renderCupBadgeGroupsHtml(
