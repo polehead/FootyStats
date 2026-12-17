@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-16T19:24:32Z",
+  "updated": "2026-12-17T02:10:29Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -154,8 +154,8 @@ var FOOTYCUPS = {
       "away_tier_label": "La Liga",
       "odds": {
         "h": 1.43,
-        "d": 4.65,
-        "a": 6.26
+        "d": 4.67,
+        "a": 6.35
       },
       "event_id": 601318,
       "round": 6,
@@ -165,26 +165,31 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.7,
-        "o25": 1.53,
-        "u25": 2.35,
-        "o35": 2.32,
-        "u35": 1.54
+        "u15": 4.84,
+        "o25": 1.52,
+        "u25": 2.39,
+        "o35": 2.28,
+        "u35": 1.56
       },
       "venue": "Johan Cruijff Arena",
       "inj": {
         "h": 6,
         "a": 6
       },
+      "funfacts": [
+        "Tolu Arokodare is Ajax's top scorer with 3 goals. Ramon Terrats has scored 2 times for Getafe.",
+        "Ajax haven't lost in any of their last 9 home matches.",
+        "Getafe haven't won any of their last 5 away matches."
+      ],
       "ai_preview": "**AFC Ajax bring the heat at home, but Getafe are scrappy enough to make life difficult** 🔥 The Dutch giants are flying high in Conference League form, while the Madrid outfit are limping in with just one win in five.\n\nAjax sit pretty with three wins in their last five, though they've suffered a couple of hiccups. Getafe, meanwhile, are all over the place — one win, one draw, three losses in that stretch, and they've conceded nine goals in three straight defeats. That's the kind of defensive fragility that gets exposed on European nights.\n\nKey storylines:\n\n- **Ajax's attacking depth** — with Berghuis, Brandt, and Arokodare all firing, they should carve out chances despite injuries to key players like Mokio and Dolberg.\n\n- **Getafe's defensive crisis** — missing Carvajal, Djené, and Femenía leaves a threadbare backline that will struggle to contain Ajax's wide play.\n\n- **Set-piece battle** — both teams light up the stats sheet here; expect Blind and Baas to test Getafe's aerial organization.\n\nExpected lineups:\n\n- **AFC Ajax**: M. Paes, Y. Baas, D. Janse, D. Blind, L. Rosa, O. Gloukh, S. Amrabat, D. Klaassen, T. Arokodare, J. Brandt, S. Berghuis\n\n- **Getafe**: D. Soria, A. García, N. Gudelj, S. Boselli, J. Mojica, M. Martín, F. Serrano, A. Risco, M. M. Soumano, M. Satriano, E. Ünal\n\nPrediction:\n\n**1-1 draw** — Ajax dominate the ball but Getafe's compact shape and Soria's saves frustrate the hosts.",
       "ai_pred": {
         "res": "H",
-        "ph": 65.1,
+        "ph": 65.3,
         "pd": 20.0,
-        "pa": 14.9,
+        "pa": 14.7,
         "xhg": 1.88,
         "xag": 0.97,
-        "o25": 60.2,
+        "o25": 60.7,
         "btts": 54.3,
         "c95": 46.7,
         "score": "1-1",
@@ -228,18 +233,18 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.18,
-        "d": 7.11,
-        "a": 12.17
+        "d": 7.14,
+        "a": 12.59
       },
       "event_id": 601328,
       "round": 6,
       "btts": {
-        "yes": 1.8,
-        "no": 1.89
+        "yes": 1.81,
+        "no": 1.88
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.62,
+        "u15": 6.66,
         "o25": 1.32,
         "u25": 3.12,
         "o35": 1.83,
@@ -250,16 +255,21 @@ var FOOTYCUPS = {
         "h": 3,
         "a": 2
       },
+      "funfacts": [
+        "Mjallby haven't won in their last 5 games.",
+        "Atalanta haven't lost in their last 7 games.",
+        "Atalanta have played 4 home matches in a row without winning."
+      ],
       "ai_preview": "**Atalanta are rolling, and Mjällby are barely hanging on** — this is as mismatched as Conference League round 6 gets. 🔴⚫\n\nThe Italians have won four of their last five with a commanding 6-1 demolition of Riga; the Swedish side? Three losses in their last five with a combined -4 goal difference. Home fortress advantage, elite finishing, and a defensive wall versus a team just trying to survive.\n\nKey storylines:\n\n- **Atalanta's attack is clinical** — they've scored 11 in three games and **De Ketelaere**, **Krstović**, and **Rowe** will feast on a leaky Mjällby backline\n- **Mjällby's injury crisis deepens** — without **Stavitski** and **Dalsgaard**, the defensive structure crumbles further\n- **Third straight dominant performance** — Atalanta are chasing rhythm and rhythm breeds ruthlessness\n\nExpected lineups:\n\n- **Atalanta**: Sportiello, Scalvini, Bellanova, Kolašinac, Kristensen, Zalewski, Zappacosta, De Ketelaere, Gaetano, Krstović, Rowe\n\n- **Mjällby AIF**: Lundin, Norén, Iqbal, Miettinen, Pettersson, Granath, Gustavsson, Gustafson, Enggård, Youssef, Bergström\n\nPrediction:\n\n**Atalanta 3–0 Mjällby AIF**\n\nOne-sided affair in Bergamo. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 79.2,
+        "ph": 79.4,
         "pd": 13.1,
-        "pa": 7.7,
+        "pa": 7.4,
         "xhg": 3.15,
         "xag": 0.55,
         "o25": 70.2,
-        "btts": 50.4,
+        "btts": 50.1,
         "c95": 47.7,
         "score": "3-0",
         "conf": 0.79
@@ -279,38 +289,42 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.66,
-        "d": 4.01,
-        "a": 4.54
+        "d": 4.03,
+        "a": 4.56
       },
       "event_id": 601334,
       "round": 6,
       "btts": {
         "yes": 1.55,
-        "no": 2.3
+        "no": 2.32
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 4.8,
-        "o25": 1.59,
-        "u25": 2.27,
-        "o35": 2.29,
-        "u35": 1.55
+        "o15": 1.15,
+        "u15": 4.84,
+        "o25": 1.58,
+        "u25": 2.31,
+        "o35": 2.31,
+        "u35": 1.56
       },
       "venue": "Balgarska Armiya Stadium",
       "inj": {
         "h": 0,
         "a": 5
       },
+      "funfacts": [
+        "Santiago Leandro Godoy is CSKA Sofia's top scorer with 3 goals. Nils Reichmuth has scored 2 times for Thun.",
+        "CSKA Sofia have a winning streak of 3 matches."
+      ],
       "ai_preview": "**CSKA Sofia's rolling at home, but Thun's injury crisis is real** — this Conference League clash has all the makings of a grinding European battle. 🏟️\n\nSofia's on a three-game winning streak (1-0, 1-0, then a loss to Trabzonspor), while Thun is limping in with one win in five and no depth left in the squad. Five missing bodies is brutal prep for a road trip.\n\nKey storylines:\n\n- **CSKA Sofia's** home form and attack firepower should put them on the front foot against an injury-ravaged Thun side\n- **FC Thun** missing five starters (Saiz, Montolio, Bamert, Dähler, Christoffersson) will shuffle their entire XI; expect defensive vulnerability\n- **L. Godoy** and **I. Pittas** lead Sofia's forward press; Thun's makeshift backline will struggle to handle the tempo\n\nExpected lineups:\n\n- **CSKA Sofia**: F. Lapoukhov, Á. Martino, F. Rodríguez, D. Almeida, T. Ouorou, B. Jordão, M. Ebong, L. Pereira, J. Gbamin, I. Pittas, L. Godoy\n- **FC Thun**: N. Steffen, F. Fehr, M. Bürki, N. Bürgy, O. Mambwa, N. Reichmuth, M. Käit, J. Roth, N. Zoukit, B. Labeau, N. Maier\n\nPrediction:\n\n**1-1 draw.** Sofia should dominate possession and territory, but Thun's compact shape and grit keeps them in it — a stalemate feels most likely. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 56.2,
-        "pd": 23.3,
+        "ph": 56.3,
+        "pd": 23.2,
         "pa": 20.5,
         "xhg": 2.03,
-        "xag": 1.35,
-        "o25": 59.1,
-        "btts": 59.9,
+        "xag": 1.36,
+        "o25": 59.7,
+        "btts": 60.1,
         "c95": 49.2,
         "score": "1-1",
         "conf": 0.56
@@ -329,38 +343,43 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Belgium First Division A",
       "odds": {
-        "h": 2.09,
-        "d": 3.68,
-        "a": 3.08
+        "h": 2.1,
+        "d": 3.69,
+        "a": 3.06
       },
       "event_id": 601345,
       "round": 6,
       "btts": {
         "yes": 1.44,
-        "no": 2.57
+        "no": 2.58
       },
       "ou": {
-        "o15": 1.13,
+        "o15": 1.14,
         "u15": 5.04,
         "o25": 1.5,
         "u25": 2.43,
-        "o35": 2.19,
+        "o35": 2.2,
         "u35": 1.6
       },
       "venue": "AIL Arena",
+      "funfacts": [
+        "Albian Ajeti is Lugano's top scorer with 3 goals. Samed Bazdar has scored 3 times for St. Truidense.",
+        "Lugano haven't lost in their last 5 games.",
+        "Lugano have won 6 home matches in a row."
+      ],
       "ai_preview": "**A Conference League stalemate waiting to happen** — two teams caught between drawing and scrapping, with Lugano's home turf the only real edge. 🏟️\n\nLugano are stuck in a groove of draws (3D in their last 5), while Sint-Truidense are just as cagey, unbeaten across their last five but rarely closing out wins. This screams 1-1.\n\nKey storylines:\n\n- **Lugano's draw curse** continues to haunt them at home; they'll need **A. Ajeti** and **R. Steffen** to find the breakthrough\n- **Sint-Truidense's watertight defense** (0L in 5) tests a Lugano attack missing **K. Behrens**\n- **S. Baždar** and **I. Sebaoui** anchor the visitors' midfield, designed to frustrate and snatch on the counter\n\nExpected lineups:\n\n- **FC Lugano**: D. von Ballmoos, L. Mai, A. Papadopoulos, H. Delcroix, M. Zanotti, M. Marques, A. Grgić, U. Bislimi, Y. Cimignani, R. Steffen, A. Ajeti\n- **Sint-Truidense VV**: L. Kokubo, J. Pupe, N. Ishiwatari, V. Musliu, S. Taniguchi, A. Sissako, I. Sebaoui, S. Baždar, N. Mbuku, S. Shinkawa, R. Vanwesemael\n\nPrediction:\n\n**Lugano edge the tactical battle, but neither side breaks through cleanly. A draw feels most likely, with the hosts finding it tough to convert their home advantage into three points.**",
       "ai_pred": {
         "res": "H",
-        "ph": 44.5,
-        "pd": 25.3,
-        "pa": 30.2,
+        "ph": 44.3,
+        "pd": 25.2,
+        "pa": 30.4,
         "xhg": 1.43,
         "xag": 1.63,
         "o25": 61.6,
-        "btts": 63.5,
+        "btts": 63.6,
         "c95": 44.3,
         "score": "1-1",
-        "conf": 0.45
+        "conf": 0.44
       }
     },
     {
@@ -376,22 +395,22 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.56,
-        "d": 4.14,
-        "a": 5.27
+        "h": 1.55,
+        "d": 4.17,
+        "a": 5.36
       },
       "event_id": 601348,
       "round": 6,
       "btts": {
-        "yes": 1.7,
-        "no": 2.02
+        "yes": 1.73,
+        "no": 1.97
       },
       "ou": {
-        "o15": 1.2,
-        "u15": 4.1,
+        "o15": 1.19,
+        "u15": 4.11,
         "o25": 1.65,
         "u25": 2.11,
-        "o35": 2.61,
+        "o35": 2.62,
         "u35": 1.43
       },
       "venue": "MCH Arena",
@@ -399,17 +418,22 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 6
       },
+      "funfacts": [
+        "Midtjylland haven't lost in their last 8 games.",
+        "Hajduk have lost none of their last 4 away matches.",
+        "Midtjylland have a winning streak of 4 matches."
+      ],
       "ai_preview": "**FC Midtjylland's looking unstoppable in this Conference League group stage, and Hajduk Split's limping in with a string of heavy losses.** This should be a pretty one-sided affair in Herning. 🔴\n\nMidtjylland's won four of their last five and breezed past Lincoln Red Imps 4-0 away. Hajduk, meanwhile, got absolutely hammered 4-0 at home to Nordsjælland and are missing key players to injury and suspension — not the recipe for an upset in Denmark.\n\nKey storylines:\n\n- **FC Midtjylland's** attacking run has them clicking at exactly the right time; expect their front three of **P. Bravo**, **F. Etim**, and **D. M. Morales** to feast on a patchy Hajduk defense\n- Hajduk's absence of **D. Hadžikadunić** (suspension) and **R. Brajković** (knee surgery) leaves them stretched at the back\n- **P. Billing** orchestrating midfield for Midtjylland should control tempo against **A. del Moral** and **K. Fayad**\n\nExpected lineups:\n\n- **FC Midtjylland**: E. Ólafsson, V. B. Jensen, M. B. Sørensen, A. Maxsø, R. Kristensen, S. Johannesen, P. Billing, P. Bravo, J. Emefile, F. Etim, D. M. Morales\n- **HNK Hajduk Split**: D. Stipica, Š. Hrgović, D. Marešić, R. Raçi, M. Acapandié, A. del Moral, K. Fayad, M. Šego\n\nPrediction:\n\n**Midtjylland 2-0 Hajduk Split**. The hosts dominate, Hajduk struggles to create, clean sheet sealed. 🎯",
       "ai_pred": {
         "res": "H",
-        "ph": 59.7,
-        "pd": 22.5,
-        "pa": 17.8,
-        "xhg": 2.56,
-        "xag": 0.88,
+        "ph": 60.2,
+        "pd": 22.4,
+        "pa": 17.4,
+        "xhg": 2.58,
+        "xag": 0.87,
         "o25": 56.6,
-        "btts": 54.2,
-        "c95": 44.1,
+        "btts": 53.2,
+        "c95": 44.2,
         "score": "2-0",
         "conf": 0.6
       }
@@ -428,21 +452,21 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.12,
-        "d": 8.61,
-        "a": 16.0
+        "d": 8.64,
+        "a": 16.1
       },
       "event_id": 601351,
       "round": 6,
       "btts": {
-        "yes": 2.05,
-        "no": 1.68
+        "yes": 2.07,
+        "no": 1.67
       },
       "ou": {
         "o15": 1.07,
-        "u15": 6.87,
+        "u15": 6.86,
         "o25": 1.31,
-        "u25": 3.16,
-        "o35": 1.8,
+        "u25": 3.17,
+        "o35": 1.81,
         "u35": 1.89
       },
       "venue": "Right to Dream Park",
@@ -450,16 +474,20 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 1
       },
+      "funfacts": [
+        "A year ago, Kuopion Palloseura were number 25 in the table with 6 points. Now they are number 36 with 1 points.",
+        "Kuopion Palloseura haven't won any of their last 5 away matches."
+      ],
       "ai_preview": "**FC Nordsjælland are rolling, and KuPS are limping.** This Conference League clash shapes up as a mismatch on paper — the Danes are **in form**, while the Finns have won just once in five. 🔥\n\nNordsjælland's **3W-1D-1L** run includes a stunning 4-0 demolition of Hajduk Split away. KuPS, meanwhile, got battered 0-4 by Braga and are struggling badly. The hosts smell blood.\n\nKey storylines:\n\n- **FC Nordsjælland's** attack needs to capitalize early; KuPS's defense is wide open this week without **P. Pennanen** (suspension)\n- **I. Adel** and **H. Rasmussen** can run riot on the flanks if Nordsjælland dictates tempo from midfield\n- **KuPS's** lone bright spot was the 2-1 win over Kauno Žalgiris, but that feels like an outlier in a rough stretch\n\nExpected lineups:\n\n- **FC Nordsjælland**: A. Hansen, N. Markmann, V. Nelsson, T. Salquist, J. Lähteenmäki, P. Ankersen, J. Janssen, M. Brink, I. Adel, A. Lind, H. Rasmussen\n- **Kuopion Palloseura**: J. Kreidl, C. Antwi, A. Lötjönen, T. Hämäläinen, S. Savolainen, V. Gasc, S. Pasanen, A. Aiki, J. Eskesen, J. Luyeye-Lutumba, P. Parzyszek\n\nPrediction:\n\n**Nordsjælland 2-0 KuPS.** The gap in form and personnel is just too wide.",
       "ai_pred": {
         "res": "H",
-        "ph": 83.3,
+        "ph": 83.4,
         "pd": 10.8,
         "pa": 5.8,
         "xhg": 2.45,
-        "xag": 0.66,
-        "o25": 70.1,
-        "btts": 45.1,
+        "xag": 0.65,
+        "o25": 70.2,
+        "btts": 44.7,
         "c95": 43.1,
         "score": "2-0",
         "conf": 0.83
@@ -478,22 +506,22 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.91,
-        "d": 3.69,
-        "a": 3.55
+        "h": 1.89,
+        "d": 3.72,
+        "a": 3.64
       },
       "event_id": 601361,
       "round": 6,
       "btts": {
         "yes": 1.53,
-        "no": 2.32
+        "no": 2.33
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.37,
+        "u15": 4.44,
         "o25": 1.6,
-        "u25": 2.2,
-        "o35": 2.48,
+        "u25": 2.22,
+        "o35": 2.46,
         "u35": 1.48
       },
       "venue": "Gradski Stadion",
@@ -501,19 +529,24 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 1
       },
+      "funfacts": [
+        "Riga FC haven't won in their last 5 games.",
+        "Bart Meijers has more yellow cards (3) than any other player at Banja Luka. Maksims Tonisevs has collected 2 for Riga FC.",
+        "Riga FC have lost 3 matches in a row."
+      ],
       "ai_preview": "**Borac's floundering at home meets Riga's draw-heavy grind** — both teams are essentially sleepwalking through this Conference League slog, and Thursday's clash feels more like a battle to avoid embarrassment than a sprint for glory. 🏟️\n\nBorac have won just once in five and shipped goals freely (3 to Atalanta, 2 to Mjällby), while Riga are drawing everything but losing big when it matters (that 6-1 hammering still stings). Home advantage *should* help Borac, but their shaky defense gives Riga just enough of a pulse.\n\nKey storylines:\n\n- **Borac's creaky backline** faces another test against **Riga's setup**, with **S. Saničanin** and **B. Meijers** needing to tighten up after repeated breaches\n- **M. Jojić** in midfield will be crucial if Borac want to control tempo and limit Riga's sporadic counters\n- **R. Ramires** leads Riga's attack and poses a physical threat, but the visitors' **R. Varslavāns** injury (Cruciate Ligament) weakens their defensive depth\n\nExpected lineups:\n\n- **FK Borac Banja Luka**: M. Jurkas, S. Herrera, B. Meijers, S. Saničanin, M. Jojić, A. Hiroš, D. Vuković, M. Deket, O. Sijarić\n- **Riga FC**: F. Orols, A. Salazar, K. G. Wassom, Baba Musah, A. Ankrah, R. Aouani, I. S. Augusto, M. Diop, R. Ramires\n\nPrediction:\n\n**1-1 draw**. Both sides leak goals but lack the killer instinct to separate; a stalemate feels right.",
       "ai_pred": {
         "res": "H",
-        "ph": 48.4,
-        "pd": 25.3,
-        "pa": 26.3,
+        "ph": 49.3,
+        "pd": 25.1,
+        "pa": 25.6,
         "xhg": 1.82,
         "xag": 1.32,
-        "o25": 57.9,
-        "btts": 60.1,
+        "o25": 58.2,
+        "btts": 60.2,
         "c95": 49.9,
         "score": "1-1",
-        "conf": 0.48
+        "conf": 0.49
       }
     },
     {
@@ -529,9 +562,9 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Super Lig",
       "odds": {
-        "h": 2.31,
-        "d": 3.48,
-        "a": 2.79
+        "h": 2.29,
+        "d": 3.49,
+        "a": 2.82
       },
       "event_id": 601363,
       "round": 6,
@@ -541,7 +574,7 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.42,
+        "u15": 4.43,
         "o25": 1.59,
         "u25": 2.22,
         "o35": 2.44,
@@ -552,19 +585,24 @@ var FOOTYCUPS = {
         "h": 2,
         "a": 4
       },
+      "funfacts": [
+        "Crvena Zvezda haven't lost in their last 13 games.",
+        "Crvena Zvezda haven't lost in any of their last 9 home matches.",
+        "Crvena Zvezda have won 3 home matches in a row."
+      ],
       "ai_preview": "**A Conference League battle in Belgrade where form collides with momentum** — Crvena zvezda's steady run meets Trabzonspor's red-hot Turkish outfit looking to prove something on the road. 🔴\n\nCrvena zvezda sitting pretty at home with a mixed recent record (2W-2D-1L), while Trabzonspor arrives on a tear with four wins in their last five. The head-to-head is deadlocked, so expect this to be tighter than the xG suggests.\n\nKey storylines:\n\n- **Trabzonspor's attacking teeth**: with P. Onuachu leading the line and E. Muçi on the wing, they're generating serious chances (1.9 xG) and won't back down in hostile territory\n- **Crvena zvezda's defensive tweaks**: missing A. Avdić hurts depth, but D. Luckassen and Y. Nakayama anchoring the back three should hold firm at the Rajko Mitić\n- **Midfield battle**: S. Gudelj and M. Veljković need to control the tempo against N. Saviolo and B. Bouchouari's press\n\nExpected lineups:\n\n- **FK Crvena zvezda**: Matheus, D. Luckassen, Y. Nakayama, S. Gudelj, R. Krunić, T. Händel, O. Bukari, A. B. Dieng\n- **Trabzonspor**: O. Çevikkan, W. Pina, C. Nwaiwu, N. Saviolo, B. Mendy, P. Onuachu, A. Onana, E. Muçi\n\nPrediction:\n\n**1-1 draw** — both sides have enough quality to find the net, but neither quite breaks through. It's a coin flip that leans slightly Crvena zvezda's home advantage. ⚪",
       "ai_pred": {
         "res": "H",
-        "ph": 40.1,
+        "ph": 40.5,
         "pd": 26.6,
-        "pa": 33.3,
-        "xhg": 1.06,
-        "xag": 1.93,
+        "pa": 32.9,
+        "xhg": 1.05,
+        "xag": 1.94,
         "o25": 58.2,
         "btts": 61.2,
         "c95": 49.6,
         "score": "1-1",
-        "conf": 0.4
+        "conf": 0.41
       },
       "api_h2h": {
         "n": 2,
@@ -603,9 +641,9 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.4,
-        "d": 4.64,
-        "a": 6.88
+        "h": 1.41,
+        "d": 4.61,
+        "a": 6.78
       },
       "event_id": 601367,
       "round": 6,
@@ -615,10 +653,10 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.32,
-        "o25": 1.6,
+        "u15": 4.34,
+        "o25": 1.61,
         "u25": 2.2,
-        "o35": 2.5,
+        "o35": 2.51,
         "u35": 1.46
       },
       "venue": "Stadion Střelnice",
@@ -626,15 +664,18 @@ var FOOTYCUPS = {
         "h": 1,
         "a": 0
       },
+      "funfacts": [
+        "Pavlovic has more yellow cards (3) than any other player at Jablonec. Lucas Cafe has collected 3 for Iberia."
+      ],
       "ai_preview": "**FK Jablonec are heavy favorites to end their Conference League campaign with a statement win**, and Iberia 1999 look overmatched in this Czech fortress. 🔥\n\nJablonec's bounced back nicely after the Trabzonspor hammering — three wins in their last five including a clean sheet at home vs Pardubice. Iberia, meanwhile, have won just once in five and lost twice to genuine heavyweights (Crvena zvezda, København), so this is a step up in class they'll struggle with.\n\nKey storylines:\n\n- **FK Jablonec's home form** will be the foundation here; they've tightened up at Stadion Střelnice and expect a free-flowing attacking display\n- **Iberia's shaky defense** faces a creative midfield trio of **S. Nebyla**, **G. Kuol**, and **F. Zorvan** who can punish soft backlines\n- **L. Jawo** up top will likely feast on loose possession given Iberia's recent struggles in transition\n\nExpected lineups:\n\n- **FK Jablonec**: K. Mihelak, J. Sláma, N. Tekijaški, D. Pavlović, V. Chanturishvili, R. Sedláček, S. Nebyla, G. Kuol, F. Zorvan, S. A. Moubarak, L. Jawo\n- **FC Iberia 1999**: G. Makaridze, J. Jinjolava, V. Selimović, A. Amisulashvili, G. Kobuladze, G. Kutsia, B. Kardava, N. Dadiani, Z. Natchkebia, N. Sikharulishvili, S. Ende\n\nPrediction:\n\n**FK Jablonec 2–0 FC Iberia 1999**\n\nJablonec's clear class and home advantage should deliver a routine victory.",
       "ai_pred": {
         "res": "H",
-        "ph": 66.4,
-        "pd": 20.1,
-        "pa": 13.5,
-        "xhg": 2.1,
-        "xag": 0.69,
-        "o25": 57.6,
+        "ph": 66.1,
+        "pd": 20.2,
+        "pa": 13.7,
+        "xhg": 2.11,
+        "xag": 0.68,
+        "o25": 57.5,
         "btts": 50.4,
         "c95": 43.5,
         "score": "2-0",
@@ -654,19 +695,19 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "Bundesliga",
       "odds": {
-        "h": 11.44,
-        "d": 6.16,
+        "h": 11.79,
+        "d": 6.26,
         "a": 1.21
       },
       "event_id": 601368,
       "round": 6,
       "btts": {
-        "yes": 2.09,
+        "yes": 2.1,
         "no": 1.65
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.72,
+        "u15": 4.74,
         "o25": 1.52,
         "u25": 2.37,
         "o35": 2.31,
@@ -675,19 +716,24 @@ var FOOTYCUPS = {
       "venue": "Steponas Darius and Stasys Girenas",
       "inj": {
         "h": 1,
-        "a": 2
+        "a": 3
       },
+      "funfacts": [
+        "Freiburg haven't lost in their last 10 games.",
+        "Freiburg have a winning streak of 4 matches away from home.",
+        "Freiburg have a winning streak of 3 matches in UEFA Conference League."
+      ],
       "ai_preview": "**Freiburg come to Kaunas as the **heavy favorites** in what looks like a one-sided European night.** The Germans have won three of their last five and are clicking; Žalgiris are spiraling at 1W-4L and will be without suspended captain L. Kastrati. 🔴\n\nFreiburg's form is genuinely sharp — they've put up back-to-back wins and drew with Hoffenheim. Žalgiris, meanwhile, are leaking goals on the road and can't find consistent wins at home either. This feels like a mismatch in every way.\n\nKey storylines:\n\n- **Freiburg's attacking momentum** has them scoring freely; expect K. Goto and Y. Suzuki to feast against a patchy Žalgiris backline\n- **L. Kastrati's absence** via suspension weakens Žalgiris' midfield steel when they need it most\n- **Home disadvantage** — Žalgiris' form at the Steponas Darius makes this a poisoned chalice rather than any real edge\n\nExpected lineups:\n\n- **FK Kauno Žalgiris**: T. Švedkauskas, N. Iyobosa Edokpolor, A. Hernández, R. Lekiatas, J. Moutachy, V. Slivka, F. Baldassarra, A. Kalik, Y. Karashima, M. Burba, G. Debeljuh\n- **SC Freiburg**: M. Backhaus, M. Ginter, P. Lienhart, L. Kübler, P. Treu, M. Eggestein, Y. Engelhardt, I. Matanović, Y. Suzuki, L. Höler, K. Goto\n\nPrediction:\n\n**Freiburg win 0-2**. Dominant performance on the road; Žalgiris simply don't have the firepower or shape to threaten. 🇩🇪",
       "ai_pred": {
         "res": "A",
-        "ph": 8.1,
-        "pd": 15.1,
-        "pa": 76.8,
+        "ph": 7.9,
+        "pd": 14.9,
+        "pa": 77.2,
         "xhg": 0.72,
-        "xag": 2.33,
+        "xag": 2.35,
         "o25": 60.8,
-        "btts": 44.5,
-        "c95": 39.8,
+        "btts": 44.3,
+        "c95": 39.9,
         "score": "0-2",
         "conf": 0.77
       }
@@ -706,41 +752,45 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.64,
-        "d": 4.1,
-        "a": 4.47
+        "d": 4.11,
+        "a": 4.51
       },
       "event_id": 601384,
       "round": 6,
       "btts": {
         "yes": 1.52,
-        "no": 2.34
+        "no": 2.35
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.98,
+        "u15": 5.02,
         "o25": 1.5,
-        "u25": 2.42,
-        "o35": 2.21,
-        "u35": 1.59
+        "u25": 2.43,
+        "o35": 2.2,
+        "u35": 1.6
       },
       "venue": "Planet Group Arena",
       "inj": {
         "h": 3,
         "a": 6
       },
+      "funfacts": [
+        "Tiago Filipe Alves Araujo is Gent's top scorer with 2 goals. Niklas Castro has scored 4 times for Brann.",
+        "Gent haven't lost in any of their last 14 home matches."
+      ],
       "ai_preview": "**A draw in the making** — both sides have the firepower to nick one, but injuries and inconsistency suggest a cagey stalemate in Gent. 🔥\n\nGent's bouncing between wins and losses (1W-2D-2L lately), while Brann is struggling road form and just dropped 0-2 at home to Aalesunds. This has classic Conference League vibes: neither team firing on all cylinders, both missing key players.\n\nKey storylines:\n\n- **Gent's attack hinges on M. Balikwisha and M. Sonko** with C. Burgess sidelined; can they break down a Brann side missing five squad players?\n- **Brann's defense is stretched** — J. Soltvedt and L. Cornic have to hold the line without S. Tronstad and others, but N. Castro offers some punch up front\n- **Home advantage matters, but injuries pile up** — Gent missing three starters (Burgess, Ngom, D. Vlieger) makes this less dominant than it should feel\n\nExpected lineups:\n\n- **KAA Gent**: D. Roef, S. Van Der Heyden, T. Araújo, M. Volckaert, L. Bénes, M. Delorge, M. Balikwisha, H. Goore\n- **SK Brann**: S. V. Nilsen, N. Kasanwirjo, L. Cornic, J. Soltvedt, K. Eriksen, N. Castro, N. Holm\n\nPrediction:\n\n**1-1 draw** — both teams scrappy and leaky enough to concede, sharp enough to avoid defeat.",
       "ai_pred": {
         "res": "H",
-        "ph": 56.5,
-        "pd": 22.7,
-        "pa": 20.8,
+        "ph": 56.7,
+        "pd": 22.6,
+        "pa": 20.6,
         "xhg": 1.87,
         "xag": 1.06,
-        "o25": 61.4,
-        "btts": 60.0,
+        "o25": 61.5,
+        "btts": 60.1,
         "c95": 50.6,
         "score": "1-1",
-        "conf": 0.56
+        "conf": 0.57
       }
     },
     {
@@ -756,21 +806,21 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 5.36,
-        "d": 4.39,
-        "a": 1.52
+        "h": 5.51,
+        "d": 4.45,
+        "a": 1.5
       },
       "event_id": 601382,
       "round": 6,
       "btts": {
-        "yes": 1.65,
-        "no": 2.1
+        "yes": 1.66,
+        "no": 2.09
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.66,
+        "u15": 4.67,
         "o25": 1.54,
-        "u25": 2.32,
+        "u25": 2.33,
         "o35": 2.35,
         "u35": 1.52
       },
@@ -782,16 +832,16 @@ var FOOTYCUPS = {
       "ai_preview": "**AGF rolls into Andorra with **serious** momentum, and Escaldes are in freefall** — this is a potential upset alert if the Danish side keeps their heads. 🔴\n\nEscaldes just got hammered 4-1 at Getafe but bounced back to thump København at home, so they can go toe-to-toe. AGF, though, are on a **four-win streak** and have been ruthless in attack. The gap in form is real.\n\nKey storylines:\n\n- **AGF's firepower** vs a leaky Escaldes defense that's given up 2+ goals in three of their last four\n- Escaldes' **home comfort** at Estadi de la FAF — they proved they can win here against København\n- **F. Tingager and N. Poulsen out** for AGF removes key defensive and attacking options, but the squad is still clicking\n\nExpected lineups:\n\n- **Inter Club d'Escaldes**: J. Díaz, J. Torres, A. Hernández, Á. Sánchez, M. Pochettino, L. Diaby, P. Molina, D. López, S. Sidibe, F. Chouaib, J. Camara\n- **AGF**: J. Hansen, E. Kahl, C. Rösler, T. Mølgaard, J. Andersen, M. Solbakken, K. Arnstad, M. Knudsen, C. McCowatt, T. Bech, S. Jørgensen\n\nPrediction:\n\n**1-1 draw** — a scrappy Andorran night where Escaldes dig in and AGF can't quite break through despite the talent gap. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 17.5,
-        "pd": 21.2,
-        "pa": 61.3,
-        "xhg": 1.21,
-        "xag": 1.86,
-        "o25": 59.9,
-        "btts": 56.1,
+        "ph": 16.9,
+        "pd": 20.9,
+        "pa": 62.1,
+        "xhg": 1.2,
+        "xag": 1.88,
+        "o25": 60.1,
+        "btts": 55.9,
         "c95": 45.0,
         "score": "1-1",
-        "conf": 0.61
+        "conf": 0.62
       }
     },
     {
@@ -808,20 +858,20 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.03,
-        "d": 16.17,
-        "a": 40.83
+        "d": 15.88,
+        "a": 39.78
       },
       "event_id": 601324,
       "round": 6,
       "btts": {
-        "yes": 2.54,
-        "no": 1.45
+        "yes": 2.52,
+        "no": 1.46
       },
       "ou": {
         "o15": 1.03,
-        "u15": 9.91,
+        "u15": 10.06,
         "o25": 1.15,
-        "u25": 4.76,
+        "u25": 4.73,
         "o35": 1.44,
         "u35": 2.59
       },
@@ -830,16 +880,21 @@ var FOOTYCUPS = {
         "h": 3,
         "a": 0
       },
+      "funfacts": [
+        "A year ago, Lincoln Red Imps were number 24 in the table with 7 points. Now they are number 34 with 3 points.",
+        "Monaco haven't lost in their last 7 games.",
+        "Monaco haven't lost in any of their last 12 home matches."
+      ],
       "ai_preview": "**Monaco are ready to put on a clinic here.** The Ligue 1 side bring serious attacking intent to the Conference League, and Lincoln are limping in after four losses in five. 🔥\n\nMonaco's form is streaky but potent — they've scored in every recent outing, even when losing. Lincoln, meanwhile, have shipped goals for fun and barely created anything against stronger opposition. This should be a one-way street.\n\nKey storylines:\n\n- **F. Balogun and A. Golovin** lead Monaco's attacking press against a Red Imps defence that's crumbled repeatedly this run\n- **Lincoln's isolation**: down to their last chance in the group, they'll struggle to build from the back against Monaco's high press\n- **Monaco's rotational depth**: even without Salisu, Vanderson, and Brunner, the squad is comfortably stronger than their visitors\n\nExpected lineups:\n\n- **AS Monaco**: L. Hrádecký, S. Sané, E. Dier, F. Nazinho, C. Mawissa, D. Zakaria, J. Teze, L. Camara, M. Abline, F. Balogun, A. Golovin\n- **Lincoln Red Imps**: J. Hankins, C. Rutjens, B. Lopes, Joe, Nano, J. Eersteling, T. García, G. Torrilla, Mandi, K. Gómez, A. Romero\n\nPrediction:\n\n**Monaco 3-0 Lincoln.** A routine dismissal on home soil — the visitors have no answer for this pace and precision up top.",
       "ai_pred": {
         "res": "H",
-        "ph": 91.8,
+        "ph": 91.7,
         "pd": 5.9,
-        "pa": 2.3,
-        "xhg": 3.37,
-        "xag": 0.49,
-        "o25": 80.1,
-        "btts": 36.8,
+        "pa": 2.4,
+        "xhg": 3.4,
+        "xag": 0.48,
+        "o25": 80.0,
+        "btts": 37.0,
         "c95": 51.7,
         "score": "3-0",
         "conf": 0.92
@@ -872,7 +927,7 @@ var FOOTYCUPS = {
         "o15": 1.16,
         "u15": 4.61,
         "o25": 1.55,
-        "u25": 2.29,
+        "u25": 2.3,
         "o35": 2.36,
         "u35": 1.52
       },
@@ -881,17 +936,20 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 5
       },
+      "funfacts": [
+        "Heart of Midlothian have a winning streak of 5 matches."
+      ],
       "ai_preview": "**Pafos rolls into this one as slight favorites on home soil**, but Hearts are absolutely flying right now — this could be a proper tactical chess match. 🎯\n\nPafos are inconsistent (1W-1D-3L lately) and leaky at the back, while Hearts have strung together five straight wins and look genuinely sharp. The wrinkle? Cyprus isn't a gimme, and Hearts are missing five key players to injury.\n\nKey storylines:\n\n- **Pafos need their defense to hold** after conceding three to Twente and two to Midtjylland — Ioannou and Luiz have work to do\n- **Hearts' winning streak meets their worst fixture list** — this is their first real road test since the injuries piled up\n- **Set pieces could be decisive** with both sides thin in key areas and looking for edges\n\nExpected lineups:\n\n- **Pafos FC**: R. Majecki, N. Ioannou, D. Luiz, S. Mmaee, Bruno, A. Brito, Pêpê, I. Šunjić, K. Sema, Lelê, J. Correia\n- **Heart of Midlothian**: B. Reus, J. Altena, J. McCart, O. McEntee, S. Findlay, L. Mendy, J. McPake, T. Magnusson, L. Kabashi, C. Braga, S. Kerjota\n\nPrediction:\n\n**1-1 draw** — both sides leave with their unbeaten run intact, but neither finding the breakthrough they need.",
       "ai_pred": {
         "res": "H",
         "ph": 41.5,
         "pd": 25.2,
         "pa": 33.3,
-        "xhg": 1.56,
-        "xag": 1.53,
-        "o25": 59.6,
+        "xhg": 1.55,
+        "xag": 1.54,
+        "o25": 59.7,
         "btts": 62.0,
-        "c95": 48.5,
+        "c95": 48.6,
         "score": "1-1",
         "conf": 0.41
       }
@@ -909,39 +967,44 @@ var FOOTYCUPS = {
       "home_tier_label": "Super League Greece",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 4.06,
+        "h": 4.0,
         "d": 3.62,
-        "a": 1.81
+        "a": 1.83
       },
       "event_id": 601398,
       "round": 6,
       "btts": {
         "yes": 1.67,
-        "no": 2.06
+        "no": 2.07
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.75,
+        "u15": 3.77,
         "o25": 1.75,
-        "u25": 1.97,
-        "o35": 2.87,
-        "u35": 1.36
+        "u25": 1.98,
+        "o35": 2.85,
+        "u35": 1.37
       },
       "venue": "Apostolos Nikolaidis Stadium",
       "inj": {
         "h": 4,
         "a": 5
       },
+      "funfacts": [
+        "Imran Louza has more yellow cards (2) than any other player at Panathinaikos. Costinha has collected 3 for Brighton.",
+        "Brighton haven't lost in their last 4 games.",
+        "Panathinaikos haven't lost in any of their last 17 home matches."
+      ],
       "ai_preview": "**Panathinaikos host Brighton in a Conference League showdown where both sides are dealing with serious injury headaches** — this could be a scrappy, low-scoring affair in Athens. 🇬🇷\n\nPanathinaikos have won 3 of their last 5 and look sharp at home, but Brighton's draw habit (3 of 5 recent games) and experience abroad make them a tough proposition. Both squads are missing key defenders and midfielders, which could leave the door open for chaos.\n\nKey storylines:\n\n- **Panathinaikos** attacking through **Louza** and **García** while **De Vrij** anchors a depleted backline\n- **Brighton** leaning on proven Premier League depth with **Groß** and **Kadıoğlu** running the midfield show\n- Five injuries for each team mean this is a squad-depth battle as much as a tactical one 🔄\n\nExpected lineups:\n\n- **Panathinaikos FC**: Peña, Calabria, de Vrij, Kyriakopoulos, Palmer Brown, Kangwa, Camara, Kontouris, Louza, García, Tetteh\n- **Brighton & Hove Albion**: Verbruggen, Vušković, De Cuyper, Andrés, Kadıoğlu, Groß, Gómez, Osman, Ayari, Kostoulas, Rutter\n\nPrediction:\n\n**1-1 draw**. Brighton's resilience and Panathinaikos' home edge cancel each other out in a tightly contested European scrap.",
       "ai_pred": {
         "res": "A",
-        "ph": 22.9,
-        "pd": 25.7,
-        "pa": 51.4,
-        "xhg": 1.13,
+        "ph": 23.3,
+        "pd": 25.8,
+        "pa": 50.9,
+        "xhg": 1.12,
         "xag": 1.72,
-        "o25": 53.0,
-        "btts": 55.1,
+        "o25": 53.1,
+        "btts": 55.2,
         "c95": 47.1,
         "score": "1-1",
         "conf": 0.51
@@ -961,21 +1024,21 @@ var FOOTYCUPS = {
       "away_tier_label": "UEFA Club",
       "odds": {
         "h": 1.21,
-        "d": 6.19,
-        "a": 11.71
+        "d": 6.31,
+        "a": 12.02
       },
       "event_id": 601415,
       "round": 6,
       "btts": {
-        "yes": 2.02,
+        "yes": 2.03,
         "no": 1.7
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.07,
+        "u15": 5.09,
         "o25": 1.47,
-        "u25": 2.48,
-        "o35": 2.2,
+        "u25": 2.49,
+        "o35": 2.19,
         "u35": 1.6
       },
       "venue": "Estádio Municipal de Braga",
@@ -986,13 +1049,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Braga's hunting for Conference League knockout gold, and Egnatia just walked into the wrong stadium.** This is a clash of ambition levels — the Portuguese hosts are eyeing Europe's third tier seriously, while the Albanian visitors are gatecrashing the party 🔥\n\nBraga's domestic form is mixed but they've got enough firepower at home; Egnatia's holding their own in Europe with a solid record, but traveling to Estádio Municipal is a different beast. The xG gap tells the whole story here.\n\nKey storylines:\n\n- **Braga's attacking depth** with P. Víctor, R. Horta, and Gabriel Silva will test Egnatia's 3-man backline relentlessly\n- **Egnatia's resilience** — they're 2W-2D in their last 5, but missing S. Bakayoko (cruciate ligament injury) weakens the spine\n- **Home fortress mentality** — expect Braga to control tempo and territory with J. Moutinho orchestrating from midfield\n\nExpected lineups:\n\n- **Sporting Braga**: B. Fontes, G. Martínez, A. L. Barišić, G. Lagerbielke, J. Moutinho, Gabriel Silva, R. Horta, P. Víctor\n- **KF Egnatia**: M. Dajsinani, E. Bitri, N. Ajetovikj, G. Jaime, F. Medeiros, D. Adjessa, I. Gruda\n\nPrediction:\n\n**Sporting Braga 2-0 KF Egnatia**\n\nBraga should cruise this one — the home advantage, Egnatia's injury woes, and the quality gap make the Portuguese side a clear favorite 👌",
       "ai_pred": {
         "res": "H",
-        "ph": 77.0,
-        "pd": 15.0,
-        "pa": 8.0,
-        "xhg": 2.3,
-        "xag": 0.83,
-        "o25": 62.6,
-        "btts": 46.2,
+        "ph": 77.4,
+        "pd": 14.8,
+        "pa": 7.8,
+        "xhg": 2.47,
+        "xag": 0.75,
+        "o25": 62.8,
+        "btts": 45.9,
         "c95": 47.9,
         "score": "2-0",
         "conf": 0.77
@@ -1011,21 +1074,21 @@ var FOOTYCUPS = {
       "home_tier_label": "Eredivisie",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 1.16,
-        "d": 7.57,
-        "a": 13.31
+        "h": 1.15,
+        "d": 7.74,
+        "a": 14.03
       },
       "event_id": 601357,
       "round": 6,
       "btts": {
-        "yes": 1.86,
-        "no": 1.82
+        "yes": 1.88,
+        "no": 1.81
       },
       "ou": {
         "o15": 1.07,
-        "u15": 6.84,
+        "u15": 6.83,
         "o25": 1.31,
-        "u25": 3.17,
+        "u25": 3.18,
         "o35": 1.81,
         "u35": 1.9
       },
@@ -1037,13 +1100,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Twente's looking to boss this one at home** — Kairat are wounded and far from their best, while the Dutch side should have enough firepower to grind out a win. 🔴⚪\n\nTwente have been hot-and-cold lately (2W in their last 5), but they're playing at De Grolsch Veste where they've got every advantage. Kairat, meanwhile, are limping in after a 3-0 hammering by Craiova and they're missing Jorginho to a cruciate ligament injury — that's a brutal blow for a side struggling to click.\n\nKey storylines:\n\n- **Wout Weghorst** leads the Twente attack and should feast on a Kairat backline missing key bodies\n- **FC Twente's home edge** in Enschede could be the difference in what looks like a mismatch on paper\n- Kairat's **creativity gap** without Jorginho looms large — Oksanen and Mendonça will have to do heavy lifting\n\nExpected lineups:\n\n- **FC Twente**: J. Drommel, A. Adelgaard, R. Pröpper, R. Nijstad, B. van Rooij, R. Zerrouki, D. Weidmann, S. Ørjasæter, Y. Taha, D. Rots, W. Weghorst\n- **FC Kairat Almaty**: T. Anarbekov, L. Mata, A. Shirobokov, A. Martynovich, A. Mrynskiy, J. Oksanen, G. Mendonça, O. Jukkola, A. Tuyakbayev, Edmilson, M. Gual\n\nPrediction:\n\n**Twente 2-0 Kairat** — the Dutch side should dominate this one at home. 💪",
       "ai_pred": {
         "res": "H",
-        "ph": 80.6,
-        "pd": 12.4,
-        "pa": 7.0,
-        "xhg": 2.94,
+        "ph": 81.3,
+        "pd": 12.1,
+        "pa": 6.7,
+        "xhg": 2.95,
         "xag": 0.52,
         "o25": 70.5,
-        "btts": 48.6,
+        "btts": 48.3,
         "c95": 48.5,
         "score": "2-0",
         "conf": 0.81
@@ -1062,9 +1125,9 @@ var FOOTYCUPS = {
       "home_tier_label": "UEFA Club",
       "away_tier_label": "UEFA Club",
       "odds": {
-        "h": 2.4,
-        "d": 3.33,
-        "a": 2.8
+        "h": 2.39,
+        "d": 3.34,
+        "a": 2.82
       },
       "event_id": 601419,
       "round": 6,
@@ -1075,25 +1138,30 @@ var FOOTYCUPS = {
       "ou": {
         "o15": 1.27,
         "u15": 3.36,
-        "o25": 1.89,
-        "u25": 1.83,
-        "o35": 3.21,
+        "o25": 1.9,
+        "u25": 1.82,
+        "o35": 3.22,
         "u35": 1.3
       },
       "venue": "Stadionul Ion Oblemenco",
       "inj": {
         "h": 1,
-        "a": 2
+        "a": 3
       },
+      "funfacts": [
+        "Copenhagen haven't won in their last 7 games.",
+        "A year ago, Uni Craiova were number 23 in the table with 7 points. Now they are number 8 with 10 points.",
+        "Uni Craiova haven't lost in any of their last 11 home matches."
+      ],
       "ai_preview": "**Craiova's flying high, but Copenhagen's grinding through.** The hosts bring serious momentum into Conference League knockout territory, while the visitors are stuck in neutral — three draws in five is basically treading water. 🔥\n\nUniversitatea Craiova have rattled off four wins in their last five, including convincing displays at home and away. FC København, though, are the masters of the stalemate and haven't tasted victory in a month. This could be a classic case of form meeting desperation.\n\nKey storylines:\n\n- **Universitatea Craiova's attacking thrust** — with Ș. Baiaram and T. Băluță in the mix, they're built to break down deep defenses at Stadionul Ion Oblemenco\n- **Copenhagen's defensive solidity under pressure** — R. Rúnarsson and the backline have kept things tight, but zero wins is a red flag\n- **The absence of O. Romanchuk** — suspension removes depth from Craiova's midfield just when they need control\n\nExpected lineups:\n\n- **Universitatea Craiova**: L. Popescu, N. Stevanović, V. Screciu, A. Rus, N. Bancu, C. Mora, A. Cicâldău, T. Băluță\n- **FC København**: R. Rúnarsson, Á. Markgráf, F. Beijmo, J. Suzuki, R. Huescas, A. Král, W. Clem, Robert\n\nPrediction:\n\n**1-1** — Craiova should edge the chances, but Copenhagen's watertight approach at the back keeps them in it.",
       "ai_pred": {
         "res": "H",
-        "ph": 38.8,
-        "pd": 28.0,
-        "pa": 33.2,
-        "xhg": 1.32,
+        "ph": 39.0,
+        "pd": 27.9,
+        "pa": 33.1,
+        "xhg": 1.31,
         "xag": 1.53,
-        "o25": 49.4,
+        "o25": 49.2,
         "btts": 54.4,
         "c95": 38.5,
         "score": "1-1",
@@ -2324,171 +2392,6 @@ var FOOTYCUPS = {
       "div": "ENL",
       "league": "Carabao Cup",
       "is_cup": true,
-      "date": "16/12/2026",
-      "time": "19:30",
-      "home": "Crystal Palace",
-      "away": "Sunderland",
-      "home_tier": 1,
-      "away_tier": 1,
-      "home_tier_label": "Premier League",
-      "away_tier_label": "Premier League",
-      "odds": {
-        "h": 2.1,
-        "d": 3.49,
-        "a": 3.28
-      },
-      "event_id": 649360,
-      "round": 27,
-      "round_name": "Quarterfinals",
-      "btts": {
-        "yes": 1.65,
-        "no": 2.13
-      },
-      "ou": {
-        "o15": 1.23,
-        "u15": 3.79,
-        "o25": 1.77,
-        "u25": 1.98,
-        "o35": 2.9,
-        "u35": 1.37
-      },
-      "venue": "Selhurst Park",
-      "inj": {
-        "h": 2,
-        "a": 8
-      },
-      "funfacts": [
-        "Crystal Palace haven't won in their last 4 games.",
-        "Crystal Palace's last home win against Sunderland was in 2013.",
-        "During the last 11 meetings with Crystal Palace playing at home, Crystal Palace have won 5 times, there have been 2 draws while Sunderland have won 4 times."
-      ],
-      "ai_preview": "**Palace host the Black Cats in a Carabao Cup battle where neither side's exactly flying high** — but the Eagles' home comfort could make the difference. 🦅\n\nPalace have wobbled lately with draws against Jagiellonia and Villa sandwiching a solid win over Man United, while Sunderland are struggling to string results together and arrive off a heavy loss to AC Milan. The EFL Cup stage tends to shuffle priorities, but Palace's Selhurst crowd is still a proper fortress.\n\nKey storylines:\n\n- **D. Kamada and Q. Timber** will anchor Palace's midfield engine without the injured I. Sarr\n- Sunderland's back line is shorthanded with D. Ballard out; **T. Meunier and L. O'Nien** must hold the fort\n- **J. Mateta** vs **B. Brobbey** — a classic center-forward duel that often decides tight Cup ties\n\nExpected lineups:\n\n- **Crystal Palace**: D. Henderson, B. Chilwell, C. Richards, A. Disasi, Y. Pino, Q. Timber, D. Kamada, J. Mateta\n- **Sunderland**: R. Roefs, T. Meunier, L. O'Nien, R. Mandava, C. Talbi, J. Ahoka, C. Rigg, B. Brobbey\n\nPrediction:\n\n**1-1 draw**. Palace edge it slightly on balance, but Sunderland's resilience and depth of absences suggest a cagey cup evening.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 45.6,
-        "pd": 26.7,
-        "pa": 27.7,
-        "xhg": 1.74,
-        "xag": 1.39,
-        "o25": 52.9,
-        "btts": 56.2,
-        "c95": 44.9,
-        "score": "1-1",
-        "conf": 0.46
-      },
-      "api_h2h": {
-        "n": 14,
-        "w": 5,
-        "d": 3,
-        "l": 6,
-        "m": [
-          [
-            "17/01/2026",
-            0,
-            2,
-            1,
-            "L"
-          ],
-          [
-            "13/09/2025",
-            1,
-            0,
-            0,
-            "D"
-          ],
-          [
-            "04/02/2017",
-            1,
-            0,
-            4,
-            "L"
-          ],
-          [
-            "24/09/2016",
-            0,
-            2,
-            3,
-            "W"
-          ],
-          [
-            "01/03/2016",
-            0,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "23/11/2015",
-            1,
-            0,
-            1,
-            "L"
-          ]
-        ],
-        "ag": 3.14
-      }
-    },
-    {
-      "div": "ENL",
-      "league": "Carabao Cup",
-      "is_cup": true,
-      "date": "16/12/2026",
-      "time": "20:00",
-      "home": "Liverpool",
-      "away": "Bournemouth",
-      "home_tier": 1,
-      "away_tier": 1,
-      "home_tier_label": "Premier League",
-      "away_tier_label": "Premier League",
-      "odds": {
-        "h": 1.91,
-        "d": 3.86,
-        "a": 3.51
-      },
-      "event_id": 649359,
-      "round": 27,
-      "round_name": "Quarterfinals",
-      "btts": {
-        "yes": 1.47,
-        "no": 2.53
-      },
-      "ou": {
-        "o15": 1.15,
-        "u15": 4.9,
-        "o25": 1.54,
-        "u25": 2.38,
-        "o35": 2.3,
-        "u35": 1.57
-      },
-      "venue": "Anfield",
-      "inj": {
-        "h": 6,
-        "a": 3
-      },
-      "funfacts": [
-        "When playing at home, Liverpool have not lost to Bournemouth in their last 10 encounters.",
-        "Bournemouth have a winning streak of 5 matches away from home.",
-        "During the last 10 meetings with Liverpool playing at home, Liverpool have won 9 times, there have been 1 draws while Bournemouth have won 0 times. The goal difference is 31-6 in favour of Liverpool."
-      ],
-      "ai_preview": "**Liverpool hobble into the Carabao Cup quarters against a Bournemouth side that's genuinely fragile right now.** Neither team's exactly firing, but Anfield's still Anfield. 🔴\n\nLiverpool's form is patchy—they've dropped points at home to Leeds and lost badly at Chelsea—while Bournemouth are spiraling with just one win in five and a 1-4 thrashing by Arsenal fresh in the memory. This screams setup for a scrappy cup tie.\n\nKey storylines:\n\n- **Liverpool's injury crisis** at the back has them reshuffling, but V. van Dijk and R. Araújo should still anchor a solid defensive base\n- **Bournemouth's attack is misfiring**; Evanilson and D. Jebbison haven't found rhythm, and they've conceded 2-3 goals in recent outings\n- **A. Isak** leads the Liverpool charge upfront, but creative support from midfielders like D. Szoboszlai and F. Wirtz will be crucial to break down a compact away defense\n\nExpected lineups:\n\n- **Liverpool FC**: Alisson, J. Jacquet, A. Mac Allister, V. van Dijk, R. Araújo, F. Wirtz, D. Szoboszlai, B. Barcola, T. Nyoni, A. Isak, R. Ngumoha\n- **Bournemouth**: Đ. Petrović, A. Silva, J. Hill, H. William, A. Truffert, T. Adams, Rayan, Evanilson, M. Tavernier, D. Jebbison, Á. Rodriguez\n\nPrediction:\n\n**Liverpool 1-1 Bournemouth**. Scrappy draw feels right—Liverpool laboring through a midweek tie, Bournemouth nicking a rare point on the road. ⚪",
-      "ai_pred": {
-        "res": "H",
-        "ph": 51.0,
-        "pd": 23.9,
-        "pa": 25.1,
-        "xhg": 1.89,
-        "xag": 1.52,
-        "o25": 60.7,
-        "btts": 62.8,
-        "c95": 55.6,
-        "score": "1-1",
-        "conf": 0.51
-      }
-    },
-    {
-      "div": "ENL",
-      "league": "Carabao Cup",
-      "is_cup": true,
       "date": "17/12/2026",
       "time": "20:00",
       "home": "Fleetwood Town",
@@ -2498,8 +2401,8 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 10.54,
-        "d": 5.69,
+        "h": 10.59,
+        "d": 5.7,
         "a": 1.25
       },
       "event_id": 649768,
@@ -2507,13 +2410,13 @@ var FOOTYCUPS = {
       "round_name": "Quarterfinals",
       "btts": {
         "yes": 2.13,
-        "no": 1.63
+        "no": 1.64
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.29,
+        "u15": 4.3,
         "o25": 1.61,
-        "u25": 2.19,
+        "u25": 2.2,
         "o35": 2.52,
         "u35": 1.46
       },
@@ -2522,17 +2425,21 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 1
       },
+      "funfacts": [
+        "Everton haven't won in their last 4 games.",
+        "Fleetwood haven't lost in their last 4 games."
+      ],
       "ai_preview": "**Everton rock up to League Two with serious silverware on their minds** — the Toffees have been patchy lately, but a Carabao Cup trip to Highbury is a chance to flex on the lower leagues. 🔵\n\nFleetwood are flying in the league (3W in their last five), yet they've got no shot in this one. Everton's last two head-to-heads ended 2-0, and despite their recent wobbles, the talent gap is canyon-sized.\n\nKey storylines:\n\n- **Everton's midfield dominance**: Garner and Dewsbury-Hall should run the show against a league-two outfit chasing it on the break.\n- **Fleetwood's compact 3-1-4-2**: Lynch and his back three will have their hands full dealing with the visitors' attacking intent early.\n- **Missing Nørgaard**: The Achilles injury strips Everton of depth, but it's still Everton—they've got enough in reserve for a cup mismatch.\n\nExpected lineups:\n\n- **Fleetwood Town**: Lynch, Bennett, Batty, Potter, Rooney, McLean, McCann, Neal, Evans, Coughlan, Loupalo-Bi\n- **Everton**: Pickford, O'Brien, Tarkowski, Branthwaite, Mykolenko, Garner, Dewsbury-Hall, Barry, Röhl, George, Johnson\n\nPrediction:\n\n**Everton 0-2 Fleetwood** — The model fancies a convincing Everton win on the road, and the xG gap (2.2 to 0.9) backs that lean. Toffees roll through. ⚽",
       "ai_pred": {
         "res": "A",
         "ph": 8.8,
         "pd": 16.4,
-        "pa": 74.7,
-        "xhg": 0.91,
+        "pa": 74.8,
+        "xhg": 0.92,
         "xag": 2.21,
-        "o25": 57.7,
-        "btts": 44.3,
-        "c95": 53.8,
+        "o25": 57.8,
+        "btts": 44.4,
+        "c95": 53.9,
         "score": "0-2",
         "conf": 0.75
       },
@@ -2564,236 +2471,6 @@ var FOOTYCUPS = {
       "div": "SPC",
       "league": "Copa del Rey",
       "is_cup": true,
-      "date": "16/12/2026",
-      "time": "20:00",
-      "home": "Arosa SC",
-      "away": "Ath Madrid",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 21.82,
-        "d": 10.7,
-        "a": 1.08
-      },
-      "event_id": 656653,
-      "round": 6,
-      "round_name": "Round of 32",
-      "btts": {
-        "yes": 2.21,
-        "no": 1.59
-      },
-      "ou": {
-        "o15": 1.06,
-        "u15": 7.66,
-        "o25": 1.26,
-        "u25": 3.5,
-        "o35": 1.68,
-        "u35": 2.05
-      },
-      "venue": "Estadio Municipal da Lomba",
-      "inj": {
-        "h": 0,
-        "a": 4
-      },
-      "funfacts": [
-        "Atletico haven't won in their last 4 games."
-      ],
-      "ai_preview": "**Atlético Madrid roll into Galicia as heavy favorites, but Arosa SC's home form is quietly lethal** — three wins in their last five on their own patch. This is a classic David vs Goliath setup, and the Basque minnows aren't coming to lay down. 🔴\n\nAtlético are in rough shape though — they've won just once in their last five and lost that bonkers 5-6 thriller at home to Real Betis. Missing **Lookman**, **Sørloth**, **Baena**, and **Álvarez** is a proper injury crisis for Diego Simeone's side. Meanwhile Arosa just hammered Pontevedra 3-1 and 2-0 at home.\n\nKey storylines:\n\n- **Atlético's attack depleted** — without Lookman, Sørloth, and Baena, Madrid's cutting edge is blunt. Koke and Grimaldo will have to do heavy lifting\n- **Arosa's home fortress** — three wins in five at their ground shows they can bang, especially against lesser opposition\n- **Simeone's title chances slipping** — another stumble here could derail their season momentum\n\nExpected lineups:\n\n- **Arosa SC**: Leobalde, Torres, Pacheco, Morante, Torrado, Garcia, Iñaki, Remeseiro, Arellano, Diz, Rivera\n- **Atlético Madrid**: Oblak, Llorente, Hancko, Pubill, Le Normand, Grimaldo, Simeone, Barrios, Koke, David, Domenech\n\nPrediction:\n\n**Atlético Madrid 2–1 Arosa SC.** Talent wins out, but expect a proper scrap before the visitors seal it.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 4.3,
-        "pd": 8.8,
-        "pa": 86.9,
-        "o25": 73.3,
-        "btts": 41.8,
-        "conf": 0.87
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "16/12/2026",
-      "time": "20:00",
-      "home": "Mirandes",
-      "away": "La Coruna",
-      "home_tier": 3,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 3.87,
-        "d": 3.59,
-        "a": 1.85
-      },
-      "event_id": 656654,
-      "round": 6,
-      "round_name": "Round of 32",
-      "btts": {
-        "yes": 1.61,
-        "no": 2.16
-      },
-      "ou": {
-        "o15": 1.2,
-        "u15": 4.01,
-        "o25": 1.68,
-        "u25": 2.06,
-        "o35": 2.67,
-        "u35": 1.41
-      },
-      "venue": "Estadio Municipal de Anduva",
-      "inj": {
-        "h": 0,
-        "a": 1
-      },
-      "ai_preview": "**Mirandés host Deportivo in a midweek Copa del Rey clash that's shaping up as a classic David vs. Goliath moment** — except the visitors are quietly humming on the road. 🔴\n\nMirandés are flying in form (3W from their last 5) but that demolition by Logroñés shows they can leak goals in a hurry. Deportivo, meanwhile, have won their last two on the road and look sharp despite missing N. Carrillo to injury.\n\nKey storylines:\n\n- **Mirandés' attack vs. Deportivo's road resilience** — the hosts love to score but can't afford another defensive horror show like Logroñés\n- **P. Aubameyang and B. Nsongo's threat on the counter** — Deportivo's away form suggests they'll hit on transitions\n- **A. Rodrigo's creative pull** — Mirandés' playmaker will be key to unlocking a Deportivo defense that's tightened up in recent weeks\n\nExpected lineups:\n\n- **Mirandés**: J. Ruiz Suarez, P. Pérez, A. Arambarri, C. Navarro, A. Verde, P. Rodríguez, A. Uzkudun, R. d. Moraes, A. Rodrigo, R. Puertolas\n- **Deportivo de A Coruña**: L. Román, M. Loureiro, J. M. Giménez, B. Ede, A. Altimira, M. Soriano, Yayo, R. López, L. Amatucci, B. Nsongo, P. Aubameyang\n\nPrediction:\n\n**Deportivo de A Coruña 3–1 Mirandés**. The visitors' road form and clinical finishing edge the hosts' home advantage. 🎯",
-      "ai_pred": {
-        "res": "A",
-        "ph": 24.3,
-        "pd": 26.1,
-        "pa": 49.6,
-        "xhg": 1.14,
-        "xag": 2.94,
-        "o25": 56.3,
-        "btts": 57.7,
-        "c95": 56.1,
-        "score": "1-2",
-        "conf": 0.5
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "16/12/2026",
-      "time": "20:00",
-      "home": "Rayo Majadahonda",
-      "away": "Osasuna",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 4.55,
-        "d": 3.76,
-        "a": 1.7
-      },
-      "event_id": 656655,
-      "round": 6,
-      "round_name": "Round of 32",
-      "btts": {
-        "yes": 1.73,
-        "no": 1.99
-      },
-      "ou": {
-        "o15": 1.22,
-        "u15": 3.79,
-        "o25": 1.74,
-        "u25": 1.98,
-        "o35": 2.84,
-        "u35": 1.37
-      },
-      "venue": "Estadio Cerro del Espino",
-      "inj": {
-        "h": 0,
-        "a": 3
-      },
-      "funfacts": [
-        "Osasuna haven't lost in their last 5 games."
-      ],
-      "ai_preview": "**David vs Goliath never gets old** — Rayo Majadahonda host a LaLiga side in the Copa del Rey, and Osasuna are coming off a proper hammering at the Bernabéu. 🔴\n\nRayo sit at 2W-1D-2L over their last five, while Osasuna are 3W-1D-1L overall — but that 0-5 shellacking to Real Madrid last time out stings. The head-to-head is tight: one draw and one Osasuna win across the last two meetings.\n\nKey storylines:\n\n- **Osasuna's injury pile**: Missing Bretones, Fernández, Gómez, and Yeboah — depth is being tested hard right now\n- **Rayo's home form**: They've taken points at home recently (drew 1-1 vs Mallorca), so they won't roll over for a top-flight side\n- **Cup mentality**: Osasuna will want to shake off the Madrid loss and cruise through, but Rayo have history of causing upsets in this competition\n\nExpected lineups:\n\n- **Rayo Majadahonda**: M. Prieto, Ó. Mesa, D. Ramos, A. D. Salomón, Amaro, J. Cambra, M. Gonzaga, N. Celorio, Y. Yoshimura\n- **Osasuna**: S. Herrera, D. Rico, A. Catena, E. Boyomo, V. Rosier, J. Moncayola, L. Torró, R. Moro, A. Oroz, A. Budimir\n\nPrediction:\n\nOsasuna's quality and experience edge this one out, even battered. **Osasuna 1-0** — a tidy, businesslike win to dust off Madrid and move on. ✅",
-      "ai_pred": {
-        "res": "A",
-        "ph": 20.6,
-        "pd": 24.7,
-        "pa": 54.7,
-        "o25": 53.3,
-        "btts": 53.8,
-        "conf": 0.55
-      },
-      "api_h2h": {
-        "n": 2,
-        "w": 0,
-        "d": 1,
-        "l": 1,
-        "m": [
-          [
-            "17/03/2019",
-            0,
-            3,
-            0,
-            "L"
-          ],
-          [
-            "28/10/2018",
-            1,
-            1,
-            1,
-            "D"
-          ]
-        ],
-        "ag": 2.5
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
-      "date": "16/12/2026",
-      "time": "20:00",
-      "home": "UE Sant Andreu",
-      "away": "Valencia",
-      "home_tier": 4,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "La Liga",
-      "odds": {
-        "h": 4.4,
-        "d": 3.66,
-        "a": 1.74
-      },
-      "event_id": 656656,
-      "round": 6,
-      "round_name": "Round of 32",
-      "btts": {
-        "yes": 1.75,
-        "no": 1.95
-      },
-      "ou": {
-        "o15": 1.25,
-        "u15": 3.56,
-        "o25": 1.81,
-        "u25": 1.9,
-        "o35": 3.01,
-        "u35": 1.33
-      },
-      "venue": "Estadio Municipal Marismas",
-      "inj": {
-        "h": 0,
-        "a": 4
-      },
-      "funfacts": [
-        "Valencia haven't lost in their last 5 games.",
-        "Valencia have lost none of their last 7 away matches.",
-        "Valencia have a winning streak of 5 matches away from home."
-      ],
-      "ai_preview": "**Sant Andreu's riding high, but Valencia are the class act here** — the lower-tier Catalan side just demolished Eibar at home, though we're about to see if that buzz can hold up in a Copa del Rey clash against La Liga talent. 🔥\n\nBoth teams have been sharp lately: Sant Andreu are 3W-2D in their last five, while Valencia match that form exactly. The difference is pedigree and depth — Valencia are missing some bodies (Dieng, López, Vázquez, v. Oevelen out) but still field a lineup built for another level.\n\nKey storylines:\n\n- **Sant Andreu's home fortress** vs Valencia's composure: the hosts haven't lost in five and will lean on that energy, but Valencia's draw habit suggests they won't panic under pressure\n- **Pepelu and G. Rodríguez** orchestrating midfield against a Sant Andreu press that just shut down Eibar\n- **A. Danjuma and U. Sadiq** spearheading an attack that should find space against a secondary-tier defense\n\nExpected lineups:\n\n- **UE Sant Andreu**: I. Álvarez, E. Lucas, C. Blanco, J. Gómez, J. Méndez, Albertito, P. Darbra, D. Torices, S. Serrano, A. García, J. d. León\n- **Valencia**: S. Dimitrievski, C. Tárrega, J. L. Gayà, I. Córdoba, A. Martínez, R. Sato, J. Guerra, G. Rodríguez, Pepelu, A. Danjuma, U. Sadiq\n\nPrediction:\n\n**Valencia 2–1 Sant Andreu.** Class tells in the Cup; Valencia's missing depth hurts, but they've got the edge in quality and experience.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 21.4,
-        "pd": 25.5,
-        "pa": 53.1,
-        "o25": 51.2,
-        "btts": 52.8,
-        "conf": 0.53
-      }
-    },
-    {
-      "div": "SPC",
-      "league": "Copa del Rey",
-      "is_cup": true,
       "date": "17/12/2026",
       "time": "18:00",
       "home": "Andorra",
@@ -2803,23 +2480,23 @@ var FOOTYCUPS = {
       "home_tier_label": "La Liga 2",
       "away_tier_label": "La Liga 2",
       "odds": {
-        "h": 1.99,
-        "d": 3.3,
-        "a": 3.61
+        "h": 1.98,
+        "d": 3.31,
+        "a": 3.63
       },
       "event_id": 656649,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
         "yes": 1.83,
-        "no": 1.86
+        "no": 1.88
       },
       "ou": {
         "o15": 1.32,
-        "u15": 3.12,
-        "o25": 2.01,
-        "u25": 1.71,
-        "o35": 3.57,
+        "u15": 3.13,
+        "o25": 2.02,
+        "u25": 1.72,
+        "o35": 3.58,
         "u35": 1.25
       },
       "venue": "Estadi de la FAF",
@@ -2829,16 +2506,16 @@ var FOOTYCUPS = {
       "ai_preview": "**FC Andorra's hot streak meets CD Tenerife's road magic in a Cup thriller.** The Canaries are punching above their domestic weight in the Copa, and the visitors have an edge despite Andorra's four wins in five. 🏆\n\nAndorra's been nearly flawless at home—three straight victories, crisp finishing—but Tenerife have shown they can hurt teams away from home (beat Granada 2-0, took a point at Eldense). The head-to-head leans draw-heavy, but form says otherwise.\n\nKey storylines:\n\n- **FC Andorra** riding a dominant home run with clean sheets, but missing depth tests in the midfield\n- **CD Tenerife's** away form carrying them through the Cup; E. Gallego and C. Gomis threat up top\n- Copa pedigree vs. domestic consistency—which matters more on this stage?\n\nExpected lineups:\n\n- **FC Andorra**: P. López, M. Vila, L. Spatz, M. Bombardo, T. Carrique, E. Akman, M. Doménech, R. Schneider\n- **CD Tenerife**: D. Martín, D. R. Ramos, A. Landázuri, N. Viereck, J. Moreno, N. Gil, F. Assis, Juanjo\n\nPrediction:\n\n**Andorra 1–2 Tenerife**. Tenerife edge this one on the road; expect Andorra to pressure early but Tenerife to capitalize on the counter.",
       "ai_pred": {
         "res": "H",
-        "ph": 46.5,
-        "pd": 28.0,
-        "pa": 25.6,
+        "ph": 46.7,
+        "pd": 27.9,
+        "pa": 25.4,
         "xhg": 1.34,
-        "xag": 2.2,
-        "o25": 47.1,
-        "btts": 51.6,
-        "c95": 48.5,
+        "xag": 2.21,
+        "o25": 47.2,
+        "btts": 51.8,
+        "c95": 48.0,
         "score": "1-2",
-        "conf": 0.46
+        "conf": 0.47
       }
     },
     {
@@ -2856,21 +2533,21 @@ var FOOTYCUPS = {
       "odds": {
         "h": 2.61,
         "d": 3.28,
-        "a": 2.52
+        "a": 2.53
       },
       "event_id": 656657,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.66,
-        "no": 2.07
+        "yes": 1.67,
+        "no": 2.06
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.41,
+        "u15": 3.39,
         "o25": 1.86,
-        "u25": 1.84,
-        "o35": 3.11,
+        "u25": 1.83,
+        "o35": 3.13,
         "u35": 1.31
       },
       "venue": "JP Financial Estadio",
@@ -2884,16 +2561,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Cádiz's home record meets a Sporting side that just won't quit** — this Copa clash has all the makings of a classic underdog smash where the visitors come away with the spoils. 🎯\n\nCádiz have wobbled lately (1D 2L in last three), while Sporting bring momentum from that 3-0 demolition of Sabadell, even if recent form reads choppy overall. The visitors' xG (2.4) towers over the hosts' (1.2), and history favors them too — **Sporting lead the all-time H2H 18 wins to Cádiz's 8**.\n\nKey storylines:\n\n- **Cádiz's creaky defense** has leaked goals in back-to-back games; Sporting's attack has teeth when sharp\n- **Sporting's injury list** (Sarco, M. Rodriguez out) means rotation, but depth in midfield with Campos and Corredera holds up\n- **Home advantage** counts for little when form tilts away — Cádiz need a spark, and fast\n\nExpected lineups:\n\n- **Cádiz**: D. Gil, N. Ukwuije, S. Arribas, G. Gocholeishvili, J. Ontiveros, A. Cordero, D. Rodríguez, B. Vázquez, A. Garcia-Pascual, U. Izeta\n- **Sporting Gijón**: R. Yáñez, A. Cuenca, G. Rosas, E. Gularte, G. Campos, Á. Corredera, H. Guillamón, I. Martín, J. Otero, E. Prendes\n\nPrediction:\n\n**Cádiz 1–2 Sporting Gijón**. Slight edge to the visitors — their efficiency and H2H pedigree shine through. 🔴",
       "ai_pred": {
         "res": "A",
-        "ph": 35.3,
-        "pd": 28.2,
+        "ph": 35.4,
+        "pd": 28.1,
         "pa": 36.5,
-        "xhg": 1.17,
-        "xag": 2.36,
-        "o25": 50.5,
-        "btts": 55.9,
-        "c95": 53.9,
+        "xhg": 1.16,
+        "xag": 2.37,
+        "o25": 50.6,
+        "btts": 55.6,
+        "c95": 53.4,
         "score": "1-2",
-        "conf": 0.37
+        "conf": 0.36
       }
     },
     {
@@ -2909,24 +2586,24 @@ var FOOTYCUPS = {
       "home_tier_label": "La Liga 2",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 4.21,
-        "d": 3.63,
-        "a": 1.77
+        "h": 4.41,
+        "d": 3.68,
+        "a": 1.73
       },
       "event_id": 656658,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 1.69,
-        "no": 2.01
+        "yes": 1.71,
+        "no": 1.99
       },
       "ou": {
-        "o15": 1.22,
-        "u15": 3.72,
-        "o25": 1.73,
-        "u25": 1.97,
-        "o35": 2.8,
-        "u35": 1.37
+        "o15": 1.23,
+        "u15": 3.73,
+        "o25": 1.74,
+        "u25": 1.96,
+        "o35": 2.83,
+        "u35": 1.36
       },
       "venue": "Estadio Nuevo Los Carmenes",
       "inj": {
@@ -2936,16 +2613,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Athletic Club rolls into Granada hunting a Copa del Rey statement** — the visitors are on a tear with three straight wins and zero losses in their last five, while the hosts have been inconsistent and leaky. 🔴\n\nGranada's drawn a blank in two of their last three and are missing defensive options with Jimenez and Rodelas sidelined. Athletic Club, meanwhile, demolished Rayo 5-0 recently and held Real Madrid to a stalemate, so they've got offensive juice and are shaping up nicely for a road test.\n\nKey storylines:\n\n- **Granada's backline is stretched** — injuries to key defenders mean A. Flores, D. Pampín, and M. L. Maroto will have to hold the line against a hungry Athletic side\n- **Athletic Club's attack has found form** — N. Williams and Á. Berenguer in a creative setup gives them serious edge in the final third\n- **Copa del Rey knockout intensity** — this is knockout footy; mistakes punish you, and Athletic's solidity (0 losses in 5) suggests they're built for it\n\nExpected lineups:\n\n- **Granada**: A. Flores, D. Pampín, M. L. Maroto, J. Flores, S. Lopez, G. Gumbau, R. Alcaraz, K. Bamba, J. Pascual, J. M. Arnáiz, O. Emeka\n- **Athletic Club**: U. Simón, Y. Berchiche, A. Laporte, B. Gerenabarrena, A. Paredes, Á. Berenguer, I. Williams, C. I. Mitogo, N. Williams, M. Sannadi, J. V. Hurtado\n\nPrediction:\n\n**Athletic Club 2-0 Granada**. The visitors are the lean here — better form, sturdier defense, and Granada's injury troubles make for a comfortable away win. ⚪",
       "ai_pred": {
         "res": "A",
-        "ph": 21.8,
-        "pd": 25.4,
-        "pa": 52.8,
-        "xhg": 0.96,
-        "xag": 2.51,
-        "o25": 53.9,
-        "btts": 54.4,
-        "c95": 54.5,
+        "ph": 21.1,
+        "pd": 25.2,
+        "pa": 53.7,
+        "xhg": 0.95,
+        "xag": 2.53,
+        "o25": 53.8,
+        "btts": 53.9,
+        "c95": 53.9,
         "score": "0-2",
-        "conf": 0.53
+        "conf": 0.54
       }
     },
     {
@@ -2961,95 +2638,43 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "La Liga",
       "odds": {
-        "h": 30.8,
-        "d": 14.37,
-        "a": 1.04
+        "h": 34.57,
+        "d": 16.71,
+        "a": 1.03
       },
       "event_id": 656659,
       "round": 6,
       "round_name": "Round of 32",
       "btts": {
-        "yes": 2.26,
-        "no": 1.57
+        "yes": 2.25,
+        "no": 1.58
       },
       "ou": {
-        "o15": 1.03,
-        "u15": 11.57,
-        "o25": 1.13,
-        "u25": 5.1,
-        "o35": 1.38,
-        "u35": 2.76
+        "o15": 1.02,
+        "u15": 11.62,
+        "o25": 1.12,
+        "u25": 5.22,
+        "o35": 1.36,
+        "u35": 2.85
       },
       "venue": "Estadio Adolfo Suarez",
       "inj": {
         "h": 0,
-        "a": 4
-      },
-      "ai_preview": "**David vs Goliath Copa del Rey drama** — Real Ávila's flying high at home, but they're about to meet a Madrid side that just demolished Arsenal. 🔥\n\nÁvila have won four of their last five at this stadium, so there's genuine threat here. But Real Madrid are cruising despite missing Valverde, Konaté, Rodrygo, and Asencio — their attacking firepower remains comfortably the gold standard.\n\nKey storylines:\n\n- **Vinícius Jr. and K. Mbappé** lead a fearsome Madrid attack that's scored 10 in their last two; Ávila's defense will need a perfect night\n- **Real Ávila's home form** (4W in 5) gives them legitimate confidence, but stepping up four divisions in quality is another beast entirely\n- **Madrid's depth** means they can rotate freely and still control the game; this feels like a training ground outing disguised as Copa del Rey\n\nExpected lineups:\n\n- **Real Ávila CF**: Á. Cortés, Ó. d. Frutos, B. Diallo, J. d. Amo, A. M. García, F. Díaz, M. d. l. Peña, G. Castrillejo\n- **Real Madrid**: T. Courtois, D. Huijsen, M. Cucurella, A. Tchouaméni, A. Rüdiger, J. Bellingham, A. Güler, Vinícius Jr., K. Mbappé\n\nPrediction:\n\n**Madrid win comfortably, likely 3-0 or similar** — Ávila's pluck won't overcome the gap in class. Madrid should cruise. ⚪",
-      "ai_pred": {
-        "res": "A",
-        "ph": 2.9,
-        "pd": 6.4,
-        "pa": 90.6,
-        "o25": 81.8,
-        "btts": 41.4,
-        "conf": 0.91
-      }
-    },
-    {
-      "div": "ITC",
-      "league": "Coppa Italia",
-      "is_cup": true,
-      "date": "16/12/2026",
-      "time": "20:00",
-      "home": "Napoli",
-      "away": "Fiorentina",
-      "home_tier": 1,
-      "away_tier": 1,
-      "home_tier_label": "Serie A",
-      "away_tier_label": "Serie A",
-      "odds": {
-        "h": 1.67,
-        "d": 4.02,
-        "a": 4.4
-      },
-      "event_id": 604421,
-      "round": 5,
-      "round_name": "Round of 16",
-      "btts": {
-        "yes": 1.57,
-        "no": 2.27
-      },
-      "ou": {
-        "o15": 1.16,
-        "u15": 4.7,
-        "o25": 1.55,
-        "u25": 2.33,
-        "o35": 2.36,
-        "u35": 1.53
-      },
-      "venue": "Stadio Diego Armando Maradona",
-      "inj": {
-        "h": 5,
         "a": 5
       },
       "funfacts": [
-        "Fiorentina have lost 3 away matches in a row.",
-        "During the last 27 meetings with Napoli playing at home, Napoli have won 13 times, there have been 7 draws while Fiorentina have won 7 times. The goal difference is 42-32 in favour of Napoli."
+        "Real Madrid have lost none of their last 8 away matches.",
+        "Avila have won 3 home matches in a row."
       ],
-      "ai_preview": "**Napoli host a wounded Fiorentina side in the Coppa Italia round of 16**, and the hosts should be favorites despite their own injury headaches. 🏆\n\nNapoli are streaky—three draws sandwiched between a win and a loss—but they're at home and have the edge in the head-to-head over the last century-plus. Fiorentina are limping in on a rough run: just one win in five and losses in their last three away games.\n\nKey storylines:\n\n- **Napoli's midfield depth** gets tested without Lobotka; McTominay and Anguissa will need to anchor against a Fiorentina press\n- **De Gea's distribution** is crucial—he'll be Fiorentina's first line of buildup with injuries piling up across the backline\n- **Højlund and Politano** up front carry Napoli's creative load in a competition where the hosts usually get after it\n\nExpected lineups:\n\n- **SSC Napoli**: Milinković-Savić, Di Lorenzo, Rrahmani, Beukema, Olivera, McTominay, Anguissa, Gilmour, Politano, Højlund, Lang\n- **Fiorentina**: De Gea, Mário, Drăguşin, Jiménez, Ranieri, Brescianini, Ndour, Oulaï, Pellegrino, Gonçalves, Mastantuono\n\nPrediction:\n\n**Napoli 2-1 Fiorentina**. The hosts lean on familiarity and home comfort to edge past a Viola side short on rhythm. ⚪",
+      "ai_preview": "**David vs Goliath Copa del Rey drama** — Real Ávila's flying high at home, but they're about to meet a Madrid side that just demolished Arsenal. 🔥\n\nÁvila have won four of their last five at this stadium, so there's genuine threat here. But Real Madrid are cruising despite missing Valverde, Konaté, Rodrygo, and Asencio — their attacking firepower remains comfortably the gold standard.\n\nKey storylines:\n\n- **Vinícius Jr. and K. Mbappé** lead a fearsome Madrid attack that's scored 10 in their last two; Ávila's defense will need a perfect night\n- **Real Ávila's home form** (4W in 5) gives them legitimate confidence, but stepping up four divisions in quality is another beast entirely\n- **Madrid's depth** means they can rotate freely and still control the game; this feels like a training ground outing disguised as Copa del Rey\n\nExpected lineups:\n\n- **Real Ávila CF**: Á. Cortés, Ó. d. Frutos, B. Diallo, J. d. Amo, A. M. García, F. Díaz, M. d. l. Peña, G. Castrillejo\n- **Real Madrid**: T. Courtois, D. Huijsen, M. Cucurella, A. Tchouaméni, A. Rüdiger, J. Bellingham, A. Güler, Vinícius Jr., K. Mbappé\n\nPrediction:\n\n**Madrid win comfortably, likely 3-0 or similar** — Ávila's pluck won't overcome the gap in class. Madrid should cruise. ⚪",
       "ai_pred": {
-        "res": "H",
-        "ph": 55.7,
-        "pd": 23.0,
-        "pa": 21.2,
-        "xhg": 2.17,
-        "xag": 1.11,
-        "o25": 60.4,
-        "btts": 58.9,
-        "c95": 47.0,
-        "score": "2-1",
-        "conf": 0.56
+        "res": "A",
+        "ph": 2.7,
+        "pd": 5.7,
+        "pa": 91.6,
+        "o25": 82.3,
+        "btts": 41.2,
+        "conf": 0.92
       }
     },
     {
@@ -3101,9 +2726,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 1",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 2.05,
+        "h": 2.06,
         "d": 3.6,
-        "a": 3.04
+        "a": 3.05
       },
       "event_id": 656578,
       "round": 32,
@@ -3114,8 +2739,8 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.39,
-        "o25": 1.56,
+        "u15": 4.4,
+        "o25": 1.57,
         "u25": 2.23,
         "o35": 2.41,
         "u35": 1.49
@@ -3128,16 +2753,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Nice host Toulouse in a Coupe de France shootout where the visitors might just have the edge.** Both sides are streaky heading into the holidays, but the xG tells a story the recent results don't quite capture. 🎄\n\nNice have won two of their last five but just suffered back-to-back losses to Lens and Marseille; they'll be without key defenders Mendy and Abergel through injury. Toulouse, meanwhile, sit a touch steadier at 2W-2D-1L and are coming off a thumping of Rennais on home turf.\n\nKey storylines:\n\n- **Nice's injury crisis** in defence could leave them vulnerable against Toulouse's compact 4-4-2 setup and direct approach.\n- **Toulouse's attacking intent** has shown teeth lately — the 3-2 win over Rennais proves they can strike on the counter, especially with Russell Rowe up front.\n- **Historical edge leans Nice** (21 wins to 17 in 56 meetings), but this feels like a moment for the visitors to upset the script.\n\nExpected lineups:\n\n- **OGC Nice**: Diouf, Mandza, Ndayishimiye, Abdelmonem, Seidu, Nkounkou, Witsel, Boudaoui, Amoura, Wahi, Clauss\n- **Toulouse**: Restes, Tapé, McKenzie, Koumbassa, Sigur, Oppong, Cásseres Jr., Jørgensen, Dønnum, Tengstedt, Russell Rowe\n\nPrediction:\n\n**Nice 1–2 Toulouse.** Toulouse's xG advantage and Nice's defensive fragility point to an upset in the south.",
       "ai_pred": {
         "res": "H",
-        "ph": 44.6,
-        "pd": 25.4,
+        "ph": 44.5,
+        "pd": 25.5,
         "pa": 30.0,
         "xhg": 1.2,
         "xag": 2.05,
-        "o25": 59.0,
+        "o25": 58.9,
         "btts": 60.7,
         "c95": 49.6,
         "score": "1-2",
-        "conf": 0.45
+        "conf": 0.44
       }
     },
     {
@@ -3153,7 +2778,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 3.17,
+        "h": 3.18,
         "d": 3.23,
         "a": 2.1
       },
@@ -3178,12 +2803,12 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 28.6,
         "pd": 28.1,
-        "pa": 43.2,
+        "pa": 43.3,
         "xhg": 0.92,
         "xag": 1.81,
         "o25": 49.0,
         "btts": 53.4,
-        "c95": 47.1,
+        "c95": 47.2,
         "score": "0-1",
         "conf": 0.43
       },
@@ -3226,7 +2851,7 @@ var FOOTYCUPS = {
       "odds": {
         "h": 1.62,
         "d": 3.47,
-        "a": 5.29
+        "a": 5.28
       },
       "event_id": 656600,
       "round": 32,
@@ -3250,11 +2875,11 @@ var FOOTYCUPS = {
         "ph": 56.4,
         "pd": 26.3,
         "pa": 17.3,
-        "xhg": 1.25,
-        "xag": 1.76,
+        "xhg": 1.24,
+        "xag": 1.77,
         "o25": 49.7,
         "btts": 50.4,
-        "c95": 42.4,
+        "c95": 42.5,
         "score": "1-1",
         "conf": 0.56
       },
@@ -3295,7 +2920,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 5.24,
+        "h": 5.27,
         "d": 3.91,
         "a": 1.54
       },
@@ -3310,7 +2935,7 @@ var FOOTYCUPS = {
         "o15": 1.27,
         "u15": 3.33,
         "o25": 1.86,
-        "u25": 1.82,
+        "u25": 1.83,
         "o35": 3.16,
         "u35": 1.3
       },
@@ -3322,12 +2947,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Bayonne's on a roll, but Angers are desperate** — the Coupe de France giveth and taketh away, and this matchup smells like upset energy. 🏉\n\nAviron Bayonnais have won three of their last five and look sharp at home, while Angers are limping in on a rough run with just one win in five. That said, cup ties are chaos, and Angers have nothing to lose.\n\nKey storylines:\n\n- **Aviron Bayonnais' home form** is their anchor — they've put away three goals across their last two at Stade Didier Deschamps\n- **Angers' injury crisis** (Diatta, Lefort, Gernigon out) leaves them thin, but desperation breeds focus\n- **Van den Boomen and Belkebla** will need to control midfield if Angers are going to steal this one away from home\n\nExpected lineups:\n\n- **Aviron Bayonnais**: C. Jan, B. M. Lama, C. E. Laprevotte, G. Younousse, J. Abonckelet, M. Fortunato, M. Nfati, D. Hattab, I. Camara\n- **Angers**: A. Lopes, J. Kalulu, O. Camara, E. Biumla, A. Sbai, B. Van den Boomen, Y. Belkhdim, H. Belkebla, A. E. Ouazzani\n\nPrediction:\n\n**Angers edge it** — the form gap is real, but cup footy rewards grit and Angers have everything to prove.",
       "ai_pred": {
         "res": "A",
-        "ph": 17.2,
-        "pd": 23.2,
-        "pa": 59.5,
+        "ph": 17.3,
+        "pd": 23.4,
+        "pa": 59.3,
         "o25": 49.6,
         "btts": 47.8,
-        "conf": 0.6
+        "conf": 0.59
       }
     },
     {
@@ -3343,20 +2968,20 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 2",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 3.05,
-        "d": 3.25,
+        "h": 3.06,
+        "d": 3.26,
         "a": 2.17
       },
       "event_id": 656594,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.75,
-        "no": 1.93
+        "yes": 1.74,
+        "no": 1.94
       },
       "ou": {
         "o15": 1.3,
-        "u15": 3.19,
+        "u15": 3.2,
         "o25": 1.93,
         "u25": 1.77,
         "o35": 3.32,
@@ -3366,13 +2991,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Red Star rolls into Clermont's backyard as heavy road warriors** — the Serbian outfit's been absolutely ridiculous away from home, while Clermont's been prone to home wobbles. 🔥\n\nClermont's mixed recent form (two wins, two losses) includes a shocking 0-3 hammering at home to Metz, so confidence isn't exactly sky-high. Red Star, meanwhile, sits at **4W in their last 5** — only dropping one match and looking genuinely sharp.\n\nKey storylines:\n\n- **Red Star's away-day swagger vs Clermont's dodgy home record** — the visitors have momentum and a knack for road results\n- **L. Semedo and F. Bianchini** leading the press for Clermont, but they'll need tighter midfield cover against Red Star's slick passing\n- **K. Cabral and G. Kyeremeh** spearheading Red Star's attack, which has quietly been clinical in recent weeks\n\nExpected lineups:\n\n- **Clermont Foot**: T. Guivarch, V. Nsimba, I. M'Bahia, Y. Salmier, J. Grillot, M. Douane, R. Kouamé, F. Bianchini, E. Cantero, L. Semedo\n- **Red Star FC**: Y. Benchaouch, D. Durivaux, B. Danger, J. Escartin, I. Halifa, D. Durand, J. Ikanga, S. Khaoui, G. Kyeremeh, K. Cabral\n\nPrediction:\n\n**Clermont 1–2 Red Star** — Red Star's form and road pedigree edge this one, though Clermont will scrap at home.",
       "ai_pred": {
         "res": "A",
-        "ph": 29.8,
-        "pd": 28.1,
+        "ph": 29.9,
+        "pd": 28.0,
         "pa": 42.1,
         "xhg": 1.14,
         "xag": 2.14,
         "o25": 48.6,
-        "btts": 53.0,
+        "btts": 53.2,
         "c95": 45.5,
         "score": "1-2",
         "conf": 0.42
@@ -3418,7 +3043,7 @@ var FOOTYCUPS = {
         "pd": 28.8,
         "pa": 41.1,
         "xhg": 1.6,
-        "xag": 1.56,
+        "xag": 1.55,
         "o25": 48.4,
         "btts": 53.9,
         "c95": 44.1,
@@ -3439,8 +3064,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 19.22,
-        "d": 11.18,
+        "h": 20.29,
+        "d": 11.22,
         "a": 1.06
       },
       "event_id": 656592,
@@ -3452,11 +3077,11 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.06,
-        "u15": 7.63,
+        "u15": 7.62,
         "o25": 1.23,
-        "u25": 3.65,
+        "u25": 3.66,
         "o35": 1.66,
-        "u35": 2.07
+        "u35": 2.06
       },
       "inj": {
         "h": 0,
@@ -3465,10 +3090,10 @@ var FOOTYCUPS = {
       "ai_preview": "**Coupe de France chaos meets cold December football** — lower-league Stade Bordelais host Ligue 1 outfit Lorient in a classic cup mismatch. 🏆\n\nBordelais are riding a decent streak (2W-1D in their last three), but that 0-3 home shellacking to Bordeaux just before the break stings. Lorient, meanwhile, rolled into December with **three straight wins** — including a double over Lille and Strasbourg — before taking their lumps against PSG. This is a step down.\n\nKey storylines:\n\n- **Lorient's attacking rhythm** will be tested against a motivated lower-league side hungry for a cup run\n- **Stade Bordelais' home fortress** has cracked lately, but cup ties breed chaos\n- Lorient's depth and Ligue 1 pedigree loom large, especially with **J. Makengo** spearheading the attack\n\nExpected lineups:\n\n- **Lorient**: Y. Mvogo, S. Kuzmić, M. Talbi, N. Adjei, S. I. Touré, N. Cadiou, D. Sylla, A. A. Ebong, A. Kouassi, I. Baldé, J. Makengo\n\nPrediction:\n\n**Lorient wins** — the gulf in class and momentum is just too wide. Lorient should cruise through, though Bordelais will scrap for it. 💪",
       "ai_pred": {
         "res": "A",
-        "ph": 4.7,
+        "ph": 4.6,
         "pd": 8.2,
-        "pa": 87.1,
-        "o25": 74.8,
+        "pa": 87.2,
+        "o25": 74.9,
         "btts": 41.2,
         "conf": 0.87
       }
@@ -3486,24 +3111,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 41.45,
-        "d": 20.25,
-        "a": 1.02
+        "h": 40.33,
+        "d": 21.19,
+        "a": 1.01
       },
       "event_id": 656608,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.64,
-        "no": 1.41
+        "yes": 2.67,
+        "no": 1.4
       },
       "ou": {
         "o15": 1.02,
-        "u15": 13.35,
+        "u15": 13.36,
         "o25": 1.09,
-        "u25": 6.24,
+        "u25": 6.15,
         "o35": 1.28,
-        "u35": 3.35
+        "u35": 3.32
       },
       "inj": {
         "h": 0,
@@ -3513,10 +3138,10 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 2.3,
-        "pd": 4.7,
-        "pa": 93.0,
-        "o25": 85.1,
-        "btts": 34.8,
+        "pd": 4.4,
+        "pa": 93.2,
+        "o25": 84.9,
+        "btts": 34.4,
         "conf": 0.93
       },
       "api_h2h": {
@@ -3549,33 +3174,33 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 9.12,
-        "d": 5.46,
+        "h": 9.09,
+        "d": 5.45,
         "a": 1.25
       },
       "event_id": 656588,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.91,
-        "no": 1.77
+        "yes": 1.93,
+        "no": 1.76
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.98,
+        "u15": 4.95,
         "o25": 1.49,
-        "u25": 2.43,
-        "o35": 2.21,
-        "u35": 1.58
+        "u25": 2.41,
+        "o35": 2.23,
+        "u35": 1.57
       },
       "ai_preview": "**David versus Goliath energy in the Coupe de France.** CA Pontarlier are flying high in the lower divisions, but Saint-Étienne bring Ligue 2 pedigree and a flawless five-game run to this party. 🔥\n\nPontarlier are lethal at home — 6-1 and 5-0 victories show they can shred defenses. Saint-Étienne haven't conceded in their last two outings, though, and that defensive steel could be the difference in a knockout tie.\n\nKey storylines:\n\n- **Saint-Étienne's resilience** — three wins in five and 0-0 form suggests they tighten up when it matters\n- **Pontarlier's home firepower** — M. Dufeal and M. Bonnet in midfield setting the tempo for attacking plays\n- **Cup chaos factor** — lower-league minnows love a giant-slaying moment, but Les Verts' experience usually wins out\n\nExpected lineups:\n\n- **CA Pontarlier**: L. Buisson, P. V. Simon, E. Monney, X. M. d. Rocha, M. Villemain, M. Dufeal, M. Bonnet, M. F. Cisse, A. Mougenel, T. Rota, J. Renaudin\n- **Saint-Étienne**: M. Ndiaye, B. Old, M. Bernauer, J. L. Cardinal, K. Pedro, Á. Csongvai, J. Ferreira, Z. Davitashvili, J. Breum, I. Cardona, J. Duffus\n\nPrediction:\n\n**Saint-Étienne advance.** Experience and momentum edge out flair in this cup battle.",
       "ai_pred": {
         "res": "A",
         "ph": 10.1,
-        "pd": 16.7,
+        "pd": 16.8,
         "pa": 73.2,
-        "o25": 62.0,
-        "btts": 48.1,
+        "o25": 61.8,
+        "btts": 47.7,
         "conf": 0.73
       }
     },
@@ -3592,9 +3217,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 2.57,
-        "d": 3.09,
-        "a": 2.55
+        "h": 2.59,
+        "d": 3.1,
+        "a": 2.53
       },
       "event_id": 656605,
       "round": 32,
@@ -3611,14 +3236,15 @@ var FOOTYCUPS = {
         "o35": 3.43,
         "u35": 1.26
       },
+      "ai_preview": "**A cup clash with drastically different vibes** — Les Ulis are stumbling through a rough patch, while AS Saint-Ouen L'Aumône has found their rhythm. 🔥\n\nLes Ulis have won just once in their last five, leaking goals and dropping points left and right. Saint-Ouen, by contrast, are on a two-match winning streak and looking sharp going forward.\n\nKey storylines:\n\n- **Les Ulis' defensive fragility** continues to haunt them; RC Calais put three past them recently\n- **Saint-Ouen's attacking edge** has them firing on all cylinders with consecutive clean sheets and goals\n- Cup matches can be unpredictable, but form is hard to ignore in a knockout tie\n\nExpected lineups:\n\n- **AS Saint-Ouen L'Aumône**: A. Moncet, A. Touhami, B. Diakité, B. Onambele, G. Ballo, A. Lemaangr, A. Sambe, C. Decaudin, Aumone, D. Pineiro, E. Samuel\n\nPrediction:\n\n**AS Saint-Ouen L'Aumône advance.** The visitors' momentum is too strong for a Les Ulis side gasping for consistency.",
       "ai_pred": {
         "res": "A",
-        "ph": 35.2,
-        "pd": 29.3,
-        "pa": 35.5,
-        "o25": 46.6,
+        "ph": 35.0,
+        "pd": 29.2,
+        "pa": 35.8,
+        "o25": 46.8,
         "btts": 52.3,
-        "conf": 0.35
+        "conf": 0.36
       }
     },
     {
@@ -3654,11 +3280,12 @@ var FOOTYCUPS = {
         "u35": 1.29
       },
       "venue": "Stade Pierre Brisson",
+      "ai_preview": "**Cup chaos incoming** — two lower-tier French sides battling for a spot in round 33, and form is scattered all over the place. 🏆\n\nChambly have grabbed back-to-back wins and look sharper at home, though that blip against Amiens stung. Épinal? They're the steadier unit on paper, with more wins in their last five and that crisp 3-0 demolition of Vandoeuvre, but consistency in the Cup is a myth.\n\nKey storylines:\n\n- **Chambly's home fortress** — they've won at the Stade Pierre Brisson recently and need that boost to avoid another banana-skin result\n- **Épinal's attack form** — **Correa** and **Daoud** have been clinical lately, but Chambly's backline with **Goncalves** and **Marques** can't afford to switch off\n- **Midfield battle** — **Mehadji** and **Diliberto** have to control tempo for Chambly, or Épinal's **Benard** and **Barreto** run the show\n\nExpected lineups:\n\n- **FC Chambly Oise**: S. Pontdeme, A. Paye, A. Goncalves, A. Marques, J. Khasa, A. Diliberto, B. Mehadji, E. Adam, A. George, K. Gannoun, L. Delpech\n- **SAS Épinal**: L. Hatier, P. Leonard, B. Launay, G. Bussmann, J. Colin, A. Benard, L. Barreto, M. Correa, A. Mahamoud, C. Traoré, E. Daoud\n\nPrediction:\n\n**FC Chambly Oise edge it** — home turf advantage and that recent spark should be enough to get past a solid but beatable Épinal side. 🎯",
       "ai_pred": {
         "res": "H",
         "ph": 49.0,
         "pd": 27.0,
-        "pa": 24.0,
+        "pa": 23.9,
         "o25": 48.5,
         "btts": 51.2,
         "conf": 0.49
@@ -3677,7 +3304,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 5.09,
+        "h": 5.06,
         "d": 4.35,
         "a": 1.48
       },
@@ -3696,11 +3323,12 @@ var FOOTYCUPS = {
         "o35": 2.11,
         "u35": 1.62
       },
+      "ai_preview": "**Thaon's blazing form meets Coupe de France reality.** ES Thaon rolls in hot (4W-1D in their last five), but stepping up to face a full-time French National outfit like Quevilly in the cup is a different beast entirely. 🔥\n\nThaon have looked sharp away from home with back-to-back wins, yet they've also shown vulnerability to draws. Quevilly steadied the ship after a loss to Thionville, posting a crisp 3-1 win over Sotteville most recently, and they know how to navigate cup football.\n\nKey storylines:\n\n- **ES Thaon's pace and directness** up front through H. Crouzier and M. Comara could expose gaps in Quevilly's shape early on\n- **Quevilly's midfield balance** with Y. Gazzaoui and A. Diaby anchoring possession to control tempo and frustrate Thaon's rhythm\n- **Cup pedigree vs. momentum** — Quevilly's professional structure and experience should edge out a team riding form but punching above their usual weight class\n\nExpected lineups:\n\n- **ES Thaon**: R. Rodriguez, V. Didierjean, W. Rother, T. Condi, D. Alves, R. Lakhdar, L. Petitpain, M. Condi, A. Leroy, M. Comara, H. Crouzier\n- **Quevilly - Rouen Métropole**: M. Silistrie, M. Hamdi, V. Thérésin, S. Mopila, B. E. Kaddouri, Y. Gazzaoui, A. Diaby, D. Sarr, S. C. Ruiz, G. Capuano, D. Seck\n\nPrediction:\n\n**Quevilly advances.** Better structure and league pedigree see them through a tricky tie. ⚪",
       "ai_pred": {
         "res": "A",
-        "ph": 18.2,
-        "pd": 20.9,
-        "pa": 61.0,
+        "ph": 17.9,
+        "pd": 20.8,
+        "pa": 61.3,
         "o25": 63.5,
         "btts": 58.7,
         "conf": 0.61
@@ -3720,7 +3348,7 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 2",
       "odds": {
         "h": 4.24,
-        "d": 3.76,
+        "d": 3.77,
         "a": 1.67
       },
       "event_id": 656577,
@@ -3738,9 +3366,10 @@ var FOOTYCUPS = {
         "o35": 2.72,
         "u35": 1.39
       },
+      "ai_preview": "**Coupe de France clash sees a Limonest side riding high take on a streaky Annecy outfit.** The hosts are unbeaten in five, but their opponents thrive on chaos — three of their last four have been draws, and they've got that grit to nick it in a cup setting. 🏆\n\nLimonest come in hot with back-to-back wins and a 4-0 demolition of Riomois, but Annecy's proven they can keep things tight when it matters. Cup football is a different beast though — expect a tense, low-key affair where one sloppy moment decides it.\n\nKey storylines:\n\n- **Limonest's attacking class** vs an Annecy defense that leans on solidity; J. Radojevic and K. Bennekrouf will need to find space quickly\n- **Annecy's cup pedigree** — three draws in their last four suggest they're hard to break down when stakes rise\n- **F. Escales** and the Annecy backline must handle the intensity of Limonest's high press\n\nExpected lineups:\n\n- **Limonest FC**: J. Ostrowski, N. Tanard, A. Roselli, B. Pellier, H. Zouaoui, J. Radojevic, M. Magassouba, K. Bennekrouf, F. Raspentino\n- **Annecy FC**: F. Escales, M. Veillon, J. D. Marcolino, J. Kouadio, T. Delphis, M. Koné, P. Venot, C. Billemaz, A. Casadei\n\nPrediction:\n\n**Annecy FC edges through** — their grit in cup comps just tips the scales, even on the road.",
       "ai_pred": {
         "res": "A",
-        "ph": 21.5,
+        "ph": 21.4,
         "pd": 24.1,
         "pa": 54.4,
         "o25": 54.3,
@@ -3762,8 +3391,8 @@ var FOOTYCUPS = {
       "away_tier_label": "Lower Tier",
       "odds": {
         "h": 1.04,
-        "d": 14.11,
-        "a": 22.65
+        "d": 13.96,
+        "a": 22.36
       },
       "event_id": 656585,
       "round": 32,
@@ -3774,18 +3403,19 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.04,
-        "u15": 9.59,
+        "u15": 9.26,
         "o25": 1.2,
         "u25": 3.89,
         "o35": 1.54,
         "u35": 2.24
       },
       "venue": "Stade de la Mosson",
+      "ai_preview": "**Ligue 1 outfit Montpellier face island minnows La Tamponnaise in a classic David vs Goliath Coupe de France tussle.** The gulf in class should tell the story, but the visitors have quietly pieced together a solid run. 🏟️\n\nMontpellier's been grinding — mixed form with back-to-back draws before they found their feet, while La Tamponnaise have won three of their last five and aren't coming to roll over. It's the kind of tie where the favorites can get caught sleeping if they're not careful.\n\nKey storylines:\n\n- **Montpellier's depth test**: Starting lineup bristles with experience (Mukiele, Laporte, Camara) but La Tamponnaise won't respect the pedigree\n- **La Tamponnaise's cup buzz**: Three wins in five means they've got momentum and belief heading into Stade de la Mosson\n- **Home advantage reality check**: Ligue 1 teams lose early rounds to lower-league sides every season—Montpellier need to avoid the trap\n\nExpected lineups:\n\n- **Montpellier**: S. Ngapandouetnbu, T. S. Luce, J. Laporte, Y. Mouanga, N. E. Hannach, F. Tardieu, E. Junior, N. Mukiele, N. Vidal, N. Pays, M. Camara\n- **La Tamponnaise**: XI TBD\n\nPrediction:\n\n**Montpellier 2-0** — The hosts should break through eventually, but La Tamponnaise won't make it easy. 💪",
       "ai_pred": {
         "res": "H",
-        "ph": 89.3,
-        "pd": 6.6,
-        "pa": 4.1,
+        "ph": 89.2,
+        "pd": 6.7,
+        "pa": 4.2,
         "o25": 76.4,
         "btts": 38.0,
         "conf": 0.89
@@ -3804,8 +3434,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier (Hist)",
       "odds": {
-        "h": 4.97,
-        "d": 4.05,
+        "h": 4.99,
+        "d": 4.04,
         "a": 1.54
       },
       "event_id": 656581,
@@ -3823,6 +3453,7 @@ var FOOTYCUPS = {
         "o35": 3.3,
         "u35": 1.28
       },
+      "ai_preview": "**St Pryvé's cup dreams meet an Orléans side riding pure heat** — the visitors haven't dropped a point in five, and they're the favorites to advance. 🔥\n\nSt Pryvé are solid on home soil (2W from their last three), but Orléans rolled through their last five matches with a relentless 5-0 record, including a 4-0 demolition and a 4-2 road win. That's the kind of form that travels.\n\nKey storylines:\n\n- **Orléans' perfect five-game stretch** means they're arriving as the hungrier, more clinical side\n- St Pryvé's **5-3-2 shape** will need C. Antoine and L. Depuidt to press and disrupt the visitors' rhythm\n- **H. Aubourg** orchestrating from midfield could be the key to unlocking St Pryvé's backline\n\nExpected lineups:\n\n- **St Pryvé St Hilaire FC**: A. Hunou, D. Traore, G. O. Yaw, L. Ukaj, A. Bernasque, B. Locko, H. d. Silva, C. Antoine, L. Depuidt\n- **US Orléans**: F. Faham, T. Ndicka Matam, M. Sylla, J. Koembo, I. Dramé, G. Khous, H. Aubourg, R. Legendre, M. Diako\n\nPrediction:\n\n**US Orléans lean to progress.** Their current form is simply too potent to ignore, even on the road.",
       "ai_pred": {
         "res": "A",
         "ph": 18.3,
@@ -3862,8 +3493,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 9.65,
-        "d": 6.1,
+        "h": 9.67,
+        "d": 6.09,
         "a": 1.21
       },
       "event_id": 656583,
@@ -3885,6 +3516,7 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 1
       },
+      "ai_preview": "**Coupe de France meets reality.** Chateaubriant, a fifth-tier side riding a hot streak, host Ligue 1's **Stade Brestois** — but the visitors just got hammered 3-4 by Rennes and lost to Troyes. Cup chaos is real.\n\nChateaubriant's form is mixed but that 5-0 demolition of AS Horizon Patho shows they can click at home. Brest are more talented on paper, yet inconsistency and the loss of **R. L. Guen** to a broken ankle adds friction to their prep.\n\nKey storylines:\n\n- **Chateaubriant's home fortress** vs a Brest side that's dropped points in two of their last three\n- **L. Ajorque** leading the line for Brest — does the striker find space against a compact five-man defense?\n- Cup underdog chaos — Chateaubriant's mix of grit and occasional brilliance could make this scrappy\n\nExpected lineups:\n\n- **Chateaubriant**: C. Milon, A. Guedj, A. Luzayadio, C. Konaté, A. Ly, D. Ndiaye, Dafé, A. Ahamada, B. Diop, L. Tremblay, A. K. Diallo\n- **Stade Brestois**: E. Selvik, B. Locko, J. Chotard, G. Lloris, L. Zogbé, L. Tousart, H. Magnetti, P. Mboup, K. Doumbia, N. Edjouma, L. Ajorque\n\nPrediction:\n\n**Stade Brestois to advance.** Class usually shows in the cup, even when form wobbles. Expect a tense first half and Brest pulling away late. 🔵",
       "ai_pred": {
         "res": "A",
         "ph": 9.4,
@@ -3908,8 +3540,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 31.6,
-        "d": 20.67,
+        "h": 30.88,
+        "d": 20.44,
         "a": 1.01
       },
       "event_id": 656586,
@@ -3931,14 +3563,15 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 6
       },
+      "ai_preview": "**David versus Goliath energy here** — seventh-tier St Paul welcome Ligue 1's Troyes to the Coupe de France, and the hosts are riding a perfect 2W run on home soil. 🔥\n\nSt Paul's looking sharp locally, but Troyes have won their last two despite a rough patch against top sides. The visitors' injury list is long though, with five players sidelined heading into this cup tie.\n\nKey storylines:\n\n- **St Paul's home form** has them buzzing — back-to-back wins and looking to stun a Ligue 1 side\n- **Troyes' depth crisis** — five injuries including key players means rotation and fatigue could bite\n- **Cup chaos factor** — lower-league teams often thrive in these mismatches; expect intensity and grit from the hosts\n\nExpected lineups:\n\n- **Troyes**: H. Konaté, A. Ouzenadji, A. Monfray, M. Diaz, L. Maronnier, M. Diop, H. Picard, K. Dermane, A. Mille, M. Ifnaoui, T. Nkada\n\nPrediction:\n\n**Troyes edge through** — the Ligue 1 class should tell eventually, but St Paul will make them work for it. ⚽",
       "ai_pred": {
         "res": "A",
         "ph": 3.0,
-        "pd": 4.5,
-        "pa": 92.5,
+        "pd": 4.6,
+        "pa": 92.4,
         "o25": 91.8,
         "btts": 28.0,
-        "conf": 0.93
+        "conf": 0.92
       }
     },
     {
@@ -3960,7 +3593,8 @@ var FOOTYCUPS = {
       "inj": {
         "h": 0,
         "a": 5
-      }
+      },
+      "ai_preview": "**Coupe de France chaos incoming** — Lannion's been a draw machine while Le Mans just punished Lille. This could be a proper cup upset waiting to happen. 🏆\n\nLannion are stuck in neutral (four draws in five), but that 7-1 hammering to Toulouse shows they can get torn apart on a bad day. Le Mans are clicking in bursts — beat Lille at home but just lost to Le Havre away — and they're missing five bodies in defense.\n\nKey storylines:\n\n- **Lannion's defense vs Le Mans' attacking teeth**: The hosts have been solid defensively despite the Toulouse mauling, but Le Mans' **L. Mafouta** and **L. Buades** could find space if Lannion sit too deep.\n- **Injury chaos for Le Mans**: Missing **A. Bourabaa**, **D. Sidibé**, **R. Torrente**, and two more, their backline is stretched thin — **S. Yohou** and **Y. Larouci** will carry the load.\n- **Cup mentality matters**: Draws suit Lannion fine in league play, but Coupe de France demands a winner — that's where Le Mans' recent form edge kicks in.\n\nExpected lineups:\n\n- **Lannion**: F. Piolot, T. L. Danvezet, F. Kerger, A. Boucaud, D. Boisvilliers, R. L. Méhauté, J. Vidot, T. Jan, S. Devaux, M. David\n- **Le Mans**: N. Kocik, Y. Larouci, S. Yohou, H. Voyer, R. Bamba, D. Traore, J. Vercruysse, L. Mafouta, L. Buades\n\nPrediction:\n\n**Le Mans edge this** but don't be shocked by a draw. Their injury list is a worry, though. ⚽"
     },
     {
       "div": "FRC",
@@ -3976,15 +3610,15 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 1",
       "odds": {
         "h": 4.04,
-        "d": 3.7,
+        "d": 3.69,
         "a": 1.74
       },
       "event_id": 656607,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.63,
-        "no": 2.1
+        "yes": 1.64,
+        "no": 2.09
       },
       "ou": {
         "o15": 1.2,
@@ -3998,13 +3632,14 @@ var FOOTYCUPS = {
         "h": 0,
         "a": 3
       },
+      "ai_preview": "**Racing's the lower-division favorite here, but Le Havre smell a potential upset in this Coupe de France clash.** 🏆 The Ligue 1 side are wounded but dangerous.\n\nRacing come in hot — three wins in their last five and a perfect 2-0 record against Le Havre in their most recent meetings. Le Havre, though? They're limping a bit (three losses in five) but just took down RC Lens on the road, which is no joke.\n\nKey storylines:\n\n- **Racing Club de France** have momentum and a knack for beating Le Havre, but they're still several tiers below in the pyramid\n- **Le Havre** are missing F. Mambimbi and L. Mpasi Nzau to Achilles injuries, plus T. Pembele out with a groin complaint\n- **B. Daramy** leads Racing's attack while **J. Maja** will anchor Le Havre's forward line in a 4-2-3-1\n\nExpected lineups:\n\n- **Racing Club de France**: E. Regulus, B. Kenge, C. Maes, K. Baroudi, M. Sissako, A. Ibrahimi, A. Robert, K. Fahrasmane, K. Msa, A. Bekombo, B. Daramy\n- **Le Havre**: A. Bodart, E. Koffi, A. Touba, A. Seko, E. Jelert, J. Mwanga, S. Ebonog, R. Ndiaye, K. Mizuta, D. Ouziad, J. Maja\n\nPrediction:\n\n**Le Havre edge** this one despite injuries. Ligue 1 pedigree and their recent Lens upset give them the slight lean.",
       "ai_pred": {
         "res": "A",
         "ph": 22.6,
         "pd": 24.8,
         "pa": 52.6,
-        "o25": 55.4,
-        "btts": 56.3,
+        "o25": 55.2,
+        "btts": 56.0,
         "conf": 0.53
       },
       "api_h2h": {
@@ -4058,36 +3693,37 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 24.15,
-        "d": 14.26,
+        "h": 24.29,
+        "d": 14.22,
         "a": 1.04
       },
       "event_id": 656587,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.02,
-        "no": 1.69
+        "yes": 2.05,
+        "no": 1.67
       },
       "ou": {
         "o15": 1.02,
-        "u15": 12.14,
+        "u15": 12.38,
         "o25": 1.11,
-        "u25": 5.36,
-        "o35": 1.34,
-        "u35": 2.94
+        "u25": 5.48,
+        "o35": 1.33,
+        "u35": 2.99
       },
       "inj": {
         "h": 0,
         "a": 5
       },
+      "ai_preview": "**David vs Goliath energy**, but Auxerre's stumbling lately means nothing's guaranteed in cup football. 🏆\n\nUS Cosne are riding a decent run with two wins in their last five, while **AJ Auxerre** have sputtered to three draws and two losses — not exactly the form you want going into a knockout showdown. The Ligue 1 side are heavy favorites on paper, but depth issues could bite them here.\n\nKey storylines:\n\n- **US Cosne's home form** has been mixed (a win over Sedan, but a loss to Paris FC), setting up a tight affair\n- **Auxerre's injury crisis** — Fofana, Faivre, Dioussé and Sy all out — leaves their attack thin and their defense stretched\n- Cup tournaments punish complacency; Auxerre's draws against Lille and Toulouse suggest inconsistency\n\nExpected lineups:\n\n- **US Cosne**: Exact lineup not provided, but expect their current squad\n- **AJ Auxerre**: P. Nardi, F. Oppegård, A. Tuanzebe, S. Diomandé, M. Senaya, T. Siwe, N. Ahamada, P. Ekwah, R. Mandengue, C. Archer, D. Namaso\n\nPrediction:\n\n**AJ Auxerre 2-1 US Cosne**. The class gap should tell eventually, but Cosne won't lie down on home turf.",
       "ai_pred": {
         "res": "A",
-        "ph": 3.9,
-        "pd": 6.5,
+        "ph": 3.8,
+        "pd": 6.6,
         "pa": 89.6,
-        "o25": 82.8,
-        "btts": 45.6,
+        "o25": 83.2,
+        "btts": 44.9,
         "conf": 0.9
       }
     },
@@ -4104,15 +3740,15 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 47.35,
-        "d": 20.45,
+        "h": 45.86,
+        "d": 19.92,
         "a": 1.01
       },
       "event_id": 656596,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 3.38,
+        "yes": 3.39,
         "no": 1.27
       },
       "ou": {
@@ -4123,11 +3759,12 @@ var FOOTYCUPS = {
         "o35": 1.29,
         "u35": 3.3
       },
+      "ai_preview": "**David vs. Goliath energy is in the air** — fourth-tier French side Saint-Pierre Milizac hosting PSG in the Coupe de France. This is the kind of fixture that gets underdog hearts racing. 🔥\n\nSaint-Pierre Milizac are flying in their division with 2 wins and 2 draws in their last five, most recently edging past Vitré 2-1 away. PSG, meanwhile, haven't dropped a single game in five outings (3W 2D), though they did play out a 1-1 stalemate with Aston Villa in their most recent fixture.\n\nKey storylines:\n\n- **Saint-Pierre Milizac's home fortress** faces the ultimate road test against a **PSG side** that's been near-flawless in recent weeks\n- Cup magic versus star power: a clash of narratives as the Breton outfit hunts an upset memory\n- **Vitinha** and **Zaïre-Emery** will anchor PSG's midfield, tasked with controlling the tempo against a scrappy, determined opponent\n\nExpected lineups:\n\n- **Saint-Pierre Milizac**: C. Anet, C. Jacob, G. Rogel, G. Segalen, H. D. Silva, D. Pompé, E. Henry, J. Lidouren, E. Bekumba, R. Mourdi, R. Toanen\n- **Paris Saint-Germain**: M. Safonov, L. Hernández, I. Zabarnyi, W. Pacho, A. Hakimi, S. Mayulu, Vitinha, W. Zaïre-Emery, M. Godts, F. Torres, M. Akliouche\n\nPrediction:\n\n**PSG advance** — the class gap should prove decisive, though Saint-Pierre will put up a genuine fight on home soil.",
       "ai_pred": {
         "res": "A",
-        "ph": 2.0,
-        "pd": 4.5,
-        "pa": 93.5,
+        "ph": 2.1,
+        "pd": 4.7,
+        "pa": 93.2,
         "o25": 84.8,
         "btts": 27.3,
         "conf": 0.93
@@ -4147,8 +3784,8 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 2",
       "odds": {
         "h": 1.31,
-        "d": 4.88,
-        "a": 7.85
+        "d": 4.91,
+        "a": 7.84
       },
       "event_id": 656601,
       "round": 32,
@@ -4159,7 +3796,7 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.12,
+        "u15": 4.1,
         "o25": 1.63,
         "u25": 2.11,
         "o35": 2.59,
@@ -4249,8 +3886,8 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 2",
       "odds": {
         "h": 1.18,
-        "d": 6.45,
-        "a": 11.25
+        "d": 6.44,
+        "a": 11.22
       },
       "event_id": 656602,
       "round": 32,
@@ -4299,9 +3936,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 18.01,
-        "d": 8.49,
-        "a": 1.1
+        "h": 18.89,
+        "d": 8.73,
+        "a": 1.09
       },
       "event_id": 656595,
       "round": 32,
@@ -4345,24 +3982,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 19.88,
-        "d": 9.69,
+        "h": 19.6,
+        "d": 10.07,
         "a": 1.07
       },
       "event_id": 656582,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.96,
-        "no": 1.72
+        "yes": 1.99,
+        "no": 1.7
       },
       "ou": {
         "o15": 1.05,
-        "u15": 8.47,
-        "o25": 1.2,
-        "u25": 3.98,
-        "o35": 1.56,
-        "u35": 2.23
+        "u15": 8.41,
+        "o25": 1.21,
+        "u25": 3.95,
+        "o35": 1.57,
+        "u35": 2.21
       },
       "inj": {
         "h": 0,
@@ -4392,7 +4029,7 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 1",
       "odds": {
         "h": 8.66,
-        "d": 5.35,
+        "d": 5.37,
         "a": 1.26
       },
       "event_id": 656606,
@@ -4493,7 +4130,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 4.14,
+        "h": 4.15,
         "d": 3.83,
         "a": 1.67
       },
@@ -4535,9 +4172,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier (Hist)",
       "odds": {
-        "h": 2.33,
-        "d": 3.06,
-        "a": 2.87
+        "h": 2.32,
+        "d": 3.09,
+        "a": 2.86
       },
       "event_id": 656603,
       "round": 32,
@@ -4549,8 +4186,8 @@ var FOOTYCUPS = {
       "ou": {
         "o15": 1.3,
         "u15": 3.13,
-        "o25": 1.97,
-        "u25": 1.72,
+        "o25": 1.96,
+        "u25": 1.73,
         "o35": 3.38,
         "u35": 1.27
       },
@@ -4643,23 +4280,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 4.95,
-        "d": 4.4,
+        "h": 4.9,
+        "d": 4.38,
         "a": 1.5
       },
       "event_id": 656584,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.73,
-        "no": 1.95
+        "yes": 1.72,
+        "no": 1.96
       },
       "ou": {
         "o15": 1.19,
         "u15": 4.04,
         "o25": 1.63,
         "u25": 2.12,
-        "o35": 2.58,
+        "o35": 2.57,
         "u35": 1.43
       },
       "ai_pred": {
@@ -4694,15 +4331,15 @@ var FOOTYCUPS = {
       "round_name": "Round of 64",
       "btts": {
         "yes": 1.62,
-        "no": 2.12
+        "no": 2.11
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.93,
+        "u15": 3.9,
         "o25": 1.68,
-        "u25": 2.03,
-        "o35": 2.67,
-        "u35": 1.4
+        "u25": 2.02,
+        "o35": 2.69,
+        "u35": 1.39
       },
       "ai_pred": {
         "res": "A",
@@ -4736,7 +4373,7 @@ var FOOTYCUPS = {
       "round_name": "Round of 64",
       "btts": {
         "yes": 3.65,
-        "no": 1.24
+        "no": 1.23
       },
       "ou": {
         "o15": 1.05,
@@ -4764,61 +4401,6 @@ var FOOTYCUPS = {
       "div": "PTC",
       "league": "Taça de Portugal",
       "is_cup": true,
-      "date": "16/12/2026",
-      "time": "20:45",
-      "home": "Sp Lisbon",
-      "away": "Atletico CP",
-      "home_tier": 1,
-      "away_tier": 3,
-      "home_tier_label": "Primeira Liga",
-      "away_tier_label": "Lower Tier",
-      "odds": {
-        "h": 1.07,
-        "d": 9.6,
-        "a": 21.13
-      },
-      "event_id": 655520,
-      "round": 5,
-      "round_name": "Round 5",
-      "btts": {
-        "yes": 2.37,
-        "no": 1.51
-      },
-      "ou": {
-        "o15": 1.07,
-        "u15": 6.79,
-        "o25": 1.3,
-        "u25": 3.13,
-        "o35": 1.8,
-        "u35": 1.88
-      },
-      "venue": "Estádio José Alvalade",
-      "inj": {
-        "h": 1,
-        "a": 0
-      },
-      "funfacts": [
-        "Sporting CP haven't lost in any of their last 5 home matches."
-      ],
-      "ai_preview": "**Sporting's cup party rolls on** — the Lions are cruising through the Taça de Portugal, and Atlético CP are walking straight into the buzz. 🔴\n\nSporting have won two of their last three and demolished Gil Vicente 4-0 on the road; Atlético are wobbling with back-to-back defeats and just lost 1-0 at home to a lower-tier side. This screams mismatch.\n\nKey storylines:\n\n- **Sporting's attack vs. Atlético's leaky defense** — L. J. Suárez and N. Irankunda should have space to operate against a shaky backline\n- **Atlético hunting a spark** — they've dropped points to lesser teams lately; they need C. Santana and R. Dias to tighten things up\n- **Cup momentum matters** — Sporting have the form, the confidence, and home advantage; Atlético need to avoid a rout\n\nExpected lineups:\n\n- **Sporting CP**: Kaique, M. Araújo, G. Inácio, Quaresma, I. Fresneda, S. Andersen, S. Altimira, L. Guilherme, L. J. Suárez, F. Gonçalves, N. Irankunda\n- **Atletico CP**: N. Hidalgo, A. Calegari, D. Henriques, J. Martins, V. Durand, M. Konate, R. Dias, C. Santana, C. Sousa, H. Suker, N. Souza\n\nPrediction:\n\n**Sporting CP 2–1 Atlético CP**. The Lions should control this one comfortably at home; Atlético won't roll over, but Sporting's firepower is a tier above right now.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 85.9,
-        "pd": 9.7,
-        "pa": 4.4,
-        "xhg": 2.08,
-        "xag": 1.07,
-        "o25": 69.8,
-        "btts": 40.7,
-        "c95": 51.5,
-        "score": "2-1",
-        "conf": 0.86
-      }
-    },
-    {
-      "div": "PTC",
-      "league": "Taça de Portugal",
-      "is_cup": true,
       "date": "17/12/2026",
       "time": "19:00",
       "home": "União de Leiria",
@@ -4828,20 +4410,20 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Primeira Liga",
       "odds": {
-        "h": 9.7,
-        "d": 5.32,
-        "a": 1.24
+        "h": 8.52,
+        "d": 5.17,
+        "a": 1.27
       },
       "event_id": 655586,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 2.1,
-        "no": 1.65
+        "yes": 1.99,
+        "no": 1.71
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.6,
+        "u15": 4.58,
         "o25": 1.52,
         "u25": 2.31,
         "o35": 2.3,
@@ -4859,16 +4441,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Porto's on a rampage and Leiria are massive underdogs** — the Dragons have won four of their last five and absolutely own this matchup over the past decade. 🔵\n\nLeiria are holding their own in the league (mixed recent form) but stepping up to face a Porto side that just beat Liverpool? That's a different beast. Porto are clicking, even without S. Giménez out through injury.\n\nKey storylines:\n\n- **FC Porto's attacking depth** will be on full display with Pepê, B. Sainz, and S. Aghehowa running the show\n- **Leiria's defensive solidity** tested by one of Portugal's sharpest frontlines — C. Sanchez will need a career performance\n- **H2H reality check**: Porto have won 9 of the last 10 head-to-heads; expect more of the same\n\nExpected lineups:\n\n- **União de Leiria**: C. Sanchez, H. Masaki, Maga, M. Baró, Q. Candundu, D. Loppy, D. Amado, D. Martins, K. Eboue, J. d. Silva, P. Fernández\n- **FC Porto**: D. Costa, J. Bednarek, J. Kiwior, D. Prpić, A. Costa, G. Veiga, V. Froholdt, P. Rosario, Pepê, S. Aghehowa, B. Sainz\n\nPrediction:\n\n**FC Porto 2–1 União de Leiria**. Porto cruise through but Leiria nick a goal on the break to keep it respectable. 🎯",
       "ai_pred": {
         "res": "A",
-        "ph": 9.4,
-        "pd": 17.1,
-        "pa": 73.5,
-        "xhg": 1.09,
-        "xag": 2.08,
-        "o25": 60.3,
-        "btts": 44.6,
+        "ph": 10.7,
+        "pd": 17.6,
+        "pa": 71.7,
+        "xhg": 0.99,
+        "xag": 2.3,
+        "o25": 60.4,
+        "btts": 47.1,
         "c95": 49.2,
-        "score": "1-2",
-        "conf": 0.73
+        "score": "0-2",
+        "conf": 0.72
       },
       "api_h2h": {
         "n": 10,
@@ -4936,38 +4518,43 @@ var FOOTYCUPS = {
       "away_tier_label": "Lower Tier (Hist)",
       "odds": {
         "h": 1.1,
-        "d": 7.98,
-        "a": 17.04
+        "d": 8.01,
+        "a": 17.12
       },
       "event_id": 655585,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 2.41,
-        "no": 1.49
+        "yes": 2.39,
+        "no": 1.5
       },
       "ou": {
         "o15": 1.09,
-        "u15": 6.06,
-        "o25": 1.36,
-        "u25": 2.85,
-        "o35": 1.91,
-        "u35": 1.77
+        "u15": 5.97,
+        "o25": 1.37,
+        "u25": 2.83,
+        "o35": 1.92,
+        "u35": 1.76
       },
       "venue": "Estádio da Luz",
       "inj": {
         "h": 4,
         "a": 0
       },
+      "funfacts": [
+        "When playing at home, SL Benfica have not lost to Tondela in their last 6 encounters.",
+        "SL Benfica haven't lost in any of their last 20 home matches.",
+        "SL Benfica have won 10 home matches in a row."
+      ],
       "ai_preview": "**Benfica are overwhelming favorites here, and honestly—they should be.** A heavyweight Primeira Liga club hosting a mid-table visitor in a cup tie, with form that screams \"I'm here to win trophies.\" 🏆\n\nBenfica's on a tear (4W in last 5), including a clinical 6-1 demolition of OFI Crete at home. Tondela? They've been shaky—dropped two draws lately and got hammered 0-4 on the road. The head-to-head is basically a coronation: 14 wins to 1 in the last 17.\n\nKey storylines:\n\n- **Benfica's midfield engine** in J. Palhinha and F. Aursnes should control the tempo against Tondela's H. Tavares and H. Félix\n- **V. Pavlidis** hungry to add to the goal tally after a prolific run; Tondela's defense (Bebeto, C. Marques, I. Kamga) will have their hands full\n- Cup tie angle: Benfica can't afford complacency, but Tondela need a miracle to get anything\n\nExpected lineups:\n\n- **Benfica**: A. Trubin, S. Dahl, T. Araújo, A. Bah, J. Palhinha, F. Aursnes, A. Schjelderup, C. Echeverri, V. Pavlidis\n- **Tondela**: L. Cañizares, Bebeto, C. Marques, I. Kamga, H. Tavares, H. Félix, A. Van Der Heide, Cascavel, J. Lima\n\nPrediction:\n\n**Benfica 2-1 Tondela**. Home side cruises through, though Tondela nick one on the counter.",
       "ai_pred": {
         "res": "H",
-        "ph": 83.1,
-        "pd": 11.5,
-        "pa": 5.4,
-        "xhg": 2.48,
-        "xag": 0.97,
-        "o25": 67.6,
+        "ph": 83.2,
+        "pd": 11.4,
+        "pa": 5.3,
+        "xhg": 2.82,
+        "xag": 0.84,
+        "o25": 67.5,
         "btts": 39.9,
         "c95": 57.6,
         "score": "2-0",
@@ -5812,6 +5399,10 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round 5",
       "venue": "Tüpraş Stadyumu",
+      "inj": {
+        "h": 4,
+        "a": 0
+      },
       "api_h2h": {
         "n": 32,
         "w": 23,
@@ -38052,6 +37643,270 @@ var FOOTYCUPS = {
       "ftr": "D",
       "hthg": 0,
       "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 655519,
+      "comp": "Taça de Portugal",
+      "div": "PTC",
+      "date": "16/12/2026",
+      "round": 5,
+      "home": "Maritimo",
+      "away": "Lusitânia Lourosa",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Primeira Liga",
+      "away_tier_label": "Lower Tier",
+      "fthg": 4,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 1,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 656650,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "16/12/2026",
+      "round": 6,
+      "home": "Castellon",
+      "away": "Albacete",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "La Liga 2",
+      "away_tier_label": "La Liga 2",
+      "fthg": 3,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 1,
+      "htag": 1,
+      "hc": 6,
+      "ac": 8,
+      "tc": 14,
+      "round_name": "Round of 32"
+    },
+    {
+      "event_id": 656651,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "16/12/2026",
+      "round": 6,
+      "home": "Reus FC Reddis",
+      "away": "Sociedad",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 1,
+      "ftag": 2,
+      "ftr": "A",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 3,
+      "ac": 4,
+      "tc": 7,
+      "round_name": "Round of 32"
+    },
+    {
+      "event_id": 656652,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "16/12/2026",
+      "round": 6,
+      "home": "Girona",
+      "away": "Alaves",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "La Liga 2",
+      "away_tier_label": "La Liga",
+      "fthg": 0,
+      "ftag": 3,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 2,
+      "hc": 3,
+      "ac": 0,
+      "tc": 3,
+      "round_name": "Round of 32"
+    },
+    {
+      "event_id": 649360,
+      "comp": "Carabao Cup",
+      "div": "ENL",
+      "date": "16/12/2026",
+      "round": 27,
+      "home": "Crystal Palace",
+      "away": "Sunderland",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "fthg": 1,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 8,
+      "ac": 5,
+      "tc": 13,
+      "round_name": "Quarterfinals"
+    },
+    {
+      "event_id": 604421,
+      "comp": "Coppa Italia",
+      "div": "ITC",
+      "date": "16/12/2026",
+      "round": 5,
+      "home": "Napoli",
+      "away": "Fiorentina",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "Serie A",
+      "fthg": 1,
+      "ftag": 1,
+      "ftr": "D",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 10,
+      "ac": 4,
+      "tc": 14,
+      "round_name": "Round of 16"
+    },
+    {
+      "event_id": 649359,
+      "comp": "Carabao Cup",
+      "div": "ENL",
+      "date": "16/12/2026",
+      "round": 27,
+      "home": "Liverpool",
+      "away": "Bournemouth",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "fthg": 4,
+      "ftag": 2,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 0,
+      "hc": 3,
+      "ac": 6,
+      "tc": 9,
+      "round_name": "Quarterfinals"
+    },
+    {
+      "event_id": 656653,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "16/12/2026",
+      "round": 6,
+      "home": "Arosa SC",
+      "away": "Ath Madrid",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 0,
+      "ftag": 5,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 3,
+      "ac": 4,
+      "tc": 7,
+      "round_name": "Round of 32"
+    },
+    {
+      "event_id": 656654,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "16/12/2026",
+      "round": 6,
+      "home": "Mirandes",
+      "away": "La Coruna",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "La Liga",
+      "fthg": 1,
+      "ftag": 2,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 6,
+      "ac": 6,
+      "tc": 12,
+      "round_name": "Round of 32"
+    },
+    {
+      "event_id": 656655,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "16/12/2026",
+      "round": 6,
+      "home": "Rayo Majadahonda",
+      "away": "Osasuna",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 2,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 3,
+      "ac": 6,
+      "tc": 9,
+      "round_name": "Round of 32"
+    },
+    {
+      "event_id": 656656,
+      "comp": "Copa del Rey",
+      "div": "SPC",
+      "date": "16/12/2026",
+      "round": 6,
+      "home": "UE Sant Andreu",
+      "away": "Valencia",
+      "home_tier": 4,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "La Liga",
+      "fthg": 1,
+      "ftag": 2,
+      "ftr": "A",
+      "hthg": 1,
+      "htag": 0,
+      "hc": 5,
+      "ac": 7,
+      "tc": 12,
+      "round_name": "Round of 32"
+    },
+    {
+      "event_id": 655520,
+      "comp": "Taça de Portugal",
+      "div": "PTC",
+      "date": "16/12/2026",
+      "round": 5,
+      "home": "Sp Lisbon",
+      "away": "Atletico CP",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Primeira Liga",
+      "away_tier_label": "Lower Tier",
+      "fthg": 7,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 1,
       "hc": 0,
       "ac": 0,
       "tc": 0,
