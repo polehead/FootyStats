@@ -2927,6 +2927,227 @@ const FootyTextScale = (function () {
   // ── Coupon Slip State & Persistence ───────────────────────────
   var COUPON_SLIP = [];
   var couponStake = 10;
+  var couponOverviewMode = (function () {
+    try {
+      return localStorage.getItem("footystats_coupon_view") === "table"
+        ? "table"
+        : "cards";
+    } catch (_) {
+      return "cards";
+    }
+  })();
+  var couponStandoutCat = "all";
+  var couponStandoutLimit = 8;
+  var couponStandoutLeague = "";
+  var couponPickerQuery = "";
+  var couponPickerLeague = "";
+  var couponPickerScope = "all";
+  var couponPickerTodayOnly = false;
+  var couponFeedCache = null;
+
+  function getCouponPickMeta(leg) {
+    var p = leg && leg.pick ? leg.pick : "1";
+    var home = (leg && leg.home) || "Home";
+    var away = (leg && leg.away) || "Away";
+    switch (p) {
+      case "1":
+        return {
+          code: "1",
+          short: "Home Win",
+          full: "Home Win (" + home + ")",
+          market: "1X2",
+          tone: "blue",
+        };
+      case "X":
+        return {
+          code: "X",
+          short: "Draw",
+          full: "Draw",
+          market: "1X2",
+          tone: "amber",
+        };
+      case "2":
+        return {
+          code: "2",
+          short: "Away Win",
+          full: "Away Win (" + away + ")",
+          market: "1X2",
+          tone: "purple",
+        };
+      case "BTTS":
+        return {
+          code: "BTTS",
+          short: "BTTS Yes",
+          full: "Both Teams to Score (Yes)",
+          market: "BTTS",
+          tone: "green",
+        };
+      case "HT05":
+        return {
+          code: "1H 0.5+",
+          short: "1H Goal",
+          full: "First-Half Goal (O0.5)",
+          market: "1H Goals",
+          tone: "cyan",
+        };
+      case "HTO15":
+        return {
+          code: "1H 1.5+",
+          short: "1H O1.5",
+          full: "Over 1.5 First-Half Goals",
+          market: "1H Goals",
+          tone: "orange",
+        };
+      case "C10":
+        return {
+          code: "10+ Crn",
+          short: "10+ Corners",
+          full: "10+ Match Corners",
+          market: "Corners",
+          tone: "cyan",
+        };
+      default:
+        return {
+          code: p,
+          short: p,
+          full: p,
+          market: "Market",
+          tone: "blue",
+        };
+    }
+  }
+
+  function getCouponTodayStr() {
+    var now = new Date();
+    return (
+      String(now.getDate()).padStart(2, "0") +
+      "/" +
+      String(now.getMonth() + 1).padStart(2, "0") +
+      "/" +
+      now.getFullYear()
+    );
+  }
+
+  function buildCouponFeedCache() {
+    var todayStr = getCouponTodayStr();
+    var items = [];
+    var byMatchId = new Map();
+
+    function ingestList(list, isCup) {
+      if (!Array.isArray(list)) return;
+      list.forEach(function (fix) {
+        if (!fix || !fix.home || !fix.away) return;
+        var matchId = (fix.date || "") + "_" + fix.home + "_" + fix.away;
+        if (byMatchId.has(matchId)) return;
+        var h2h = getH2HAtHome(fix.home, fix.away);
+        var pred = predictMatchOutright(fix.home, fix.away, h2h, fix.odds, {
+          league: fix.league,
+          fixDate: fix.date,
+          aiPred: fix.ai_pred,
+          apiH2H: fix.api_h2h,
+          btts: fix.btts,
+          derby: fix.derby,
+          inj: fix.inj,
+          isCup: isCup,
+        });
+        var htGoalPct =
+          pred.probHt05 != null
+            ? Math.round(pred.probHt05)
+            : calcFirstHalfGoalPct(fix.home, fix.away, h2h);
+        var htO15Pct = pred.probHtO15 != null ? Math.round(pred.probHtO15) : null;
+        var bttsPct = pred.probBtts != null ? Math.round(pred.probBtts) : null;
+        var c10Pct =
+          pred.probC10 != null
+            ? Math.round(pred.probC10)
+            : calcCorners10PlusPct(fix.home, fix.away, h2h);
+        var item = {
+          matchId: matchId,
+          fix: fix,
+          isCup: isCup,
+          h2h: h2h,
+          pred: pred,
+          htGoalPct: htGoalPct,
+          htO15Pct: htO15Pct,
+          bttsPct: bttsPct,
+          c10Pct: c10Pct,
+          isToday: fix.date === todayStr,
+        };
+        items.push(item);
+        byMatchId.set(matchId, item);
+      });
+    }
+
+    if (F && Array.isArray(F.fixtures)) ingestList(F.fixtures, false);
+    if (C && Array.isArray(C.fixtures)) ingestList(C.fixtures, true);
+
+    couponFeedCache = {
+      items: items,
+      byMatchId: byMatchId,
+      todayStr: todayStr,
+    };
+    return couponFeedCache;
+  }
+
+  function getCouponFeedCache() {
+    if (!couponFeedCache) return buildCouponFeedCache();
+    return couponFeedCache;
+  }
+
+  function buildCouponLegFromItem(item, pick) {
+    var fix = item.fix;
+    var pred = item.pred;
+    var prob = 50;
+    var odds = null;
+    var fairOdds = null;
+    var edge = null;
+
+    if (pick === "1") {
+      prob = pred.probH;
+      odds = pred.oddsH || null;
+      fairOdds = pred.fairOddsH;
+      edge = pred.edgeH;
+    } else if (pick === "X") {
+      prob = pred.probD;
+      odds = pred.oddsD || null;
+      fairOdds = pred.fairOddsD;
+      edge = pred.edgeD;
+    } else if (pick === "2") {
+      prob = pred.probA;
+      odds = pred.oddsA || null;
+      fairOdds = pred.fairOddsA;
+      edge = pred.edgeA;
+    } else if (pick === "BTTS") {
+      prob = item.bttsPct != null ? item.bttsPct : 50;
+      odds = fix.btts && fix.btts.yes > 1 ? fix.btts.yes : null;
+      fairOdds =
+        pred.fairOddsBttsYes || (prob > 0 ? +(100 / prob).toFixed(2) : null);
+      edge = pred.edgeBttsYes != null ? pred.edgeBttsYes : null;
+    } else if (pick === "HT05") {
+      prob = item.htGoalPct != null ? item.htGoalPct : 50;
+      fairOdds = prob > 0 ? +(100 / prob).toFixed(2) : null;
+    } else if (pick === "HTO15") {
+      prob = item.htO15Pct != null ? item.htO15Pct : 35;
+      fairOdds = prob > 0 ? +(100 / prob).toFixed(2) : null;
+    } else if (pick === "C10") {
+      prob = item.c10Pct != null ? item.c10Pct : 50;
+      fairOdds = prob > 0 ? +(100 / prob).toFixed(2) : null;
+    }
+
+    return {
+      matchId: item.matchId,
+      home: fix.home,
+      away: fix.away,
+      league: fix.league,
+      date: fix.date || "",
+      time: fix.time || "",
+      pick: pick,
+      prob: prob,
+      odds: odds,
+      fairOdds: fairOdds,
+      edge: edge,
+      isCup: Boolean(item.isCup),
+    };
+  }
 
   function loadCouponSlip() {
     try {
@@ -3011,27 +3232,48 @@ const FootyTextScale = (function () {
       });
     }
 
-    // 2. Hot Pick Cards & Buttons
+    // 2. Standout / Hot Pick Cards & Buttons
     var hotPickBtns = document.querySelectorAll(
-      '.hot-pick-btn[data-mid="' + CSS.escape(matchId) + '"]',
+      '.hot-pick-btn[data-mid="' +
+        CSS.escape(matchId) +
+        '"], .standout-pick-btn[data-mid="' +
+        CSS.escape(matchId) +
+        '"]',
     );
     hotPickBtns.forEach(function (btn) {
       var pick = btn.getAttribute("data-pick");
       var isSelected = cur && cur.pick === pick;
-      var card = btn.closest(".hot-pick-card");
+      var card = btn.closest(".standout-pick-card, .hot-pick-card");
 
       if (isSelected) {
         btn.classList.add("active");
-        btn.innerHTML = "&#10003; Added to Slip";
+        btn.setAttribute("aria-pressed", "true");
+        btn.innerHTML = "&#10003; In Overview";
         if (card) card.classList.add("has-selected");
       } else {
         btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
         var odds = btn.getAttribute("data-odds");
         var fair = btn.getAttribute("data-fair");
-        var eff = odds && odds !== "" ? odds : fair;
-        btn.innerHTML = "+ Add Pick @ " + eff;
+        var effNum = odds && odds !== "" ? parseFloat(odds) : parseFloat(fair);
+        var eff =
+          effNum && !isNaN(effNum) ? decimalToFractional(effNum) : fair || "—";
+        btn.innerHTML = "+ Add to Overview @ " + eff;
         if (card) card.classList.remove("has-selected");
       }
+    });
+
+    // 3. Picker Dialog buttons (if open)
+    var pickerBtns = document.querySelectorAll(
+      '.coupon-picker-pick-btn[data-mid="' + CSS.escape(matchId) + '"]',
+    );
+    pickerBtns.forEach(function (btn) {
+      var pick = btn.getAttribute("data-pick");
+      var isSelected = cur && cur.pick === pick;
+      btn.classList.toggle("active", Boolean(isSelected));
+      btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      var row = btn.closest(".coupon-picker-row");
+      if (row) row.classList.toggle("is-selected", Boolean(cur));
     });
   }
 
@@ -3039,10 +3281,13 @@ const FootyTextScale = (function () {
     var accProb = 1.0;
     var combinedFairOdds = 1.0;
     var combinedMktOdds = 1.0;
+    var hasMarketOdds = false;
+    var weakestLeg = null;
 
     for (var i = 0; i < COUPON_SLIP.length; i++) {
       var leg = COUPON_SLIP[i];
-      var pFraction = (leg.prob || 50) / 100;
+      var legProb = Number(leg.prob) || 50;
+      var pFraction = Math.max(0.01, Math.min(0.99, legProb / 100));
       accProb *= pFraction;
 
       var fo = parseFloat(leg.fairOdds) || 1 / pFraction;
@@ -3050,8 +3295,13 @@ const FootyTextScale = (function () {
 
       if (leg.odds && parseFloat(leg.odds) > 1) {
         combinedMktOdds *= parseFloat(leg.odds);
+        hasMarketOdds = true;
       } else {
         combinedMktOdds *= fo;
+      }
+
+      if (!weakestLeg || legProb < (Number(weakestLeg.prob) || 50)) {
+        weakestLeg = leg;
       }
     }
 
@@ -3059,6 +3309,7 @@ const FootyTextScale = (function () {
       accProb = 0;
       combinedFairOdds = 0;
       combinedMktOdds = 0;
+      weakestLeg = null;
     }
 
     var accProbPct = accProb * 100;
@@ -3070,9 +3321,9 @@ const FootyTextScale = (function () {
       combinedFairOdds > 0 ? decimalToFractional(combinedFairOdds) : "—";
     var displayMktOdds =
       combinedMktOdds > 0 ? decimalToFractional(combinedMktOdds) : "—";
-    var potentialReturn = (
-      couponStake * (combinedMktOdds > 0 ? combinedMktOdds : combinedFairOdds)
-    ).toFixed(2);
+    var effectiveCombined =
+      combinedMktOdds > 0 ? combinedMktOdds : combinedFairOdds;
+    var potentialReturn = (couponStake * effectiveCombined).toFixed(2);
     var potentialProfit = (parseFloat(potentialReturn) - couponStake).toFixed(
       2,
     );
@@ -3081,11 +3332,40 @@ const FootyTextScale = (function () {
       potentialProfit = "0.00";
     }
 
+    var portfolioEvPct =
+      COUPON_SLIP.length > 0 && hasMarketOdds && combinedMktOdds > 0
+        ? Math.round((accProb * combinedMktOdds - 1) * 1000) / 10
+        : null;
+
+    var probWithoutWeakest = null;
+    if (COUPON_SLIP.length >= 2 && weakestLeg) {
+      var wp = Math.max(0.01, (Number(weakestLeg.prob) || 50) / 100);
+      probWithoutWeakest = Math.min(99.9, (accProb / wp) * 100);
+    }
+
     var meterColor = "var(--neon-green)";
-    if (accProbPct < 10) meterColor = "var(--neon-red)";
-    else if (accProbPct < 25) meterColor = "var(--neon-orange)";
-    else if (accProbPct < 45) meterColor = "var(--neon-yellow)";
-    else if (accProbPct < 65) meterColor = "var(--neon-blue)";
+    var riskTier = "High Confidence";
+    var riskTone = "strong";
+    if (COUPON_SLIP.length === 0) {
+      riskTier = "No Selections";
+      riskTone = "neutral";
+    } else if (accProbPct < 10) {
+      meterColor = "var(--neon-red)";
+      riskTier = "Longshot";
+      riskTone = "high-risk";
+    } else if (accProbPct < 25) {
+      meterColor = "var(--neon-orange)";
+      riskTier = "Speculative";
+      riskTone = "speculative";
+    } else if (accProbPct < 45) {
+      meterColor = "var(--neon-yellow)";
+      riskTier = "Balanced";
+      riskTone = "balanced";
+    } else if (accProbPct < 65) {
+      meterColor = "var(--neon-blue)";
+      riskTier = "Solid";
+      riskTone = "solid";
+    }
 
     return {
       accProb: accProb,
@@ -3093,11 +3373,17 @@ const FootyTextScale = (function () {
       formattedProbPct: formattedProbPct,
       combinedFairOdds: combinedFairOdds,
       combinedMktOdds: combinedMktOdds,
+      hasMarketOdds: hasMarketOdds,
+      portfolioEvPct: portfolioEvPct,
       displayFairOdds: displayFairOdds,
       displayMktOdds: displayMktOdds,
       potentialReturn: potentialReturn,
       potentialProfit: potentialProfit,
       meterColor: meterColor,
+      riskTier: riskTier,
+      riskTone: riskTone,
+      weakestLeg: COUPON_SLIP.length >= 2 ? weakestLeg : null,
+      probWithoutWeakest: probWithoutWeakest,
     };
   }
 
@@ -3118,12 +3404,7 @@ const FootyTextScale = (function () {
       legsHtml =
         '<div class="coupon-legs-list">' +
         COUPON_SLIP.map(function (leg) {
-          var pickTitle =
-            leg.pick === "1"
-              ? "HOME WIN (" + leg.home + ")"
-              : leg.pick === "2"
-                ? "AWAY WIN (" + leg.away + ")"
-                : "DRAW";
+          var pickTitle = getCouponPickMeta(leg).full.toUpperCase();
           var effectiveOdds = decimalToFractional(
             leg.odds ? leg.odds : leg.fairOdds,
           );
@@ -3139,9 +3420,13 @@ const FootyTextScale = (function () {
             " " +
             esc(leg.away) +
             "</div>" +
-            '<button class="coupon-leg-remove-btn" data-action="remove-leg" data-mid="' +
+            '<button type="button" class="coupon-leg-remove-btn" data-action="remove-leg" data-mid="' +
             esc(leg.matchId) +
-            '" title="Remove from slip">&times;</button>' +
+            '" title="Remove from slip" aria-label="Remove ' +
+            esc(leg.home) +
+            " vs " +
+            esc(leg.away) +
+            '">&times;</button>' +
             "</div>" +
             '<div class="coupon-leg-sub">' +
             '<span class="coupon-leg-pick-badge">' +
@@ -3317,6 +3602,14 @@ const FootyTextScale = (function () {
   function updateCouponSlipView() {
     var metrics = computeCouponAccumulator();
 
+    var overviewHost = document.getElementById("coupon-overview-section");
+    if (overviewHost) {
+      overviewHost.innerHTML = renderCouponOverviewInnerHtml(
+        getCouponFeedCache(),
+        metrics,
+      );
+    }
+
     var slipCol = document.getElementById("coupon-slip-column");
     if (slipCol) {
       slipCol.innerHTML = renderCouponSlipHtml(metrics, false);
@@ -3329,6 +3622,14 @@ const FootyTextScale = (function () {
       } else {
         slipDialog.innerHTML = renderCouponSlipHtml(metrics, true);
       }
+    }
+
+    var pickerCountEl = document.getElementById("coupon-picker-count");
+    if (pickerCountEl) {
+      pickerCountEl.textContent =
+        COUPON_SLIP.length === 1
+          ? "1 fixture selected"
+          : COUPON_SLIP.length + " fixtures selected";
     }
 
     var barWrap = document.getElementById("coupon-mobile-bar-wrap");
@@ -3364,14 +3665,49 @@ const FootyTextScale = (function () {
     if (slipChip) {
       var valEl = slipChip.querySelector(".stat-kpi-val");
       var metaEl = slipChip.querySelector(".stat-kpi-meta");
-      if (valEl) {
-        valEl.textContent = String(COUPON_SLIP.length);
-      }
+      if (valEl) valEl.textContent = String(COUPON_SLIP.length);
       if (metaEl) {
         metaEl.textContent =
-          COUPON_SLIP.length === 1
-            ? "1 active leg"
-            : COUPON_SLIP.length + " active legs";
+          COUPON_SLIP.length === 0
+            ? "Add fixtures below"
+            : COUPON_SLIP.length === 1
+              ? "Single selection"
+              : COUPON_SLIP.length + "-fold accumulator";
+      }
+    }
+
+    var probChip = document.getElementById("coupon-stats-win-prob");
+    if (probChip) {
+      var pValEl = probChip.querySelector(".stat-kpi-val");
+      var pMetaEl = probChip.querySelector(".stat-kpi-meta");
+      if (pValEl) {
+        pValEl.textContent =
+          COUPON_SLIP.length > 0 ? metrics.formattedProbPct + "%" : "—";
+      }
+      if (pMetaEl) pMetaEl.textContent = metrics.riskTier;
+    }
+
+    var oddsChip = document.getElementById("coupon-stats-odds");
+    if (oddsChip) {
+      var oValEl = oddsChip.querySelector(".stat-kpi-val");
+      var oMetaEl = oddsChip.querySelector(".stat-kpi-meta");
+      if (oValEl) {
+        oValEl.textContent =
+          COUPON_SLIP.length > 0
+            ? metrics.displayMktOdds !== "—"
+              ? metrics.displayMktOdds
+              : metrics.displayFairOdds
+            : "—";
+      }
+      if (oMetaEl) {
+        oMetaEl.textContent =
+          COUPON_SLIP.length === 0
+            ? "Combined market / fair"
+            : metrics.portfolioEvPct != null
+              ? (metrics.portfolioEvPct >= 0 ? "+" : "") +
+                metrics.portfolioEvPct.toFixed(1) +
+                "% Model EV"
+              : "Fair " + metrics.displayFairOdds;
       }
     }
 
@@ -3434,17 +3770,35 @@ const FootyTextScale = (function () {
         .forEach(function (el) {
           el.classList.remove("has-selected");
         });
-      document.querySelectorAll(".hot-pick-btn").forEach(function (btn) {
-        btn.classList.remove("active");
-        var odds = btn.getAttribute("data-odds");
-        var fair = btn.getAttribute("data-fair");
-        var eff = odds && odds !== "" ? odds : fair;
-        btn.innerHTML = "+ Add Pick @ " + eff;
-      });
       document
-        .querySelectorAll(".hot-pick-card.has-selected")
+        .querySelectorAll(".hot-pick-btn, .standout-pick-btn")
+        .forEach(function (btn) {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
+          var odds = btn.getAttribute("data-odds");
+          var fair = btn.getAttribute("data-fair");
+          var effNum = odds && odds !== "" ? parseFloat(odds) : parseFloat(fair);
+          var eff =
+            effNum && !isNaN(effNum) ? decimalToFractional(effNum) : fair || "—";
+          btn.innerHTML = "+ Add to Overview @ " + eff;
+        });
+      document
+        .querySelectorAll(
+          ".hot-pick-card.has-selected, .standout-pick-card.has-selected",
+        )
         .forEach(function (el) {
           el.classList.remove("has-selected");
+        });
+      document
+        .querySelectorAll(".coupon-picker-pick-btn.active")
+        .forEach(function (btn) {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
+        });
+      document
+        .querySelectorAll(".coupon-picker-row.is-selected")
+        .forEach(function (row) {
+          row.classList.remove("is-selected");
         });
       updateCouponSlipView();
     } else if (activeTab === "fixtures" || activeTab === "cups") {
@@ -3482,12 +3836,7 @@ const FootyTextScale = (function () {
     var accProb = 1.0;
     var combinedOdds = 1.0;
     COUPON_SLIP.forEach(function (leg, i) {
-      var pickStr =
-        leg.pick === "1"
-          ? "Home Win (" + leg.home + ")"
-          : leg.pick === "2"
-            ? "Away Win (" + leg.away + ")"
-            : "Draw";
+      var pickStr = getCouponPickMeta(leg).full;
       var effOdds = decimalToFractional(leg.odds ? leg.odds : leg.fairOdds);
       text +=
         i + 1 + ". " + leg.home + " vs " + leg.away + " (" + leg.league + ")\n";
@@ -4365,6 +4714,9 @@ const FootyTextScale = (function () {
           document.querySelectorAll(".coupon-payout-amount").forEach((el) => {
             el.textContent = "£" + metrics.potentialReturn;
           });
+          document.querySelectorAll(".coupon-profit-amount").forEach((el) => {
+            el.textContent = "£" + metrics.potentialProfit;
+          });
           document
             .querySelectorAll(".coupon-stake-label-group span:last-child")
             .forEach((el) => {
@@ -4375,6 +4727,86 @@ const FootyTextScale = (function () {
     }
 
     $main.addEventListener("input", handleStakeInput);
+
+    // Native Modal Add-Fixture Picker Dialog event delegation & lifecycle
+    const $couponPickerDialog = $("coupon-picker-dialog");
+    if ($couponPickerDialog) {
+      FootyDialogs.enhanceModal($couponPickerDialog);
+
+      const $pickerSearch = $("coupon-picker-search");
+      const $pickerLeague = $("coupon-picker-league");
+      const $pickerToday = $("coupon-picker-today-btn");
+
+      if ($pickerSearch) {
+        $pickerSearch.addEventListener("input", () => {
+          couponPickerQuery = $pickerSearch.value.trim().toLowerCase();
+          renderCouponPickerList();
+        });
+      }
+      if ($pickerLeague) {
+        $pickerLeague.addEventListener("change", () => {
+          couponPickerLeague = $pickerLeague.value;
+          renderCouponPickerList();
+        });
+      }
+      if ($pickerToday) {
+        $pickerToday.addEventListener("click", () => {
+          couponPickerTodayOnly = !couponPickerTodayOnly;
+          $pickerToday.classList.toggle("active", couponPickerTodayOnly);
+          $pickerToday.setAttribute(
+            "aria-pressed",
+            couponPickerTodayOnly ? "true" : "false",
+          );
+          populateCouponPickerLeagueOptions(getCouponFeedCache());
+          renderCouponPickerList();
+        });
+      }
+
+      $couponPickerDialog.addEventListener("click", (e) => {
+        if (e.target.closest('[data-action="close-coupon-picker"]')) {
+          closeCouponPickerDialog();
+          return;
+        }
+        const scopeBtn = e.target.closest("[data-picker-scope]");
+        if (scopeBtn) {
+          couponPickerScope = scopeBtn.getAttribute("data-picker-scope") || "all";
+          $couponPickerDialog
+            .querySelectorAll("[data-picker-scope]")
+            .forEach((b) => {
+              const isAct =
+                b.getAttribute("data-picker-scope") === couponPickerScope;
+              b.classList.toggle("active", isAct);
+              b.setAttribute("aria-pressed", isAct ? "true" : "false");
+            });
+          populateCouponPickerLeagueOptions(getCouponFeedCache());
+          renderCouponPickerList();
+          return;
+        }
+        const pickBtn = e.target.closest('[data-action="picker-toggle-pick"]');
+        if (pickBtn) {
+          const mid = pickBtn.getAttribute("data-mid");
+          const pick = pickBtn.getAttribute("data-pick");
+          const cache = getCouponFeedCache();
+          const item = cache.byMatchId.get(mid);
+          if (item && pick) {
+            toggleCouponLeg(buildCouponLegFromItem(item, pick));
+          }
+          return;
+        }
+      });
+
+      $couponPickerDialog.addEventListener("close", () => {
+        $couponPickerDialog.returnValue = "";
+      });
+    }
+
+    $main.addEventListener("change", (e) => {
+      if (e.target && e.target.id === "coupon-standouts-league") {
+        couponStandoutLeague = e.target.value;
+        couponStandoutLimit = 8;
+        refreshCouponStandoutsInPlace();
+      }
+    });
 
     // Native Modal Bet Slip Dialog event delegation & lifecycle
     const $couponSlipDialog = $("coupon-slip-dialog");
@@ -4459,6 +4891,81 @@ const FootyTextScale = (function () {
         return;
       }
 
+      // Open Add Fixture Picker Dialog (Coupon Hub)
+      const openPickerBtn = e.target.closest(
+        '[data-action="open-coupon-picker"]',
+      );
+      if (openPickerBtn) {
+        openCouponPickerDialog();
+        return;
+      }
+
+      // Coupon Overview View Toggle (Cards | Table)
+      const viewModeBtn = e.target.closest("[data-coupon-view-mode]");
+      if (viewModeBtn) {
+        const nextMode =
+          viewModeBtn.getAttribute("data-coupon-view-mode") === "table"
+            ? "table"
+            : "cards";
+        if (nextMode !== couponOverviewMode) {
+          couponOverviewMode = nextMode;
+          try {
+            localStorage.setItem("footystats_coupon_view", couponOverviewMode);
+          } catch (_) {}
+          updateCouponSlipView();
+        }
+        return;
+      }
+
+      // Switch Market/Outcome inline on a Decision Card
+      const switchPickBtn = e.target.closest('[data-action="switch-leg-pick"]');
+      if (switchPickBtn) {
+        const smid = switchPickBtn.getAttribute("data-mid");
+        const spick = switchPickBtn.getAttribute("data-pick");
+        const cache = getCouponFeedCache();
+        const sitem = cache.byMatchId.get(smid);
+        if (sitem && spick) {
+          const curLeg = getCouponLeg(smid);
+          if (!curLeg || curLeg.pick !== spick) {
+            toggleCouponLeg(buildCouponLegFromItem(sitem, spick));
+          }
+        }
+        return;
+      }
+
+      // Drop Weakest Leg one-click helper
+      const dropWeakestBtn = e.target.closest(
+        '[data-action="drop-weakest-leg"]',
+      );
+      if (dropWeakestBtn) {
+        const wmid = dropWeakestBtn.getAttribute("data-mid");
+        if (wmid) removeCouponLeg(wmid);
+        return;
+      }
+
+      // Standouts Category Tab Switch
+      const standoutCatBtn = e.target.closest("[data-standout-cat]");
+      if (standoutCatBtn) {
+        const nextCat = standoutCatBtn.getAttribute("data-standout-cat") || "all";
+        if (nextCat !== couponStandoutCat) {
+          couponStandoutCat = nextCat;
+          couponStandoutLimit = 8;
+          refreshCouponStandoutsInPlace();
+        }
+        return;
+      }
+
+      // Standouts Show More / Show All / Show Less
+      const standoutMoreBtn = e.target.closest("[data-standout-more]");
+      if (standoutMoreBtn) {
+        const mode = standoutMoreBtn.getAttribute("data-standout-more");
+        if (mode === "all") couponStandoutLimit = 999;
+        else if (mode === "reset") couponStandoutLimit = 8;
+        else couponStandoutLimit += 8;
+        refreshCouponStandoutsInPlace();
+        return;
+      }
+
       // Coupon Outcome Toggle or Quick-Add Chip
       const couponBtn = e.target.closest(
         '[data-action="toggle-leg"], [data-action="quick-coupon"]',
@@ -4475,6 +4982,10 @@ const FootyTextScale = (function () {
         const oddsStr = couponBtn.getAttribute("data-odds");
         const odds = oddsStr ? parseFloat(oddsStr) : null;
         const fairOdds = couponBtn.getAttribute("data-fair") || "—";
+        const edgeStr = couponBtn.getAttribute("data-edge");
+        const edge =
+          edgeStr !== null && edgeStr !== "" ? parseFloat(edgeStr) : null;
+        const isCupFlag = couponBtn.getAttribute("data-cup") === "1";
 
         toggleCouponLeg({
           matchId: mid,
@@ -4487,6 +4998,8 @@ const FootyTextScale = (function () {
           prob: prob,
           odds: odds,
           fairOdds: fairOdds,
+          edge: edge,
+          isCup: isCupFlag,
         });
         return;
       }
@@ -5699,7 +6212,11 @@ const FootyTextScale = (function () {
   function render() {
     const isResults = activeTab === "results";
     if ($searchPanel) {
-      $searchPanel.hidden = isResults || activeTab === "fixtures";
+      $searchPanel.hidden =
+        isResults ||
+        activeTab === "fixtures" ||
+        activeTab === "cups" ||
+        activeTab === "coupon";
     }
     if ($stats) {
       $stats.style.display = isResults ? "none" : "";
@@ -6257,14 +6774,1553 @@ const FootyTextScale = (function () {
     );
   }
 
-  // ── Coupon / Bet Builder View ────────────────────────────────
+  // ── Coupon Decision Hub & Expanded Model Standouts ────────────
+  function buildCouponLegContext(leg, item) {
+    var pickMeta = getCouponPickMeta(leg);
+    var pred = item ? item.pred : null;
+    var fix = item ? item.fix : null;
+    var prob = Number(leg.prob) || 50;
+    var odds = leg.odds && parseFloat(leg.odds) > 1 ? parseFloat(leg.odds) : null;
+    var fair = parseFloat(leg.fairOdds) || (prob > 0 ? 100 / prob : 2);
+    var edge =
+      leg.edge != null && !isNaN(parseFloat(leg.edge))
+        ? parseFloat(leg.edge)
+        : null;
+
+    if (pred) {
+      if (leg.pick === "1" && pred.edgeH != null) edge = pred.edgeH;
+      else if (leg.pick === "X" && pred.edgeD != null) edge = pred.edgeD;
+      else if (leg.pick === "2" && pred.edgeA != null) edge = pred.edgeA;
+      else if (leg.pick === "BTTS" && pred.edgeBttsYes != null)
+        edge = pred.edgeBttsYes;
+    }
+
+    var injH = fix && fix.inj && fix.inj.h ? fix.inj.h.length : 0;
+    var injA = fix && fix.inj && fix.inj.a ? fix.inj.a.length : 0;
+    var isDerby = Boolean(fix && fix.derby);
+    var isCupTie = Boolean((item && item.isCup) || leg.isCup);
+    var strongDraw = Boolean(
+      pred && pred.drawSignal && pred.drawSignal.level === "strong",
+    );
+    var cupUpsetHigh = Boolean(
+      isCupTie && pred && pred.cupSafeguard && pred.cupSafeguard.upsetLevel === "high",
+    );
+
+    // Risk & value flags
+    var flags = [];
+    if (edge != null && edge >= 3.0) {
+      flags.push({
+        label: "+" + edge.toFixed(1) + "% Edge",
+        tone: "value",
+      });
+    }
+    if (strongDraw && (leg.pick === "1" || leg.pick === "2")) {
+      flags.push({ label: "Draw Risk", tone: "warn" });
+    } else if (strongDraw && leg.pick === "X") {
+      flags.push({ label: "Strong Draw Signal", tone: "value" });
+    }
+    if (injH >= 3 || injA >= 3) {
+      flags.push({
+        label: "Inj: " + injH + " / " + injA + " out",
+        tone: "warn",
+      });
+    }
+    if (isDerby) {
+      flags.push({ label: "Derby", tone: "info" });
+    }
+    if (cupUpsetHigh) {
+      flags.push({ label: "Cup Upset Risk", tone: "warn" });
+    } else if (isCupTie) {
+      flags.push({ label: "Cup Tie", tone: "info" });
+    }
+
+    // Verdict tier for this individual selection
+    var verdictLabel = "Balanced";
+    var verdictTone = "balanced";
+    if (prob >= 60 && (edge == null || edge >= -2)) {
+      verdictLabel = "High Confidence";
+      verdictTone = "strong";
+    } else if (edge != null && edge >= 4.0 && prob >= 40) {
+      verdictLabel = "Strong Value";
+      verdictTone = "value";
+    } else if (prob < 38) {
+      verdictLabel = "High Risk";
+      verdictTone = "risk";
+    } else if (prob >= 50) {
+      verdictLabel = "Solid Pick";
+      verdictTone = "solid";
+    }
+
+    // Concise factual reasoning bullets
+    var reasons = [];
+    var fairFrac = decimalToFractional(fair);
+    if (odds) {
+      var mktFrac = decimalToFractional(odds);
+      var edgePart =
+        edge != null
+          ? " (" + (edge >= 0 ? "+" : "") + edge.toFixed(1) + "% vs market)"
+          : "";
+      reasons.push(
+        "Model rates " +
+          pickMeta.full +
+          " at " +
+          prob +
+          "% (Fair " +
+          fairFrac +
+          ") against bookmaker " +
+          mktFrac +
+          edgePart +
+          ".",
+      );
+    } else {
+      reasons.push(
+        "Model probability is " +
+          prob +
+          "% (implied fair odds " +
+          fairFrac +
+          "; no bookmaker line available).",
+      );
+    }
+
+    if (pred) {
+      var totalXg = (pred.lambda + pred.mu).toFixed(2);
+      reasons.push(
+        "Expected Goals: " +
+          leg.home +
+          " " +
+          pred.lambda.toFixed(2) +
+          " vs " +
+          leg.away +
+          " " +
+          pred.mu.toFixed(2) +
+          " (Total " +
+          totalXg +
+          " xG · 1H " +
+          (pred.lambda1H != null ? pred.lambda1H.toFixed(2) : "—") +
+          ").",
+      );
+      if (leg.pick === "BTTS" && item && item.bttsPct != null) {
+        reasons.push(
+          "Self-learning BTTS signal is " +
+            item.bttsPct +
+            "% (threshold " +
+            BTTS_PICK_THRESH +
+            "%) driven by dual scoring rates.",
+        );
+      } else if (
+        (leg.pick === "HT05" || leg.pick === "HTO15") &&
+        item
+      ) {
+        reasons.push(
+          "First-half profile: 1H Goal " +
+            (item.htGoalPct != null ? item.htGoalPct + "%" : "—") +
+            " · 1H O1.5 " +
+            (item.htO15Pct != null ? item.htO15Pct + "%" : "—") +
+            " (Exp 1H: " +
+            (pred.lambda1H != null ? pred.lambda1H.toFixed(2) : "—") +
+            "g).",
+        );
+      } else if (leg.pick === "C10" && item) {
+        reasons.push(
+          "Corner projection: " +
+            (pred.lambdaCorners != null
+              ? pred.lambdaCorners.toFixed(1) + " expected corners"
+              : "projected high") +
+            " · 10+ Corners rated " +
+            (item.c10Pct != null ? item.c10Pct + "%" : "—") +
+            ".",
+        );
+      }
+      reasons.push(
+        (pred.h2hLen > 0
+          ? "Calibrated on " + pred.h2hLen + " H2H meetings"
+          : "Form & Poisson baseline (no recent H2H)") +
+          " · Venue sample: H " +
+          pred.homeMatches +
+          " / A " +
+          pred.awayMatches +
+          " games.",
+      );
+      if (strongDraw && (leg.pick === "1" || leg.pick === "2")) {
+        reasons.push(
+          "Caution: Strong Draw Signal active (" +
+            pred.drawSignal.probD +
+            "% draw probability with evenly matched xG/xGA).",
+        );
+      }
+      if (injH > 0 || injA > 0) {
+        reasons.push(
+          "Availability watch: " +
+            leg.home +
+            " " +
+            injH +
+            " out · " +
+            leg.away +
+            " " +
+            injA +
+            " out.",
+        );
+      }
+      if (isCupTie && pred.cupSafeguard) {
+        reasons.push(
+          "Cup Underdog Safeguard: " +
+            pred.cupSafeguard.doubleChanceCode +
+            " " +
+            pred.cupSafeguard.underdogDoubleChance.toFixed(1) +
+            "% (Upset score " +
+            pred.cupSafeguard.upsetScore +
+            ").",
+        );
+      }
+    } else {
+      reasons.push(
+        "Fixture is no longer in the live upcoming feed; showing saved selection metrics.",
+      );
+    }
+
+    return {
+      pickMeta: pickMeta,
+      pred: pred,
+      fix: fix,
+      prob: prob,
+      odds: odds,
+      fair: fair,
+      edge: edge,
+      injH: injH,
+      injA: injA,
+      isDerby: isDerby,
+      isCupTie: isCupTie,
+      strongDraw: strongDraw,
+      cupUpsetHigh: cupUpsetHigh,
+      flags: flags,
+      verdictLabel: verdictLabel,
+      verdictTone: verdictTone,
+      reasons: reasons,
+    };
+  }
+
+  function renderCouponPortfolioBarHtml(cache, metrics, legContexts) {
+    var accTypeTitle =
+      COUPON_SLIP.length === 1
+        ? "Single Selection"
+        : COUPON_SLIP.length + "-Fold Overview";
+
+    var valueCount = 0;
+    var cautionCount = 0;
+    legContexts.forEach(function (ctx) {
+      if (ctx.edge != null && ctx.edge >= 3.0) valueCount++;
+      if (
+        ctx.injH >= 3 ||
+        ctx.injA >= 3 ||
+        ctx.cupUpsetHigh ||
+        (ctx.strongDraw && (ctx.pickMeta.code === "1" || ctx.pickMeta.code === "2"))
+      ) {
+        cautionCount++;
+      }
+    });
+
+    var evBadgeHtml =
+      metrics.portfolioEvPct != null
+        ? '<span class="coupon-ev-pill ' +
+          (metrics.portfolioEvPct >= 0 ? "is-pos" : "is-neg") +
+          '">' +
+          (metrics.portfolioEvPct >= 0 ? "+" : "") +
+          metrics.portfolioEvPct.toFixed(1) +
+          "% Model EV</span>"
+        : '<span class="coupon-ev-pill is-neutral">Fair Odds Basis</span>';
+
+    var weakestHtml = "";
+    if (metrics.weakestLeg && metrics.probWithoutWeakest != null) {
+      var wLeg = metrics.weakestLeg;
+      var wMeta = getCouponPickMeta(wLeg);
+      var liftStr =
+        metrics.probWithoutWeakest >= 10
+          ? metrics.probWithoutWeakest.toFixed(1)
+          : metrics.probWithoutWeakest.toFixed(2);
+      weakestHtml =
+        '<div class="coupon-weakest-alert" role="status">' +
+        '<div class="coupon-weakest-text">' +
+        '<span class="coupon-weakest-tag">WEAKEST LEG</span>' +
+        "<span><strong>" +
+        esc(wLeg.home) +
+        " vs " +
+        esc(wLeg.away) +
+        "</strong> (" +
+        esc(wMeta.short) +
+        " · " +
+        wLeg.prob +
+        "%) — dropping lifts win chance from <strong>" +
+        metrics.formattedProbPct +
+        "%</strong> &rarr; <strong>" +
+        liftStr +
+        "%</strong></span>" +
+        "</div>" +
+        '<button type="button" class="coupon-drop-weakest-btn" data-action="drop-weakest-leg" data-mid="' +
+        esc(wLeg.matchId) +
+        '">Drop Weakest</button>' +
+        "</div>";
+    }
+
+    return (
+      '<div class="coupon-portfolio-bar">' +
+      '<div class="coupon-portfolio-grid">' +
+      '<div class="coupon-portfolio-cell is-prob">' +
+      '<div class="coupon-portfolio-head">' +
+      '<span class="coupon-portfolio-label">' +
+      esc(accTypeTitle) +
+      " Win Chance</span>" +
+      '<span class="coupon-risk-pill is-' +
+      metrics.riskTone +
+      '">' +
+      esc(metrics.riskTier) +
+      "</span>" +
+      "</div>" +
+      '<div class="coupon-portfolio-big-row">' +
+      '<strong class="coupon-portfolio-prob-val">' +
+      metrics.formattedProbPct +
+      "%</strong>" +
+      '<span class="coupon-portfolio-sub">' +
+      valueCount +
+      " value " +
+      (valueCount === 1 ? "edge" : "edges") +
+      " · " +
+      cautionCount +
+      " caution " +
+      (cautionCount === 1 ? "flag" : "flags") +
+      "</span>" +
+      "</div>" +
+      '<div class="coupon-acc-meter-bg">' +
+      '<div class="coupon-acc-meter-fill" style="width:' +
+      Math.min(100, Math.max(2, metrics.accProbPct)) +
+      "%;background:" +
+      metrics.meterColor +
+      ';"></div>' +
+      "</div>" +
+      "</div>" +
+      '<div class="coupon-portfolio-cell is-odds">' +
+      '<div class="coupon-portfolio-head">' +
+      '<span class="coupon-portfolio-label">Combined Odds vs Model</span>' +
+      evBadgeHtml +
+      "</div>" +
+      '<div class="coupon-odds-pair">' +
+      '<div class="coupon-odds-stat">' +
+      '<span class="coupon-odds-stat-lbl">Combined</span>' +
+      '<strong class="coupon-odds-stat-val is-primary">' +
+      esc(
+        metrics.displayMktOdds !== "—"
+          ? metrics.displayMktOdds
+          : metrics.displayFairOdds,
+      ) +
+      "</strong>" +
+      "</div>" +
+      '<div class="coupon-odds-stat">' +
+      '<span class="coupon-odds-stat-lbl">Model Fair</span>' +
+      '<strong class="coupon-odds-stat-val">' +
+      esc(metrics.displayFairOdds) +
+      "</strong>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<div class="coupon-portfolio-cell is-stake">' +
+      '<div class="coupon-portfolio-head">' +
+      '<label class="coupon-portfolio-label" for="coupon-overview-stake-input">Stake &amp; Return</label>' +
+      '<span class="coupon-profit-chip">Profit <strong class="coupon-profit-amount">£' +
+      metrics.potentialProfit +
+      "</strong></span>" +
+      "</div>" +
+      '<div class="coupon-inline-stake">' +
+      '<div class="coupon-stake-input-wrap is-compact">' +
+      '<span class="coupon-currency-symbol">£</span>' +
+      '<input type="number" id="coupon-overview-stake-input" class="coupon-stake-input" min="1" step="1" value="' +
+      couponStake +
+      '" />' +
+      "</div>" +
+      '<div class="coupon-inline-payout">' +
+      '<span class="coupon-inline-payout-lbl">Payout</span>' +
+      '<strong class="coupon-payout-amount">£' +
+      metrics.potentialReturn +
+      "</strong>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      weakestHtml +
+      "</div>"
+    );
+  }
+
+  function renderCouponDecisionCardHtml(leg, item, ctx, isWeakest) {
+    var pred = ctx.pred;
+    var effOddsFrac = decimalToFractional(ctx.odds ? ctx.odds : ctx.fair);
+    var fairOddsFrac = decimalToFractional(ctx.fair);
+
+    var marketOptions = item
+      ? [
+          { pick: "1", label: "1", prob: pred.probH },
+          { pick: "X", label: "X", prob: pred.probD },
+          { pick: "2", label: "2", prob: pred.probA },
+          { pick: "BTTS", label: "BTTS", prob: item.bttsPct },
+          { pick: "HT05", label: "1H", prob: item.htGoalPct },
+          { pick: "HTO15", label: "O1.5", prob: item.htO15Pct },
+          { pick: "C10", label: "10+ Crn", prob: item.c10Pct },
+        ]
+      : [];
+
+    var marketSwitcherHtml = item
+      ? '<div class="cdc-market-switcher" role="group" aria-label="Change selected market for ' +
+        esc(leg.home) +
+        " vs " +
+        esc(leg.away) +
+        '">' +
+        marketOptions
+          .filter(function (opt) {
+            return opt.prob != null;
+          })
+          .map(function (opt) {
+            var act = leg.pick === opt.pick;
+            return (
+              '<button type="button" class="cdc-market-pill' +
+              (act ? " active" : "") +
+              '" data-action="switch-leg-pick" data-mid="' +
+              esc(leg.matchId) +
+              '" data-pick="' +
+              opt.pick +
+              '" aria-pressed="' +
+              (act ? "true" : "false") +
+              '">' +
+              '<span class="cdc-mp-code">' +
+              opt.label +
+              "</span>" +
+              '<span class="cdc-mp-pct">' +
+              opt.prob +
+              "%</span>" +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div>"
+      : "";
+
+    var flagsHtml = ctx.flags.length
+      ? '<div class="cdc-flags">' +
+        ctx.flags
+          .map(function (fl) {
+            return (
+              '<span class="cdc-flag is-' +
+              fl.tone +
+              '">' +
+              esc(fl.label) +
+              "</span>"
+            );
+          })
+          .join("") +
+        "</div>"
+      : "";
+
+    var xgBlockHtml = pred
+      ? '<div class="cdc-xg-block">' +
+        '<div class="cdc-xg-row">' +
+        '<span>xG <strong>' +
+        pred.lambda.toFixed(2) +
+        "</strong> &ndash; <strong>" +
+        pred.mu.toFixed(2) +
+        "</strong></span>" +
+        '<span class="cdc-xg-split">1X2: ' +
+        pred.probH +
+        "% / " +
+        pred.probD +
+        "% / " +
+        pred.probA +
+        "%</span>" +
+        "</div>" +
+        '<div class="coupon-xg-bar-container" aria-hidden="true">' +
+        '<div class="coupon-xg-bar-home" style="width:' +
+        pred.probH +
+        '%;"></div>' +
+        '<div class="coupon-xg-bar-draw" style="width:' +
+        pred.probD +
+        '%;"></div>' +
+        '<div class="coupon-xg-bar-away" style="width:' +
+        pred.probA +
+        '%;"></div>' +
+        "</div>" +
+        "</div>"
+      : "";
+
+    var signalsHtml = item
+      ? '<div class="cdc-signals-grid">' +
+        '<div class="cdc-sig-item"><span class="cdc-sig-lbl">1H Goal</span><strong class="cdc-sig-val' +
+        (item.htGoalPct != null && item.htGoalPct >= 70 ? " is-high" : "") +
+        '">' +
+        (item.htGoalPct != null ? item.htGoalPct + "%" : "—") +
+        "</strong></div>" +
+        '<div class="cdc-sig-item"><span class="cdc-sig-lbl">1H O1.5</span><strong class="cdc-sig-val' +
+        (item.htO15Pct != null && item.htO15Pct >= 45 ? " is-high" : "") +
+        '">' +
+        (item.htO15Pct != null ? item.htO15Pct + "%" : "—") +
+        "</strong></div>" +
+        '<div class="cdc-sig-item"><span class="cdc-sig-lbl">BTTS</span><strong class="cdc-sig-val' +
+        (item.bttsPct != null && item.bttsPct >= BTTS_PICK_THRESH
+          ? " is-high"
+          : "") +
+        '">' +
+        (item.bttsPct != null ? item.bttsPct + "%" : "—") +
+        "</strong></div>" +
+        '<div class="cdc-sig-item"><span class="cdc-sig-lbl">10+ Crn</span><strong class="cdc-sig-val' +
+        (item.c10Pct != null && item.c10Pct >= 55 ? " is-alt" : "") +
+        '">' +
+        (item.c10Pct != null ? item.c10Pct + "%" : "—") +
+        "</strong></div>" +
+        '<div class="cdc-sig-item"><span class="cdc-sig-lbl">H2H</span><strong class="cdc-sig-val">' +
+        (pred.h2hLen > 0 ? pred.h2hLen + " gms" : "Form") +
+        "</strong></div>" +
+        "</div>"
+      : "";
+
+    return (
+      '<article class="coupon-decision-card' +
+      (isWeakest ? " is-weakest" : "") +
+      '" data-match-id="' +
+      esc(leg.matchId) +
+      '">' +
+      '<header class="cdc-header">' +
+      '<div class="cdc-meta-left">' +
+      '<span class="cdc-league">' +
+      getLeagueCrestHtml(leg.league, "coupon-league-logo") +
+      "<span>" +
+      esc(leg.league) +
+      "</span></span>" +
+      '<span class="cdc-kickoff">' +
+      esc(leg.date) +
+      (leg.time ? " · " + esc(leg.time) : "") +
+      "</span>" +
+      "</div>" +
+      '<div class="cdc-meta-right">' +
+      (isWeakest
+        ? '<span class="cdc-verdict-pill is-weakest">Weakest Leg</span>'
+        : '<span class="cdc-verdict-pill is-' +
+          ctx.verdictTone +
+          '">' +
+          esc(ctx.verdictLabel) +
+          "</span>") +
+      '<button type="button" class="cdc-remove-btn" data-action="remove-leg" data-mid="' +
+      esc(leg.matchId) +
+      '" aria-label="Remove ' +
+      esc(leg.home) +
+      " vs " +
+      esc(leg.away) +
+      ' from overview">&times;</button>' +
+      "</div>" +
+      "</header>" +
+      '<div class="cdc-matchup">' +
+      '<div class="cdc-team is-home">' +
+      getTeamBadgeHtml(leg.home, "cdc-team-crest") +
+      '<h3 class="cdc-team-name">' +
+      esc(leg.home) +
+      "</h3>" +
+      "</div>" +
+      '<span class="cdc-vs" aria-hidden="true">VS</span>' +
+      '<div class="cdc-team is-away">' +
+      getTeamBadgeHtml(leg.away, "cdc-team-crest") +
+      '<h3 class="cdc-team-name">' +
+      esc(leg.away) +
+      "</h3>" +
+      "</div>" +
+      "</div>" +
+      '<div class="cdc-pick-banner">' +
+      '<div class="cdc-pick-main">' +
+      '<span class="cdc-pick-tag is-' +
+      ctx.pickMeta.tone +
+      '">' +
+      esc(ctx.pickMeta.market) +
+      "</span>" +
+      '<strong class="cdc-pick-title">' +
+      esc(ctx.pickMeta.full) +
+      "</strong>" +
+      "</div>" +
+      '<div class="cdc-pick-nums">' +
+      '<span class="cdc-prob-val">' +
+      ctx.prob +
+      "%</span>" +
+      '<span class="cdc-odds-val" title="Market odds (or model fair odds)">' +
+      (ctx.odds ? "Mkt " + effOddsFrac : "Fair " + fairOddsFrac) +
+      "</span>" +
+      "</div>" +
+      "</div>" +
+      flagsHtml +
+      marketSwitcherHtml +
+      xgBlockHtml +
+      signalsHtml +
+      '<details class="coupon-reason-details">' +
+      '<summary class="coupon-reason-summary"><span>Model Reasoning &amp; Context</span></summary>' +
+      '<div class="coupon-reason-body">' +
+      '<ul class="coupon-reason-list">' +
+      ctx.reasons
+        .map(function (r) {
+          return "<li>" + esc(r) + "</li>";
+        })
+        .join("") +
+      "</ul>" +
+      "</div>" +
+      "</details>" +
+      "</article>"
+    );
+  }
+
+  function renderCouponCompareTableHtml(cache, metrics, legContexts) {
+    var rowsHtml = COUPON_SLIP.map(function (leg, idx) {
+      var item = cache.byMatchId.get(leg.matchId) || null;
+      var ctx = legContexts[idx];
+      var pred = ctx.pred;
+      var isWeakest = Boolean(
+        metrics.weakestLeg && metrics.weakestLeg.matchId === leg.matchId,
+      );
+      var oddsTxt = ctx.odds
+        ? decimalToFractional(ctx.odds) +
+          " (Fair " +
+          decimalToFractional(ctx.fair) +
+          ")"
+        : "Fair " + decimalToFractional(ctx.fair);
+      var edgeTxt =
+        ctx.edge != null
+          ? (ctx.edge >= 0 ? "+" : "") + ctx.edge.toFixed(1) + "%"
+          : "—";
+      var edgeCls =
+        ctx.edge != null && ctx.edge >= 2.5
+          ? " is-pos"
+          : ctx.edge != null && ctx.edge <= -4
+            ? " is-neg"
+            : "";
+      var xgTxt = pred
+        ? pred.lambda.toFixed(2) + " – " + pred.mu.toFixed(2)
+        : "—";
+      var secTxt = item
+        ? (item.bttsPct != null ? item.bttsPct + "%" : "—") +
+          " · " +
+          (item.htGoalPct != null ? item.htGoalPct + "%" : "—") +
+          " · " +
+          (item.c10Pct != null ? item.c10Pct + "%" : "—")
+        : "—";
+      var flagsTxt = ctx.flags.length
+        ? ctx.flags
+            .map(function (f) {
+              return (
+                '<span class="cdc-flag is-' + f.tone + '">' + esc(f.label) + "</span>"
+              );
+            })
+            .join("")
+        : '<span class="cct-muted">Clean</span>';
+
+      return (
+        '<tr class="' +
+        (isWeakest ? "is-weakest-row" : "") +
+        '">' +
+        '<th scope="row">' +
+        '<div class="cct-fixture-cell">' +
+        '<span class="cct-match-name">' +
+        esc(leg.home) +
+        " vs " +
+        esc(leg.away) +
+        "</span>" +
+        '<span class="cct-match-meta">' +
+        esc(leg.league) +
+        " · " +
+        esc(leg.date) +
+        (leg.time ? " " + esc(leg.time) : "") +
+        "</span>" +
+        "</div>" +
+        "</th>" +
+        '<td><span class="cdc-pick-tag is-' +
+        ctx.pickMeta.tone +
+        '">' +
+        esc(ctx.pickMeta.short) +
+        "</span></td>" +
+        '<td><strong class="cct-prob' +
+        (isWeakest ? " is-weakest" : "") +
+        '">' +
+        ctx.prob +
+        "%</strong>" +
+        (isWeakest ? ' <span class="cct-weak-tag">Weakest</span>' : "") +
+        "</td>" +
+        '<td class="cct-mono">' +
+        esc(oddsTxt) +
+        "</td>" +
+        '<td class="cct-mono' +
+        edgeCls +
+        '">' +
+        esc(edgeTxt) +
+        "</td>" +
+        '<td class="cct-mono">' +
+        esc(xgTxt) +
+        "</td>" +
+        '<td class="cct-mono">' +
+        esc(secTxt) +
+        "</td>" +
+        '<td><div class="cct-flags">' +
+        flagsTxt +
+        "</div></td>" +
+        '<td><button type="button" class="cdc-remove-btn" data-action="remove-leg" data-mid="' +
+        esc(leg.matchId) +
+        '" aria-label="Remove ' +
+        esc(leg.home) +
+        " vs " +
+        esc(leg.away) +
+        '">&times;</button></td>' +
+        "</tr>"
+      );
+    }).join("");
+
+    return (
+      '<div tabindex="0" role="region" aria-labelledby="coupon-compare-caption" class="coupon-compare-wrap">' +
+      '<table class="coupon-compare-table">' +
+      '<caption id="coupon-compare-caption" class="sr-only">Side-by-side decision overview of selected coupon fixtures</caption>' +
+      "<thead><tr>" +
+      '<th scope="col">Fixture</th>' +
+      '<th scope="col">Selection</th>' +
+      '<th scope="col">Model %</th>' +
+      '<th scope="col">Odds / Fair</th>' +
+      '<th scope="col">Edge</th>' +
+      '<th scope="col">xG Split</th>' +
+      '<th scope="col">BTTS · 1H · Crn</th>' +
+      '<th scope="col">Signals</th>' +
+      '<th scope="col"><span class="sr-only">Remove</span></th>' +
+      "</tr></thead>" +
+      "<tbody>" +
+      rowsHtml +
+      "</tbody>" +
+      "</table>" +
+      "</div>"
+    );
+  }
+
+  function renderCouponOverviewInnerHtml(cache, metrics) {
+    var hasLegs = COUPON_SLIP.length > 0;
+    var legContexts = COUPON_SLIP.map(function (leg) {
+      return buildCouponLegContext(leg, cache.byMatchId.get(leg.matchId) || null);
+    });
+
+    var headerHtml =
+      '<div class="coupon-overview-header">' +
+      '<div class="coupon-overview-title-wrap">' +
+      '<h2 class="coupon-section-title">My Selections Overview</h2>' +
+      '<span class="coupon-count-pill">' +
+      COUPON_SLIP.length +
+      (COUPON_SLIP.length === 1 ? " fixture" : " fixtures") +
+      "</span>" +
+      "</div>" +
+      '<div class="coupon-overview-actions">' +
+      (hasLegs
+        ? '<div class="coupon-view-toggle" role="group" aria-label="Selections view mode">' +
+          '<button type="button" class="coupon-view-btn' +
+          (couponOverviewMode === "cards" ? " active" : "") +
+          '" data-coupon-view-mode="cards" aria-pressed="' +
+          (couponOverviewMode === "cards" ? "true" : "false") +
+          '">Cards</button>' +
+          '<button type="button" class="coupon-view-btn' +
+          (couponOverviewMode === "table" ? " active" : "") +
+          '" data-coupon-view-mode="table" aria-pressed="' +
+          (couponOverviewMode === "table" ? "true" : "false") +
+          '">Table</button>' +
+          "</div>" +
+          '<button type="button" class="coupon-action-btn is-copy" id="coupon-copy-btn" data-action="copy-slip">Copy Summary</button>' +
+          '<button type="button" class="coupon-action-btn is-clear" data-action="clear-slip">Clear All</button>'
+        : "") +
+      '<button type="button" class="coupon-add-fixture-btn" data-action="open-coupon-picker">+ Add Fixture</button>' +
+      "</div>" +
+      "</div>";
+
+    if (!hasLegs) {
+      return (
+        headerHtml +
+        '<div class="coupon-overview-empty">' +
+        '<div class="coupon-overview-empty-body">' +
+        "<h3>Build Your Match Decision Board</h3>" +
+        "<p>Add fixtures that interest you from domestic leagues or cup competitions to compare model probabilities, fair vs bookmaker odds, xG balance, BTTS, 1H goals, corners, injury flags, and weakest-leg risk in one overview.</p>" +
+        '<div class="coupon-overview-empty-actions">' +
+        '<button type="button" class="coupon-add-fixture-btn" data-action="open-coupon-picker">+ Add Fixtures Now</button>' +
+        '<span class="coupon-overview-empty-hint">Or pick any Model Standout below, or click 1 / X / 2 on Upcoming &amp; Cup Fixtures.</span>' +
+        "</div>" +
+        "</div>" +
+        "</div>"
+      );
+    }
+
+    var portfolioHtml = renderCouponPortfolioBarHtml(cache, metrics, legContexts);
+    var bodyHtml =
+      couponOverviewMode === "table"
+        ? renderCouponCompareTableHtml(cache, metrics, legContexts)
+        : '<div class="coupon-decision-grid">' +
+          COUPON_SLIP.map(function (leg, idx) {
+            var item = cache.byMatchId.get(leg.matchId) || null;
+            var isWeakest = Boolean(
+              metrics.weakestLeg && metrics.weakestLeg.matchId === leg.matchId,
+            );
+            return renderCouponDecisionCardHtml(
+              leg,
+              item,
+              legContexts[idx],
+              isWeakest,
+            );
+          }).join("") +
+          "</div>";
+
+    return headerHtml + portfolioHtml + bodyHtml;
+  }
+
+  function computeCouponStandoutBuckets(items) {
+    var buckets = {
+      all: [],
+      value: [],
+      confidence: [],
+      btts: [],
+      ht: [],
+      corners: [],
+      draw: [],
+    };
+
+    items.forEach(function (item) {
+      var fix = item.fix;
+      var pred = item.pred;
+
+      // 1. 1X2 candidates (Value & High Confidence)
+      var outrights = [
+        {
+          pick: "1",
+          prob: pred.probH,
+          odds: pred.oddsH,
+          fair: pred.fairOddsH,
+          edge: pred.edgeH || 0,
+        },
+        {
+          pick: "X",
+          prob: pred.probD,
+          odds: pred.oddsD,
+          fair: pred.fairOddsD,
+          edge: pred.edgeD || 0,
+        },
+        {
+          pick: "2",
+          prob: pred.probA,
+          odds: pred.oddsA,
+          fair: pred.fairOddsA,
+          edge: pred.edgeA || 0,
+        },
+      ];
+
+      var bestVal = outrights
+        .slice()
+        .sort(function (a, b) {
+          return b.edge * 2.2 + b.prob * 0.45 - (a.edge * 2.2 + a.prob * 0.45);
+        })[0];
+      if (bestVal && bestVal.edge >= 2.5 && bestVal.prob >= 36) {
+        var valLeg = buildCouponLegFromItem(item, bestVal.pick);
+        buckets.value.push({
+          cat: "value",
+          badge: "VALUE 1X2",
+          tone: "value",
+          item: item,
+          leg: valLeg,
+          score: bestVal.edge * 2.4 + bestVal.prob * 0.55,
+          highlight:
+            "+" +
+            bestVal.edge.toFixed(1) +
+            "% edge over bookmaker · Model " +
+            bestVal.prob +
+            "%",
+        });
+      }
+
+      var bestConf = outrights
+        .slice()
+        .sort(function (a, b) {
+          return (
+            b.prob +
+            (b.edge > 0 ? b.edge * 1.4 : 0) -
+            (a.prob + (a.edge > 0 ? a.edge * 1.4 : 0))
+          );
+        })[0];
+      if (bestConf && bestConf.prob >= 54) {
+        var confLeg = buildCouponLegFromItem(item, bestConf.pick);
+        buckets.confidence.push({
+          cat: "confidence",
+          badge: "HIGH CONF",
+          tone: "strong",
+          item: item,
+          leg: confLeg,
+          score: bestConf.prob + (bestConf.edge > 0 ? bestConf.edge * 1.4 : 0),
+          highlight:
+            "Model " +
+            bestConf.prob +
+            "% win probability · xG " +
+            pred.lambda.toFixed(2) +
+            " vs " +
+            pred.mu.toFixed(2),
+        });
+      }
+
+      // 2. BTTS (58%+)
+      if (item.bttsPct != null && item.bttsPct >= BTTS_PICK_THRESH) {
+        var bttsLeg = buildCouponLegFromItem(item, "BTTS");
+        var bEdge =
+          pred.edgeBttsYes != null && pred.edgeBttsYes > 0
+            ? pred.edgeBttsYes
+            : 0;
+        buckets.btts.push({
+          cat: "btts",
+          badge: "BTTS YES",
+          tone: "green",
+          item: item,
+          leg: bttsLeg,
+          score: item.bttsPct + bEdge * 1.8,
+          highlight:
+            "BTTS Yes " +
+            item.bttsPct +
+            "% · Exp Goals " +
+            pred.lambda.toFixed(2) +
+            " & " +
+            pred.mu.toFixed(2),
+        });
+      }
+
+      // 3. First-Half Goals (1H O1.5 >= 42% or 1H Goal >= 74%)
+      if (
+        (item.htO15Pct != null && item.htO15Pct >= 42) ||
+        (item.htGoalPct != null && item.htGoalPct >= 74)
+      ) {
+        var useO15 = item.htO15Pct != null && item.htO15Pct >= 46;
+        var htPick = useO15 ? "HTO15" : "HT05";
+        var htLeg = buildCouponLegFromItem(item, htPick);
+        buckets.ht.push({
+          cat: "ht",
+          badge: useO15 ? "1H OVER 1.5" : "1H GOAL",
+          tone: "orange",
+          item: item,
+          leg: htLeg,
+          score:
+            (item.htO15Pct || 0) * 1.45 +
+            (item.htGoalPct || 0) * 0.45 +
+            (pred.lambda1H || 0) * 8,
+          highlight:
+            "1H Goal " +
+            (item.htGoalPct != null ? item.htGoalPct + "%" : "—") +
+            " · 1H O1.5 " +
+            (item.htO15Pct != null ? item.htO15Pct + "%" : "—") +
+            " (λ1H " +
+            (pred.lambda1H != null ? pred.lambda1H.toFixed(2) : "—") +
+            ")",
+        });
+      }
+
+      // 4. 10+ Corners
+      if (item.c10Pct != null && item.c10Pct >= 55) {
+        var c10Leg = buildCouponLegFromItem(item, "C10");
+        buckets.corners.push({
+          cat: "corners",
+          badge: "10+ CORNERS",
+          tone: "cyan",
+          item: item,
+          leg: c10Leg,
+          score: item.c10Pct + (pred.lambdaCorners || 0) * 1.2,
+          highlight:
+            "10+ Corners " +
+            item.c10Pct +
+            "% · Exp " +
+            (pred.lambdaCorners != null
+              ? pred.lambdaCorners.toFixed(1)
+              : "10+") +
+            " corners",
+        });
+      }
+
+      // 5. Draw Watch / Strong Draw
+      if (pred.drawSignal) {
+        var drawLeg = buildCouponLegFromItem(item, "X");
+        var isStrongD = pred.drawSignal.level === "strong";
+        buckets.draw.push({
+          cat: "draw",
+          badge: isStrongD ? "STRONG DRAW" : "DRAW WATCH",
+          tone: "amber",
+          item: item,
+          leg: drawLeg,
+          score:
+            (isStrongD ? 25 : 0) +
+            pred.probD +
+            (pred.edgeD && pred.edgeD > 0 ? pred.edgeD * 1.6 : 0),
+          highlight:
+            "Model Draw " +
+            pred.probD +
+            "% · Balanced xG (" +
+            pred.drawSignal.hXg.toFixed(2) +
+            " vs " +
+            pred.drawSignal.aXg.toFixed(2) +
+            ")",
+        });
+      }
+    });
+
+    ["value", "confidence", "btts", "ht", "corners", "draw"].forEach(
+      function (key) {
+        buckets[key].sort(function (a, b) {
+          return b.score - a.score;
+        });
+      },
+    );
+
+    // Build balanced cross-market "All Standouts" blend (deduplicated per matchId+pick)
+    var seenKeys = new Set();
+    var interleaveOrder = ["value", "confidence", "btts", "ht", "corners", "draw"];
+    var maxRounds = 8;
+    for (var round = 0; round < maxRounds; round++) {
+      interleaveOrder.forEach(function (k) {
+        var cand = buckets[k][round];
+        if (!cand) return;
+        var dedupKey = cand.item.matchId + "|" + cand.leg.pick;
+        if (seenKeys.has(dedupKey)) return;
+        seenKeys.add(dedupKey);
+        buckets.all.push(cand);
+      });
+    }
+
+    return buckets;
+  }
+
+  function renderStandoutCardHtml(cand) {
+    var item = cand.item;
+    var leg = cand.leg;
+    var pred = item.pred;
+    var ctx = buildCouponLegContext(leg, item);
+    var cur = getCouponLeg(item.matchId);
+    var isSelected = Boolean(cur && cur.pick === leg.pick);
+    var effOdds = decimalToFractional(leg.odds ? leg.odds : leg.fairOdds);
+    var edgeBadgeHtml =
+      ctx.edge != null && ctx.edge > 0
+        ? '<span class="hot-pick-edge-tag" title="Model edge vs bookmaker">+' +
+          ctx.edge.toFixed(1) +
+          "% Edge</span>"
+        : "";
+
+    return (
+      '<article class="standout-pick-card' +
+      (isSelected ? " has-selected" : "") +
+      '" data-match-id="' +
+      esc(item.matchId) +
+      '">' +
+      '<header class="spc-top">' +
+      '<span class="spc-cat-badge is-' +
+      cand.tone +
+      '">' +
+      esc(cand.badge) +
+      "</span>" +
+      '<span class="spc-league">' +
+      getLeagueCrestHtml(leg.league, "hot-pick-league-logo") +
+      "<span>" +
+      esc(leg.league) +
+      "</span></span>" +
+      '<span class="spc-date">' +
+      esc(leg.date) +
+      (leg.time ? " · " + esc(leg.time) : "") +
+      "</span>" +
+      "</header>" +
+      '<div class="spc-matchup">' +
+      '<span class="spc-team">' +
+      getTeamBadgeHtml(leg.home, "spc-team-crest") +
+      "<span>" +
+      esc(leg.home) +
+      "</span></span>" +
+      '<span class="spc-vs" aria-hidden="true">vs</span>' +
+      '<span class="spc-team">' +
+      getTeamBadgeHtml(leg.away, "spc-team-crest") +
+      "<span>" +
+      esc(leg.away) +
+      "</span></span>" +
+      "</div>" +
+      '<div class="hot-pick-recommendation spc-rec">' +
+      '<div class="hot-pick-selection-title">' +
+      '<span class="hot-pick-selection-name">' +
+      esc(ctx.pickMeta.full) +
+      "</span>" +
+      "</div>" +
+      '<div class="hot-pick-metrics-row">' +
+      '<strong class="spc-prob">' +
+      leg.prob +
+      "%</strong>" +
+      edgeBadgeHtml +
+      "</div>" +
+      "</div>" +
+      '<p class="spc-highlight">' +
+      esc(cand.highlight) +
+      "</p>" +
+      '<div class="spc-mini-signals">' +
+      '<span>xG <strong>' +
+      pred.lambda.toFixed(2) +
+      "–" +
+      pred.mu.toFixed(2) +
+      "</strong></span>" +
+      '<span>1H <strong>' +
+      (item.htGoalPct != null ? item.htGoalPct + "%" : "—") +
+      "</strong></span>" +
+      '<span>BTTS <strong>' +
+      (item.bttsPct != null ? item.bttsPct + "%" : "—") +
+      "</strong></span>" +
+      '<span>Crn <strong>' +
+      (item.c10Pct != null ? item.c10Pct + "%" : "—") +
+      "</strong></span>" +
+      "</div>" +
+      '<details class="coupon-reason-details is-compact">' +
+      '<summary class="coupon-reason-summary"><span>Why the model likes this</span></summary>' +
+      '<div class="coupon-reason-body">' +
+      '<ul class="coupon-reason-list">' +
+      ctx.reasons
+        .map(function (r) {
+          return "<li>" + esc(r) + "</li>";
+        })
+        .join("") +
+      "</ul>" +
+      "</div>" +
+      "</details>" +
+      '<footer class="spc-footer">' +
+      '<button type="button" class="standout-pick-btn' +
+      (isSelected ? " active" : "") +
+      '" data-action="toggle-leg" data-mid="' +
+      esc(item.matchId) +
+      '" data-pick="' +
+      esc(leg.pick) +
+      '" data-home="' +
+      esc(leg.home) +
+      '" data-away="' +
+      esc(leg.away) +
+      '" data-lg="' +
+      esc(leg.league) +
+      '" data-date="' +
+      esc(leg.date) +
+      '" data-time="' +
+      esc(leg.time) +
+      '" data-prob="' +
+      leg.prob +
+      '" data-odds="' +
+      (leg.odds || "") +
+      '" data-fair="' +
+      (leg.fairOdds || "") +
+      '" data-edge="' +
+      (ctx.edge != null ? ctx.edge : "") +
+      '" data-cup="' +
+      (item.isCup ? "1" : "0") +
+      '" aria-pressed="' +
+      (isSelected ? "true" : "false") +
+      '">' +
+      (isSelected
+        ? "&#10003; In Overview"
+        : "+ Add to Overview @ " + esc(effOdds)) +
+      "</button>" +
+      "</footer>" +
+      "</article>"
+    );
+  }
+
+  function renderCouponStandoutsInnerHtml(cache) {
+    var baseItems = fTodayOnly
+      ? cache.items.filter(function (it) {
+          return it.isToday;
+        })
+      : cache.items;
+
+    var compList = Array.from(
+      new Set(
+        baseItems.map(function (it) {
+          return it.fix.league;
+        }),
+      ),
+    ).sort(function (a, b) {
+      var ma = getFixtureLeagueMeta(a);
+      var mb = getFixtureLeagueMeta(b);
+      if (ma.tier !== mb.tier) return ma.tier - mb.tier;
+      if (ma.rank !== mb.rank) return ma.rank - mb.rank;
+      return a.localeCompare(b);
+    });
+
+    if (couponStandoutLeague && compList.indexOf(couponStandoutLeague) === -1) {
+      couponStandoutLeague = "";
+    }
+
+    var scopedItems = couponStandoutLeague
+      ? baseItems.filter(function (it) {
+          return it.fix.league === couponStandoutLeague;
+        })
+      : baseItems;
+
+    var buckets = computeCouponStandoutBuckets(scopedItems);
+    var catDefs = [
+      { id: "all", label: "All Standouts" },
+      { id: "value", label: "Top Value 1X2" },
+      { id: "confidence", label: "High Confidence" },
+      { id: "btts", label: "BTTS " + BTTS_PICK_THRESH + "%+" },
+      { id: "ht", label: "1H Goals" },
+      { id: "corners", label: "10+ Corners" },
+      { id: "draw", label: "Draw Watch" },
+    ];
+
+    var activeList = buckets[couponStandoutCat] || buckets.all;
+    var visibleList = activeList.slice(0, couponStandoutLimit);
+    var remaining = Math.max(0, activeList.length - visibleList.length);
+
+    var tabsHtml =
+      '<div class="coupon-standouts-tabs" role="group" aria-label="Standout market categories">' +
+      catDefs
+        .map(function (cat) {
+          var cnt = (buckets[cat.id] || []).length;
+          var act = couponStandoutCat === cat.id;
+          return (
+            '<button type="button" class="coupon-standout-tab' +
+            (act ? " active" : "") +
+            '" data-standout-cat="' +
+            cat.id +
+            '" aria-pressed="' +
+            (act ? "true" : "false") +
+            '">' +
+            "<span>" +
+            esc(cat.label) +
+            "</span>" +
+            '<span class="coupon-standout-tab-cnt">' +
+            cnt +
+            "</span>" +
+            "</button>"
+          );
+        })
+        .join("") +
+      "</div>";
+
+    var leagueFilterHtml =
+      '<div class="coupon-standouts-league-wrap">' +
+      '<label class="sr-only" for="coupon-standouts-league">Filter standouts by competition</label>' +
+      '<select id="coupon-standouts-league" class="coupon-standouts-league-select" name="coupon-standouts-league">' +
+      '<option value="">All Competitions (' +
+      compList.length +
+      ")</option>" +
+      compList
+        .map(function (lg) {
+          return (
+            '<option value="' +
+            esc(lg) +
+            '"' +
+            (couponStandoutLeague === lg ? " selected" : "") +
+            ">" +
+            esc(lg) +
+            "</option>"
+          );
+        })
+        .join("") +
+      "</select>" +
+      "</div>";
+
+    var gridHtml =
+      visibleList.length > 0
+        ? '<div class="coupon-standouts-grid">' +
+          visibleList.map(renderStandoutCardHtml).join("") +
+          "</div>"
+        : '<div class="coupon-standouts-empty"><p>No fixtures meet the threshold for this standout category under the current filters.</p></div>';
+
+    var moreBarHtml = "";
+    if (remaining > 0 || (activeList.length > 8 && visibleList.length > 8)) {
+      moreBarHtml =
+        '<div class="coupon-standouts-more-bar">' +
+        (remaining > 0
+          ? '<button type="button" class="coupon-standouts-more-btn" data-standout-more="more">Show More (+' +
+            Math.min(8, remaining) +
+            ")</button>" +
+            (remaining > 8
+              ? '<button type="button" class="coupon-standouts-more-btn is-subtle" data-standout-more="all">Show All (' +
+                activeList.length +
+                ")</button>"
+              : "")
+          : '<button type="button" class="coupon-standouts-more-btn is-subtle" data-standout-more="reset">Show Top 8</button>') +
+        '<span class="coupon-standouts-showing">Showing ' +
+        visibleList.length +
+        " of " +
+        activeList.length +
+        "</span>" +
+        "</div>";
+    }
+
+    return (
+      '<div class="coupon-standouts-head">' +
+      '<div class="hot-picks-header">' +
+      '<span class="hot-picks-icon" aria-hidden="true">&#128293;</span>' +
+      '<div class="hot-picks-title-group">' +
+      '<h2 class="hot-picks-title">HOT PICKS &amp; MODEL STANDOUTS <span class="hot-picks-badge">MULTI-MARKET ENGINE</span></h2>' +
+      '<span class="hot-picks-subtitle">Expanded domestic &amp; cup standouts across 1X2 Value, Confidence, BTTS, First-Half Goals, Corners, and Draw Signals</span>' +
+      "</div>" +
+      "</div>" +
+      leagueFilterHtml +
+      "</div>" +
+      tabsHtml +
+      gridHtml +
+      moreBarHtml
+    );
+  }
+
+  function refreshCouponStandoutsInPlace() {
+    var host = document.getElementById("coupon-standouts-section");
+    if (!host) return;
+    host.innerHTML = renderCouponStandoutsInnerHtml(getCouponFeedCache());
+  }
+
+  function populateCouponPickerLeagueOptions(cache) {
+    var $league = document.getElementById("coupon-picker-league");
+    if (!$league || !cache) return;
+
+    var compCounts = {};
+    var domSet = new Set();
+    var cupSet = new Set();
+    var scopedTotal = 0;
+
+    cache.items.forEach(function (it) {
+      if (couponPickerScope === "leagues" && it.isCup) return;
+      if (couponPickerScope === "cups" && !it.isCup) return;
+      if (it.isCup) cupSet.add(it.fix.league);
+      else domSet.add(it.fix.league);
+      if (couponPickerTodayOnly && !it.isToday) return;
+      compCounts[it.fix.league] = (compCounts[it.fix.league] || 0) + 1;
+      scopedTotal++;
+    });
+
+    var domLeagues = Array.from(domSet).sort(function (a, b) {
+      var ma = getFixtureLeagueMeta(a);
+      var mb = getFixtureLeagueMeta(b);
+      if (ma.tier !== mb.tier) return ma.tier - mb.tier;
+      if (ma.rank !== mb.rank) return ma.rank - mb.rank;
+      return a.localeCompare(b);
+    });
+    var cupLeagues = Array.from(cupSet).sort(function (a, b) {
+      return getCupCompMeta(a).order - getCupCompMeta(b).order;
+    });
+
+    if (
+      couponPickerLeague &&
+      !domSet.has(couponPickerLeague) &&
+      !cupSet.has(couponPickerLeague)
+    ) {
+      couponPickerLeague = "";
+    }
+
+    function renderCompOption(lg) {
+      var cnt = compCounts[lg] || 0;
+      var logoUrl =
+        typeof LEAGUE_LOGOS !== "undefined" && LEAGUE_LOGOS
+          ? LEAGUE_LOGOS[lg]
+          : null;
+      var crestHtml = logoUrl
+        ? '<img class="fixtures-league-opt-crest" src="' +
+          esc(logoUrl) +
+          '" alt="" width="18" height="18" decoding="async">'
+        : "";
+      return (
+        '<option value="' +
+        esc(lg) +
+        '"' +
+        (couponPickerLeague === lg ? " selected" : "") +
+        ">" +
+        crestHtml +
+        '<span class="fixtures-league-opt-name">' +
+        esc(lg) +
+        "</span>" +
+        '<span class="fixtures-league-opt-count"> (' +
+        cnt +
+        ")</span>" +
+        "</option>"
+      );
+    }
+
+    var allOptHtml =
+      '<option value=""' +
+      (!couponPickerLeague ? " selected" : "") +
+      ">" +
+      '<svg class="fixtures-league-opt-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>' +
+      '<span class="fixtures-league-opt-name">All Competitions</span>' +
+      '<span class="fixtures-league-opt-count"> (' +
+      scopedTotal +
+      ")</span>" +
+      "</option>";
+
+    $league.innerHTML =
+      '<button type="button"><selectedcontent></selectedcontent></button>' +
+      allOptHtml +
+      (domLeagues.length
+        ? '<optgroup label="Domestic Leagues">' +
+          domLeagues.map(renderCompOption).join("") +
+          "</optgroup>"
+        : "") +
+      (cupLeagues.length
+        ? '<optgroup label="Cup Competitions">' +
+          cupLeagues.map(renderCompOption).join("") +
+          "</optgroup>"
+        : "");
+  }
+
+  function openCouponPickerDialog() {
+    var dlg = document.getElementById("coupon-picker-dialog");
+    if (!dlg) return;
+    var cache = getCouponFeedCache();
+    couponPickerTodayOnly = fTodayOnly;
+
+    var $search = document.getElementById("coupon-picker-search");
+    var $todayBtn = document.getElementById("coupon-picker-today-btn");
+    var $countEl = document.getElementById("coupon-picker-count");
+
+    if ($search) $search.value = couponPickerQuery;
+    if ($todayBtn) {
+      $todayBtn.classList.toggle("active", couponPickerTodayOnly);
+      $todayBtn.setAttribute(
+        "aria-pressed",
+        couponPickerTodayOnly ? "true" : "false",
+      );
+    }
+
+    populateCouponPickerLeagueOptions(cache);
+
+    if ($countEl) {
+      $countEl.textContent =
+        COUPON_SLIP.length === 1
+          ? "1 fixture selected"
+          : COUPON_SLIP.length + " fixtures selected";
+    }
+
+    renderCouponPickerList();
+    FootyDialogs.open(dlg, { modal: true });
+  }
+
+  function closeCouponPickerDialog() {
+    var dlg = document.getElementById("coupon-picker-dialog");
+    if (dlg) FootyDialogs.close(dlg);
+  }
+
+  function renderCouponPickerList() {
+    var listEl = document.getElementById("coupon-picker-list");
+    if (!listEl) return;
+    var cache = getCouponFeedCache();
+    var q = couponPickerQuery;
+
+    var matches = cache.items.filter(function (it) {
+      if (couponPickerScope === "leagues" && it.isCup) return false;
+      if (couponPickerScope === "cups" && !it.isCup) return false;
+      if (couponPickerTodayOnly && !it.isToday) return false;
+      if (couponPickerLeague && it.fix.league !== couponPickerLeague)
+        return false;
+      if (q) {
+        var hay = (
+          it.fix.home +
+          " " +
+          it.fix.away +
+          " " +
+          it.fix.league
+        ).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (matches.length === 0) {
+      listEl.innerHTML =
+        '<div class="coupon-picker-empty"><p>No matching fixtures found. Try clearing your search or switching scope.</p></div>';
+      return;
+    }
+
+    var capped = matches.slice(0, 40);
+    var capNoteHtml =
+      matches.length > 40
+        ? '<div class="coupon-picker-cap-note">Showing first 40 of ' +
+          matches.length +
+          " matching fixtures — type a team or pick a competition to narrow down.</div>"
+        : '<div class="coupon-picker-cap-note">' +
+          matches.length +
+          (matches.length === 1 ? " fixture" : " fixtures") +
+          " available · tap any market to add/toggle</div>";
+
+    listEl.innerHTML =
+      capNoteHtml +
+      capped
+        .map(function (it) {
+          var fix = it.fix;
+          var pred = it.pred;
+          var cur = getCouponLeg(it.matchId);
+          var pickBtns = [
+            { pick: "1", lbl: "1", pct: pred.probH },
+            { pick: "X", lbl: "X", pct: pred.probD },
+            { pick: "2", lbl: "2", pct: pred.probA },
+            { pick: "BTTS", lbl: "BTTS", pct: it.bttsPct },
+            { pick: "HT05", lbl: "1H", pct: it.htGoalPct },
+            { pick: "C10", lbl: "Crn", pct: it.c10Pct },
+          ]
+            .filter(function (b) {
+              return b.pct != null;
+            })
+            .map(function (b) {
+              var isAct = cur && cur.pick === b.pick;
+              return (
+                '<button type="button" class="coupon-picker-pick-btn' +
+                (isAct ? " active" : "") +
+                '" data-action="picker-toggle-pick" data-mid="' +
+                esc(it.matchId) +
+                '" data-pick="' +
+                b.pick +
+                '" aria-pressed="' +
+                (isAct ? "true" : "false") +
+                '">' +
+                '<span class="cppb-code">' +
+                b.lbl +
+                "</span>" +
+                '<span class="cppb-pct">' +
+                b.pct +
+                "%</span>" +
+                "</button>"
+              );
+            })
+            .join("");
+
+          return (
+            '<div class="coupon-picker-row' +
+            (cur ? " is-selected" : "") +
+            '">' +
+            '<div class="coupon-picker-row-info">' +
+            '<div class="coupon-picker-row-meta">' +
+            getLeagueCrestHtml(fix.league, "coupon-picker-crest") +
+            '<span class="coupon-picker-row-league">' +
+            esc(fix.league) +
+            "</span>" +
+            '<span class="coupon-picker-row-time">' +
+            esc(fix.date) +
+            (fix.time ? " · " + esc(fix.time) : "") +
+            "</span>" +
+            "</div>" +
+            '<div class="coupon-picker-row-teams">' +
+            "<strong>" +
+            esc(fix.home) +
+            "</strong> vs <strong>" +
+            esc(fix.away) +
+            "</strong>" +
+            '<span class="coupon-picker-row-xg">xG ' +
+            pred.lambda.toFixed(2) +
+            "–" +
+            pred.mu.toFixed(2) +
+            "</span>" +
+            "</div>" +
+            "</div>" +
+            '<div class="coupon-picker-row-picks">' +
+            pickBtns +
+            "</div>" +
+            "</div>"
+          );
+        })
+        .join("");
+  }
+
   function renderCouponView() {
     $filterBar.hidden = true;
     $customBanner.classList.remove("visible");
 
-    if (!F || !F.fixtures || !F.fixtures.length) {
+    var cache = buildCouponFeedCache();
+    if (!cache.items.length) {
       $stats.innerHTML = renderStatKpiCard({
-        label: "Coupon Fixtures",
+        label: "Selected Fixtures",
         value: "0",
         meta: "No fixtures loaded",
         accent: "blue",
@@ -6274,57 +8330,51 @@ const FootyTextScale = (function () {
       return;
     }
 
-    var now = new Date();
-    var todayStr =
-      String(now.getDate()).padStart(2, "0") +
-      "/" +
-      String(now.getMonth() + 1).padStart(2, "0") +
-      "/" +
-      now.getFullYear();
-
-    var baseFiltered = F.fixtures.filter(function (fix) {
-      if (fLeague && fix.league !== fLeague) return false;
-      var h = fix.home.toLowerCase();
-      var a = fix.away.toLowerCase();
-
-      if (fTeam) {
-        var matchHome = h.includes(fTeam);
-        var matchAway = a.includes(fTeam);
-        if (!matchHome && !matchAway) return false;
-      }
-      if (fOpp) {
-        var matchHome2 = h.includes(fOpp);
-        var matchAway2 = a.includes(fOpp);
-        if (!matchHome2 && !matchAway2) return false;
-      }
-      return true;
-    });
-
-    var couponTodayCount = baseFiltered.filter(function (fix) {
-      return fix.date === todayStr;
+    var couponTodayCount = cache.items.filter(function (it) {
+      return it.isToday;
     }).length;
-
-    var filtered = fTodayOnly
-      ? baseFiltered.filter(function (fix) {
-          return fix.date === todayStr;
-        })
-      : baseFiltered;
-
-    // Stats strip (KPI cards matching Results page)
+    var metrics = computeCouponAccumulator();
     var legsCount = COUPON_SLIP.length;
+
+    // 4-Card Decision KPI Strip
     $stats.innerHTML =
       renderStatKpiCard({
-        label: "Available Fixtures",
-        value: filtered.length.toLocaleString(),
-        meta: fTodayOnly ? "Filtered to today" : "Ready for bet builder",
+        id: "coupon-stats-in-slip",
+        label: "In Overview",
+        value: legsCount,
+        meta:
+          legsCount === 0
+            ? "Add fixtures below"
+            : legsCount === 1
+              ? "Single selection"
+              : legsCount + "-fold accumulator",
+        accent: "blue",
+      }) +
+      renderStatKpiCard({
+        id: "coupon-stats-win-prob",
+        label: "Overall Win Chance",
+        value: legsCount > 0 ? metrics.formattedProbPct + "%" : "—",
+        meta: metrics.riskTier,
         accent: "cyan",
       }) +
       renderStatKpiCard({
-        id: "coupon-stats-in-slip",
-        label: "In Slip",
-        value: legsCount,
-        meta: legsCount === 1 ? "1 active leg" : legsCount + " active legs",
-        accent: "blue",
+        id: "coupon-stats-odds",
+        label: "Combined Odds",
+        value:
+          legsCount > 0
+            ? metrics.displayMktOdds !== "—"
+              ? metrics.displayMktOdds
+              : metrics.displayFairOdds
+            : "—",
+        meta:
+          legsCount === 0
+            ? "Combined market / fair"
+            : metrics.portfolioEvPct != null
+              ? (metrics.portfolioEvPct >= 0 ? "+" : "") +
+                metrics.portfolioEvPct.toFixed(1) +
+                "% Model EV"
+              : "Fair " + metrics.displayFairOdds,
+        accent: "green",
       }) +
       renderTodayToggleKpiCard({
         isCoupon: true,
@@ -6340,613 +8390,7 @@ const FootyTextScale = (function () {
       });
     }
 
-    // Helper to render a single coupon match card
-    function renderCouponCard(fix) {
-      var home = fix.home;
-      var away = fix.away;
-      var matchId = (fix.date || "") + "_" + home + "_" + away;
-      var h2h = getH2HAtHome(home, away);
-      var pred = predictMatchOutright(home, away, h2h, fix.odds, {
-        league: fix.league,
-        fixDate: fix.date,
-        aiPred: fix.ai_pred,
-        apiH2H: fix.api_h2h,
-        btts: fix.btts,
-        derby: fix.derby,
-        inj: fix.inj,
-      });
-      var cur = getCouponLeg(matchId);
-
-      var htGoalPct =
-        pred.probHt05 != null
-          ? Math.round(pred.probHt05)
-          : calcFirstHalfGoalPct(home, away, h2h);
-      var htO15Pct = pred.probHtO15 != null ? Math.round(pred.probHtO15) : null;
-      var bttsPct = pred.probBtts != null ? Math.round(pred.probBtts) : null;
-      var c10Pct =
-        pred.probC10 != null
-          ? Math.round(pred.probC10)
-          : calcCorners10PlusPct(home, away, h2h);
-
-      var homeSub = "H: " + pred.homeMatches + " matches";
-      var awaySub = "A: " + pred.awayMatches + " matches";
-
-      var edgeHHtml =
-        pred.edgeH !== null && pred.edgeH > 0
-          ? '<span class="outcome-edge-chip" title="Model edge vs bookmaker implied probability">+' +
-            pred.edgeH +
-            "% Edge</span>"
-          : "";
-      var edgeDHtml =
-        pred.edgeD !== null && pred.edgeD > 0
-          ? '<span class="outcome-edge-chip" title="Model edge vs bookmaker implied probability">+' +
-            pred.edgeD +
-            "% Edge</span>"
-          : "";
-      var edgeAHtml =
-        pred.edgeA !== null && pred.edgeA > 0
-          ? '<span class="outcome-edge-chip" title="Model edge vs bookmaker implied probability">+' +
-            pred.edgeA +
-            "% Edge</span>"
-          : "";
-
-      var isSelectedH = cur && cur.pick === "1";
-      var isSelectedD = cur && cur.pick === "X";
-      var isSelectedA = cur && cur.pick === "2";
-      var hasSelectedAny = isSelectedH || isSelectedD || isSelectedA;
-
-      var oddsHDisplay = pred.oddsH
-        ? "Mkt: <strong>" + decimalToFractional(pred.oddsH) + "</strong>"
-        : "Fair: <strong>" + decimalToFractional(pred.fairOddsH) + "</strong>";
-      var oddsDDisplay = pred.oddsD
-        ? "Mkt: <strong>" + decimalToFractional(pred.oddsD) + "</strong>"
-        : "Fair: <strong>" + decimalToFractional(pred.fairOddsD) + "</strong>";
-      var oddsADisplay = pred.oddsA
-        ? "Mkt: <strong>" + decimalToFractional(pred.oddsA) + "</strong>"
-        : "Fair: <strong>" + decimalToFractional(pred.fairOddsA) + "</strong>";
-
-      return (
-        '<div class="coupon-card' +
-        (hasSelectedAny ? " has-selected" : "") +
-        '" data-match-id="' +
-        esc(matchId) +
-        '">' +
-        '<div class="coupon-card-meta">' +
-        '<span class="coupon-league-badge">' +
-        getLeagueCrestHtml(fix.league, "coupon-league-logo") +
-        esc(fix.league) +
-        "</span>" +
-        (pred.drawSignal && pred.drawSignal.level === "strong"
-          ? '<span class="fixture-tag draw-strong" title="Strong Draw Potential · Model D ' +
-            pred.drawSignal.probD +
-            "% · xG " +
-            pred.drawSignal.hXg.toFixed(2) +
-            " vs " +
-            pred.drawSignal.aXg.toFixed(2) +
-            " · xGA " +
-            pred.drawSignal.hXgA.toFixed(2) +
-            " vs " +
-            pred.drawSignal.aXgA.toFixed(2) +
-            '">Strong Draw</span>'
-          : "") +
-        '<div class="coupon-datetime">' +
-        "<span>" +
-        esc(fix.date) +
-        "</span>" +
-        "<span>·</span>" +
-        '<span class="coupon-time-pill">' +
-        esc(fix.time) +
-        "</span>" +
-        "</div>" +
-        "</div>" +
-        '<div class="coupon-card-teams">' +
-        '<div class="coupon-team home">' +
-        '<div class="coupon-team-row home">' +
-        '<span class="coupon-team-name">' +
-        esc(home) +
-        "</span>" +
-        getTeamBadgeHtml(home, "coupon-team-badge") +
-        "</div>" +
-        '<span class="coupon-team-sub">' +
-        homeSub +
-        "</span>" +
-        "</div>" +
-        '<span class="coupon-vs">VS</span>' +
-        '<div class="coupon-team away">' +
-        '<div class="coupon-team-row away">' +
-        getTeamBadgeHtml(away, "coupon-team-badge") +
-        '<span class="coupon-team-name">' +
-        esc(away) +
-        "</span>" +
-        "</div>" +
-        '<span class="coupon-team-sub">' +
-        awaySub +
-        "</span>" +
-        "</div>" +
-        "</div>" +
-        '<div class="coupon-xg-strip">' +
-        '<div class="coupon-xg-labels">' +
-        '<span>Model xG: <strong class="coupon-xg-val">' +
-        pred.lambda +
-        "</strong></span>" +
-        "<span>" +
-        (pred.h2hLen > 0 ? pred.h2hLen + " H2H meetings" : "Form Baseline") +
-        "</span>" +
-        '<span>Model xG: <strong class="coupon-xg-val" style="color:var(--neon-purple);">' +
-        pred.mu +
-        "</strong></span>" +
-        "</div>" +
-        '<div class="coupon-xg-bar-container" title="Expected Goal Probabilities (Home ' +
-        pred.probH +
-        "% | Draw " +
-        pred.probD +
-        "% | Away " +
-        pred.probA +
-        '%)">' +
-        '<div class="coupon-xg-bar-home" style="width:' +
-        pred.probH +
-        '%;"></div>' +
-        '<div class="coupon-xg-bar-draw" style="width:' +
-        pred.probD +
-        '%;"></div>' +
-        '<div class="coupon-xg-bar-away" style="width:' +
-        pred.probA +
-        '%;"></div>' +
-        "</div>" +
-        "</div>" +
-        '<div class="coupon-sub-metrics">' +
-        '<div class="coupon-sub-metric" title="Historical probability of at least 1 goal scored in the first half">' +
-        '<span class="sub-metric-dot' +
-        (htGoalPct !== null && htGoalPct >= 70 ? " high" : "") +
-        '"></span>' +
-        '<span class="sub-metric-label">1H Goal:</span>' +
-        '<strong class="sub-metric-val' +
-        (htGoalPct !== null && htGoalPct >= 70 ? " high" : "") +
-        '">' +
-        (htGoalPct !== null ? htGoalPct + "%" : "—") +
-        "</strong>" +
-        "</div>" +
-        '<span class="sub-metric-divider">·</span>' +
-        '<div class="coupon-sub-metric" title="Model probability of Over 1.5 First-Half Goals (2+ HT goals) · Exp 1H: ' +
-        (pred.lambda1H != null ? pred.lambda1H.toFixed(2) : "—") +
-        'g">' +
-        '<span class="sub-metric-dot' +
-        (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
-        '"></span>' +
-        '<span class="sub-metric-label">1H O1.5:</span>' +
-        '<strong class="sub-metric-val' +
-        (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
-        '">' +
-        (htO15Pct !== null ? htO15Pct + "%" : "—") +
-        "</strong>" +
-        "</div>" +
-        '<span class="sub-metric-divider">·</span>' +
-        '<div class="coupon-sub-metric" title="Self-learning Both Teams to Score (Yes) probability">' +
-        '<span class="sub-metric-dot' +
-        (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH ? " high" : "") +
-        '"></span>' +
-        '<span class="sub-metric-label">BTTS:</span>' +
-        '<strong class="sub-metric-val' +
-        (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH ? " high" : "") +
-        '">' +
-        (bttsPct !== null ? bttsPct + "%" : "—") +
-        "</strong>" +
-        "</div>" +
-        '<span class="sub-metric-divider">·</span>' +
-        '<div class="coupon-sub-metric" title="Historical probability of 10 or more total match corners">' +
-        '<span class="sub-metric-dot' +
-        (c10Pct !== null && c10Pct >= 55 ? " high-alt" : "") +
-        '"></span>' +
-        '<span class="sub-metric-label">10+ Crn:</span>' +
-        '<strong class="sub-metric-val' +
-        (c10Pct !== null && c10Pct >= 55 ? " high-alt" : "") +
-        '">' +
-        (c10Pct !== null ? c10Pct + "%" : "—") +
-        "</strong>" +
-        "</div>" +
-        "</div>" +
-        '<div class="coupon-outcomes-grid">' +
-        '<button class="coupon-outcome-btn' +
-        (isSelectedH ? " active" : "") +
-        '" data-action="toggle-leg" data-mid="' +
-        esc(matchId) +
-        '" data-pick="1" data-home="' +
-        esc(home) +
-        '" data-away="' +
-        esc(away) +
-        '" data-lg="' +
-        esc(fix.league) +
-        '" data-date="' +
-        esc(fix.date) +
-        '" data-time="' +
-        esc(fix.time) +
-        '" data-prob="' +
-        pred.probH +
-        '" data-odds="' +
-        (pred.oddsH || "") +
-        '" data-fair="' +
-        pred.fairOddsH +
-        '">' +
-        '<span class="outcome-pick-label"><span class="outcome-pick-full">1 · Home Win</span><span class="outcome-pick-short">1 · Home</span></span>' +
-        '<span class="outcome-prob">' +
-        pred.probH +
-        "%</span>" +
-        '<div class="outcome-odds-strip">' +
-        oddsHDisplay +
-        "</div>" +
-        edgeHHtml +
-        "</button>" +
-        '<button class="coupon-outcome-btn' +
-        (isSelectedD ? " active" : "") +
-        '" data-action="toggle-leg" data-mid="' +
-        esc(matchId) +
-        '" data-pick="X" data-home="' +
-        esc(home) +
-        '" data-away="' +
-        esc(away) +
-        '" data-lg="' +
-        esc(fix.league) +
-        '" data-date="' +
-        esc(fix.date) +
-        '" data-time="' +
-        esc(fix.time) +
-        '" data-prob="' +
-        pred.probD +
-        '" data-odds="' +
-        (pred.oddsD || "") +
-        '" data-fair="' +
-        pred.fairOddsD +
-        '">' +
-        '<span class="outcome-pick-label"><span class="outcome-pick-full">X · Draw</span><span class="outcome-pick-short">X · Draw</span></span>' +
-        '<span class="outcome-prob">' +
-        pred.probD +
-        "%</span>" +
-        '<div class="outcome-odds-strip">' +
-        oddsDDisplay +
-        "</div>" +
-        edgeDHtml +
-        "</button>" +
-        '<button class="coupon-outcome-btn' +
-        (isSelectedA ? " active" : "") +
-        '" data-action="toggle-leg" data-mid="' +
-        esc(matchId) +
-        '" data-pick="2" data-home="' +
-        esc(home) +
-        '" data-away="' +
-        esc(away) +
-        '" data-lg="' +
-        esc(fix.league) +
-        '" data-date="' +
-        esc(fix.date) +
-        '" data-time="' +
-        esc(fix.time) +
-        '" data-prob="' +
-        pred.probA +
-        '" data-odds="' +
-        (pred.oddsA || "") +
-        '" data-fair="' +
-        pred.fairOddsA +
-        '">' +
-        '<span class="outcome-pick-label"><span class="outcome-pick-full">2 · Away Win</span><span class="outcome-pick-short">2 · Away</span></span>' +
-        '<span class="outcome-prob">' +
-        pred.probA +
-        "%</span>" +
-        '<div class="outcome-odds-strip">' +
-        oddsADisplay +
-        "</div>" +
-        edgeAHtml +
-        "</button>" +
-        "</div>" +
-        "</div>"
-      );
-    }
-
-    // Build Match Cards HTML
-    var cardsHtml = "";
-    if (filtered.length === 0) {
-      cardsHtml =
-        '<div class="empty-state"><h3>No matches found</h3><p>Try clearing or modifying your search or league filter.</p></div>';
-    } else {
-      // 1. Identify Model Standouts for Hot Picks Section
-      var scoredPicks = [];
-      filtered.forEach(function (fix) {
-        var home = fix.home;
-        var away = fix.away;
-        var matchId = (fix.date || "") + "_" + home + "_" + away;
-        var h2h = getH2HAtHome(home, away);
-        var pred = predictMatchOutright(home, away, h2h, fix.odds, {
-          league: fix.league,
-          fixDate: fix.date,
-          aiPred: fix.ai_pred,
-          apiH2H: fix.api_h2h,
-          derby: fix.derby,
-          inj: fix.inj,
-        });
-
-        var candidates = [
-          {
-            pick: "1",
-            label: "Home Win (" + home + ")",
-            prob: pred.probH,
-            odds: pred.oddsH,
-            fair: pred.fairOddsH,
-            edge: pred.edgeH || 0,
-          },
-          {
-            pick: "X",
-            label: "Draw",
-            prob: pred.probD,
-            odds: pred.oddsD,
-            fair: pred.fairOddsD,
-            edge: pred.edgeD || 0,
-          },
-          {
-            pick: "2",
-            label: "Away Win (" + away + ")",
-            prob: pred.probA,
-            odds: pred.oddsA,
-            fair: pred.fairOddsA,
-            edge: pred.edgeA || 0,
-          },
-        ];
-
-        candidates.sort(function (a, b) {
-          var scoreA = a.prob + (a.edge > 0 ? a.edge * 1.5 : 0);
-          var scoreB = b.prob + (b.edge > 0 ? b.edge * 1.5 : 0);
-          return scoreB - scoreA;
-        });
-
-        var top = candidates[0];
-        var score = top.prob + (top.edge > 0 ? top.edge * 2 : 0);
-        if (top.prob >= 48 || top.edge >= 3.5) {
-          scoredPicks.push({
-            fix: fix,
-            matchId: matchId,
-            home: home,
-            away: away,
-            league: fix.league,
-            date: fix.date,
-            time: fix.time,
-            pick: top.pick,
-            pickLabel: top.label,
-            prob: top.prob,
-            odds: top.odds,
-            fair: top.fair,
-            edge: top.edge,
-            score: score,
-            h2h: h2h,
-            probHt05: pred.probHt05,
-            probHtO15: pred.probHtO15,
-            probBtts: pred.probBtts,
-            probC10: pred.probC10,
-            lambda1H: pred.lambda1H,
-          });
-        }
-      });
-
-      scoredPicks.sort(function (a, b) {
-        return b.score - a.score;
-      });
-
-      var hotPicks = scoredPicks.slice(0, 4);
-      var hotPicksHtml = "";
-      if (hotPicks.length > 0) {
-        hotPicksHtml =
-          '<div class="coupon-hot-picks-section">' +
-          '<div class="hot-picks-header">' +
-          '<span class="hot-picks-icon">&#128293;</span>' +
-          '<div class="hot-picks-title-group">' +
-          '<h3 class="hot-picks-title">HOT PICKS · MODEL STANDOUTS <span class="hot-picks-badge">ALGORITHMIC VALUE</span></h3>' +
-          '<span class="hot-picks-subtitle">Highest confidence match outcomes &amp; statistical value edges based on Poisson &amp; H2H modelling</span>' +
-          "</div>" +
-          "</div>" +
-          '<div class="hot-picks-grid">' +
-          hotPicks
-            .map(function (hp) {
-              var cur = getCouponLeg(hp.matchId);
-              var isSelected = cur && cur.pick === hp.pick;
-              var effectiveOdds = decimalToFractional(
-                hp.odds ? hp.odds : hp.fair,
-              );
-              var edgeTag =
-                hp.edge > 0
-                  ? '<span class="hot-pick-edge-tag" title="Model edge vs bookmaker odds">+' +
-                    hp.edge +
-                    "% Edge</span>"
-                  : "";
-              var htGoalPct =
-                hp.probHt05 != null
-                  ? Math.round(hp.probHt05)
-                  : calcFirstHalfGoalPct(hp.home, hp.away, hp.h2h);
-              var htO15Pct =
-                hp.probHtO15 != null ? Math.round(hp.probHtO15) : null;
-              var bttsPct =
-                hp.probBtts != null ? Math.round(hp.probBtts) : null;
-              var c10Pct =
-                hp.probC10 != null
-                  ? Math.round(hp.probC10)
-                  : calcCorners10PlusPct(hp.home, hp.away, hp.h2h);
-
-              return (
-                '<div class="hot-pick-card' +
-                (isSelected ? " has-selected" : "") +
-                '" data-match-id="' +
-                esc(hp.matchId) +
-                '">' +
-                '<div class="hot-pick-card-top">' +
-                '<span class="hot-pick-league">' +
-                getLeagueCrestHtml(hp.league, "hot-pick-league-logo") +
-                "<span>" +
-                esc(hp.league) +
-                "</span></span>" +
-                '<span class="hot-pick-date">' +
-                esc(hp.date) +
-                " · " +
-                esc(hp.time) +
-                "</span>" +
-                "</div>" +
-                '<div class="hot-pick-match">' +
-                esc(hp.home) +
-                " vs " +
-                esc(hp.away) +
-                "</div>" +
-                '<div class="hot-pick-recommendation">' +
-                '<div class="hot-pick-selection-title">' +
-                '&#9654; <span class="hot-pick-selection-name">' +
-                esc(hp.pickLabel) +
-                "</span>" +
-                "</div>" +
-                '<div class="hot-pick-metrics-row">' +
-                '<strong style="color:var(--neon-cyan);">' +
-                hp.prob +
-                "%</strong>" +
-                edgeTag +
-                "</div>" +
-                "</div>" +
-                '<div class="coupon-sub-metrics" style="padding: 4px 8px; font-size: 0.68rem;">' +
-                '<div class="coupon-sub-metric">' +
-                '<span class="sub-metric-dot' +
-                (htGoalPct !== null && htGoalPct >= 70 ? " high" : "") +
-                '"></span>' +
-                '<span class="sub-metric-label">1H:</span> ' +
-                '<strong class="sub-metric-val' +
-                (htGoalPct !== null && htGoalPct >= 70 ? " high" : "") +
-                '">' +
-                (htGoalPct !== null ? htGoalPct + "%" : "—") +
-                "</strong>" +
-                "</div>" +
-                '<span class="sub-metric-divider">·</span>' +
-                '<div class="coupon-sub-metric" title="Over 1.5 First-Half Goals probability">' +
-                '<span class="sub-metric-dot' +
-                (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
-                '"></span>' +
-                '<span class="sub-metric-label">O1.5:</span> ' +
-                '<strong class="sub-metric-val' +
-                (htO15Pct !== null && htO15Pct >= 45 ? " high" : "") +
-                '">' +
-                (htO15Pct !== null ? htO15Pct + "%" : "—") +
-                "</strong>" +
-                "</div>" +
-                '<span class="sub-metric-divider">·</span>' +
-                '<div class="coupon-sub-metric" title="Both Teams to Score (Yes) probability">' +
-                '<span class="sub-metric-dot' +
-                (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH
-                  ? " high"
-                  : "") +
-                '"></span>' +
-                '<span class="sub-metric-label">BTTS:</span> ' +
-                '<strong class="sub-metric-val' +
-                (bttsPct !== null && bttsPct >= BTTS_PICK_THRESH
-                  ? " high"
-                  : "") +
-                '">' +
-                (bttsPct !== null ? bttsPct + "%" : "—") +
-                "</strong>" +
-                "</div>" +
-                '<span class="sub-metric-divider">·</span>' +
-                '<div class="coupon-sub-metric">' +
-                '<span class="sub-metric-dot' +
-                (c10Pct !== null && c10Pct >= 55 ? " high-alt" : "") +
-                '"></span>' +
-                '<span class="sub-metric-label">10+ Cnr:</span> ' +
-                '<strong class="sub-metric-val' +
-                (c10Pct !== null && c10Pct >= 55 ? " high-alt" : "") +
-                '">' +
-                (c10Pct !== null ? c10Pct + "%" : "—") +
-                "</strong>" +
-                "</div>" +
-                "</div>" +
-                '<button class="hot-pick-btn' +
-                (isSelected ? " active" : "") +
-                '" data-action="toggle-leg" data-mid="' +
-                esc(hp.matchId) +
-                '" data-pick="' +
-                hp.pick +
-                '" data-home="' +
-                esc(hp.home) +
-                '" data-away="' +
-                esc(hp.away) +
-                '" data-lg="' +
-                esc(hp.league) +
-                '" data-date="' +
-                esc(hp.date) +
-                '" data-time="' +
-                esc(hp.time) +
-                '" data-prob="' +
-                hp.prob +
-                '" data-odds="' +
-                (hp.odds || "") +
-                '" data-fair="' +
-                hp.fair +
-                '">' +
-                (isSelected
-                  ? "&#10003; Added to Slip"
-                  : "+ Add Pick @ " + effectiveOdds) +
-                "</button>" +
-                "</div>"
-              );
-            })
-            .join("") +
-          "</div>" +
-          "</div>";
-      }
-
-      // 2. Group matches by League with Collapsible Sections
-      var groups = {};
-      var leaguesOrder = [];
-      filtered.forEach(function (fix) {
-        if (!groups[fix.league]) {
-          groups[fix.league] = [];
-          leaguesOrder.push(fix.league);
-        }
-        groups[fix.league].push(fix);
-      });
-
-      var isMobile = window.matchMedia("(max-width: 768px)").matches;
-      var initialCollapse = isMobile ? " collapsed" : "";
-
-      var leaguesHtml = leaguesOrder
-        .map(function (lg, idx) {
-          var list = groups[lg];
-          var leagueCards = list.map(renderCouponCard).join("");
-          return (
-            '<section class="league-section' +
-            initialCollapse +
-            '" style="animation-delay:' +
-            idx * 30 +
-            'ms">' +
-            '<div class="league-header" role="button" tabindex="0" aria-label="Toggle ' +
-            esc(lg) +
-            '">' +
-            '<div class="league-title-group">' +
-            getLeagueCrestHtml(lg, "league-header-logo") +
-            '<h2 class="league-name">' +
-            esc(lg) +
-            "</h2>" +
-            "</div>" +
-            '<span class="league-badge">' +
-            list.length +
-            (list.length === 1 ? " match" : " matches") +
-            "</span>" +
-            '<span class="league-toggle">&#9660;</span>' +
-            "</div>" +
-            '<div class="league-body">' +
-            '<div class="coupon-matches-grid">' +
-            leagueCards +
-            "</div>" +
-            "</div>" +
-            "</section>"
-          );
-        })
-        .join("");
-
-      cardsHtml = hotPicksHtml + leaguesHtml;
-    }
-
-    var metrics = computeCouponAccumulator();
-    var slipHtml = renderCouponSlipHtml(metrics, false);
     var mobileBarHtml = renderCouponMobileBarHtml(metrics);
-
     var slipDialog = document.getElementById("coupon-slip-dialog");
     if (slipDialog && FootyDialogs.isOpen(slipDialog)) {
       if (COUPON_SLIP.length === 0) {
@@ -6958,25 +8402,12 @@ const FootyTextScale = (function () {
 
     $main.innerHTML =
       '<div class="coupon-container">' +
-      '<div class="coupon-header-panel">' +
-      '<div class="coupon-title-row">' +
-      '<div class="coupon-headline">' +
-      "<span>Data-Driven Coupon & Bet Builder</span>" +
-      '<span class="coupon-headline-pill">POISSON &amp; H2H PREDICTIVE LOGIC</span>' +
-      "</div>" +
-      "</div>" +
-      '<p class="coupon-subtext">' +
-      "Outright win probabilities are computed using <strong>bivariate Poisson goal distributions</strong> based on historical venue attack/defense rates, calibrated against <strong>empirical head-to-head records</strong>. Add selections to calculate cumulative accumulator probabilities, fair fractional odds, and expected payouts." +
-      "</p>" +
-      "</div>" +
-      '<div class="coupon-layout">' +
-      '<div class="coupon-matches-column">' +
-      cardsHtml +
-      "</div>" +
-      '<div class="coupon-slip-column" id="coupon-slip-column">' +
-      slipHtml +
-      "</div>" +
-      "</div>" +
+      '<section class="coupon-overview-section" id="coupon-overview-section" aria-label="My Selections Decision Overview">' +
+      renderCouponOverviewInnerHtml(cache, metrics) +
+      "</section>" +
+      '<section class="coupon-hot-picks-section coupon-standouts-section" id="coupon-standouts-section" aria-label="Hot Picks and Model Standouts">' +
+      renderCouponStandoutsInnerHtml(cache) +
+      "</section>" +
       '<div id="coupon-mobile-bar-wrap">' +
       mobileBarHtml +
       "</div>" +
@@ -7230,23 +8661,6 @@ const FootyTextScale = (function () {
 
     const baseFiltered = rawFixtures.filter((fix) => {
       if (fLeague && fix.league !== fLeague) return false;
-      if (isCup) {
-        const h = fix.home.toLowerCase();
-        const a = fix.away.toLowerCase();
-
-        if (fTeam) {
-          const matchHome = h.includes(fTeam);
-          const matchAway = a.includes(fTeam);
-          if (!matchHome && !matchAway) return false;
-        }
-
-        if (fOpp) {
-          const matchHome = h.includes(fOpp);
-          const matchAway = a.includes(fOpp);
-          if (!matchHome && !matchAway) return false;
-        }
-      }
-
       return true;
     });
 
@@ -7311,17 +8725,13 @@ const FootyTextScale = (function () {
       );
     }
 
-    // Pre-league-filter counts for Cup Competition Badge Groups so switching
-    // between UCL / UEL / UECL / domestic cups keeps every badge count visible.
+    // Pre-league-filter counts for Cup Competition Filter Dropdown so switching
+    // between UCL / UEL / UECL / domestic cups keeps every competition's live count visible.
     const cupUpcomingCounts = {};
     let cupUpcomingTotal = 0;
     if (isCup) {
       rawFixtures.forEach((fix) => {
         if (fTodayOnly && fix.date !== _todayStr) return;
-        const h = fix.home.toLowerCase();
-        const a = fix.away.toLowerCase();
-        if (fTeam && !h.includes(fTeam) && !a.includes(fTeam)) return;
-        if (fOpp && !h.includes(fOpp) && !a.includes(fOpp)) return;
         const k = fix.league || "";
         if (!k) return;
         cupUpcomingCounts[k] = (cupUpcomingCounts[k] || 0) + 1;
@@ -7417,7 +8827,7 @@ const FootyTextScale = (function () {
 
     // Cup Fixtures view switch: Upcoming Ties vs Completed Results & Model Insights
     let cupSubNavHtml = "";
-    let cupBadgeGroupsHtml = "";
+    let cupFilterBarHtml = "";
     const cupCompList =
       isCup && C && Array.isArray(C.competitions) ? C.competitions : [];
     if (isCup) {
@@ -7432,12 +8842,14 @@ const FootyTextScale = (function () {
         `</button>` +
         `</div>`;
       if (upActive && cupCompList.length) {
-        cupBadgeGroupsHtml = renderCupBadgeGroupsHtml(
+        cupFilterBarHtml = renderCupFilterBarHtml(
           cupCompList,
           cupUpcomingCounts,
           cupUpcomingTotal,
           fLeague,
+          filtered.length,
           "upcoming",
+          fTodayOnly,
         );
       }
     }
@@ -7446,48 +8858,49 @@ const FootyTextScale = (function () {
       const cupCompletedCounts = {};
       let cupCompletedTotal = 0;
       rawCupResults.forEach((r) => {
-        const h = (r.home || "").toLowerCase();
-        const a = (r.away || "").toLowerCase();
-        if (fTeam && !h.includes(fTeam) && !a.includes(fTeam)) return;
-        if (fOpp && !h.includes(fOpp) && !a.includes(fOpp)) return;
         const k = r.comp || "";
         if (!k) return;
         cupCompletedCounts[k] = (cupCompletedCounts[k] || 0) + 1;
         cupCompletedTotal++;
       });
-      const completedBadgesHtml = cupCompList.length
-        ? renderCupBadgeGroupsHtml(
+      const completedVisibleCount = fLeague
+        ? cupCompletedCounts[fLeague] || 0
+        : cupCompletedTotal;
+      const completedFilterBarHtml = cupCompList.length
+        ? renderCupFilterBarHtml(
             cupCompList,
             cupCompletedCounts,
             cupCompletedTotal,
             fLeague,
+            completedVisibleCount,
             "completed",
+            false,
           )
         : "";
       $main.innerHTML =
+        completedFilterBarHtml +
         cupSubNavHtml +
-        completedBadgesHtml +
         renderCupCompletedPanel(rawCupResults);
+      bindFixturesLeagueBarEvents();
       bindCupSubNavEvents();
       return;
     }
 
     if (!filtered.length) {
-      const resetLeagueBtnHtml =
-        !isCup && fLeague
-          ? '<button type="button" class="fixtures-league-empty-reset" id="btn-empty-clear-fixtures-league">Show All Leagues</button>'
-          : "";
+      const resetLeagueBtnHtml = fLeague
+        ? `<button type="button" class="fixtures-league-empty-reset" id="btn-empty-clear-fixtures-league">${isCup ? "Show All Cups" : "Show All Leagues"}</button>`
+        : "";
       $main.innerHTML =
+        cupFilterBarHtml +
         cupSubNavHtml +
-        cupBadgeGroupsHtml +
         fixturesLeagueBarHtml +
         (!isCup && fDrawOnly
           ? `<div class="empty-state"><h2>No draw potential matches</h2><p>No fixtures match the Draw Potential criteria (Draw % &ge; 25% with similar 26/27 xG &amp; xGA) in the current filters.</p>${resetLeagueBtnHtml}</div>`
           : fTodayOnly
             ? `<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p>${resetLeagueBtnHtml}</div>`
-            : `<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the team or competition filter.</p>${resetLeagueBtnHtml}</div>`);
+            : `<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the competition filter.</p>${resetLeagueBtnHtml}</div>`);
+      bindFixturesLeagueBarEvents();
       if (isCup) bindCupSubNavEvents();
-      if (!isCup) bindFixturesLeagueBarEvents();
       return;
     }
 
@@ -7581,12 +8994,12 @@ const FootyTextScale = (function () {
     });
 
     $main.innerHTML =
+      cupFilterBarHtml +
       cupSubNavHtml +
-      cupBadgeGroupsHtml +
       fixturesLeagueBarHtml +
       parts.join("");
+    bindFixturesLeagueBarEvents();
     if (isCup) bindCupSubNavEvents();
-    if (!isCup) bindFixturesLeagueBarEvents();
     if (showTodaySection) bindTodayFixturesEvents();
   }
 
@@ -7727,6 +9140,106 @@ const FootyTextScale = (function () {
     if ($emptyClearBtn) $emptyClearBtn.addEventListener("click", clearLeague);
   }
 
+  function renderCupFilterBarHtml(
+    allComps,
+    countsMap,
+    totalCount,
+    activeComp,
+    visibleCount,
+    modeLabel,
+    todayOnly,
+  ) {
+    const ordered = allComps
+      .slice()
+      .sort((a, b) => getCupCompMeta(a).order - getCupCompMeta(b).order);
+    if (activeComp && !ordered.includes(activeComp)) {
+      ordered.push(activeComp);
+    }
+    const euroComps = ordered.filter(
+      (name) => getCupCompMeta(name).group === "europe",
+    );
+    const domComps = ordered.filter(
+      (name) => getCupCompMeta(name).group !== "europe",
+    );
+
+    const renderOption = (compName) => {
+      const cnt = countsMap[compName] || 0;
+      const logoUrl =
+        typeof LEAGUE_LOGOS !== "undefined" && LEAGUE_LOGOS
+          ? LEAGUE_LOGOS[compName]
+          : null;
+      const crestHtml = logoUrl
+        ? `<img class="fixtures-league-opt-crest" src="${esc(logoUrl)}" alt="" width="18" height="18" decoding="async">`
+        : "";
+      return (
+        `<option value="${esc(compName)}"${activeComp === compName ? " selected" : ""}>` +
+        crestHtml +
+        `<span class="fixtures-league-opt-name">${esc(compName)}</span>` +
+        `<span class="fixtures-league-opt-count"> (${cnt})</span>` +
+        `</option>`
+      );
+    };
+
+    const allOptionHtml =
+      `<option value=""${!activeComp ? " selected" : ""}>` +
+      `<svg class="fixtures-league-opt-globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>` +
+      `<span class="fixtures-league-opt-name">All Cup Competitions</span>` +
+      `<span class="fixtures-league-opt-count"> (${totalCount})</span>` +
+      `</option>`;
+
+    const optgroupsHtml =
+      (euroComps.length
+        ? `<optgroup label="UEFA Europe">${euroComps.map(renderOption).join("")}</optgroup>`
+        : "") +
+      (domComps.length
+        ? `<optgroup label="Domestic Cups">${domComps.map(renderOption).join("")}</optgroup>`
+        : "");
+
+    const activeCompsWithMatches = ordered.filter(
+      (c) => (countsMap[c] || 0) > 0,
+    ).length;
+    const isCompleted = modeLabel === "completed";
+    const nounSingular = isCompleted ? "result" : "tie";
+    const nounPlural = isCompleted ? "results" : "ties";
+    const scopeSuffix = !isCompleted && todayOnly ? " &middot; Today" : "";
+
+    const summaryHtml = activeComp
+      ? `Showing <strong>${esc(activeComp)}</strong> &middot; ${visibleCount} ${visibleCount === 1 ? nounSingular : nounPlural}${scopeSuffix}`
+      : `${activeCompsWithMatches} ${activeCompsWithMatches === 1 ? "cup" : "cups"} &middot; ${totalCount} ${totalCount === 1 ? nounSingular : nounPlural}${scopeSuffix}`;
+
+    const clearBtnHtml = activeComp
+      ? `<button type="button" class="fixtures-league-clear-btn" id="btn-clear-fixtures-league" aria-label="Clear cup filter and show all competitions">` +
+        `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>` +
+        `<span>All Cups</span>` +
+        `</button>`
+      : "";
+
+    return (
+      `<section class="fixtures-league-bar${activeComp ? " is-filtered" : ""}" id="fixtures-league-bar" aria-label="Cup competition filter">` +
+      `<div class="fixtures-league-bar-info">` +
+      `<span class="fixtures-league-bar-icon" aria-hidden="true">` +
+      `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>` +
+      `</span>` +
+      `<div class="fixtures-league-bar-text">` +
+      `<label class="fixtures-league-label" for="fixtures-league-select">Cup Filter</label>` +
+      `<span class="fixtures-league-summary">${summaryHtml}</span>` +
+      `</div>` +
+      `</div>` +
+      `<div class="fixtures-league-bar-controls">` +
+      `<div class="fixtures-league-select-wrap">` +
+      `<select class="fixtures-league-select" id="fixtures-league-select" name="cup-competition">` +
+      `<button type="button"><selectedcontent></selectedcontent></button>` +
+      allOptionHtml +
+      optgroupsHtml +
+      `</select>` +
+      `<svg class="fixtures-league-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>` +
+      `</div>` +
+      clearBtnHtml +
+      `</div>` +
+      `</section>`
+    );
+  }
+
   function renderCupBadgeGroupsHtml(
     allComps,
     countsMap,
@@ -7834,10 +9347,6 @@ const FootyTextScale = (function () {
   function renderCupCompletedPanel(allResults) {
     const filtered = allResults.filter((r) => {
       if (fLeague && r.comp !== fLeague) return false;
-      const h = (r.home || "").toLowerCase();
-      const a = (r.away || "").toLowerCase();
-      if (fTeam && !h.includes(fTeam) && !a.includes(fTeam)) return false;
-      if (fOpp && !h.includes(fOpp) && !a.includes(fOpp)) return false;
       return true;
     });
 

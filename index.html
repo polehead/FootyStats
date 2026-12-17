@@ -616,6 +616,138 @@
       aria-label="Bet Slip"
     ></dialog>
 
+    <!-- Add Fixture Picker Modal Dialog (Coupon Hub) -->
+    <dialog
+      id="coupon-picker-dialog"
+      class="coupon-picker-dialog"
+      closedby="any"
+      aria-labelledby="coupon-picker-title"
+    >
+      <div class="coupon-picker-sheet">
+        <div class="coupon-picker-head">
+          <div class="coupon-picker-head-text">
+            <h2 class="coupon-picker-title" id="coupon-picker-title">
+              Add Fixtures to Overview
+            </h2>
+            <p class="coupon-picker-sub" id="coupon-picker-sub">
+              Search domestic &amp; cup fixtures and select any outcome or market
+            </p>
+          </div>
+          <button
+            type="button"
+            class="coupon-picker-close-btn"
+            id="coupon-picker-close-btn"
+            data-action="close-coupon-picker"
+            aria-label="Close fixture picker"
+          >
+            &#10005;
+          </button>
+        </div>
+        <div class="coupon-picker-controls">
+          <div class="coupon-picker-search-row">
+            <label class="sr-only" for="coupon-picker-search"
+              >Search teams or competitions</label
+            >
+            <input
+              type="search"
+              id="coupon-picker-search"
+              class="coupon-picker-search"
+              placeholder="Search team or competition (e.g. Arsenal, UCL, Eerste Divisie)..."
+              autocomplete="off"
+              autofocus
+            />
+          </div>
+          <div class="coupon-picker-filter-row">
+            <div
+              class="coupon-picker-scope"
+              role="group"
+              aria-label="Competition scope"
+            >
+              <button
+                type="button"
+                class="coupon-picker-scope-btn active"
+                data-picker-scope="all"
+                aria-pressed="true"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="coupon-picker-scope-btn"
+                data-picker-scope="leagues"
+                aria-pressed="false"
+              >
+                Leagues
+              </button>
+              <button
+                type="button"
+                class="coupon-picker-scope-btn"
+                data-picker-scope="cups"
+                aria-pressed="false"
+              >
+                Cups
+              </button>
+            </div>
+            <label class="sr-only" for="coupon-picker-league"
+              >Filter by competition</label
+            >
+            <div class="coupon-picker-league-wrap">
+              <select
+                id="coupon-picker-league"
+                class="coupon-picker-league-select"
+                name="coupon-picker-league"
+              >
+                <button type="button">
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="">All Competitions</option>
+              </select>
+              <svg
+                class="fixtures-league-chevron"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+            <button
+              type="button"
+              id="coupon-picker-today-btn"
+              class="coupon-picker-today-btn"
+              aria-pressed="false"
+            >
+              Today Only
+            </button>
+          </div>
+        </div>
+        <div
+          class="coupon-picker-list"
+          id="coupon-picker-list"
+          role="region"
+          aria-label="Available fixtures"
+        ></div>
+        <div class="coupon-picker-footer">
+          <span class="coupon-picker-count" id="coupon-picker-count"
+            >0 selected</span
+          >
+          <button
+            type="button"
+            class="coupon-picker-done-btn"
+            data-action="close-coupon-picker"
+          >
+            Done &amp; Review Overview
+          </button>
+        </div>
+      </div>
+    </dialog>
+
     <!-- Mobile Navigation Bottom Sheet Dialog -->
     <dialog
       id="mobile-nav-dialog"
