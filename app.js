@@ -4572,9 +4572,33 @@ const FootyTextScale = (function () {
   })();
 
   // ── Events ────────────────────────────────────────────────────
+  function triggerPageSwitchAnimation() {
+    if (!$main) return;
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      $main.classList.remove("page-switch-enter");
+      return;
+    }
+    $main.classList.remove("page-switch-enter");
+    void $main.offsetWidth;
+    $main.classList.add("page-switch-enter");
+  }
+
   function bindEvents() {
+    if ($main) {
+      const clearPageSwitchAnim = (e) => {
+        if (e.target !== $main) return;
+        $main.classList.remove("page-switch-enter");
+      };
+      $main.addEventListener("animationend", clearPageSwitchAnim);
+      $main.addEventListener("animationcancel", clearPageSwitchAnim);
+    }
+
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const prevTab = activeTab;
         const prevIsCup = activeTab === "cups";
         document.querySelectorAll(".tab-btn").forEach((b) => {
           b.classList.remove("active");
@@ -4602,6 +4626,9 @@ const FootyTextScale = (function () {
           btn.scrollIntoView({ block: "nearest", inline: "nearest" });
         }
         render();
+        if (prevTab !== activeTab) {
+          triggerPageSwitchAnimation();
+        }
       });
     });
 

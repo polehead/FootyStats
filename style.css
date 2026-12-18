@@ -783,6 +783,13 @@ body::before {
   padding: 0 var(--space-lg) var(--space-2xl);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .main-content.page-switch-enter {
+    transform-origin: center top;
+    animation: fadeIn 0.3s var(--ease-out);
+  }
+}
+
 /* ── League section ──────────────────────────────────────────────── */
 .league-section {
   margin-bottom: var(--space-xl);
@@ -3277,7 +3284,6 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-  animation: fadeIn 0.3s var(--ease-out);
 }
 
 /* Top coupon introduction & stats strip */
