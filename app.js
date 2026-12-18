@@ -3605,10 +3605,16 @@ const FootyTextScale = (function () {
 
     var overviewHost = document.getElementById("coupon-overview-section");
     if (overviewHost) {
+      overviewHost.classList.toggle("has-selections", COUPON_SLIP.length > 0);
       overviewHost.innerHTML = renderCouponOverviewInnerHtml(
         getCouponFeedCache(),
         metrics,
       );
+    }
+
+    var zoneDivider = document.getElementById("coupon-zone-divider");
+    if (zoneDivider) {
+      zoneDivider.hidden = COUPON_SLIP.length === 0;
     }
 
     var slipCol = document.getElementById("coupon-slip-column");
@@ -4238,7 +4244,7 @@ const FootyTextScale = (function () {
       wins: { short: "Wins 2+", full: "Wins 2+ Goals" },
       corners: { short: "Corners", full: "10+ Corners" },
       custom: { short: "Custom", full: "Custom" },
-      coupon: { short: "Coupon", full: "Coupon" },
+      coupon: { short: "Hot Picks", full: "Hot Picks" },
     };
 
     let initialized = false;
@@ -7490,7 +7496,7 @@ const FootyTextScale = (function () {
     return (
       '<div tabindex="0" role="region" aria-labelledby="coupon-compare-caption" class="coupon-compare-wrap">' +
       '<table class="coupon-compare-table">' +
-      '<caption id="coupon-compare-caption" class="sr-only">Side-by-side decision overview of selected coupon fixtures</caption>' +
+      '<caption id="coupon-compare-caption" class="sr-only">Side-by-side decision overview of selected Hot Picks fixtures</caption>' +
       "<thead><tr>" +
       '<th scope="col">Fixture</th>' +
       '<th scope="col">Selection</th>' +
@@ -7528,9 +7534,9 @@ const FootyTextScale = (function () {
       (COUPON_SLIP.length === 1 ? " fixture" : " fixtures") +
       "</span>" +
       "</div>" +
-      '<div class="coupon-overview-actions">' +
       (hasLegs
-        ? '<div class="coupon-view-toggle" role="group" aria-label="Selections view mode">' +
+        ? '<div class="coupon-overview-actions">' +
+          '<div class="coupon-view-toggle" role="group" aria-label="Selections view mode">' +
           '<button type="button" class="coupon-view-btn' +
           (couponOverviewMode === "cards" ? " active" : "") +
           '" data-coupon-view-mode="cards" aria-pressed="' +
@@ -7543,10 +7549,10 @@ const FootyTextScale = (function () {
           '">Table</button>' +
           "</div>" +
           '<button type="button" class="coupon-action-btn is-copy" id="coupon-copy-btn" data-action="copy-slip">Copy Summary</button>' +
-          '<button type="button" class="coupon-action-btn is-clear" data-action="clear-slip">Clear All</button>'
+          '<button type="button" class="coupon-action-btn is-clear" data-action="clear-slip">Clear All</button>' +
+          '<button type="button" class="coupon-add-fixture-btn" data-action="open-coupon-picker">+ Add Fixture</button>' +
+          "</div>"
         : "") +
-      '<button type="button" class="coupon-add-fixture-btn" data-action="open-coupon-picker">+ Add Fixture</button>' +
-      "</div>" +
       "</div>";
 
     if (!hasLegs) {
@@ -7554,11 +7560,15 @@ const FootyTextScale = (function () {
         headerHtml +
         '<div class="coupon-overview-empty">' +
         '<div class="coupon-overview-empty-body">' +
-        "<h3>Build Your Match Decision Board</h3>" +
-        "<p>Add fixtures that interest you from domestic leagues or cup competitions to compare model probabilities, fair vs bookmaker odds, xG balance, BTTS, 1H goals, corners, injury flags, and weakest-leg risk in one overview.</p>" +
+        "<h3>Match Intelligence &amp; Analytics</h3>" +
+        '<p class="coupon-overview-empty-lead">Construct a personalised fixture analysis board to evaluate model forecasts, market efficiency and statistical performance across domestic leagues and cup competitions.</p>' +
+        "<p>Compare predictive probabilities, model-derived fair odds, bookmaker market prices, expected goals (xG), BTTS projections, first-half goal metrics, corner forecasts, injury impact and multi-leg exposure \u2014 all within a unified analytical dashboard.</p>" +
         '<div class="coupon-overview-empty-actions">' +
         '<button type="button" class="coupon-add-fixture-btn" data-action="open-coupon-picker">+ Add Fixtures Now</button>' +
-        '<span class="coupon-overview-empty-hint">Or pick any Model Standout below, or click 1 / X / 2 on Upcoming &amp; Cup Fixtures.</span>' +
+        "</div>" +
+        '<div class="coupon-overview-empty-hints">' +
+        '<p class="coupon-overview-empty-hint">Explore high-confidence model selections or assess upcoming fixtures using 1/X/2 outcome probabilities, statistical indicators and predictive strength ratings.</p>' +
+        '<p class="coupon-overview-empty-tagline">Data-driven insights. Probability-led analysis. Smarter decisions.</p>' +
         "</div>" +
         "</div>" +
         "</div>"
@@ -8071,7 +8081,9 @@ const FootyTextScale = (function () {
     return (
       '<div class="coupon-standouts-head">' +
       '<div class="hot-picks-header">' +
-      '<span class="hot-picks-icon" aria-hidden="true">&#128293;</span>' +
+      '<span class="hot-picks-icon" aria-hidden="true">' +
+      '<img class="hot-picks-icon-img" src="icons/hot-picks-emblem.png" alt="" width="52" height="52" decoding="async">' +
+      "</span>" +
       '<div class="hot-picks-title-group">' +
       '<h2 class="hot-picks-title">HOT PICKS &amp; MODEL STANDOUTS <span class="hot-picks-badge">MULTI-MARKET ENGINE</span></h2>' +
       '<span class="hot-picks-subtitle">Expanded domestic &amp; cup standouts across 1X2 Value, Confidence, BTTS, First-Half Goals, Corners, and Draw Signals</span>' +
@@ -8429,9 +8441,21 @@ const FootyTextScale = (function () {
 
     $main.innerHTML =
       '<div class="coupon-container">' +
-      '<section class="coupon-overview-section" id="coupon-overview-section" aria-label="My Selections Decision Overview">' +
+      '<section class="coupon-overview-section' +
+      (COUPON_SLIP.length > 0 ? " has-selections" : "") +
+      '" id="coupon-overview-section" aria-label="My Selections Decision Overview">' +
       renderCouponOverviewInnerHtml(cache, metrics) +
       "</section>" +
+      '<div class="coupon-zone-divider" id="coupon-zone-divider"' +
+      (COUPON_SLIP.length === 0 ? " hidden" : "") +
+      ">" +
+      '<span class="coupon-zone-divider-line" aria-hidden="true"></span>' +
+      '<span class="coupon-zone-divider-pill">' +
+      '<span class="coupon-zone-divider-dot" aria-hidden="true"></span>' +
+      "Discover More Picks" +
+      "</span>" +
+      '<span class="coupon-zone-divider-line" aria-hidden="true"></span>' +
+      "</div>" +
       '<section class="coupon-hot-picks-section coupon-standouts-section" id="coupon-standouts-section" aria-label="Hot Picks and Model Standouts">' +
       renderCouponStandoutsInnerHtml(cache) +
       "</section>" +
@@ -10738,7 +10762,7 @@ const FootyTextScale = (function () {
           t.prob +
           "%" +
           (t.odds ? " \u00b7 Market " + fracOdds : "") +
-          ' (click to add/remove from Coupon)">' +
+          ' (click to add/remove from Hot Picks)">' +
           '<span class="fmt-top"><span class="fmt-code">' +
           t.code +
           "</span>" +
@@ -10803,7 +10827,7 @@ const FootyTextScale = (function () {
       "<span>" +
       (isCup ? "1X2 (90m) &amp; Cup Model" : "1X2 Market &amp; Model") +
       "</span>" +
-      '<span class="fixture-market-hint">Click tile to add to coupon</span>' +
+      '<span class="fixture-market-hint">Click tile to add to Hot Picks</span>' +
       "</div>" +
       '<div class="fixture-market-grid">' +
       marketTilesHtml +
