@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-18T01:20:27Z",
+  "updated": "2026-12-18T15:43:43Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -1361,6 +1361,42 @@ var FOOTYCUPS = {
       }
     },
     {
+      "div": "ENL",
+      "league": "Carabao Cup",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "16:00",
+      "home": "Everton",
+      "away": "Man City",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 657419,
+      "round": 28,
+      "round_name": "Semifinals",
+      "venue": "Hill Dickinson Stadium"
+    },
+    {
+      "div": "ENL",
+      "league": "Carabao Cup",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "16:00",
+      "home": "Liverpool",
+      "away": "Crystal Palace",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 657420,
+      "round": 28,
+      "round_name": "Semifinals",
+      "venue": "Anfield"
+    },
+    {
       "div": "ITC",
       "league": "Coppa Italia",
       "is_cup": true,
@@ -1409,24 +1445,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 1",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 2.08,
-        "d": 3.56,
-        "a": 3.05
+        "h": 2.16,
+        "d": 3.54,
+        "a": 2.92
       },
       "event_id": 656578,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.52,
-        "no": 2.35
+        "yes": 1.51,
+        "no": 2.37
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.33,
+        "u15": 4.35,
         "o25": 1.59,
-        "u25": 2.2,
-        "o35": 2.48,
-        "u35": 1.47
+        "u25": 2.21,
+        "o35": 2.45,
+        "u35": 1.48
       },
       "venue": "Allianz Riviera",
       "inj": {
@@ -1439,16 +1475,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Nice host Toulouse in a Coupe de France shootout where the visitors might just have the edge.** Both sides are streaky heading into the holidays, but the xG tells a story the recent results don't quite capture. 🎄\n\nNice have won two of their last five but just suffered back-to-back losses to Lens and Marseille; they'll be without key defenders Mendy and Abergel through injury. Toulouse, meanwhile, sit a touch steadier at 2W-2D-1L and are coming off a thumping of Rennais on home turf.\n\nKey storylines:\n\n- **Nice's injury crisis** in defence could leave them vulnerable against Toulouse's compact 4-4-2 setup and direct approach.\n- **Toulouse's attacking intent** has shown teeth lately — the 3-2 win over Rennais proves they can strike on the counter, especially with Russell Rowe up front.\n- **Historical edge leans Nice** (21 wins to 17 in 56 meetings), but this feels like a moment for the visitors to upset the script.\n\nExpected lineups:\n\n- **OGC Nice**: Diouf, Mandza, Ndayishimiye, Abdelmonem, Seidu, Nkounkou, Witsel, Boudaoui, Amoura, Wahi, Clauss\n- **Toulouse**: Restes, Tapé, McKenzie, Koumbassa, Sigur, Oppong, Cásseres Jr., Jørgensen, Dønnum, Tengstedt, Russell Rowe\n\nPrediction:\n\n**Nice 1–2 Toulouse.** Toulouse's xG advantage and Nice's defensive fragility point to an upset in the south.",
       "ai_pred": {
         "res": "H",
-        "ph": 44.1,
+        "ph": 43.1,
         "pd": 25.8,
-        "pa": 30.2,
+        "pa": 31.1,
         "xhg": 1.2,
         "xag": 2.05,
-        "o25": 58.5,
-        "btts": 60.5,
+        "o25": 58.4,
+        "btts": 60.7,
         "c95": 49.7,
         "score": "1-2",
-        "conf": 0.44
+        "conf": 0.43
       }
     },
     {
@@ -1464,24 +1500,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 2.76,
+        "h": 2.6,
         "d": 3.27,
-        "a": 2.38
+        "a": 2.48
       },
       "event_id": 656579,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.7,
-        "no": 1.99
+        "yes": 1.74,
+        "no": 1.95
       },
       "ou": {
-        "o15": 1.28,
-        "u15": 3.32,
-        "o25": 1.88,
-        "u25": 1.8,
-        "o35": 3.19,
-        "u35": 1.3
+        "o15": 1.29,
+        "u15": 3.25,
+        "o25": 1.91,
+        "u25": 1.77,
+        "o35": 3.3,
+        "u35": 1.28
       },
       "venue": "Stade des Costieres",
       "funfacts": [
@@ -1492,16 +1528,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Coupe de France sneaker punch incoming.** Cannes are running hot in the lower leagues, and they're rolling into Nîmes looking like they might just pull off the cup upset. 🏟️\n\nNîmes have been choppy lately—wins over lower-league sides padded their recent form, but that loss to Marseille stung. Cannes, meanwhile, are unbeaten in five and absolutely clinical on the road (that 3-0 at Caen was nasty). The H2H leans Nîmes' way, but form tells a different story.\n\nKey storylines:\n\n- **Nîmes' home court**: Stade des Costieres should give them an edge, but their defensive organization has been shaky\n- **Cannes' away game**: Three wins in their last five have all come on the road; they thrive when underdog pressure is off\n- **Midfield battle**: **C. Benhamza** and **M. Diallo** anchor Nîmes; **O. Sidibé** and **A. M. N'Diaye** will probe for Cannes\n\nExpected lineups:\n\n- **Nîmes Olympique**: M. Salamone, P. Martinez, D. Doucouré, V. Pires, B. Toure, M. Diallo, C. Benhamza, M. Coulibaly, D. Diarra, K. Tlilli, S. Doumbouya\n- **AS Cannes**: Q. Beunardeau, C. Makutungu, L. Morante, L. Gueho, S. Corchia, O. Sidibé, A. M. N'Diaye, J. López, M. Noc, C. Goncalves, M. Die\n\nPrediction: **Nîmes 0–1 AS Cannes**. Cannes' clinical edge away from home gets the job done. ⚪",
       "ai_pred": {
         "res": "A",
-        "ph": 32.6,
-        "pd": 28.2,
-        "pa": 39.2,
+        "ph": 35.3,
+        "pd": 27.9,
+        "pa": 36.9,
         "xhg": 0.91,
-        "xag": 1.82,
-        "o25": 49.0,
-        "btts": 53.6,
-        "c95": 47.1,
+        "xag": 1.81,
+        "o25": 48.4,
+        "btts": 52.7,
+        "c95": 47.4,
         "score": "0-1",
-        "conf": 0.39
+        "conf": 0.37
       },
       "api_h2h": {
         "n": 2,
@@ -1540,23 +1576,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 2",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 1.64,
-        "d": 3.52,
-        "a": 5.09
+        "h": 1.65,
+        "d": 3.58,
+        "a": 4.88
       },
       "event_id": 656600,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.84,
-        "no": 1.84
+        "yes": 1.85,
+        "no": 1.83
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.37,
+        "u15": 3.36,
         "o25": 1.88,
         "u25": 1.82,
-        "o35": 3.16,
+        "o35": 3.17,
         "u35": 1.31
       },
       "venue": "Stade Auguste Delaune",
@@ -1566,14 +1602,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Reims hosting a pesky cup tie against lower-league Rouen — but the visitors have bite.** The hosts are absolutely rolling, while Rouen's scraped together two wins in five and frankly have no business being favorites here. 🔥\n\nReims come in white-hot with four wins in their last five, steamrolling opponents away from home. Rouen, meanwhile, are the definition of inconsistent — they can nick a goal (see their 1-0 at Le Puy), but they've also shipped three to La Roche-sur-Yon. Head-to-head? Reims own this fixture two-nil.\n\nKey storylines:\n\n- **Stade de Reims** riding an away-form high and chasing cup progression against a third-division outfit\n- **S. Dembele** and **S. Soumano** leading the attacking charge for the favorites\n- Rouen's **L. Tramoni** and **S. Traoré** need a spark in a system built to frustrate rather than dazzle\n\nExpected lineups:\n\n- **Stade de Reims**: T. Hülsmann, D. Guindo, S. Kotto, J. Mambuku, Y. Fofana, T. Leoni, M. Daramy, A. Tia, S. Dembele, S. Soumano\n- **FC Rouen**: A. Maraval, M. Borne, F. Mendy, C. Bassin, J. Gaspar, S. Diaby, I. Karamoko, M. Tchokounté, L. Tramoni, S. Traoré\n\nPrediction:\n\n**1-1 Draw.** Reims' firepower edges it on paper, but Rouen's grit and home frustration could force a replay. 📺",
       "ai_pred": {
         "res": "H",
-        "ph": 56.0,
-        "pd": 26.2,
-        "pa": 17.9,
+        "ph": 55.6,
+        "pd": 25.7,
+        "pa": 18.7,
         "xhg": 1.24,
-        "xag": 1.78,
+        "xag": 1.77,
         "o25": 49.6,
-        "btts": 50.7,
-        "c95": 42.5,
+        "btts": 50.4,
+        "c95": 42.6,
         "score": "1-1",
         "conf": 0.56
       },
@@ -1614,24 +1650,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 5.11,
-        "d": 3.83,
-        "a": 1.57
+        "h": 4.58,
+        "d": 3.68,
+        "a": 1.68
       },
       "event_id": 656593,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.89,
-        "no": 1.78
+        "yes": 1.84,
+        "no": 1.84
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.34,
+        "u15": 3.37,
         "o25": 1.85,
         "u25": 1.83,
-        "o35": 3.15,
-        "u35": 1.3
+        "o35": 3.14,
+        "u35": 1.31
       },
       "venue": "Stade Didier Deschamps",
       "inj": {
@@ -1646,12 +1682,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Bayonne's on a roll, but Angers are desperate** — the Coupe de France giveth and taketh away, and this matchup smells like upset energy. 🏉\n\nAviron Bayonnais have won three of their last five and look sharp at home, while Angers are limping in on a rough run with just one win in five. That said, cup ties are chaos, and Angers have nothing to lose.\n\nKey storylines:\n\n- **Aviron Bayonnais' home form** is their anchor — they've put away three goals across their last two at Stade Didier Deschamps\n- **Angers' injury crisis** (Diatta, Lefort, Gernigon out) leaves them thin, but desperation breeds focus\n- **Van den Boomen and Belkebla** will need to control midfield if Angers are going to steal this one away from home\n\nExpected lineups:\n\n- **Aviron Bayonnais**: C. Jan, B. M. Lama, C. E. Laprevotte, G. Younousse, J. Abonckelet, M. Fortunato, M. Nfati, D. Hattab, I. Camara\n- **Angers**: A. Lopes, J. Kalulu, O. Camara, E. Biumla, A. Sbai, B. Van den Boomen, Y. Belkhdim, H. Belkebla, A. E. Ouazzani\n\nPrediction:\n\n**Angers edge it** — the form gap is real, but cup footy rewards grit and Angers have everything to prove.",
       "ai_pred": {
         "res": "A",
-        "ph": 17.8,
-        "pd": 23.8,
-        "pa": 58.3,
+        "ph": 20.2,
+        "pd": 25.0,
+        "pa": 54.8,
         "o25": 49.7,
-        "btts": 48.5,
-        "conf": 0.58
+        "btts": 49.5,
+        "conf": 0.55
       }
     },
     {
@@ -1667,24 +1703,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Ligue 2",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 3.07,
-        "d": 3.26,
-        "a": 2.17
+        "h": 3.17,
+        "d": 3.28,
+        "a": 2.13
       },
       "event_id": 656594,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.75,
-        "no": 1.94
+        "yes": 1.76,
+        "no": 1.92
       },
       "ou": {
         "o15": 1.3,
-        "u15": 3.21,
-        "o25": 1.93,
-        "u25": 1.77,
-        "o35": 3.34,
-        "u35": 1.28
+        "u15": 3.16,
+        "o25": 1.96,
+        "u25": 1.75,
+        "o35": 3.41,
+        "u35": 1.27
       },
       "venue": "Stade Gabriel Montpied",
       "funfacts": [
@@ -1693,16 +1729,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Red Star rolls into Clermont's backyard as heavy road warriors** — the Serbian outfit's been absolutely ridiculous away from home, while Clermont's been prone to home wobbles. 🔥\n\nClermont's mixed recent form (two wins, two losses) includes a shocking 0-3 hammering at home to Metz, so confidence isn't exactly sky-high. Red Star, meanwhile, sits at **4W in their last 5** — only dropping one match and looking genuinely sharp.\n\nKey storylines:\n\n- **Red Star's away-day swagger vs Clermont's dodgy home record** — the visitors have momentum and a knack for road results\n- **L. Semedo and F. Bianchini** leading the press for Clermont, but they'll need tighter midfield cover against Red Star's slick passing\n- **K. Cabral and G. Kyeremeh** spearheading Red Star's attack, which has quietly been clinical in recent weeks\n\nExpected lineups:\n\n- **Clermont Foot**: T. Guivarch, V. Nsimba, I. M'Bahia, Y. Salmier, J. Grillot, M. Douane, R. Kouamé, F. Bianchini, E. Cantero, L. Semedo\n- **Red Star FC**: Y. Benchaouch, D. Durivaux, B. Danger, J. Escartin, I. Halifa, D. Durand, J. Ikanga, S. Khaoui, G. Kyeremeh, K. Cabral\n\nPrediction:\n\n**Clermont 1–2 Red Star** — Red Star's form and road pedigree edge this one, though Clermont will scrap at home.",
       "ai_pred": {
         "res": "A",
-        "ph": 29.8,
+        "ph": 29.4,
         "pd": 28.1,
-        "pa": 42.1,
+        "pa": 42.5,
         "xhg": 1.14,
         "xag": 2.14,
-        "o25": 48.6,
-        "btts": 53.1,
+        "o25": 48.2,
+        "btts": 52.8,
         "c95": 45.5,
         "score": "1-2",
-        "conf": 0.42
+        "conf": 0.43
       }
     },
     {
@@ -1718,22 +1754,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 3.04,
-        "d": 3.18,
-        "a": 2.22
+        "h": 2.96,
+        "d": 3.19,
+        "a": 2.28
       },
       "event_id": 656591,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.73,
-        "no": 1.96
+        "yes": 1.72,
+        "no": 1.97
       },
       "ou": {
         "o15": 1.29,
-        "u15": 3.23,
+        "u15": 3.24,
         "o25": 1.93,
-        "u25": 1.76,
+        "u25": 1.77,
         "o35": 3.28,
         "u35": 1.28
       },
@@ -1746,14 +1782,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Coupe de France chaos incoming** — fifth-tier Versailles are on a roll and playing at home, but Ligue 1 Nantes bring the pedigree. 🔥\n\nVersailles have won 4 of their last 5 and look rock-solid defensively. Nantes wobble a bit more (mixed recent form with draws to Annecy and Montpellier), but they're the heavyweight in this matchup and rarely get knocked out early.\n\nKey storylines:\n\n- **FC Versailles 78's defensive backbone** — D. Adehoumi, B. Cissé, and R. Calvet have kept things tight; can they hold up under pressure from a Ligue 1 outfit?\n- **Nantes' creative load** — F. Guilbert and B. Pierret will need to find gaps in Versailles' shape; I. Ganago leads the line and needs service\n- **Home-crowd energy vs. cup-tie jeopardy** — Montbauron Stadium backing the lower-division side, but Nantes have seen it all\n\nExpected lineups:\n\n- **FC Versailles 78**: N. Yavorsky, D. Adehoumi, B. Cissé, R. Calvet, J. Santini, K. R. Santos, M. Fischer, S. Guillaume, A. Kabamba\n- **Nantes**: P. Carlgren, K. Amian, L. Perrin, S. Sow, F. Guilbert, F. Centonze, B. Pierret, I. Ganago, K. Corredor\n\nPrediction:\n\n**1-1 draw**, with Nantes nicking an away goal but Versailles refusing to fold. Classic cup vibes. 🎭",
       "ai_pred": {
         "res": "A",
-        "ph": 30.1,
-        "pd": 28.7,
-        "pa": 41.2,
-        "xhg": 1.61,
-        "xag": 1.56,
-        "o25": 48.4,
-        "btts": 53.8,
-        "c95": 44.0,
+        "ph": 30.7,
+        "pd": 28.8,
+        "pa": 40.5,
+        "xhg": 1.6,
+        "xag": 1.55,
+        "o25": 48.6,
+        "btts": 54.0,
+        "c95": 44.2,
         "score": "1-1",
         "conf": 0.41
       }
@@ -1771,24 +1807,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 16.49,
-        "d": 9.31,
+        "h": 15.66,
+        "d": 8.81,
         "a": 1.1
       },
       "event_id": 656592,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.22,
+        "yes": 2.25,
         "no": 1.56
       },
       "ou": {
-        "o15": 1.07,
-        "u15": 7.0,
-        "o25": 1.27,
-        "u25": 3.43,
-        "o35": 1.77,
-        "u35": 1.94
+        "o15": 1.08,
+        "u15": 6.63,
+        "o25": 1.31,
+        "u25": 3.18,
+        "o35": 1.85,
+        "u35": 1.85
       },
       "inj": {
         "h": 0,
@@ -1797,12 +1833,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Coupe de France chaos meets cold December football** — lower-league Stade Bordelais host Ligue 1 outfit Lorient in a classic cup mismatch. 🏆\n\nBordelais are riding a decent streak (2W-1D in their last three), but that 0-3 home shellacking to Bordeaux just before the break stings. Lorient, meanwhile, rolled into December with **three straight wins** — including a double over Lille and Strasbourg — before taking their lumps against PSG. This is a step down.\n\nKey storylines:\n\n- **Lorient's attacking rhythm** will be tested against a motivated lower-league side hungry for a cup run\n- **Stade Bordelais' home fortress** has cracked lately, but cup ties breed chaos\n- Lorient's depth and Ligue 1 pedigree loom large, especially with **J. Makengo** spearheading the attack\n\nExpected lineups:\n\n- **Lorient**: Y. Mvogo, S. Kuzmić, M. Talbi, N. Adjei, S. I. Touré, N. Cadiou, D. Sylla, A. A. Ebong, A. Kouassi, I. Baldé, J. Makengo\n\nPrediction:\n\n**Lorient wins** — the gulf in class and momentum is just too wide. Lorient should cruise through, though Bordelais will scrap for it. 💪",
       "ai_pred": {
         "res": "A",
-        "ph": 5.3,
-        "pd": 9.6,
-        "pa": 85.0,
-        "o25": 72.4,
-        "btts": 41.2,
-        "conf": 0.85
+        "ph": 5.9,
+        "pd": 10.3,
+        "pa": 83.8,
+        "o25": 71.3,
+        "btts": 40.9,
+        "conf": 0.84
       }
     },
     {
@@ -1818,24 +1854,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 42.54,
-        "d": 20.77,
+        "h": 43.1,
+        "d": 20.8,
         "a": 1.02
       },
       "event_id": 656608,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.78,
-        "no": 1.37
+        "yes": 2.85,
+        "no": 1.36
       },
       "ou": {
-        "o15": 1.02,
-        "u15": 12.73,
-        "o25": 1.09,
-        "u25": 6.15,
-        "o35": 1.27,
-        "u35": 3.43
+        "o15": 1.01,
+        "u15": 14.29,
+        "o25": 1.07,
+        "u25": 7.11,
+        "o35": 1.22,
+        "u35": 3.82
       },
       "inj": {
         "h": 0,
@@ -1845,10 +1881,10 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 2.3,
-        "pd": 4.3,
-        "pa": 93.4,
-        "o25": 85.0,
-        "btts": 33.5,
+        "pd": 4.7,
+        "pa": 93.0,
+        "o25": 86.7,
+        "btts": 32.4,
         "conf": 0.93
       },
       "api_h2h": {
@@ -1881,24 +1917,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 8.87,
-        "d": 5.01,
-        "a": 1.29
+        "h": 8.96,
+        "d": 4.8,
+        "a": 1.3
       },
       "event_id": 656588,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.18,
-        "no": 1.59
+        "yes": 2.19,
+        "no": 1.58
       },
       "ou": {
-        "o15": 1.21,
-        "u15": 4.0,
-        "o25": 1.69,
-        "u25": 2.07,
-        "o35": 2.63,
-        "u35": 1.44
+        "o15": 1.2,
+        "u15": 4.1,
+        "o25": 1.67,
+        "u25": 2.09,
+        "o35": 2.6,
+        "u35": 1.45
       },
       "funfacts": [
         "Saint-Etienne haven't lost in their last 6 games."
@@ -1906,11 +1942,11 @@ var FOOTYCUPS = {
       "ai_preview": "**David versus Goliath energy in the Coupe de France.** CA Pontarlier are flying high in the lower divisions, but Saint-Étienne bring Ligue 2 pedigree and a flawless five-game run to this party. 🔥\n\nPontarlier are lethal at home — 6-1 and 5-0 victories show they can shred defenses. Saint-Étienne haven't conceded in their last two outings, though, and that defensive steel could be the difference in a knockout tie.\n\nKey storylines:\n\n- **Saint-Étienne's resilience** — three wins in five and 0-0 form suggests they tighten up when it matters\n- **Pontarlier's home firepower** — M. Dufeal and M. Bonnet in midfield setting the tempo for attacking plays\n- **Cup chaos factor** — lower-league minnows love a giant-slaying moment, but Les Verts' experience usually wins out\n\nExpected lineups:\n\n- **CA Pontarlier**: L. Buisson, P. V. Simon, E. Monney, X. M. d. Rocha, M. Villemain, M. Dufeal, M. Bonnet, M. F. Cisse, A. Mougenel, T. Rota, J. Renaudin\n- **Saint-Étienne**: M. Ndiaye, B. Old, M. Bernauer, J. L. Cardinal, K. Pedro, Á. Csongvai, J. Ferreira, Z. Davitashvili, J. Breum, I. Cardona, J. Duffus\n\nPrediction:\n\n**Saint-Étienne advance.** Experience and momentum edge out flair in this cup battle.",
       "ai_pred": {
         "res": "A",
-        "ph": 10.3,
-        "pd": 18.4,
-        "pa": 71.3,
-        "o25": 57.0,
-        "btts": 42.2,
+        "ph": 10.0,
+        "pd": 18.9,
+        "pa": 71.1,
+        "o25": 55.6,
+        "btts": 41.5,
         "conf": 0.71
       }
     },
@@ -1927,34 +1963,34 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 2.59,
-        "d": 3.1,
-        "a": 2.53
+        "h": 2.73,
+        "d": 3.21,
+        "a": 2.37
       },
       "event_id": 656605,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.75,
-        "no": 1.92
+        "yes": 1.74,
+        "no": 1.95
       },
       "ou": {
-        "o15": 1.31,
-        "u15": 3.13,
-        "o25": 1.97,
-        "u25": 1.73,
-        "o35": 3.43,
-        "u35": 1.26
+        "o15": 1.3,
+        "u15": 3.16,
+        "o25": 1.93,
+        "u25": 1.75,
+        "o35": 3.35,
+        "u35": 1.27
       },
       "ai_preview": "**A cup clash with drastically different vibes** — Les Ulis are stumbling through a rough patch, while AS Saint-Ouen L'Aumône has found their rhythm. 🔥\n\nLes Ulis have won just once in their last five, leaking goals and dropping points left and right. Saint-Ouen, by contrast, are on a two-match winning streak and looking sharp going forward.\n\nKey storylines:\n\n- **Les Ulis' defensive fragility** continues to haunt them; RC Calais put three past them recently\n- **Saint-Ouen's attacking edge** has them firing on all cylinders with consecutive clean sheets and goals\n- Cup matches can be unpredictable, but form is hard to ignore in a knockout tie\n\nExpected lineups:\n\n- **AS Saint-Ouen L'Aumône**: A. Moncet, A. Touhami, B. Diakité, B. Onambele, G. Ballo, A. Lemaangr, A. Sambe, C. Decaudin, Aumone, D. Pineiro, E. Samuel\n\nPrediction:\n\n**AS Saint-Ouen L'Aumône advance.** The visitors' momentum is too strong for a Les Ulis side gasping for consistency.",
       "ai_pred": {
         "res": "A",
-        "ph": 35.0,
-        "pd": 29.2,
-        "pa": 35.8,
-        "o25": 46.8,
-        "btts": 52.3,
-        "conf": 0.36
+        "ph": 33.5,
+        "pd": 28.6,
+        "pa": 37.9,
+        "o25": 47.1,
+        "btts": 52.6,
+        "conf": 0.38
       }
     },
     {
@@ -1970,34 +2006,37 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 1.85,
-        "d": 3.37,
-        "a": 3.8
+        "h": 1.84,
+        "d": 3.38,
+        "a": 3.79
       },
       "event_id": 656597,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.79,
-        "no": 1.89
+        "yes": 1.78,
+        "no": 1.9
       },
       "ou": {
-        "o15": 1.29,
-        "u15": 3.26,
-        "o25": 1.89,
-        "u25": 1.78,
-        "o35": 3.24,
-        "u35": 1.29
+        "o15": 1.28,
+        "u15": 3.3,
+        "o25": 1.87,
+        "u25": 1.8,
+        "o35": 3.18,
+        "u35": 1.3
       },
       "venue": "Stade Pierre Brisson",
+      "funfacts": [
+        "Chambly haven't lost in any of their last 9 home matches."
+      ],
       "ai_preview": "**Cup chaos incoming** — two lower-tier French sides battling for a spot in round 33, and form is scattered all over the place. 🏆\n\nChambly have grabbed back-to-back wins and look sharper at home, though that blip against Amiens stung. Épinal? They're the steadier unit on paper, with more wins in their last five and that crisp 3-0 demolition of Vandoeuvre, but consistency in the Cup is a myth.\n\nKey storylines:\n\n- **Chambly's home fortress** — they've won at the Stade Pierre Brisson recently and need that boost to avoid another banana-skin result\n- **Épinal's attack form** — **Correa** and **Daoud** have been clinical lately, but Chambly's backline with **Goncalves** and **Marques** can't afford to switch off\n- **Midfield battle** — **Mehadji** and **Diliberto** have to control tempo for Chambly, or Épinal's **Benard** and **Barreto** run the show\n\nExpected lineups:\n\n- **FC Chambly Oise**: S. Pontdeme, A. Paye, A. Goncalves, A. Marques, J. Khasa, A. Diliberto, B. Mehadji, E. Adam, A. George, K. Gannoun, L. Delpech\n- **SAS Épinal**: L. Hatier, P. Leonard, B. Launay, G. Bussmann, J. Colin, A. Benard, L. Barreto, M. Correa, A. Mahamoud, C. Traoré, E. Daoud\n\nPrediction:\n\n**FC Chambly Oise edge it** — home turf advantage and that recent spark should be enough to get past a solid but beatable Épinal side. 🎯",
       "ai_pred": {
         "res": "H",
-        "ph": 49.1,
-        "pd": 27.0,
+        "ph": 49.3,
+        "pd": 26.8,
         "pa": 23.9,
-        "o25": 48.5,
-        "btts": 51.4,
+        "o25": 49.0,
+        "btts": 51.6,
         "conf": 0.49
       }
     },
@@ -2014,7 +2053,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 4.96,
+        "h": 4.94,
         "d": 4.3,
         "a": 1.5
       },
@@ -2027,21 +2066,21 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.12,
-        "u15": 5.19,
+        "u15": 5.18,
         "o25": 1.45,
-        "u25": 2.51,
-        "o35": 2.12,
+        "u25": 2.5,
+        "o35": 2.13,
         "u35": 1.61
       },
       "ai_preview": "**Thaon's blazing form meets Coupe de France reality.** ES Thaon rolls in hot (4W-1D in their last five), but stepping up to face a full-time French National outfit like Quevilly in the cup is a different beast entirely. 🔥\n\nThaon have looked sharp away from home with back-to-back wins, yet they've also shown vulnerability to draws. Quevilly steadied the ship after a loss to Thionville, posting a crisp 3-1 win over Sotteville most recently, and they know how to navigate cup football.\n\nKey storylines:\n\n- **ES Thaon's pace and directness** up front through H. Crouzier and M. Comara could expose gaps in Quevilly's shape early on\n- **Quevilly's midfield balance** with Y. Gazzaoui and A. Diaby anchoring possession to control tempo and frustrate Thaon's rhythm\n- **Cup pedigree vs. momentum** — Quevilly's professional structure and experience should edge out a team riding form but punching above their usual weight class\n\nExpected lineups:\n\n- **ES Thaon**: R. Rodriguez, V. Didierjean, W. Rother, T. Condi, D. Alves, R. Lakhdar, L. Petitpain, M. Condi, A. Leroy, M. Comara, H. Crouzier\n- **Quevilly - Rouen Métropole**: M. Silistrie, M. Hamdi, V. Thérésin, S. Mopila, B. E. Kaddouri, Y. Gazzaoui, A. Diaby, D. Sarr, S. C. Ruiz, G. Capuano, D. Seck\n\nPrediction:\n\n**Quevilly advances.** Better structure and league pedigree see them through a tricky tie. ⚪",
       "ai_pred": {
         "res": "A",
-        "ph": 18.3,
+        "ph": 18.4,
         "pd": 21.1,
         "pa": 60.5,
-        "o25": 63.4,
+        "o25": 63.3,
         "btts": 58.6,
-        "conf": 0.61
+        "conf": 0.6
       }
     },
     {
@@ -2057,9 +2096,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 2",
       "odds": {
-        "h": 4.19,
-        "d": 3.78,
-        "a": 1.68
+        "h": 4.17,
+        "d": 3.75,
+        "a": 1.69
       },
       "event_id": 656577,
       "round": 32,
@@ -2071,18 +2110,23 @@ var FOOTYCUPS = {
       "ou": {
         "o15": 1.21,
         "u15": 3.85,
-        "o25": 1.68,
-        "u25": 2.02,
-        "o35": 2.71,
+        "o25": 1.69,
+        "u25": 2.01,
+        "o35": 2.72,
         "u35": 1.39
       },
+      "funfacts": [
+        "Annecy haven't lost in their last 5 games.",
+        "Limonest haven't lost in any of their last 6 home matches.",
+        "Limonest have won 3 home matches in a row."
+      ],
       "ai_preview": "**Coupe de France clash sees a Limonest side riding high take on a streaky Annecy outfit.** The hosts are unbeaten in five, but their opponents thrive on chaos — three of their last four have been draws, and they've got that grit to nick it in a cup setting. 🏆\n\nLimonest come in hot with back-to-back wins and a 4-0 demolition of Riomois, but Annecy's proven they can keep things tight when it matters. Cup football is a different beast though — expect a tense, low-key affair where one sloppy moment decides it.\n\nKey storylines:\n\n- **Limonest's attacking class** vs an Annecy defense that leans on solidity; J. Radojevic and K. Bennekrouf will need to find space quickly\n- **Annecy's cup pedigree** — three draws in their last four suggest they're hard to break down when stakes rise\n- **F. Escales** and the Annecy backline must handle the intensity of Limonest's high press\n\nExpected lineups:\n\n- **Limonest FC**: J. Ostrowski, N. Tanard, A. Roselli, B. Pellier, H. Zouaoui, J. Radojevic, M. Magassouba, K. Bennekrouf, F. Raspentino\n- **Annecy FC**: F. Escales, M. Veillon, J. D. Marcolino, J. Kouadio, T. Delphis, M. Koné, P. Venot, C. Billemaz, A. Casadei\n\nPrediction:\n\n**Annecy FC edges through** — their grit in cup comps just tips the scales, even on the road.",
       "ai_pred": {
         "res": "A",
-        "ph": 21.7,
-        "pd": 24.1,
-        "pa": 54.2,
-        "o25": 54.6,
+        "ph": 21.8,
+        "pd": 24.2,
+        "pa": 54.1,
+        "o25": 54.4,
         "btts": 54.5,
         "conf": 0.54
       }
@@ -2101,21 +2145,21 @@ var FOOTYCUPS = {
       "away_tier_label": "Lower Tier",
       "odds": {
         "h": 1.04,
-        "d": 13.87,
-        "a": 22.5
+        "d": 13.85,
+        "a": 22.61
       },
       "event_id": 656585,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.41,
+        "yes": 2.4,
         "no": 1.48
       },
       "ou": {
         "o15": 1.04,
-        "u15": 9.42,
+        "u15": 9.45,
         "o25": 1.2,
-        "u25": 3.9,
+        "u25": 3.91,
         "o35": 1.54,
         "u35": 2.24
       },
@@ -2127,7 +2171,7 @@ var FOOTYCUPS = {
         "pd": 6.7,
         "pa": 4.1,
         "o25": 76.5,
-        "btts": 38.0,
+        "btts": 38.1,
         "conf": 0.89
       }
     },
@@ -2144,33 +2188,38 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier (Hist)",
       "odds": {
-        "h": 5.03,
+        "h": 4.99,
         "d": 4.05,
-        "a": 1.53
+        "a": 1.54
       },
       "event_id": 656581,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.98,
+        "yes": 1.97,
         "no": 1.73
       },
       "ou": {
-        "o15": 1.28,
-        "u15": 3.29,
-        "o25": 1.87,
-        "u25": 1.8,
-        "o35": 3.21,
-        "u35": 1.29
+        "o15": 1.27,
+        "u15": 3.33,
+        "o25": 1.85,
+        "u25": 1.82,
+        "o35": 3.18,
+        "u35": 1.3
       },
+      "funfacts": [
+        "Orleans haven't lost in their last 7 games.",
+        "St. Pryve-St.Hilaire haven't lost in any of their last 13 home matches.",
+        "Orleans have lost none of their last 4 away matches."
+      ],
       "ai_preview": "**St Pryvé's cup dreams meet an Orléans side riding pure heat** — the visitors haven't dropped a point in five, and they're the favorites to advance. 🔥\n\nSt Pryvé are solid on home soil (2W from their last three), but Orléans rolled through their last five matches with a relentless 5-0 record, including a 4-0 demolition and a 4-2 road win. That's the kind of form that travels.\n\nKey storylines:\n\n- **Orléans' perfect five-game stretch** means they're arriving as the hungrier, more clinical side\n- St Pryvé's **5-3-2 shape** will need C. Antoine and L. Depuidt to press and disrupt the visitors' rhythm\n- **H. Aubourg** orchestrating from midfield could be the key to unlocking St Pryvé's backline\n\nExpected lineups:\n\n- **St Pryvé St Hilaire FC**: A. Hunou, D. Traore, G. O. Yaw, L. Ukaj, A. Bernasque, B. Locko, H. d. Silva, C. Antoine, L. Depuidt\n- **US Orléans**: F. Faham, T. Ndicka Matam, M. Sylla, J. Koembo, I. Dramé, G. Khous, H. Aubourg, R. Legendre, M. Diako\n\nPrediction:\n\n**US Orléans lean to progress.** Their current form is simply too potent to ignore, even on the road.",
       "ai_pred": {
         "res": "A",
-        "ph": 18.1,
-        "pd": 22.6,
-        "pa": 59.3,
-        "o25": 49.0,
-        "btts": 46.6,
+        "ph": 18.3,
+        "pd": 22.5,
+        "pa": 59.2,
+        "o25": 49.5,
+        "btts": 46.9,
         "conf": 0.59
       },
       "api_h2h": {
@@ -2203,24 +2252,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 9.24,
-        "d": 6.04,
-        "a": 1.23
+        "h": 8.95,
+        "d": 5.82,
+        "a": 1.24
       },
       "event_id": 656583,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.93,
+        "yes": 1.92,
         "no": 1.75
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.12,
-        "o25": 1.46,
-        "u25": 2.49,
-        "o35": 2.17,
-        "u35": 1.59
+        "u15": 4.94,
+        "o25": 1.48,
+        "u25": 2.42,
+        "o35": 2.22,
+        "u35": 1.56
       },
       "inj": {
         "h": 0,
@@ -2229,12 +2278,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Coupe de France meets reality.** Chateaubriant, a fifth-tier side riding a hot streak, host Ligue 1's **Stade Brestois** — but the visitors just got hammered 3-4 by Rennes and lost to Troyes. Cup chaos is real.\n\nChateaubriant's form is mixed but that 5-0 demolition of AS Horizon Patho shows they can click at home. Brest are more talented on paper, yet inconsistency and the loss of **R. L. Guen** to a broken ankle adds friction to their prep.\n\nKey storylines:\n\n- **Chateaubriant's home fortress** vs a Brest side that's dropped points in two of their last three\n- **L. Ajorque** leading the line for Brest — does the striker find space against a compact five-man defense?\n- Cup underdog chaos — Chateaubriant's mix of grit and occasional brilliance could make this scrappy\n\nExpected lineups:\n\n- **Chateaubriant**: C. Milon, A. Guedj, A. Luzayadio, C. Konaté, A. Ly, D. Ndiaye, Dafé, A. Ahamada, B. Diop, L. Tremblay, A. K. Diallo\n- **Stade Brestois**: E. Selvik, B. Locko, J. Chotard, G. Lloris, L. Zogbé, L. Tousart, H. Magnetti, P. Mboup, K. Doumbia, N. Edjouma, L. Ajorque\n\nPrediction:\n\n**Stade Brestois to advance.** Class usually shows in the cup, even when form wobbles. Expect a tense first half and Brest pulling away late. 🔵",
       "ai_pred": {
         "res": "A",
-        "ph": 10.0,
-        "pd": 15.3,
-        "pa": 74.7,
-        "o25": 63.0,
-        "btts": 47.4,
-        "conf": 0.75
+        "ph": 10.2,
+        "pd": 15.5,
+        "pa": 74.3,
+        "o25": 62.4,
+        "btts": 47.7,
+        "conf": 0.74
       }
     },
     {
@@ -2250,24 +2299,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 35.79,
-        "d": 22.74,
+        "h": 41.19,
+        "d": 25.43,
         "a": 1.01
       },
       "event_id": 656586,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 3.29,
-        "no": 1.28
+        "yes": 3.25,
+        "no": 1.29
       },
       "ou": {
         "o15": 1.01,
-        "u15": 23.5,
+        "u15": 24.61,
         "o25": 1.02,
-        "u25": 11.23,
+        "u25": 11.35,
         "o35": 1.15,
-        "u35": 4.61
+        "u35": 4.69
       },
       "inj": {
         "h": 0,
@@ -2277,10 +2326,10 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 2.6,
-        "pd": 4.1,
+        "pd": 4.2,
         "pa": 93.2,
         "o25": 91.7,
-        "btts": 28.0,
+        "btts": 28.4,
         "conf": 0.93
       }
     },
@@ -2296,15 +2345,40 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
-      "odds": null,
+      "odds": {
+        "h": 28.35,
+        "d": 16.65,
+        "a": 1.02
+      },
       "event_id": 656589,
       "round": 32,
       "round_name": "Round of 64",
+      "btts": {
+        "yes": 2.85,
+        "no": 1.38
+      },
+      "ou": {
+        "o15": 1.02,
+        "u15": 9.5,
+        "o25": 1.1,
+        "u25": 7.24,
+        "o35": 1.35,
+        "u35": 3.0
+      },
       "inj": {
         "h": 0,
         "a": 5
       },
-      "ai_preview": "**Coupe de France chaos incoming** — Lannion's been a draw machine while Le Mans just punished Lille. This could be a proper cup upset waiting to happen. 🏆\n\nLannion are stuck in neutral (four draws in five), but that 7-1 hammering to Toulouse shows they can get torn apart on a bad day. Le Mans are clicking in bursts — beat Lille at home but just lost to Le Havre away — and they're missing five bodies in defense.\n\nKey storylines:\n\n- **Lannion's defense vs Le Mans' attacking teeth**: The hosts have been solid defensively despite the Toulouse mauling, but Le Mans' **L. Mafouta** and **L. Buades** could find space if Lannion sit too deep.\n- **Injury chaos for Le Mans**: Missing **A. Bourabaa**, **D. Sidibé**, **R. Torrente**, and two more, their backline is stretched thin — **S. Yohou** and **Y. Larouci** will carry the load.\n- **Cup mentality matters**: Draws suit Lannion fine in league play, but Coupe de France demands a winner — that's where Le Mans' recent form edge kicks in.\n\nExpected lineups:\n\n- **Lannion**: F. Piolot, T. L. Danvezet, F. Kerger, A. Boucaud, D. Boisvilliers, R. L. Méhauté, J. Vidot, T. Jan, S. Devaux, M. David\n- **Le Mans**: N. Kocik, Y. Larouci, S. Yohou, H. Voyer, R. Bamba, D. Traore, J. Vercruysse, L. Mafouta, L. Buades\n\nPrediction:\n\n**Le Mans edge this** but don't be shocked by a draw. Their injury list is a worry, though. ⚽"
+      "ai_preview": "**Coupe de France chaos incoming** — Lannion's been a draw machine while Le Mans just punished Lille. This could be a proper cup upset waiting to happen. 🏆\n\nLannion are stuck in neutral (four draws in five), but that 7-1 hammering to Toulouse shows they can get torn apart on a bad day. Le Mans are clicking in bursts — beat Lille at home but just lost to Le Havre away — and they're missing five bodies in defense.\n\nKey storylines:\n\n- **Lannion's defense vs Le Mans' attacking teeth**: The hosts have been solid defensively despite the Toulouse mauling, but Le Mans' **L. Mafouta** and **L. Buades** could find space if Lannion sit too deep.\n- **Injury chaos for Le Mans**: Missing **A. Bourabaa**, **D. Sidibé**, **R. Torrente**, and two more, their backline is stretched thin — **S. Yohou** and **Y. Larouci** will carry the load.\n- **Cup mentality matters**: Draws suit Lannion fine in league play, but Coupe de France demands a winner — that's where Le Mans' recent form edge kicks in.\n\nExpected lineups:\n\n- **Lannion**: F. Piolot, T. L. Danvezet, F. Kerger, A. Boucaud, D. Boisvilliers, R. L. Méhauté, J. Vidot, T. Jan, S. Devaux, M. David\n- **Le Mans**: N. Kocik, Y. Larouci, S. Yohou, H. Voyer, R. Bamba, D. Traore, J. Vercruysse, L. Mafouta, L. Buades\n\nPrediction:\n\n**Le Mans edge this** but don't be shocked by a draw. Their injury list is a worry, though. ⚽",
+      "ai_pred": {
+        "res": "A",
+        "ph": 3.3,
+        "pd": 5.6,
+        "pa": 91.1,
+        "o25": 86.8,
+        "btts": 32.6,
+        "conf": 0.91
+      }
     },
     {
       "div": "FRC",
@@ -2319,21 +2393,21 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 4.07,
-        "d": 3.7,
-        "a": 1.73
+        "h": 3.95,
+        "d": 3.67,
+        "a": 1.76
       },
       "event_id": 656607,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.65,
-        "no": 2.08
+        "yes": 1.64,
+        "no": 2.07
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.96,
-        "o25": 1.67,
+        "u15": 3.95,
+        "o25": 1.68,
         "u25": 2.04,
         "o35": 2.67,
         "u35": 1.4
@@ -2345,12 +2419,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Racing's the lower-division favorite here, but Le Havre smell a potential upset in this Coupe de France clash.** 🏆 The Ligue 1 side are wounded but dangerous.\n\nRacing come in hot — three wins in their last five and a perfect 2-0 record against Le Havre in their most recent meetings. Le Havre, though? They're limping a bit (three losses in five) but just took down RC Lens on the road, which is no joke.\n\nKey storylines:\n\n- **Racing Club de France** have momentum and a knack for beating Le Havre, but they're still several tiers below in the pyramid\n- **Le Havre** are missing F. Mambimbi and L. Mpasi Nzau to Achilles injuries, plus T. Pembele out with a groin complaint\n- **B. Daramy** leads Racing's attack while **J. Maja** will anchor Le Havre's forward line in a 4-2-3-1\n\nExpected lineups:\n\n- **Racing Club de France**: E. Regulus, B. Kenge, C. Maes, K. Baroudi, M. Sissako, A. Ibrahimi, A. Robert, K. Fahrasmane, K. Msa, A. Bekombo, B. Daramy\n- **Le Havre**: A. Bodart, E. Koffi, A. Touba, A. Seko, E. Jelert, J. Mwanga, S. Ebonog, R. Ndiaye, K. Mizuta, D. Ouziad, J. Maja\n\nPrediction:\n\n**Le Havre edge** this one despite injuries. Ligue 1 pedigree and their recent Lens upset give them the slight lean.",
       "ai_pred": {
         "res": "A",
-        "ph": 22.4,
-        "pd": 24.7,
-        "pa": 52.9,
+        "ph": 23.1,
+        "pd": 24.9,
+        "pa": 52.0,
         "o25": 55.0,
         "btts": 55.8,
-        "conf": 0.53
+        "conf": 0.52
       },
       "api_h2h": {
         "n": 4,
@@ -2403,8 +2477,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 23.5,
-        "d": 13.9,
+        "h": 23.35,
+        "d": 14.18,
         "a": 1.04
       },
       "event_id": 656587,
@@ -2419,7 +2493,7 @@ var FOOTYCUPS = {
         "u15": 12.32,
         "o25": 1.11,
         "u25": 5.48,
-        "o35": 1.33,
+        "o35": 1.34,
         "u35": 2.99
       },
       "inj": {
@@ -2430,8 +2504,8 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 4.0,
-        "pd": 6.7,
-        "pa": 89.3,
+        "pd": 6.6,
+        "pa": 89.4,
         "o25": 83.2,
         "btts": 44.9,
         "conf": 0.89
@@ -2450,33 +2524,33 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 46.05,
-        "d": 20.52,
+        "h": 46.33,
+        "d": 20.94,
         "a": 1.01
       },
       "event_id": 656596,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 3.36,
-        "no": 1.27
+        "yes": 3.35,
+        "no": 1.28
       },
       "ou": {
-        "o15": 1.02,
-        "u15": 12.44,
+        "o15": 1.01,
+        "u15": 13.0,
         "o25": 1.09,
-        "u25": 6.07,
-        "o35": 1.29,
-        "u35": 3.31
+        "u25": 6.15,
+        "o35": 1.28,
+        "u35": 3.34
       },
       "ai_preview": "**David vs. Goliath energy is in the air** — fourth-tier French side Saint-Pierre Milizac hosting PSG in the Coupe de France. This is the kind of fixture that gets underdog hearts racing. 🔥\n\nSaint-Pierre Milizac are flying in their division with 2 wins and 2 draws in their last five, most recently edging past Vitré 2-1 away. PSG, meanwhile, haven't dropped a single game in five outings (3W 2D), though they did play out a 1-1 stalemate with Aston Villa in their most recent fixture.\n\nKey storylines:\n\n- **Saint-Pierre Milizac's home fortress** faces the ultimate road test against a **PSG side** that's been near-flawless in recent weeks\n- Cup magic versus star power: a clash of narratives as the Breton outfit hunts an upset memory\n- **Vitinha** and **Zaïre-Emery** will anchor PSG's midfield, tasked with controlling the tempo against a scrappy, determined opponent\n\nExpected lineups:\n\n- **Saint-Pierre Milizac**: C. Anet, C. Jacob, G. Rogel, G. Segalen, H. D. Silva, D. Pompé, E. Henry, J. Lidouren, E. Bekumba, R. Mourdi, R. Toanen\n- **Paris Saint-Germain**: M. Safonov, L. Hernández, I. Zabarnyi, W. Pacho, A. Hakimi, S. Mayulu, Vitinha, W. Zaïre-Emery, M. Godts, F. Torres, M. Akliouche\n\nPrediction:\n\n**PSG advance** — the class gap should prove decisive, though Saint-Pierre will put up a genuine fight on home soil.",
       "ai_pred": {
         "res": "A",
-        "ph": 2.1,
-        "pd": 4.6,
-        "pa": 93.3,
-        "o25": 84.7,
-        "btts": 27.4,
+        "ph": 2.0,
+        "pd": 4.5,
+        "pa": 93.5,
+        "o25": 84.9,
+        "btts": 27.6,
         "conf": 0.93
       }
     },
@@ -2494,22 +2568,22 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 2",
       "odds": {
         "h": 1.31,
-        "d": 4.96,
-        "a": 7.82
+        "d": 4.92,
+        "a": 7.74
       },
       "event_id": 656601,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.96,
+        "yes": 1.95,
         "no": 1.72
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.12,
+        "u15": 4.11,
         "o25": 1.63,
         "u25": 2.11,
-        "o35": 2.59,
+        "o35": 2.58,
         "u35": 1.43
       },
       "venue": "Groupama Stadium",
@@ -2520,9 +2594,9 @@ var FOOTYCUPS = {
       "ai_preview": "**Lyon hosts Nancy in a Coupe de France heavyweight clash** where the Ligue 1 giants are slight favorites but shouldn't sleep on a Ligue 2 side riding solid form. 🏆\n\nLyon's stuttering lately — mixed results with two draws in their last three — gives Nancy an opening. The visitors are unbeaten in five, though mostly draws, which suggests a disciplined defensive setup.\n\nKey storylines:\n\n- **Olympique Lyonnais** missing four key players to injury, including Rodriguez and Ouédraogo, which muddies their usual rhythm\n- **Nancy's** rock-solid defense (no losses in five) will test Lyon's depth in midfield and attack\n- Cup football can be a leveler — Nancy won't come to roll over\n\nExpected lineups:\n\n- **Olympique Lyonnais**: Greif, Vinícius, Niakhaté, Bacher, Athekame, Merah, Tolisso, Tessmann, Nakamura, Boudache, Nuamah\n- **Nancy**: Basilio, Ndenbe, Fernandez, Nahounou, Tacafred, Gélin, Kébé, Raheriniaina, Bouabdelli, Ba, Housni\n\nPrediction:\n\n**1-1 draw** — Lyon edges possession and territory but Nancy's wall-like shape forces a stalemate. Classic cup story. 📺",
       "ai_pred": {
         "res": "H",
-        "ph": 69.9,
-        "pd": 18.5,
-        "pa": 11.6,
+        "ph": 69.6,
+        "pd": 18.6,
+        "pa": 11.8,
         "xhg": 1.89,
         "xag": 1.29,
         "o25": 56.6,
@@ -2597,21 +2671,21 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 2",
       "odds": {
         "h": 1.18,
-        "d": 6.43,
-        "a": 11.17
+        "d": 6.4,
+        "a": 11.1
       },
       "event_id": 656602,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
         "yes": 1.93,
-        "no": 1.75
+        "no": 1.74
       },
       "ou": {
         "o15": 1.1,
-        "u15": 5.6,
+        "u15": 5.57,
         "o25": 1.4,
-        "u25": 2.67,
+        "u25": 2.66,
         "o35": 2.02,
         "u35": 1.68
       },
@@ -2623,14 +2697,14 @@ var FOOTYCUPS = {
       "ai_preview": "**Cup football is a lottery, but Paris FC's home edge might just tip the scales against a Sochaux side that's forgotten how to win.** 🎯\n\nParis FC are in decent nick with 2 wins in their last five, though that PSG battering stings. Sochaux, meanwhile, are stuck in a draw-fest — four consecutive level results tell you everything about where their season's at.\n\nKey storylines:\n\n- **Paris FC's attacking duo** of Lees Melou and Kebbal need to find the net before Sochaux's stubborn backline settles in\n- **Sochaux's draw addiction** — can they finally break the cycle, or does Bouin become draw number five?\n- Injuries to N. Sangui and S. S. Chergui force Paris FC to shuffle, but home advantage still matters in the Cup\n\nExpected lineups:\n\n- **Paris FC**: Trapp, Mbow, Coppola, Otávio, Traoré, López, Lees Melou, Koleosho, Pagis, Kebbal, Sinayoko\n- **Sochaux**: Jeannin, Tavares, Peybernes, Agouzoul, N'Gatta, Masson, Diawara, Gomel, Baghdadi, Deedson, Djoco\n\nPrediction:\n\n**1-1 Draw.** Paris FC edge it slightly at home, but Sochaux's resilience keeps them honest — classic cup chaos. 📺",
       "ai_pred": {
         "res": "H",
-        "ph": 77.6,
-        "pd": 14.2,
+        "ph": 77.5,
+        "pd": 14.3,
         "pa": 8.2,
         "xhg": 1.89,
-        "xag": 0.97,
-        "o25": 65.0,
-        "btts": 48.0,
-        "c95": 46.6,
+        "xag": 0.98,
+        "o25": 64.9,
+        "btts": 47.9,
+        "c95": 46.7,
         "score": "1-1",
         "conf": 0.78
       }
@@ -2656,8 +2730,8 @@ var FOOTYCUPS = {
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.2,
-        "no": 1.55
+        "yes": 2.21,
+        "no": 1.56
       },
       "ou": {
         "o15": 1.08,
@@ -2669,7 +2743,7 @@ var FOOTYCUPS = {
       },
       "inj": {
         "h": 0,
-        "a": 3
+        "a": 2
       },
       "ai_preview": "**Coupe de France chaos incoming** — lower-league minnows Sable Sur Sarthe host heavyweight Stade Rennais, and while the visitors are clear favorites, cup football has a way of making things sweaty. 🏆\n\nRennais come in hot off back-to-back wins against Monaco and Dinamo Zagreb, but they're missing three key defenders (Samba, Marcolino, Merlin). Sable, meanwhile, have found their groove in recent weeks with two wins and two draws — they're not here to roll over.\n\nKey storylines:\n\n- **Stade Rennais' injury crisis at the back** will test their depth; Belazzoug and Rouault need to hold the line without their usual supporting cast\n- **Sable's aerial threat** — Monnier and Riclin can be a handful on set pieces against a makeshift defensive unit\n- **Rennais' attacking potency** — Dia and Lepaul have been clinical; expect them to create chances even if the backline feels fragile\n\nExpected lineups:\n\n- **Sable Sur Sarthe**: A. Salhi, A. Vardin, A. Bretonnière, A. Y. Banzouzi, B. Cisse, A. Gillet, E. Thibault, D. Selbonne, F. Monnier\n- **Stade Rennais**: K. Belazzoug, C. Cresswell, A. Rouault, G. Oliveira, M. Nagida, B. Reynolds, S. Szymański, A. Thomasson, B. Dia\n\nPrediction:\n\n**Stade Rennais win** — injuries or not, Rennais' depth and experience should see them through, though Sable will grab a goal and make it uncomfortable. 📍",
       "ai_pred": {
@@ -2695,9 +2769,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 20.17,
-        "d": 10.45,
-        "a": 1.06
+        "h": 19.1,
+        "d": 10.29,
+        "a": 1.07
       },
       "event_id": 656582,
       "round": 32,
@@ -2708,10 +2782,10 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.05,
-        "u15": 8.32,
+        "u15": 8.29,
         "o25": 1.21,
-        "u25": 3.89,
-        "o35": 1.58,
+        "u25": 3.91,
+        "o35": 1.57,
         "u35": 2.2
       },
       "inj": {
@@ -2721,12 +2795,12 @@ var FOOTYCUPS = {
       "ai_preview": "**David vs. Goliath energy** — Ligue 1 giants Marseille rolling into Coupe de France duty against lower-division minnows Castanet. This is the kind of fixture where the gap in class can be absolutely brutal. 🔴\n\nCastanet scraped two draws in their last five and are firmly in survival mode; Marseille just walloped Lyon away and have been ruthless all month. Even with **D. Cornelius** and **Emerson** sidelined, OM's depth is still way deeper than anything Castanet can muster.\n\nKey storylines:\n\n- **Marseille's attack** will be hunting early to put this tie to bed — **A. Gouiri** and **I. Paixão** are clinical and shouldn't face much resistance\n- **Castanet's** only real hope is an unlikely upset from set pieces or chaos; they'll park the bus and pray\n- Round 32 is basically a one-way street for Ligue 1 sides, and Marseille have zero reason to slip up here\n\nExpected lineups:\n\n- **US Castanet**: S. Tournié, A. Davaine, B. Drapier, G. D. Ebale, H. Basla, A. Crenn, A. Yokessa, B. Commère\n- **Olympique de Marseille**: J. De Lange, U. Garcia, N. Aguerd, C. Egan-Riley, T. Weah, P. Højbjerg, I. Paixão, A. Gouiri\n\nPrediction:\n\n**Marseille steamroll through.** One-way traffic in this one.",
       "ai_pred": {
         "res": "A",
-        "ph": 4.5,
-        "pd": 8.8,
-        "pa": 86.7,
-        "o25": 76.3,
+        "ph": 4.9,
+        "pd": 9.0,
+        "pa": 86.2,
+        "o25": 76.2,
         "btts": 45.7,
-        "conf": 0.87
+        "conf": 0.86
       }
     },
     {
@@ -2742,8 +2816,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 8.64,
-        "d": 5.37,
+        "h": 8.62,
+        "d": 5.35,
         "a": 1.26
       },
       "event_id": 656606,
@@ -2751,7 +2825,7 @@ var FOOTYCUPS = {
       "round_name": "Round of 64",
       "btts": {
         "yes": 1.96,
-        "no": 1.72
+        "no": 1.71
       },
       "ou": {
         "o15": 1.16,
@@ -2770,13 +2844,13 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 10.5,
-        "pd": 17.0,
-        "pa": 72.5,
+        "pd": 17.1,
+        "pa": 72.4,
         "xhg": 0.68,
         "xag": 2.76,
         "o25": 59.3,
         "btts": 46.8,
-        "c95": 44.6,
+        "c95": 44.4,
         "score": "0-2",
         "conf": 0.72
       },
@@ -2867,9 +2941,9 @@ var FOOTYCUPS = {
       "ai_preview": "**Coupe de France chaos incoming.** Lower-league cup football is a beautiful coin flip, and this Sunday clash between **FC Bressuire** and **Genêts Anglet** has all the makings of a proper scrap. 🏆\n\nBressuire come in hot—three wins in their last five and two straight home victories with that **3-1 demolition of FC Challans**. But Genêts Anglet just won **3-0 away at RC Chambéry** and can't be slept on, even if their form is patchier (1W, 2D, 2L lately).\n\nKey storylines:\n\n- **Bressuire's home edge** has been real, but cup football punishes complacency fast\n- **Genêts Anglet's away win over Chambéry** shows they can go punch for punch on the road\n- Defensive stability will decide this—Bressuire leak goals, Anglet's shaky\n\nExpected lineups:\n\n- **FC Bressuire**: (XI not provided—expect their back-to-back home winners to start)\n- **Genêts Anglet**: E. Feltrin, B. Mendiburu, E. Martinez, F. Becaas, I. Taounti, E. Daguerre\n\nPrediction:\n\n**Genêts Anglet edge it.** Their recent away form and cup pedigree just shade Bressuire despite the home crowd. 📌",
       "ai_pred": {
         "res": "A",
-        "ph": 22.0,
-        "pd": 23.8,
-        "pa": 54.1,
+        "ph": 21.9,
+        "pd": 23.7,
+        "pa": 54.4,
         "o25": 55.4,
         "btts": 54.9,
         "conf": 0.54
@@ -2888,36 +2962,36 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier (Hist)",
       "odds": {
-        "h": 2.31,
-        "d": 3.12,
-        "a": 2.84
+        "h": 2.32,
+        "d": 3.13,
+        "a": 2.81
       },
       "event_id": 656603,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.73,
+        "yes": 1.72,
         "no": 1.95
       },
       "ou": {
         "o15": 1.29,
-        "u15": 3.25,
-        "o25": 1.91,
-        "u25": 1.78,
-        "o35": 3.28,
-        "u35": 1.29
+        "u15": 3.22,
+        "o25": 1.92,
+        "u25": 1.76,
+        "o35": 3.29,
+        "u35": 1.28
       },
       "ai_preview": "**Fleury's flying form meets Concarneau's cup ambition** — but this Coupe de France clash is shaping up as tighter than the recent scorelines suggest. 🔥\n\nFleury rolled in with a **4W-1D run**, absolutely dismantling opponents (6-2, 3-2, 3-0). Concarneau, though, got a taste of their power once before and came away with a rare W — plus they've won 3 of their last 5 themselves, so they're no slouches.\n\nKey storylines:\n\n- **Fleury's attacking momentum** could be undone by a Concarneau side that's shown defensive steel in recent weeks\n- **N. Homssa and C. Cissé** leading the charge up front for Fleury against a backline anchored by **B. Etcheverria and C. Divialle**\n- Cup pedigree matters: that **H2H win for Concarneau** hints they've got Fleury's number\n\nExpected lineups:\n\n- **FC Fleury**: G. Alette, J. Morgan, H. Karamoko, F. Colombo, T. Plisson, Y. Verdier, C. Khetir, G. Lefebvre, N. Homssa, C. Cissé, K. Farade\n- **US Concarneau**: V. Viot, B. Etcheverria, C. Divialle, D. Seba, J. H. Touré, M. Picouleau, L. Goujon, B. Macon, F. D. Silva, G. Gbelle, S. Janno\n\nPrediction:\n\n**1-1 draw** — expect a cagey cup tie where Fleury's polish meets Concarneau's street smarts, with both sides leaving points on the pitch. ⚖️",
       "ai_pred": {
         "res": "H",
-        "ph": 39.1,
-        "pd": 29.1,
-        "pa": 31.8,
-        "xhg": 1.3,
-        "xag": 2.02,
-        "o25": 48.8,
-        "btts": 53.7,
-        "c95": 46.1,
+        "ph": 39.0,
+        "pd": 28.8,
+        "pa": 32.3,
+        "xhg": 1.29,
+        "xag": 2.01,
+        "o25": 48.6,
+        "btts": 53.8,
+        "c95": 46.0,
         "score": "1-1",
         "conf": 0.39
       },
@@ -2951,24 +3025,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 30.54,
-        "d": 16.12,
+        "h": 31.63,
+        "d": 16.42,
         "a": 1.02
       },
       "event_id": 656580,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.71,
+        "yes": 2.72,
         "no": 1.38
       },
       "ou": {
         "o15": 1.02,
-        "u15": 11.39,
+        "u15": 11.4,
         "o25": 1.12,
-        "u25": 5.25,
-        "o35": 1.34,
-        "u35": 2.92
+        "u25": 5.29,
+        "o35": 1.33,
+        "u35": 2.96
       },
       "inj": {
         "h": 0,
@@ -2977,11 +3051,11 @@ var FOOTYCUPS = {
       "ai_preview": "**David vs. Goliath energy** — Riviera FC are absolutely flying in the lower divisions, but AS Monaco are the **Ligue 1 outfit** who showed their teeth with a 6-0 demolition just last week. 🔥\n\nRiviera's on a perfect 2-0 run with back-to-back road wins and a combined 8-3 scoreline. Monaco meanwhile wobbled a touch (loss to Rennes, draw with Brighton), but that's still table-stakes for a side of their pedigree against a fifth-tier challenger.\n\nKey storylines:\n\n- **Riviera's firepower** has been real in this run — they're averaging 4 goals a game, so Monaco's backline can't sleep\n- **Monaco's injury woes** at the back (Salisu, Brunner, Vanderson all out) could expose gaps despite their overall quality\n- **Coupe de France chaos** — the cup's known for wild upsets, though Monaco's proven they can flip the switch when it matters\n\nExpected lineups:\n\n- **Riviera FC**: C. Lume, A. I. Brahmi, D. Guéguen, E. Nsengo, E. Cesa, B. Abdellah, E. Peirano, F. Baranik, A. E. Mardi, C. B. Nkouta, E. Baglieri\n- **AS Monaco**: L. Hrádecký, F. Nazinho, S. Sané, E. Dier, J. Teze, C. Mawissa, D. Zakaria, L. Camara, M. Detourbet, M. Abline, I. Belmokhtar\n\nPrediction:\n\n**AS Monaco lean** — class and depth should prevail, but don't be shocked if Riviera makes this a proper contest. 🎯",
       "ai_pred": {
         "res": "A",
-        "ph": 3.0,
-        "pd": 5.8,
-        "pa": 91.2,
-        "o25": 82.3,
-        "btts": 33.6,
+        "ph": 2.9,
+        "pd": 5.7,
+        "pa": 91.4,
+        "o25": 82.5,
+        "btts": 33.7,
         "conf": 0.91
       }
     },
@@ -2998,9 +3072,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 4.78,
-        "d": 4.34,
-        "a": 1.52
+        "h": 4.55,
+        "d": 4.28,
+        "a": 1.55
       },
       "event_id": 656584,
       "round": 32,
@@ -3011,21 +3085,21 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.05,
+        "u15": 4.03,
         "o25": 1.63,
-        "u25": 2.12,
-        "o35": 2.58,
-        "u35": 1.43
+        "u25": 2.11,
+        "o35": 2.59,
+        "u35": 1.42
       },
       "ai_preview": "**US Marseille Endoume Catalans have the home advantage in the Coupe de France, but Bourg-en-Bresse's recent resilience could spoil the party.** This is a classic underdog clash where both sides are hunting for cup magic. 🏆\n\nMarseille's bouncing between solid wins and surprise losses — they took down Toulon and Fréjus at home but got thumped by Grasse on the road. Bourg meanwhile are streaky too, hammering Thionville 3-0 but then collapsing to Cannes and Amiens. Someone's cup run ends here.\n\nKey storylines:\n\n- **Marseille's home fortress** vs a Bourg side that struggles away (1W in last 5)\n- **Bourg need an upset** — they're the lower-ranked outfit looking to cause chaos\n- **Midfield battle** between Marseille's **J. Santiago** and **F. Gonzales** and Bourg's **Y. Kanouté** and **A. Dihad** could set the tone\n\nExpected lineups:\n\n- **US Marseille Endoume Catalans**: M. Amiri, A. Marin, C. D'Ulivo, J. Parpeix, F. Gonzales, J. Santiago, M. Medjelled, M. Pidery, S. Souffou\n- **Bourg-en-Bresse**: L. Montfort, Q. Lacour, N. Dede-Lhomme, R. Muro, Y. Kanouté, A. Dihad, T. Gomes, A. Krizoua, A. Gharbi, G. Coelho\n\nPrediction:\n\n**Bourg-en-Bresse edge it** — they've got the momentum and Marseille's inconsistency at home leaves the door open. 🚪",
       "ai_pred": {
         "res": "A",
-        "ph": 19.1,
-        "pd": 21.0,
-        "pa": 59.9,
-        "o25": 56.5,
+        "ph": 20.0,
+        "pd": 21.3,
+        "pa": 58.7,
+        "o25": 56.4,
         "btts": 53.3,
-        "conf": 0.6
+        "conf": 0.59
       }
     },
     {
@@ -3041,9 +3115,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 3.61,
-        "d": 3.49,
-        "a": 1.83
+        "h": 3.43,
+        "d": 3.47,
+        "a": 1.91
       },
       "event_id": 656604,
       "round": 32,
@@ -3054,21 +3128,21 @@ var FOOTYCUPS = {
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.89,
-        "o25": 1.68,
-        "u25": 2.02,
+        "u15": 3.88,
+        "o25": 1.69,
+        "u25": 2.01,
         "o35": 2.69,
         "u35": 1.39
       },
       "ai_preview": "**Saint-Omer host Besançon in a Coupe de France shootout where the visitors have momentum on their side.** This isn't a heavyweight clash, but it's got cup drama written all over it.\n\nSaint-Omer are holding steady at home with a win and a draw from their last two, though that 2-2 against Virois hints they can leak goals. Besançon, meanwhile, have wobbled recently (two losses in five), but that **4-1 demolition of Metz** shows they can flip a switch when it matters.\n\nKey storylines:\n\n- **A. Maladry** (Saint-Omer keeper) will need to stay sharp; Besançon's **B. Pasteur** and **D. B. Madruga** can hurt on the counter\n- Saint-Omer's home record is solid, but Besançon's cup pedigree edges them into underdog mode — perfect spot for a smash\n- **C. Hanquez** and **A. Guinot** running midfield for Saint-Omer have to suffocate Besançon's creative outlets\n\nExpected lineups:\n\n- **US Pays de Saint-Omer**: A. Maladry, A. Thabet, C. Pernisek, C. Kaboyi, F. Gaillard, A. Guinot, C. Hanquez, D. Kaboyi, A. Schapman, A. Baudelle, B. Vangrevelynghe\n- **Racing Besançon**: I. Diarra, A. Mendes-Correia, A. Dirand, B. Sambo, C. Wadenges, B. D. Costa, C. Malonga, E. Clerc, A. Chaillet, B. Pasteur, D. B. Madruga\n\nPrediction:\n\n**Besançon edges this one.** They've got the sharper teeth right now, even if they're not fancied on the road.",
       "ai_pred": {
         "res": "A",
-        "ph": 25.0,
-        "pd": 25.8,
-        "pa": 49.2,
-        "o25": 54.6,
+        "ph": 26.4,
+        "pd": 26.1,
+        "pa": 47.4,
+        "o25": 54.3,
         "btts": 55.9,
-        "conf": 0.49
+        "conf": 0.47
       }
     },
     {
@@ -3252,21 +3326,21 @@ var FOOTYCUPS = {
       "round_name": "Round 5",
       "venue": "Medas Konya Büyüksehir Belediyesi Stadium",
       "inj": {
-        "h": 2,
+        "h": 3,
         "a": 0
       },
       "ai_pred": {
         "res": "H",
-        "ph": 60.7,
-        "pd": 19.9,
-        "pa": 19.4,
-        "xhg": 2.16,
-        "xag": 1.24,
-        "o25": 64.5,
-        "btts": 59.9,
+        "ph": 59.2,
+        "pd": 20.3,
+        "pa": 20.5,
+        "xhg": 2.13,
+        "xag": 1.27,
+        "o25": 64.3,
+        "btts": 60.1,
         "c95": 29.8,
         "score": "2-1",
-        "conf": 0.61
+        "conf": 0.59
       },
       "api_h2h": {
         "n": 2,
@@ -3290,71 +3364,6 @@ var FOOTYCUPS = {
           ]
         ],
         "ag": 2.5
-      }
-    },
-    {
-      "div": "TRC",
-      "league": "Ziraat Turkiye Kupasi",
-      "is_cup": true,
-      "date": "22/12/2026",
-      "time": "12:00",
-      "home": "Goztep",
-      "away": "Corum",
-      "home_tier": 1,
-      "away_tier": 1,
-      "home_tier_label": "Super Lig",
-      "away_tier_label": "Super Lig",
-      "odds": null,
-      "event_id": 656679,
-      "round": 5,
-      "round_name": "Round 5",
-      "venue": "Gursel Aksel Stadium",
-      "inj": {
-        "h": 3,
-        "a": 3
-      },
-      "ai_pred": {
-        "res": "H",
-        "ph": 46.4,
-        "pd": 21.5,
-        "pa": 32.1,
-        "xhg": 1.97,
-        "xag": 1.64,
-        "o25": 68.0,
-        "btts": 64.8,
-        "c95": 33.1,
-        "score": "1-1",
-        "conf": 0.46
-      },
-      "api_h2h": {
-        "n": 3,
-        "w": 1,
-        "d": 1,
-        "l": 1,
-        "m": [
-          [
-            "25/10/2026",
-            1,
-            2,
-            0,
-            "W"
-          ],
-          [
-            "27/01/2024",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "26/08/2023",
-            1,
-            1,
-            2,
-            "L"
-          ]
-        ],
-        "ag": 2.33
       }
     },
     {
@@ -3418,21 +3427,21 @@ var FOOTYCUPS = {
       "round_name": "Round 5",
       "venue": "Basaksehir Fatih Terim Stadium",
       "inj": {
-        "h": 4,
+        "h": 3,
         "a": 0
       },
       "ai_pred": {
         "res": "H",
-        "ph": 45.4,
-        "pd": 21.2,
-        "pa": 33.4,
-        "xhg": 2.0,
-        "xag": 1.72,
+        "ph": 43.8,
+        "pd": 21.3,
+        "pa": 34.9,
+        "xhg": 1.96,
+        "xag": 1.75,
         "o25": 69.6,
-        "btts": 66.0,
+        "btts": 66.1,
         "c95": 33.2,
         "score": "1-1",
-        "conf": 0.45
+        "conf": 0.44
       },
       "api_h2h": {
         "n": 24,
@@ -3530,16 +3539,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 19.4,
-        "pd": 20.0,
-        "pa": 60.6,
-        "xhg": 1.24,
-        "xag": 2.14,
-        "o25": 64.0,
-        "btts": 59.6,
+        "ph": 20.4,
+        "pd": 20.4,
+        "pa": 59.2,
+        "xhg": 1.27,
+        "xag": 2.1,
+        "o25": 63.8,
+        "btts": 59.9,
         "c95": 36.1,
         "score": "1-2",
-        "conf": 0.61
+        "conf": 0.59
       },
       "api_h2h": {
         "n": 8,
@@ -3615,16 +3624,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 10.0,
-        "pd": 14.5,
-        "pa": 75.5,
-        "xhg": 0.99,
-        "xag": 2.59,
-        "o25": 67.6,
-        "btts": 56.2,
+        "ph": 10.6,
+        "pd": 15.0,
+        "pa": 74.4,
+        "xhg": 1.01,
+        "xag": 2.55,
+        "o25": 67.2,
+        "btts": 56.6,
         "c95": 36.8,
-        "score": "0-2",
-        "conf": 0.76
+        "score": "1-2",
+        "conf": 0.74
       }
     },
     {
@@ -3650,16 +3659,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 83.8,
-        "pd": 10.4,
-        "pa": 5.8,
-        "xhg": 2.94,
-        "xag": 0.83,
-        "o25": 70.6,
-        "btts": 52.7,
+        "ph": 82.9,
+        "pd": 10.9,
+        "pa": 6.2,
+        "xhg": 2.9,
+        "xag": 0.85,
+        "o25": 70.2,
+        "btts": 53.1,
         "c95": 28.2,
         "score": "2-0",
-        "conf": 0.84
+        "conf": 0.83
       },
       "api_h2h": {
         "n": 4,
@@ -3722,16 +3731,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 14.5,
-        "pd": 16.9,
-        "pa": 68.6,
-        "xhg": 1.18,
-        "xag": 2.44,
-        "o25": 68.2,
-        "btts": 60.1,
+        "ph": 15.4,
+        "pd": 17.4,
+        "pa": 67.3,
+        "xhg": 1.21,
+        "xag": 2.4,
+        "o25": 68.0,
+        "btts": 60.4,
         "c95": 34.1,
         "score": "1-2",
-        "conf": 0.69
+        "conf": 0.67
       }
     },
     {
@@ -3797,16 +3806,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 49.1,
-        "pd": 22.3,
-        "pa": 28.5,
-        "xhg": 1.9,
-        "xag": 1.45,
+        "ph": 47.6,
+        "pd": 22.5,
+        "pa": 29.9,
+        "xhg": 1.87,
+        "xag": 1.48,
         "o25": 63.5,
-        "btts": 61.5,
+        "btts": 61.7,
         "c95": 33.0,
         "score": "1-1",
-        "conf": 0.49
+        "conf": 0.48
       },
       "api_h2h": {
         "n": 10,
@@ -3882,16 +3891,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 16.3,
-        "pd": 18.5,
-        "pa": 65.2,
-        "xhg": 1.18,
-        "xag": 2.27,
-        "o25": 65.4,
-        "btts": 59.2,
+        "ph": 17.3,
+        "pd": 18.9,
+        "pa": 63.8,
+        "xhg": 1.21,
+        "xag": 2.24,
+        "o25": 65.1,
+        "btts": 59.5,
         "c95": 30.0,
         "score": "1-2",
-        "conf": 0.65
+        "conf": 0.64
       },
       "api_h2h": {
         "n": 6,
@@ -3943,6 +3952,58 @@ var FOOTYCUPS = {
           ]
         ],
         "ag": 2.5
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "24/12/2026",
+      "time": "14:00",
+      "home": "Goztep",
+      "away": "Corum",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 657427,
+      "round": 5,
+      "round_name": "Round 5",
+      "venue": "Gursel Aksel Stadium",
+      "inj": {
+        "h": 3,
+        "a": 3
+      },
+      "api_h2h": {
+        "n": 3,
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "m": [
+          [
+            "25/10/2026",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "27/01/2024",
+            0,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "26/08/2023",
+            1,
+            1,
+            2,
+            "L"
+          ]
+        ],
+        "ag": 2.33
       }
     },
     {
@@ -36529,7 +36590,15 @@ var FOOTYCUPS = {
       "hc": 10,
       "ac": 4,
       "tc": 14,
-      "round_name": "Round of 32"
+      "round_name": "Round of 32",
+      "et": {
+        "h": 0,
+        "a": 0
+      },
+      "pen": {
+        "h": 1,
+        "a": 3
+      }
     },
     {
       "event_id": 656657,
@@ -36543,15 +36612,19 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "La Liga 2",
       "away_tier_label": "La Liga 2",
-      "fthg": 2,
-      "ftag": 4,
-      "ftr": "A",
+      "fthg": 1,
+      "ftag": 1,
+      "ftr": "D",
       "hthg": 1,
       "htag": 0,
       "hc": 8,
       "ac": 7,
       "tc": 15,
-      "round_name": "Round of 32"
+      "round_name": "Round of 32",
+      "et": {
+        "h": 1,
+        "a": 3
+      }
     },
     {
       "event_id": 655586,
