@@ -7562,7 +7562,7 @@ const FootyTextScale = (function () {
         '<div class="coupon-overview-empty-body">' +
         "<h3>Match Intelligence &amp; Analytics</h3>" +
         '<p class="coupon-overview-empty-lead">Construct a personalised fixture analysis board to evaluate model forecasts, market efficiency and statistical performance across domestic leagues and cup competitions.</p>' +
-        "<p>Compare predictive probabilities, model-derived fair odds, bookmaker market prices, expected goals (xG), BTTS projections, first-half goal metrics, corner forecasts, injury impact and multi-leg exposure \u2014 all within a unified analytical dashboard.</p>" +
+        "<p>Compare predictive probabilities, model-derived fair odds, bookmaker market prices, expected goals (xG), BTTS projections, first-half goal metrics, corner forecasts, injury impact and multi-leg exposure \u2014 All within a unified analytical dashboard.</p>" +
         '<div class="coupon-overview-empty-actions">' +
         '<button type="button" class="coupon-add-fixture-btn" data-action="open-coupon-picker">+ Add Fixtures Now</button>' +
         "</div>" +
