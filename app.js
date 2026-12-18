@@ -3054,7 +3054,8 @@ const FootyTextScale = (function () {
           pred.probHt05 != null
             ? Math.round(pred.probHt05)
             : calcFirstHalfGoalPct(fix.home, fix.away, h2h);
-        var htO15Pct = pred.probHtO15 != null ? Math.round(pred.probHtO15) : null;
+        var htO15Pct =
+          pred.probHtO15 != null ? Math.round(pred.probHtO15) : null;
         var bttsPct = pred.probBtts != null ? Math.round(pred.probBtts) : null;
         var c10Pct =
           pred.probC10 != null
@@ -3777,9 +3778,12 @@ const FootyTextScale = (function () {
           btn.setAttribute("aria-pressed", "false");
           var odds = btn.getAttribute("data-odds");
           var fair = btn.getAttribute("data-fair");
-          var effNum = odds && odds !== "" ? parseFloat(odds) : parseFloat(fair);
+          var effNum =
+            odds && odds !== "" ? parseFloat(odds) : parseFloat(fair);
           var eff =
-            effNum && !isNaN(effNum) ? decimalToFractional(effNum) : fair || "—";
+            effNum && !isNaN(effNum)
+              ? decimalToFractional(effNum)
+              : fair || "—";
           btn.innerHTML = "+ Add to Overview @ " + eff;
         });
       document
@@ -4769,7 +4773,8 @@ const FootyTextScale = (function () {
         }
         const scopeBtn = e.target.closest("[data-picker-scope]");
         if (scopeBtn) {
-          couponPickerScope = scopeBtn.getAttribute("data-picker-scope") || "all";
+          couponPickerScope =
+            scopeBtn.getAttribute("data-picker-scope") || "all";
           $couponPickerDialog
             .querySelectorAll("[data-picker-scope]")
             .forEach((b) => {
@@ -4946,7 +4951,8 @@ const FootyTextScale = (function () {
       // Standouts Category Tab Switch
       const standoutCatBtn = e.target.closest("[data-standout-cat]");
       if (standoutCatBtn) {
-        const nextCat = standoutCatBtn.getAttribute("data-standout-cat") || "all";
+        const nextCat =
+          standoutCatBtn.getAttribute("data-standout-cat") || "all";
         if (nextCat !== couponStandoutCat) {
           couponStandoutCat = nextCat;
           couponStandoutLimit = 8;
@@ -6780,7 +6786,8 @@ const FootyTextScale = (function () {
     var pred = item ? item.pred : null;
     var fix = item ? item.fix : null;
     var prob = Number(leg.prob) || 50;
-    var odds = leg.odds && parseFloat(leg.odds) > 1 ? parseFloat(leg.odds) : null;
+    var odds =
+      leg.odds && parseFloat(leg.odds) > 1 ? parseFloat(leg.odds) : null;
     var fair = parseFloat(leg.fairOdds) || (prob > 0 ? 100 / prob : 2);
     var edge =
       leg.edge != null && !isNaN(parseFloat(leg.edge))
@@ -6803,7 +6810,10 @@ const FootyTextScale = (function () {
       pred && pred.drawSignal && pred.drawSignal.level === "strong",
     );
     var cupUpsetHigh = Boolean(
-      isCupTie && pred && pred.cupSafeguard && pred.cupSafeguard.upsetLevel === "high",
+      isCupTie &&
+      pred &&
+      pred.cupSafeguard &&
+      pred.cupSafeguard.upsetLevel === "high",
     );
 
     // Risk & value flags
@@ -6907,10 +6917,7 @@ const FootyTextScale = (function () {
             BTTS_PICK_THRESH +
             "%) driven by dual scoring rates.",
         );
-      } else if (
-        (leg.pick === "HT05" || leg.pick === "HTO15") &&
-        item
-      ) {
+      } else if ((leg.pick === "HT05" || leg.pick === "HTO15") && item) {
         reasons.push(
           "First-half profile: 1H Goal " +
             (item.htGoalPct != null ? item.htGoalPct + "%" : "—") +
@@ -7013,7 +7020,8 @@ const FootyTextScale = (function () {
         ctx.injH >= 3 ||
         ctx.injA >= 3 ||
         ctx.cupUpsetHigh ||
-        (ctx.strongDraw && (ctx.pickMeta.code === "1" || ctx.pickMeta.code === "2"))
+        (ctx.strongDraw &&
+          (ctx.pickMeta.code === "1" || ctx.pickMeta.code === "2"))
       ) {
         cautionCount++;
       }
@@ -7220,7 +7228,7 @@ const FootyTextScale = (function () {
     var xgBlockHtml = pred
       ? '<div class="cdc-xg-block">' +
         '<div class="cdc-xg-row">' +
-        '<span>xG <strong>' +
+        "<span>xG <strong>" +
         pred.lambda.toFixed(2) +
         "</strong> &ndash; <strong>" +
         pred.mu.toFixed(2) +
@@ -7375,12 +7383,15 @@ const FootyTextScale = (function () {
       var isWeakest = Boolean(
         metrics.weakestLeg && metrics.weakestLeg.matchId === leg.matchId,
       );
-      var oddsTxt = ctx.odds
-        ? decimalToFractional(ctx.odds) +
-          " (Fair " +
-          decimalToFractional(ctx.fair) +
-          ")"
-        : "Fair " + decimalToFractional(ctx.fair);
+      var oddsHtml = ctx.odds
+        ? '<span class="cct-odds-val"><span class="cct-odds-main">' +
+          esc(decimalToFractional(ctx.odds)) +
+          '</span><span class="cct-odds-fair">(Fair ' +
+          esc(decimalToFractional(ctx.fair)) +
+          ")</span></span>"
+        : '<span class="cct-odds-val"><span class="cct-odds-main">Fair ' +
+          esc(decimalToFractional(ctx.fair)) +
+          "</span></span>";
       var edgeTxt =
         ctx.edge != null
           ? (ctx.edge >= 0 ? "+" : "") + ctx.edge.toFixed(1) + "%"
@@ -7405,7 +7416,11 @@ const FootyTextScale = (function () {
         ? ctx.flags
             .map(function (f) {
               return (
-                '<span class="cdc-flag is-' + f.tone + '">' + esc(f.label) + "</span>"
+                '<span class="cdc-flag is-' +
+                f.tone +
+                '">' +
+                esc(f.label) +
+                "</span>"
               );
             })
             .join("")
@@ -7423,11 +7438,13 @@ const FootyTextScale = (function () {
         esc(leg.away) +
         "</span>" +
         '<span class="cct-match-meta">' +
+        getLeagueCrestHtml(leg.league, "cct-league-crest") +
+        "<span>" +
         esc(leg.league) +
         " · " +
         esc(leg.date) +
         (leg.time ? " " + esc(leg.time) : "") +
-        "</span>" +
+        "</span></span>" +
         "</div>" +
         "</th>" +
         '<td><span class="cdc-pick-tag is-' +
@@ -7435,15 +7452,15 @@ const FootyTextScale = (function () {
         '">' +
         esc(ctx.pickMeta.short) +
         "</span></td>" +
-        '<td><strong class="cct-prob' +
+        '<td><span class="cct-prob-val">' +
+        (isWeakest ? '<span class="cct-weak-tag">Weakest</span>' : "") +
+        '<strong class="cct-prob' +
         (isWeakest ? " is-weakest" : "") +
         '">' +
         ctx.prob +
-        "%</strong>" +
-        (isWeakest ? ' <span class="cct-weak-tag">Weakest</span>' : "") +
-        "</td>" +
-        '<td class="cct-mono">' +
-        esc(oddsTxt) +
+        "%</strong></span></td>" +
+        '<td class="cct-mono cct-odds-cell">' +
+        oddsHtml +
         "</td>" +
         '<td class="cct-mono' +
         edgeCls +
@@ -7456,10 +7473,10 @@ const FootyTextScale = (function () {
         '<td class="cct-mono">' +
         esc(secTxt) +
         "</td>" +
-        '<td><div class="cct-flags">' +
+        '<td class="cct-signals-cell"><div class="cct-flags">' +
         flagsTxt +
         "</div></td>" +
-        '<td><button type="button" class="cdc-remove-btn" data-action="remove-leg" data-mid="' +
+        '<td class="cct-action-cell"><button type="button" class="cdc-remove-btn" data-action="remove-leg" data-mid="' +
         esc(leg.matchId) +
         '" aria-label="Remove ' +
         esc(leg.home) +
@@ -7496,7 +7513,10 @@ const FootyTextScale = (function () {
   function renderCouponOverviewInnerHtml(cache, metrics) {
     var hasLegs = COUPON_SLIP.length > 0;
     var legContexts = COUPON_SLIP.map(function (leg) {
-      return buildCouponLegContext(leg, cache.byMatchId.get(leg.matchId) || null);
+      return buildCouponLegContext(
+        leg,
+        cache.byMatchId.get(leg.matchId) || null,
+      );
     });
 
     var headerHtml =
@@ -7545,7 +7565,11 @@ const FootyTextScale = (function () {
       );
     }
 
-    var portfolioHtml = renderCouponPortfolioBarHtml(cache, metrics, legContexts);
+    var portfolioHtml = renderCouponPortfolioBarHtml(
+      cache,
+      metrics,
+      legContexts,
+    );
     var bodyHtml =
       couponOverviewMode === "table"
         ? renderCouponCompareTableHtml(cache, metrics, legContexts)
@@ -7607,11 +7631,9 @@ const FootyTextScale = (function () {
         },
       ];
 
-      var bestVal = outrights
-        .slice()
-        .sort(function (a, b) {
-          return b.edge * 2.2 + b.prob * 0.45 - (a.edge * 2.2 + a.prob * 0.45);
-        })[0];
+      var bestVal = outrights.slice().sort(function (a, b) {
+        return b.edge * 2.2 + b.prob * 0.45 - (a.edge * 2.2 + a.prob * 0.45);
+      })[0];
       if (bestVal && bestVal.edge >= 2.5 && bestVal.prob >= 36) {
         var valLeg = buildCouponLegFromItem(item, bestVal.pick);
         buckets.value.push({
@@ -7630,15 +7652,13 @@ const FootyTextScale = (function () {
         });
       }
 
-      var bestConf = outrights
-        .slice()
-        .sort(function (a, b) {
-          return (
-            b.prob +
-            (b.edge > 0 ? b.edge * 1.4 : 0) -
-            (a.prob + (a.edge > 0 ? a.edge * 1.4 : 0))
-          );
-        })[0];
+      var bestConf = outrights.slice().sort(function (a, b) {
+        return (
+          b.prob +
+          (b.edge > 0 ? b.edge * 1.4 : 0) -
+          (a.prob + (a.edge > 0 ? a.edge * 1.4 : 0))
+        );
+      })[0];
       if (bestConf && bestConf.prob >= 54) {
         var confLeg = buildCouponLegFromItem(item, bestConf.pick);
         buckets.confidence.push({
@@ -7768,7 +7788,14 @@ const FootyTextScale = (function () {
 
     // Build balanced cross-market "All Standouts" blend (deduplicated per matchId+pick)
     var seenKeys = new Set();
-    var interleaveOrder = ["value", "confidence", "btts", "ht", "corners", "draw"];
+    var interleaveOrder = [
+      "value",
+      "confidence",
+      "btts",
+      "ht",
+      "corners",
+      "draw",
+    ];
     var maxRounds = 8;
     for (var round = 0; round < maxRounds; round++) {
       interleaveOrder.forEach(function (k) {
@@ -7851,18 +7878,18 @@ const FootyTextScale = (function () {
       esc(cand.highlight) +
       "</p>" +
       '<div class="spc-mini-signals">' +
-      '<span>xG <strong>' +
+      "<span>xG <strong>" +
       pred.lambda.toFixed(2) +
       "–" +
       pred.mu.toFixed(2) +
       "</strong></span>" +
-      '<span>1H <strong>' +
+      "<span>1H <strong>" +
       (item.htGoalPct != null ? item.htGoalPct + "%" : "—") +
       "</strong></span>" +
-      '<span>BTTS <strong>' +
+      "<span>BTTS <strong>" +
       (item.bttsPct != null ? item.bttsPct + "%" : "—") +
       "</strong></span>" +
-      '<span>Crn <strong>' +
+      "<span>Crn <strong>" +
       (item.c10Pct != null ? item.c10Pct + "%" : "—") +
       "</strong></span>" +
       "</div>" +
@@ -8994,10 +9021,7 @@ const FootyTextScale = (function () {
     });
 
     $main.innerHTML =
-      cupFilterBarHtml +
-      cupSubNavHtml +
-      fixturesLeagueBarHtml +
-      parts.join("");
+      cupFilterBarHtml + cupSubNavHtml + fixturesLeagueBarHtml + parts.join("");
     bindFixturesLeagueBarEvents();
     if (isCup) bindCupSubNavEvents();
     if (showTodaySection) bindTodayFixturesEvents();

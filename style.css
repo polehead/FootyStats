@@ -6045,6 +6045,7 @@ dialog::backdrop {
 }
 
 .coupon-compare-table {
+  position: relative;
   inline-size: 100%;
   border-collapse: separate;
   border-spacing: 0;
@@ -6054,9 +6055,8 @@ dialog::backdrop {
   --label-4: "Odds / Fair";
   --label-5: "Edge";
   --label-6: "xG Split";
-  --label-7: "BTTS / 1H / Crn";
+  --label-7: "BTTS · 1H · Crn";
   --label-8: "Signals";
-  --label-9: "Action";
 }
 
 .coupon-compare-table thead {
@@ -6104,18 +6104,32 @@ dialog::backdrop {
 .cct-fixture-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
+  min-inline-size: 0;
 }
 
 .cct-match-name {
   font-weight: 700;
+  line-height: 1.3;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .cct-match-meta {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
   font-size: max(0.68rem, var(--fs-floor));
   font-weight: 500;
+  line-height: 1.3;
   color: var(--text-muted);
+}
+
+.cct-league-crest {
+  inline-size: 15px;
+  block-size: 15px;
+  margin-block-start: 1px;
+  flex-shrink: 0;
 }
 
 .cct-mono {
@@ -6133,6 +6147,14 @@ dialog::backdrop {
   color: var(--neon-orange);
 }
 
+.cct-prob-val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .cct-prob {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -6144,20 +6166,55 @@ dialog::backdrop {
 }
 
 .cct-weak-tag {
-  margin-inline-start: 4px;
-  font-size: max(0.62rem, var(--fs-floor));
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 106, 0, 0.16);
+  border: 1px solid rgba(255, 106, 0, 0.4);
+  font-family: var(--font-metrics);
+  font-size: max(0.6rem, var(--fs-floor));
+  font-weight: 800;
+  letter-spacing: 0.5px;
   color: var(--neon-orange);
   text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.cct-odds-val {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+}
+
+.cct-odds-main {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cct-odds-fair {
+  font-size: max(0.72rem, var(--fs-floor));
+  color: var(--text-muted);
 }
 
 .cct-flags {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 5px;
 }
 
 .cct-muted {
   color: var(--text-muted);
+}
+
+@media (max-width: 680px) {
+  .coupon-compare-wrap {
+    overflow: visible;
+    max-block-size: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
 }
 
 @container (width < 680px) {
@@ -6175,62 +6232,122 @@ dialog::backdrop {
   }
 
   .coupon-compare-table tbody tr {
-    margin: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    overflow: hidden;
+    position: relative;
+    margin: 0 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-top: 2px solid var(--neon-blue);
+    border-radius: 9px;
+    background: var(--bg-card);
+    overflow: clip;
+  }
+
+  .coupon-compare-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .coupon-compare-table tbody tr.is-weakest-row {
+    border-color: rgba(255, 106, 0, 0.42);
+    border-top-color: var(--neon-orange);
   }
 
   .coupon-compare-table tbody th {
-    position: sticky;
-    inset-block-start: 0;
+    position: static;
+    inset-block-start: auto;
     inset-inline-start: auto;
     min-inline-size: 0;
-    background: #101729;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 11px 52px 10px 12px;
+    background: #10182b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .coupon-compare-table tbody tr.is-weakest-row th {
+    background: #22150f;
+    border-bottom-color: rgba(255, 106, 0, 0.24);
   }
 
   .coupon-compare-table tbody td {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 8px 12px;
+    gap: 12px;
+    padding: 7px 12px;
+    min-block-size: 34px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .coupon-compare-table tbody td.cct-odds-cell {
+    white-space: normal;
+  }
+
+  .coupon-compare-table tbody td.cct-signals-cell {
+    align-items: flex-start;
+    border-bottom: none;
+    padding-bottom: 10px;
+  }
+
+  .coupon-compare-table tbody td.cct-signals-cell::before {
+    padding-top: 3px;
+  }
+
+  .coupon-compare-table tbody td .cct-flags {
+    justify-content: flex-end;
+    min-inline-size: 0;
+  }
+
+  .coupon-compare-table tbody td.cct-action-cell {
+    position: absolute;
+    inset-block-start: 8px;
+    inset-inline-end: 8px;
+    display: block;
+    padding: 0;
+    min-block-size: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .coupon-compare-table tbody tr.is-weakest-row td.cct-action-cell {
+    background: transparent;
+  }
+
+  .coupon-compare-table tbody td.cct-action-cell .cdc-remove-btn {
+    inline-size: 34px;
+    block-size: 34px;
+    font-size: 1.08rem;
   }
 
   .coupon-compare-table tbody td::before {
     font-family: var(--font-metrics);
     font-size: max(0.64rem, var(--fs-floor));
     font-weight: 700;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.65px;
     text-transform: uppercase;
     color: var(--text-muted);
     flex-shrink: 0;
   }
 
   .coupon-compare-table tbody td:nth-child(2)::before {
-    content: var(--label-2) ": ";
+    content: var(--label-2);
   }
   .coupon-compare-table tbody td:nth-child(3)::before {
-    content: var(--label-3) ": ";
+    content: var(--label-3);
   }
   .coupon-compare-table tbody td:nth-child(4)::before {
-    content: var(--label-4) ": ";
+    content: var(--label-4);
   }
   .coupon-compare-table tbody td:nth-child(5)::before {
-    content: var(--label-5) ": ";
+    content: var(--label-5);
   }
   .coupon-compare-table tbody td:nth-child(6)::before {
-    content: var(--label-6) ": ";
+    content: var(--label-6);
   }
   .coupon-compare-table tbody td:nth-child(7)::before {
-    content: var(--label-7) ": ";
+    content: var(--label-7);
   }
   .coupon-compare-table tbody td:nth-child(8)::before {
-    content: var(--label-8) ": ";
+    content: var(--label-8);
   }
-  .coupon-compare-table tbody td:nth-child(9)::before {
-    content: var(--label-9) ": ";
+  .coupon-compare-table tbody td.cct-action-cell::before {
+    content: none;
   }
 }
 
@@ -6780,7 +6897,9 @@ dialog::backdrop {
     min-inline-size: 0;
   }
 
-  select.coupon-picker-league-select selectedcontent .fixtures-league-opt-count {
+  select.coupon-picker-league-select
+    selectedcontent
+    .fixtures-league-opt-count {
     color: var(--text-secondary);
   }
 
@@ -8996,13 +9115,17 @@ dialog::backdrop {
 /* ═══════════════════════════════════════════════════════════════════
    21. Precision Analytics Cards (Wins 2+ Goals, 10+ Corners, Custom)
    ═══════════════════════════════════════════════════════════════════ */
-.visually-hidden {
+.visually-hidden,
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+  border: 0;
 }
 
 /* Mode Accent Tokens */
@@ -15802,6 +15925,7 @@ html[data-theme="light"],
 
 :root[data-theme="light"] .cdc-pick-tag.is-purple {
   background: #ece9f8;
+  border-color: rgba(75, 54, 171, 0.28);
   color: #4b36ab;
 }
 
@@ -15922,7 +16046,9 @@ html[data-theme="light"],
   }
 
   :root[data-theme="light"] select.coupon-picker-league-select option:hover,
-  :root[data-theme="light"] select.coupon-picker-league-select option:focus-visible {
+  :root[data-theme="light"]
+    select.coupon-picker-league-select
+    option:focus-visible {
     background: #f2f0ea;
   }
 
@@ -15946,7 +16072,9 @@ html[data-theme="light"],
     color: #55534c;
   }
 
-  :root[data-theme="light"] select.coupon-picker-league-select option::checkmark {
+  :root[data-theme="light"]
+    select.coupon-picker-league-select
+    option::checkmark {
     color: #0f766e;
   }
 }
@@ -16000,7 +16128,68 @@ html[data-theme="light"],
 
 :root[data-theme="light"] .coupon-compare-table tbody tr.is-weakest-row th,
 :root[data-theme="light"] .coupon-compare-table tbody tr.is-weakest-row td {
-  background: #f5ebd6;
+  background: #fbf6ea;
+}
+
+:root[data-theme="light"] .cct-weak-tag {
+  background: #efe0b9;
+  border-color: rgba(125, 59, 4, 0.34);
+  color: #7d3b04;
+}
+
+:root[data-theme="light"] .cdc-pick-tag {
+  border: 1px solid rgba(33, 72, 192, 0.24);
+}
+
+:root[data-theme="light"] .cdc-pick-tag.is-green {
+  border-color: rgba(23, 100, 47, 0.28);
+}
+
+:root[data-theme="light"] .cdc-pick-tag.is-amber,
+:root[data-theme="light"] .cdc-pick-tag.is-orange {
+  background: #efe0b9;
+  border-color: rgba(125, 59, 4, 0.34);
+  color: #7d3b04;
+}
+
+@media (max-width: 680px) {
+  :root[data-theme="light"] .coupon-compare-wrap {
+    background: transparent;
+    border: 0;
+  }
+}
+
+@container (width < 680px) {
+  :root[data-theme="light"] .coupon-compare-table tbody tr {
+    border-color: #d8d4c8;
+    border-top-color: #2148c0;
+    background: #fbfaf7;
+  }
+
+  :root[data-theme="light"] .coupon-compare-table tbody tr.is-weakest-row {
+    border-color: rgba(154, 74, 6, 0.42);
+    border-top-color: #9a4a06;
+    background: #fbf6ea;
+  }
+
+  :root[data-theme="light"] .coupon-compare-table tbody th {
+    background: #f2f0ea;
+    border-bottom-color: #d8d4c8;
+  }
+
+  :root[data-theme="light"] .coupon-compare-table tbody tr.is-weakest-row th {
+    background: #efe0b9;
+    border-bottom-color: rgba(125, 59, 4, 0.24);
+  }
+
+  :root[data-theme="light"] .coupon-compare-table tbody td.cct-action-cell,
+  :root[data-theme="light"]
+    .coupon-compare-table
+    tbody
+    tr.is-weakest-row
+    td.cct-action-cell {
+    background: transparent;
+  }
 }
 
 :root[data-theme="light"] .coupon-reason-details,
