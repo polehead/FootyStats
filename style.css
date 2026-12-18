@@ -5854,44 +5854,71 @@ dialog::backdrop {
 .cdc-matchup {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
+  align-items: start;
+  column-gap: 8px;
+  padding: 10px 10px 9px;
+  border-radius: 7px;
+  background: rgba(7, 10, 18, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .cdc-team {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: flex-start;
+  gap: 6px;
   text-align: center;
   min-inline-size: 0;
 }
 
 .cdc-team-crest {
-  inline-size: 26px;
-  block-size: 26px;
+  display: block;
+  inline-size: 30px;
+  block-size: 30px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+
+.cdc-team-crest-fallback {
+  inline-size: 30px;
+  block-size: 30px;
+  flex-shrink: 0;
+  font-size: 11px;
 }
 
 .cdc-team-name {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-family: var(--font-metrics);
+  font-size: clamp(0.76rem, 3.6cqi, 0.9rem);
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
   line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: break-word;
   max-inline-size: 100%;
-  overflow-wrap: anywhere;
 }
 
 .cdc-vs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-inline-size: 28px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(15, 21, 36, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-metrics);
-  font-size: max(0.64rem, var(--fs-floor));
-  font-weight: 800;
+  font-size: max(0.58rem, var(--fs-floor));
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
   color: var(--text-muted);
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
 }
 
 .cdc-pick-banner {
@@ -6674,30 +6701,72 @@ dialog::backdrop {
 }
 
 .spc-matchup {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 8px;
+  padding: 10px 10px 9px;
+  border-radius: 7px;
+  background: rgba(7, 10, 18, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .spc-team {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: flex-start;
+  gap: 6px;
+  text-align: center;
+  min-inline-size: 0;
 }
 
 .spc-team-crest {
-  inline-size: 18px;
-  block-size: 18px;
+  display: block;
+  inline-size: 30px;
+  block-size: 30px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+
+.spc-team-crest-fallback {
+  inline-size: 30px;
+  block-size: 30px;
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.spc-team-name {
+  font-family: var(--font-metrics);
+  font-size: clamp(0.76rem, 3.6cqi, 0.88rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  max-inline-size: 100%;
 }
 
 .spc-vs {
-  font-size: max(0.68rem, var(--fs-floor));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  min-inline-size: 28px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(15, 21, 36, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-metrics);
+  font-size: max(0.58rem, var(--fs-floor));
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
   color: var(--text-muted);
-  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .spc-prob {
@@ -16041,13 +16110,22 @@ html[data-theme="light"],
 }
 
 :root[data-theme="light"] .coupon-portfolio-cell,
+:root[data-theme="light"] .cdc-matchup,
 :root[data-theme="light"] .cdc-sig-item,
+:root[data-theme="light"] .spc-matchup,
 :root[data-theme="light"] .spc-mini-signals,
 :root[data-theme="light"] .coupon-picker-controls,
 :root[data-theme="light"] .coupon-picker-footer,
 :root[data-theme="light"] .coupon-picker-row {
   background: #f2f0ea;
   border-color: #e7e3d8;
+}
+
+:root[data-theme="light"] .cdc-vs,
+:root[data-theme="light"] .spc-vs {
+  background: #fbfaf7;
+  border-color: #d8d4c8;
+  color: var(--text-secondary);
 }
 
 :root[data-theme="light"] .coupon-picker-row.is-selected {

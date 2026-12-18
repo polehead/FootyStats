@@ -7886,17 +7886,17 @@ const FootyTextScale = (function () {
       "</span>" +
       "</header>" +
       '<div class="spc-matchup">' +
-      '<span class="spc-team">' +
+      '<div class="spc-team is-home">' +
       getTeamBadgeHtml(leg.home, "spc-team-crest") +
-      "<span>" +
+      '<span class="spc-team-name">' +
       esc(leg.home) +
-      "</span></span>" +
-      '<span class="spc-vs" aria-hidden="true">vs</span>' +
-      '<span class="spc-team">' +
+      "</span></div>" +
+      '<span class="spc-vs" aria-hidden="true">VS</span>' +
+      '<div class="spc-team is-away">' +
       getTeamBadgeHtml(leg.away, "spc-team-crest") +
-      "<span>" +
+      '<span class="spc-team-name">' +
       esc(leg.away) +
-      "</span></span>" +
+      "</span></div>" +
       "</div>" +
       '<div class="hot-pick-recommendation spc-rec">' +
       '<div class="hot-pick-selection-title">' +
