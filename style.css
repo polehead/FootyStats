@@ -3415,8 +3415,6 @@ dialog::backdrop {
 
 /* ── Hot Picks Model Standouts Section ─────────────────────────────── */
 .coupon-hot-picks-section {
-  margin-bottom: var(--space-md);
-  padding: var(--space-md);
   background:
     radial-gradient(
       ellipse 46% 52% at 6% 0%,
