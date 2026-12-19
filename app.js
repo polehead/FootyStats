@@ -389,13 +389,109 @@ const FootyTextScale = (function () {
     return applyScale(pref, { persist: true });
   }
 
+  function supportsNativePopover(menu) {
+    return Boolean(
+      typeof HTMLElement !== "undefined" &&
+      Object.hasOwn(HTMLElement.prototype, "popover") &&
+      menu &&
+      typeof menu.showPopover === "function" &&
+      typeof menu.hidePopover === "function",
+    );
+  }
+
+  function supportsAnchorPositioning() {
+    return Boolean(
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("position-area", "block-end"),
+    );
+  }
+
+  function isMenuOpen(menu) {
+    if (!menu) return false;
+    if (supportsNativePopover(menu)) {
+      return typeof menu.matches === "function" && menu.matches(":popover-open");
+    }
+    return !menu.hidden;
+  }
+
+  function positionMenuFallback(trigger, menu) {
+    if (!trigger || !menu || !menu.style) return;
+    if (supportsAnchorPositioning()) {
+      menu.style.left = "";
+      menu.style.top = "";
+      return;
+    }
+    if (
+      typeof trigger.getBoundingClientRect !== "function" ||
+      typeof menu.getBoundingClientRect !== "function"
+    ) {
+      return;
+    }
+    const margin = 12;
+    const gap = 6;
+    const vw =
+      (typeof window !== "undefined" && window.innerWidth) ||
+      (document.documentElement && document.documentElement.clientWidth) ||
+      0;
+    const vh =
+      (typeof window !== "undefined" && window.innerHeight) ||
+      (document.documentElement && document.documentElement.clientHeight) ||
+      0;
+    if (!vw || !vh) return;
+
+    const tr = trigger.getBoundingClientRect();
+    const mr = menu.getBoundingClientRect();
+    const menuW = mr.width || menu.offsetWidth || 216;
+    const menuH = mr.height || menu.offsetHeight || 220;
+
+    let left = tr.right - menuW;
+    if (left < margin) {
+      left = tr.left;
+    }
+    left = Math.max(margin, Math.min(left, vw - menuW - margin));
+
+    let top = tr.bottom + gap;
+    if (top + menuH > vh - margin && tr.top - menuH - gap >= margin) {
+      top = tr.top - menuH - gap;
+    }
+    top = Math.max(margin, Math.min(top, vh - menuH - margin));
+
+    menu.style.left = Math.round(left) + "px";
+    menu.style.top = Math.round(top) + "px";
+  }
+
   function setMenuOpen(open, opts) {
     const trigger = document.getElementById("btn-text-scale");
     const menu = document.getElementById("text-scale-menu");
     if (!trigger || !menu) return false;
     const next = Boolean(open);
-    menu.hidden = !next;
-    trigger.setAttribute("aria-expanded", String(next));
+    if (supportsNativePopover(menu)) {
+      try {
+        if (next) {
+          if (!isMenuOpen(menu)) menu.showPopover();
+        } else if (isMenuOpen(menu)) {
+          menu.hidePopover();
+        }
+      } catch (_) {}
+      trigger.setAttribute("aria-expanded", String(isMenuOpen(menu)));
+      if (isMenuOpen(menu)) {
+        positionMenuFallback(trigger, menu);
+      } else if (menu.style) {
+        menu.style.left = "";
+        menu.style.top = "";
+      }
+    } else {
+      menu.hidden = !next;
+      if (menu.classList) menu.classList.toggle("is-open", next);
+      trigger.setAttribute("aria-expanded", String(next));
+      if (next) {
+        positionMenuFallback(trigger, menu);
+      } else if (menu.style) {
+        menu.style.left = "";
+        menu.style.top = "";
+      }
+    }
     if (
       !next &&
       opts &&
@@ -419,10 +515,46 @@ const FootyTextScale = (function () {
     const menu = document.getElementById("text-scale-menu");
 
     if (trigger && menu) {
-      trigger.addEventListener("click", (e) => {
-        if (e && typeof e.stopPropagation === "function") e.stopPropagation();
-        setMenuOpen(menu.hidden);
-      });
+      const nativePopover = supportsNativePopover(menu);
+
+      if (nativePopover) {
+        menu.hidden = false;
+        menu.addEventListener("toggle", (e) => {
+          const open = Boolean(e && e.newState === "open");
+          trigger.setAttribute("aria-expanded", String(open));
+          if (open) {
+            positionMenuFallback(trigger, menu);
+          } else if (menu.style) {
+            menu.style.left = "";
+            menu.style.top = "";
+          }
+        });
+      } else {
+        menu.hidden = true;
+        trigger.addEventListener("click", (e) => {
+          if (e && typeof e.stopPropagation === "function") e.stopPropagation();
+          setMenuOpen(menu.hidden);
+        });
+
+        document.addEventListener("click", (e) => {
+          if (menu.hidden) return;
+          if (
+            wrap &&
+            typeof wrap.contains === "function" &&
+            e &&
+            wrap.contains(e.target)
+          ) {
+            return;
+          }
+          setMenuOpen(false);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e && e.key === "Escape" && !menu.hidden) {
+            setMenuOpen(false, { restoreFocus: true });
+          }
+        });
+      }
 
       menu.addEventListener("click", (e) => {
         const btn =
@@ -434,24 +566,25 @@ const FootyTextScale = (function () {
         setMenuOpen(false, { restoreFocus: true });
       });
 
-      document.addEventListener("click", (e) => {
-        if (menu.hidden) return;
-        if (
-          wrap &&
-          typeof wrap.contains === "function" &&
-          e &&
-          wrap.contains(e.target)
-        ) {
-          return;
+      const repositionIfOpen = () => {
+        if (isMenuOpen(menu) && !supportsAnchorPositioning()) {
+          positionMenuFallback(trigger, menu);
         }
-        setMenuOpen(false);
-      });
+      };
+      window.addEventListener("resize", repositionIfOpen);
+      window.addEventListener("scroll", repositionIfOpen, { passive: true });
 
-      document.addEventListener("keydown", (e) => {
-        if (e && e.key === "Escape" && !menu.hidden) {
-          setMenuOpen(false, { restoreFocus: true });
+      if (typeof window.matchMedia === "function") {
+        const mobileMq = window.matchMedia("(max-width: 768px)");
+        const onMobileChange = (ev) => {
+          if (ev && ev.matches && isMenuOpen(menu)) {
+            setMenuOpen(false);
+          }
+        };
+        if (typeof mobileMq.addEventListener === "function") {
+          mobileMq.addEventListener("change", onMobileChange);
         }
-      });
+      }
     }
 
     const mobileScaleGroup = document.getElementById("mobile-text-scale-group");
@@ -479,6 +612,7 @@ const FootyTextScale = (function () {
     setPreference,
     getStoredPreference,
     setMenuOpen,
+    positionMenuFallback,
   };
 })();
 
@@ -3388,218 +3522,6 @@ const FootyTextScale = (function () {
     };
   }
 
-  function renderCouponSlipHtml(metrics, isModal) {
-    var legsHtml = "";
-    var stakeInputId = isModal
-      ? "coupon-modal-stake-input"
-      : "coupon-stake-input";
-    var copyBtnId = isModal ? "coupon-modal-copy-btn" : "coupon-copy-btn";
-    if (COUPON_SLIP.length === 0) {
-      legsHtml =
-        '<div class="coupon-slip-empty">' +
-        '<div class="coupon-slip-empty-icon">&#9879;</div>' +
-        "<h4>SLIP IS EMPTY</h4>" +
-        "<p>Click any match outcome (1, X, or 2) to build your accumulator. Predictions are driven by venue goal expectancies and historical fixture data.</p>" +
-        "</div>";
-    } else {
-      legsHtml =
-        '<div class="coupon-legs-list">' +
-        COUPON_SLIP.map(function (leg) {
-          var pickTitle = getCouponPickMeta(leg).full.toUpperCase();
-          var effectiveOdds = decimalToFractional(
-            leg.odds ? leg.odds : leg.fairOdds,
-          );
-          return (
-            '<div class="coupon-leg-card">' +
-            '<div class="coupon-leg-top">' +
-            '<div class="coupon-leg-match">' +
-            esc(leg.home) +
-            " " +
-            getTeamBadgeHtml(leg.home, "coupon-slip-team-badge") +
-            " vs " +
-            getTeamBadgeHtml(leg.away, "coupon-slip-team-badge") +
-            " " +
-            esc(leg.away) +
-            "</div>" +
-            '<button type="button" class="coupon-leg-remove-btn" data-action="remove-leg" data-mid="' +
-            esc(leg.matchId) +
-            '" title="Remove from slip" aria-label="Remove ' +
-            esc(leg.home) +
-            " vs " +
-            esc(leg.away) +
-            '">&times;</button>' +
-            "</div>" +
-            '<div class="coupon-leg-sub">' +
-            '<span class="coupon-leg-pick-badge">' +
-            esc(pickTitle) +
-            "</span>" +
-            '<span class="coupon-leg-stats"><strong>' +
-            leg.prob +
-            "%</strong> \u00b7 Odds: <strong>" +
-            effectiveOdds +
-            "</strong></span>" +
-            "</div>" +
-            "</div>"
-          );
-        }).join("") +
-        "</div>";
-    }
-
-    var summaryHtml = "";
-    if (COUPON_SLIP.length > 0) {
-      var accTypeTitle =
-        COUPON_SLIP.length === 1
-          ? "SINGLE BET"
-          : COUPON_SLIP.length + "-FOLD ACCUMULATOR";
-      summaryHtml =
-        '<div class="coupon-acc-summary">' +
-        '<div class="coupon-acc-title-row">' +
-        '<span class="coupon-acc-title">' +
-        esc(accTypeTitle) +
-        "</span>" +
-        '<span class="coupon-slip-badge" style="color:' +
-        metrics.meterColor +
-        ';">' +
-        COUPON_SLIP.length +
-        " LEGS</span>" +
-        "</div>" +
-        '<div class="coupon-acc-prob-block">' +
-        '<span class="coupon-acc-prob-label">Overall Win Probability</span>' +
-        '<span class="coupon-acc-prob-pct" style="color:' +
-        metrics.meterColor +
-        ';">' +
-        metrics.formattedProbPct +
-        "%</span>" +
-        '<div class="coupon-acc-meter-bg">' +
-        '<div class="coupon-acc-meter-fill" style="width:' +
-        Math.min(100, Math.max(2, metrics.accProbPct)) +
-        "%;background:" +
-        metrics.meterColor +
-        ';"></div>' +
-        "</div>" +
-        "</div>" +
-        '<div class="coupon-acc-grid">' +
-        '<div class="coupon-metric-box">' +
-        '<span class="coupon-metric-label">Fair Odds (Model)</span>' +
-        '<span class="coupon-metric-val">' +
-        metrics.displayFairOdds +
-        "</span>" +
-        "</div>" +
-        '<div class="coupon-metric-box">' +
-        '<span class="coupon-metric-label">Combined Odds</span>' +
-        '<span class="coupon-metric-val highlight">' +
-        metrics.displayMktOdds +
-        "</span>" +
-        "</div>" +
-        "</div>" +
-        '<div class="coupon-stake-row">' +
-        '<div class="coupon-stake-label-group">' +
-        "<span>Stake Amount</span>" +
-        "<span>Profit: £" +
-        metrics.potentialProfit +
-        "</span>" +
-        "</div>" +
-        '<div class="coupon-stake-input-wrap">' +
-        '<span class="coupon-currency-symbol">£</span>' +
-        '<input type="number" id="' +
-        stakeInputId +
-        '" class="coupon-stake-input" aria-label="Stake amount" min="1" step="1" value="' +
-        couponStake +
-        '" />' +
-        "</div>" +
-        '<div class="coupon-payout-box">' +
-        '<span class="coupon-payout-label">Potential Payout</span>' +
-        '<span class="coupon-payout-amount">£' +
-        metrics.potentialReturn +
-        "</span>" +
-        "</div>" +
-        "</div>" +
-        '<button type="button" class="coupon-copy-btn" id="' +
-        copyBtnId +
-        '" data-action="copy-slip">' +
-        "&#128203; Copy Accumulator Summary" +
-        "</button>" +
-        "</div>";
-    }
-
-    var titleHtml = isModal
-      ? '<h2 class="coupon-slip-title" id="coupon-slip-dialog-title">Bet Slip</h2>'
-      : '<span class="coupon-slip-title">Bet Slip</span>';
-
-    return (
-      '<div class="coupon-slip">' +
-      (isModal
-        ? '<button type="button" class="coupon-drawer-handle" data-action="close-mobile-drawer" aria-label="Close bet slip"></button>'
-        : "") +
-      '<div class="coupon-slip-header">' +
-      '<div class="coupon-slip-title-group">' +
-      titleHtml +
-      (COUPON_SLIP.length > 0
-        ? '<span class="coupon-slip-badge" style="color:' +
-          metrics.meterColor +
-          ';">' +
-          COUPON_SLIP.length +
-          "</span>"
-        : "") +
-      "</div>" +
-      '<div class="coupon-slip-actions">' +
-      (COUPON_SLIP.length > 0
-        ? '<button type="button" class="coupon-slip-clear-btn" data-action="clear-slip">Clear All</button>'
-        : "") +
-      (isModal
-        ? '<button type="button" class="coupon-slip-close-btn" data-action="close-mobile-drawer" title="Close drawer" autofocus>&#10005; Close</button>'
-        : "") +
-      "</div>" +
-      "</div>" +
-      legsHtml +
-      summaryHtml +
-      "</div>"
-    );
-  }
-
-  function openCouponSlipDialog() {
-    var dlg = document.getElementById("coupon-slip-dialog");
-    if (!dlg || COUPON_SLIP.length === 0) return;
-    var metrics = computeCouponAccumulator();
-    dlg.innerHTML = renderCouponSlipHtml(metrics, true);
-    dlg.setAttribute("aria-labelledby", "coupon-slip-dialog-title");
-    FootyDialogs.enhanceModal(dlg);
-    FootyDialogs.open(dlg, { modal: true });
-  }
-
-  function closeCouponSlipDialog() {
-    var dlg = document.getElementById("coupon-slip-dialog");
-    if (dlg) FootyDialogs.close(dlg);
-  }
-
-  function renderCouponMobileBarHtml(metrics) {
-    if (COUPON_SLIP.length === 0) return "";
-    return (
-      '<div class="coupon-mobile-bar" id="coupon-mobile-bar" data-action="open-mobile-drawer">' +
-      '<div class="coupon-mobile-bar-left">' +
-      '<span class="coupon-mobile-bar-badge">' +
-      COUPON_SLIP.length +
-      (COUPON_SLIP.length === 1 ? " LEG" : " LEGS") +
-      "</span>" +
-      '<div class="coupon-mobile-bar-metrics">' +
-      "<span>Chance: <strong>" +
-      metrics.formattedProbPct +
-      "%</strong></span>" +
-      "<span>·</span>" +
-      "<span>Odds: <strong>" +
-      (metrics.displayMktOdds !== "—"
-        ? metrics.displayMktOdds
-        : metrics.displayFairOdds) +
-      "</strong></span>" +
-      "</div>" +
-      "</div>" +
-      '<button type="button" class="coupon-mobile-bar-btn" data-action="open-mobile-drawer">' +
-      "View Slip &#x25B5;" +
-      "</button>" +
-      "</div>"
-    );
-  }
-
   function updateCouponSlipView() {
     var metrics = computeCouponAccumulator();
 
@@ -3617,55 +3539,12 @@ const FootyTextScale = (function () {
       zoneDivider.hidden = COUPON_SLIP.length === 0;
     }
 
-    var slipCol = document.getElementById("coupon-slip-column");
-    if (slipCol) {
-      slipCol.innerHTML = renderCouponSlipHtml(metrics, false);
-    }
-
-    var slipDialog = document.getElementById("coupon-slip-dialog");
-    if (slipDialog && FootyDialogs.isOpen(slipDialog)) {
-      if (COUPON_SLIP.length === 0) {
-        FootyDialogs.close(slipDialog);
-      } else {
-        slipDialog.innerHTML = renderCouponSlipHtml(metrics, true);
-      }
-    }
-
     var pickerCountEl = document.getElementById("coupon-picker-count");
     if (pickerCountEl) {
       pickerCountEl.textContent =
         COUPON_SLIP.length === 1
           ? "1 fixture selected"
           : COUPON_SLIP.length + " fixtures selected";
-    }
-
-    var barWrap = document.getElementById("coupon-mobile-bar-wrap");
-    if (barWrap) {
-      var oldBar = document.getElementById("coupon-mobile-bar");
-      if (COUPON_SLIP.length === 0) {
-        barWrap.innerHTML = "";
-      } else if (oldBar) {
-        var badge = oldBar.querySelector(".coupon-mobile-bar-badge");
-        if (badge) {
-          badge.textContent =
-            COUPON_SLIP.length + (COUPON_SLIP.length === 1 ? " LEG" : " LEGS");
-        }
-        var metricsEl = oldBar.querySelector(".coupon-mobile-bar-metrics");
-        if (metricsEl) {
-          metricsEl.innerHTML =
-            "<span>Chance: <strong>" +
-            metrics.formattedProbPct +
-            "%</strong></span>" +
-            "<span>·</span>" +
-            "<span>Odds: <strong>" +
-            (metrics.displayMktOdds !== "—"
-              ? metrics.displayMktOdds
-              : metrics.displayFairOdds) +
-            "</strong></span>";
-        }
-      } else {
-        barWrap.innerHTML = renderCouponMobileBarHtml(metrics);
-      }
     }
 
     var slipChip = document.getElementById("coupon-stats-in-slip");
@@ -4754,11 +4633,6 @@ const FootyTextScale = (function () {
           document.querySelectorAll(".coupon-profit-amount").forEach((el) => {
             el.textContent = "£" + metrics.potentialProfit;
           });
-          document
-            .querySelectorAll(".coupon-stake-label-group span:last-child")
-            .forEach((el) => {
-              el.textContent = "Profit: £" + metrics.potentialProfit;
-            });
         }
       }
     }
@@ -4846,89 +4720,7 @@ const FootyTextScale = (function () {
       }
     });
 
-    // Native Modal Bet Slip Dialog event delegation & lifecycle
-    const $couponSlipDialog = $("coupon-slip-dialog");
-    if ($couponSlipDialog) {
-      FootyDialogs.enhanceModal($couponSlipDialog);
-
-      $couponSlipDialog.addEventListener("input", handleStakeInput);
-
-      $couponSlipDialog.addEventListener("click", (e) => {
-        if (
-          e.target.closest(
-            '[data-action="close-mobile-drawer"], [data-action="toggle-mobile-drawer"]',
-          )
-        ) {
-          closeCouponSlipDialog();
-          return;
-        }
-        const removeBtn = e.target.closest('[data-action="remove-leg"]');
-        if (removeBtn) {
-          removeCouponLeg(removeBtn.getAttribute("data-mid"));
-          return;
-        }
-        const clearBtn = e.target.closest('[data-action="clear-slip"]');
-        if (clearBtn) {
-          clearCouponSlip();
-          return;
-        }
-        const copyBtn = e.target.closest('[data-action="copy-slip"]');
-        if (copyBtn) {
-          copyCouponSummary(copyBtn);
-          return;
-        }
-      });
-
-      $couponSlipDialog.addEventListener("close", () => {
-        $couponSlipDialog.returnValue = "";
-        $couponSlipDialog.innerHTML = "";
-      });
-
-      if (window.matchMedia) {
-        const desktopMq = window.matchMedia("(min-width: 881px)");
-        const onViewportChange = (ev) => {
-          if (ev.matches && FootyDialogs.isOpen($couponSlipDialog)) {
-            closeCouponSlipDialog();
-          }
-        };
-        if (typeof desktopMq.addEventListener === "function") {
-          desktopMq.addEventListener("change", onViewportChange);
-        }
-      }
-    }
-
     $main.addEventListener("click", (e) => {
-      // Open Mobile Bet Slip Modal Dialog
-      const openDrawerBtn = e.target.closest(
-        '[data-action="open-mobile-drawer"]',
-      );
-      if (openDrawerBtn) {
-        openCouponSlipDialog();
-        return;
-      }
-
-      // Close Mobile Bet Slip Modal Dialog
-      const closeDrawerBtn = e.target.closest(
-        '[data-action="close-mobile-drawer"]',
-      );
-      if (closeDrawerBtn) {
-        closeCouponSlipDialog();
-        return;
-      }
-
-      // Toggle Mobile Bet Slip Modal Dialog
-      const toggleDrawerBtn = e.target.closest(
-        '[data-action="toggle-mobile-drawer"]',
-      );
-      if (toggleDrawerBtn) {
-        if ($couponSlipDialog && FootyDialogs.isOpen($couponSlipDialog)) {
-          closeCouponSlipDialog();
-        } else {
-          openCouponSlipDialog();
-        }
-        return;
-      }
-
       // Open Add Fixture Picker Dialog (Coupon Hub)
       const openPickerBtn = e.target.closest(
         '[data-action="open-coupon-picker"]',
@@ -8456,16 +8248,6 @@ const FootyTextScale = (function () {
       });
     }
 
-    var mobileBarHtml = renderCouponMobileBarHtml(metrics);
-    var slipDialog = document.getElementById("coupon-slip-dialog");
-    if (slipDialog && FootyDialogs.isOpen(slipDialog)) {
-      if (COUPON_SLIP.length === 0) {
-        FootyDialogs.close(slipDialog);
-      } else {
-        slipDialog.innerHTML = renderCouponSlipHtml(metrics, true);
-      }
-    }
-
     $main.innerHTML =
       '<div class="coupon-container">' +
       '<section class="coupon-overview-section' +
@@ -8486,9 +8268,6 @@ const FootyTextScale = (function () {
       '<section class="coupon-hot-picks-section coupon-standouts-section" id="coupon-standouts-section" aria-label="Hot Picks and Model Standouts">' +
       renderCouponStandoutsInnerHtml(cache) +
       "</section>" +
-      '<div id="coupon-mobile-bar-wrap">' +
-      mobileBarHtml +
-      "</div>" +
       "</div>";
   }
 

@@ -173,7 +173,7 @@
               type="button"
               class="text-scale-trigger"
               id="btn-text-scale"
-              aria-haspopup="true"
+              popovertarget="text-scale-menu"
               aria-expanded="false"
               aria-controls="text-scale-menu"
               aria-label="Text size: Auto (follow device)"
@@ -191,7 +191,7 @@
               id="text-scale-menu"
               role="group"
               aria-label="Text size"
-              hidden
+              popover="auto"
             >
               <div class="text-scale-menu-head">
                 <span class="text-scale-menu-title">Text Size</span>
@@ -607,14 +607,6 @@
         &#x2715;
       </button>
     </dialog>
-
-    <!-- Mobile Bet Slip Modal Dialog -->
-    <dialog
-      id="coupon-slip-dialog"
-      class="coupon-slip-dialog"
-      closedby="any"
-      aria-label="Bet Slip"
-    ></dialog>
 
     <!-- Add Fixture Picker Modal Dialog (Coupon Hub) -->
     <dialog

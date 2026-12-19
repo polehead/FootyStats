@@ -372,12 +372,13 @@ body::before {
   display: none;
 }
 
-/* ── Header Controls (About trigger + Theme Switcher) ────────────── */
+/* ── Header Controls (About trigger + Text Size + Theme Switcher) ── */
 .header-controls {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  margin-inline-start: auto;
 }
 
 .welcome-trigger-btn {
@@ -488,13 +489,23 @@ body::before {
   flex-shrink: 0;
 }
 
-@media (max-width: 1320px) {
+@media (max-width: 1480px) {
   .theme-btn-label {
     display: none;
   }
 
   .theme-btn {
     padding: 5px 7px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-header {
+    padding: 10px var(--space-md);
+  }
+
+  .header-inner {
+    gap: 8px 10px;
   }
 }
 
@@ -3360,59 +3371,6 @@ dialog::backdrop {
   font-weight: 600;
 }
 
-/* 2-Column Bet Builder Layout */
-.coupon-layout {
-  display: grid;
-  grid-template-columns: 1fr 390px;
-  gap: var(--space-xl);
-  align-items: start;
-}
-
-.coupon-matches-column {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  min-width: 0;
-}
-
-/* Coupon League Section Overrides & Grid */
-.coupon-matches-grid {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.coupon-matches-column .league-section {
-  margin-bottom: var(--space-lg);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: rgba(15, 20, 34, 0.4);
-  padding: var(--space-sm) var(--space-md);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-}
-
-.coupon-matches-column .league-header {
-  margin-bottom: var(--space-sm);
-  padding: var(--space-xs) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.coupon-matches-column .league-section.collapsed .league-header {
-  margin-bottom: 0;
-  border-bottom: none;
-}
-
-.coupon-matches-column .league-section .league-name {
-  color: var(--neon-blue);
-  font-size: 0.92rem;
-}
-
-.coupon-matches-column .league-section .league-badge {
-  background: var(--neon-blue-dim);
-  border-color: var(--neon-blue-border);
-  color: var(--neon-blue);
-}
-
 /* ── Hot Picks Model Standouts Section ─────────────────────────────── */
 .coupon-hot-picks-section {
   background:
@@ -4069,263 +4027,7 @@ dialog::backdrop {
   margin-top: 2px;
 }
 
-/* Coupon Slip / Bet Builder Sidebar */
-.coupon-slip-column {
-  position: sticky;
-  top: 80px;
-}
-
-.coupon-slip {
-  background: var(--bg-card);
-  border: 1px solid rgba(0, 180, 255, 0.25);
-  border-radius: var(--radius-md);
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  box-shadow:
-    0 12px 35px rgba(0, 0, 0, 0.5),
-    0 0 20px rgba(0, 180, 255, 0.08);
-}
-
-.coupon-slip-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: var(--space-sm);
-  border-bottom: 1px solid rgba(0, 180, 255, 0.2);
-}
-
-.coupon-slip-title-group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.coupon-slip-title {
-  font-family: var(--font-metrics);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--text-primary);
-}
-
-.coupon-slip-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: max(0.68rem, var(--fs-floor));
-  font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
-  flex-shrink: 0;
-  background: rgba(0, 180, 255, 0.12);
-  border: 1px solid rgba(0, 180, 255, 0.25);
-  color: var(--neon-green);
-  padding: 3px 8px;
-  border-radius: 100px;
-  box-shadow: 0 0 8px rgba(0, 180, 255, 0.2);
-}
-
-.coupon-slip-clear-btn {
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: max(0.68rem, var(--fs-floor));
-  padding: 3px 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.coupon-slip-clear-btn:hover {
-  color: var(--neon-red);
-  border-color: var(--neon-red);
-  background: rgba(255, 45, 85, 0.1);
-}
-
-/* Empty Slip State */
-.coupon-slip-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: var(--space-xl) var(--space-md);
-  color: var(--text-secondary);
-  gap: var(--space-sm);
-}
-
-.coupon-slip-empty-icon {
-  font-size: 2.2rem;
-  opacity: 0.4;
-  color: var(--neon-blue);
-}
-
-.coupon-slip-empty h4 {
-  font-family: var(--font-metrics);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: var(--text-primary);
-}
-
-.coupon-slip-empty p {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-/* Selected Legs in Slip */
-.coupon-legs-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  max-height: 360px;
-  overflow-y: auto;
-  padding-right: 2px;
-}
-
-.coupon-leg-card {
-  background: var(--bg-base);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-left: 3px solid var(--neon-blue);
-  border-radius: var(--radius-sm);
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  position: relative;
-  transition: all 0.2s ease;
-}
-
-.coupon-leg-card:hover {
-  background: var(--bg-raised);
-}
-
-.coupon-leg-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-xs);
-}
-
-.coupon-leg-match {
-  font-family: var(--font-metrics);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.25;
-}
-
-.coupon-leg-remove-btn {
-  font-family: inherit;
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  cursor: pointer;
-  padding: 0 4px;
-  line-height: 1;
-  transition: color 0.15s ease;
-}
-
-.coupon-leg-remove-btn:hover {
-  color: var(--neon-red);
-}
-
-.coupon-leg-sub {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.coupon-leg-pick-badge {
-  font-family: var(--font-metrics);
-  font-size: max(0.68rem, var(--fs-floor));
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  color: var(--neon-blue);
-  background: rgba(0, 180, 255, 0.12);
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid rgba(0, 180, 255, 0.25);
-}
-
-.coupon-leg-stats {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: max(0.72rem, var(--fs-floor));
-  color: var(--text-secondary);
-}
-
-.coupon-leg-stats strong {
-  color: var(--text-primary);
-}
-
-/* Accumulator Summary Engine */
-.coupon-acc-summary {
-  background: linear-gradient(
-    180deg,
-    rgba(0, 180, 255, 0.08) 0%,
-    rgba(6, 8, 13, 0.8) 100%
-  );
-  border: 1px solid rgba(0, 180, 255, 0.3);
-  border-radius: var(--radius-sm);
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.coupon-acc-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.coupon-acc-title {
-  font-family: var(--font-metrics);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: var(--neon-blue);
-  text-transform: uppercase;
-}
-
-.coupon-acc-prob-block {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: center;
-}
-
-.coupon-acc-prob-label {
-  font-size: max(0.68rem, var(--fs-floor));
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.coupon-acc-prob-pct {
-  font-family: var(--font-mono);
-  font-size: 2.1rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: #fff;
-  letter-spacing: -0.5px;
-  line-height: 1;
-}
-
+/* Selections Overview Shared Meter & Stake Controls */
 .coupon-acc-meter-bg {
   height: 8px;
   background: var(--bg-deep);
@@ -4341,60 +4043,6 @@ dialog::backdrop {
   transition:
     width 0.35s ease,
     background 0.35s ease;
-}
-
-/* Odds & Return Grid */
-.coupon-acc-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-xs);
-}
-
-.coupon-metric-box {
-  background: var(--bg-base);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.coupon-metric-label {
-  font-size: max(0.65rem, var(--fs-floor));
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.coupon-metric-val {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--text-primary);
-}
-
-.coupon-metric-val.highlight {
-  color: var(--neon-blue);
-}
-
-/* Stake Calculator */
-.coupon-stake-row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.coupon-stake-label-group {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: max(0.68rem, var(--fs-floor));
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-secondary);
 }
 
 .coupon-stake-input-wrap {
@@ -4434,61 +4082,12 @@ dialog::backdrop {
   padding: 8px 0;
 }
 
-.coupon-payout-box {
-  background: rgba(0, 180, 255, 0.1);
-  border: 1px solid rgba(0, 180, 255, 0.25);
-  border-radius: var(--radius-sm);
-  padding: 8px 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.coupon-payout-label {
-  font-family: var(--font-metrics);
-  font-size: max(0.68rem, var(--fs-floor));
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
 .coupon-payout-amount {
   font-family: var(--font-mono);
   font-size: 1.15rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: var(--neon-blue);
-}
-
-/* Copy Summary Button */
-.coupon-copy-btn {
-  background: var(--neon-blue);
-  color: #06080d;
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 10px;
-  font-family: var(--font-metrics);
-  font-size: max(0.72rem, var(--fs-floor));
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s var(--ease-out);
-  box-shadow: var(--glow-blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.coupon-copy-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 0 20px rgba(0, 180, 255, 0.6);
-}
-
-.coupon-copy-btn:active {
-  transform: translateY(0);
 }
 
 /* ── Fixture API Match Intel: Model Pick Strip & Unified Disclosures ─── */
@@ -4904,257 +4503,6 @@ dialog::backdrop {
 /* Outcome label variants (desktop vs mobile) */
 .outcome-pick-short {
   display: none;
-}
-
-.coupon-mobile-bar {
-  display: none;
-}
-
-.coupon-drawer-handle {
-  display: none;
-}
-
-.coupon-slip-close-btn {
-  display: none;
-}
-
-/* Native Modal Bet Slip Dialog (Mobile Bottom Sheet) */
-#coupon-slip-dialog {
-  position: fixed;
-  inset: auto 0 0 0;
-  margin: 0;
-  width: 100%;
-  max-width: 100%;
-  max-height: 85vh;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: var(--text-primary);
-  overflow: visible;
-  opacity: 0;
-  transition-property: opacity, transform, display, overlay;
-  transition-duration: 0.35s;
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  transition-behavior: allow-discrete;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  #coupon-slip-dialog {
-    transform: translateY(100%);
-  }
-}
-
-#coupon-slip-dialog[open] {
-  display: flex;
-  flex-direction: column;
-}
-
-#coupon-slip-dialog[open]:where(:not([data-closing])) {
-  opacity: 1;
-
-  @starting-style {
-    opacity: 0;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    transform: translateY(0);
-
-    @starting-style {
-      transform: translateY(100%);
-    }
-  }
-}
-
-#coupon-slip-dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0);
-  -webkit-backdrop-filter: blur(0px);
-  backdrop-filter: blur(0px);
-  transition-property: background-color, backdrop-filter, display, overlay;
-  transition-duration: 0.3s;
-  transition-timing-function: ease-out;
-  transition-behavior: allow-discrete;
-}
-
-#coupon-slip-dialog[open]:where(:not([data-closing]))::backdrop {
-  background-color: rgba(0, 0, 0, 0.75);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-
-  @starting-style {
-    background-color: rgba(0, 0, 0, 0);
-    -webkit-backdrop-filter: blur(0px);
-    backdrop-filter: blur(0px);
-  }
-}
-
-#coupon-slip-dialog .coupon-slip {
-  border-radius: 20px 20px 0 0;
-  border-top: 2px solid var(--neon-blue);
-  border-left: 1px solid rgba(0, 180, 255, 0.3);
-  border-right: 1px solid rgba(0, 180, 255, 0.3);
-  border-bottom: none;
-  box-shadow:
-    0 -12px 40px rgba(0, 0, 0, 0.9),
-    0 0 30px rgba(0, 180, 255, 0.2);
-  max-height: 85vh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 12px 16px 28px;
-}
-
-#coupon-slip-dialog .coupon-slip-title {
-  margin: 0;
-}
-
-#coupon-slip-dialog .coupon-drawer-handle {
-  display: block;
-  width: 40px;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.25);
-  border: none;
-  border-radius: 2px;
-  padding: 0;
-  margin: 0 auto 8px;
-  cursor: pointer;
-}
-
-#coupon-slip-dialog .coupon-slip-close-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: max(0.68rem, var(--fs-floor));
-  padding: 3px 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-#coupon-slip-dialog .coupon-slip-close-btn:hover {
-  background: rgba(255, 45, 85, 0.15);
-  border-color: var(--neon-red);
-  color: var(--neon-red);
-}
-
-.coupon-slip-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-@keyframes slideUpMobile {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Mobile Responsive Adjustments */
-@media (max-width: 880px) {
-  .coupon-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .coupon-matches-column {
-    padding-bottom: 90px;
-  }
-
-  /* Floating Bar when selections > 0 */
-  .coupon-mobile-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: fixed;
-    bottom: 16px;
-    left: 12px;
-    right: 12px;
-    max-width: 520px;
-    margin: 0 auto;
-    z-index: 1000;
-    background: rgba(10, 14, 24, 0.96);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--neon-blue);
-    border-radius: 100px;
-    padding: 8px 14px;
-    box-shadow:
-      0 0 20px rgba(0, 180, 255, 0.45),
-      0 12px 35px rgba(0, 0, 0, 0.85);
-    animation: slideUpMobile 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    cursor: pointer;
-  }
-
-  .coupon-mobile-bar-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    overflow: hidden;
-  }
-
-  .coupon-mobile-bar-badge {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-size: max(0.65rem, var(--fs-floor));
-    font-weight: 800;
-    background: var(--neon-blue);
-    color: #06080d;
-    padding: 2px 7px;
-    border-radius: 100px;
-    white-space: nowrap;
-    box-shadow: 0 0 6px rgba(0, 180, 255, 0.6);
-  }
-
-  .coupon-mobile-bar-metrics {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-size: 0.75rem;
-    color: var(--text-primary);
-    white-space: nowrap;
-  }
-
-  .coupon-mobile-bar-metrics strong {
-    color: var(--neon-cyan);
-  }
-
-  .coupon-mobile-bar-btn {
-    background: rgba(0, 180, 255, 0.18);
-    border: 1px solid var(--neon-blue);
-    color: var(--neon-blue);
-    font-family: var(--font-metrics);
-    font-size: max(0.68rem, var(--fs-floor));
-    font-weight: 800;
-    letter-spacing: 1px;
-    padding: 6px 12px;
-    border-radius: 100px;
-    cursor: pointer;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    transition: all 0.2s ease;
-  }
-
-  .coupon-mobile-bar:hover .coupon-mobile-bar-btn {
-    background: var(--neon-blue);
-    color: #06080d;
-  }
-
-  /* Hide desktop sidebar column on mobile; replaced by native modal #coupon-slip-dialog */
-  .coupon-slip-column {
-    display: none;
-  }
 }
 
 /* ── 21b. Coupon Decision Hub, Multi-Market Standouts & Fixture Picker ── */
@@ -7373,9 +6721,13 @@ dialog::backdrop {
   color: var(--text-secondary);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .coupon-portfolio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coupon-portfolio-cell.is-stake {
+    grid-column: 1 / -1;
   }
 }
 
@@ -7404,6 +6756,18 @@ dialog::backdrop {
 }
 
 @media (max-width: 640px) {
+  .coupon-portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coupon-portfolio-cell.is-stake {
+    grid-column: auto;
+  }
+
+  .coupon-overview-actions .coupon-action-btn {
+    flex: 1 1 auto;
+  }
+
   .coupon-overview-empty {
     padding: 20px 16px;
   }
@@ -7554,20 +6918,6 @@ dialog::backdrop {
   width: 24px;
   height: 24px;
   font-size: 10px;
-}
-
-.coupon-slip-team-badge,
-.coupon-slip-crest {
-  width: 16px;
-  height: 16px;
-}
-
-.coupon-slip-team-badge-fallback,
-.coupon-slip-crest-fallback {
-  width: 16px;
-  height: 16px;
-  font-size: 9px;
-  border-radius: 4px;
 }
 
 /* 4. Results Fallback */
@@ -12110,6 +11460,7 @@ dialog::backdrop {
 .standouts-section {
   position: relative;
   overflow: hidden;
+  max-inline-size: 100%;
   border-radius: 12px;
   padding: 16px 18px 18px;
   margin-bottom: 22px;
@@ -12332,9 +11683,14 @@ dialog::backdrop {
 }
 
 .so-podium-card {
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   gap: 10px;
   padding: 13px 14px 12px;
   border-radius: 9px;
@@ -12501,6 +11857,7 @@ dialog::backdrop {
   font-size: max(0.66rem, var(--fs-floor));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
   color: #8493ad;
 }
 
@@ -12514,7 +11871,7 @@ dialog::backdrop {
 
 .so-podium-pct {
   font-family: var(--font-mono);
-  font-size: 1.48rem;
+  font-size: clamp(1.18rem, 5cqi, 1.48rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -12555,13 +11912,15 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   padding-top: 2px;
 }
 
 .so-split-pills {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 5px;
 }
 
@@ -12602,13 +11961,18 @@ dialog::backdrop {
 /* Tier 2 — Ranked Telemetry Grid (#04 – #20) */
 .standouts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 8px;
 }
 
 .so-row-card {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   gap: 7px;
   padding: 9px 11px 8px;
   border-radius: 7px;
@@ -12788,25 +12152,142 @@ dialog::backdrop {
   animation: standoutJumpPulse 1.4s var(--ease-out);
 }
 
+@container (inline-size < 340px) {
+  .so-podium-main {
+    gap: 8px;
+  }
+
+  .so-podium-identity {
+    gap: 8px;
+  }
+
+  .so-podium-crest,
+  .so-podium-crest-fallback {
+    width: 28px;
+    height: 28px;
+  }
+
+  .so-podium-name {
+    font-size: 0.88rem;
+  }
+
+  .so-row-main {
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .so-row-rank {
+    min-inline-size: 16px;
+    padding-top: 3px;
+  }
+
+  .so-row-crest,
+  .so-row-crest-fallback {
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+  }
+
+  .so-row-sub {
+    flex-direction: column;
+    align-items: flex-start;
+    inline-size: 100%;
+    gap: 1px;
+  }
+
+  .so-row-league {
+    max-inline-size: 100%;
+  }
+
+  .so-row-dot {
+    display: none;
+  }
+
+  .so-row-pct {
+    font-size: 0.86rem;
+  }
+}
+
 @media (max-width: 960px) {
   .standouts-podium {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 }
 
 @media (max-width: 600px) {
   .standouts-section {
-    padding: 13px 12px 14px;
+    padding: 12px 10px 13px;
+    border-radius: 10px;
+  }
+
+  .standouts-header {
+    gap: 10px;
+    padding-bottom: 11px;
+    margin-bottom: 12px;
+  }
+
+  .standouts-title-wrap {
+    align-items: flex-start;
+    gap: 9px;
+    flex: 1 1 100%;
+  }
+
+  .standouts-spark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+
+  .standouts-title {
+    font-size: 0.86rem;
+    letter-spacing: 1px;
+  }
+
+  .standouts-pill {
+    max-inline-size: 100%;
   }
 
   .standouts-actions {
     width: 100%;
+    max-inline-size: 100%;
     justify-content: space-between;
+    gap: 6px;
+  }
+
+  .standouts-venue-group {
+    display: flex;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .so-venue-btn {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    min-block-size: 32px;
+    padding: 4px 6px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .standouts-toggle-btn {
+    min-width: 36px;
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+
+  .so-podium-card {
+    padding: 11px 11px 10px;
+    gap: 8px;
   }
 
   .standouts-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .so-row-card {
+    padding: 8px 9px 7px;
+    gap: 6px;
   }
 }
 
@@ -13817,6 +13298,7 @@ dialog::backdrop {
   appearance: none;
   -webkit-user-select: none;
   user-select: none;
+  anchor-name: --text-scale-trigger;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13872,20 +13354,79 @@ dialog::backdrop {
 }
 
 .text-scale-menu {
-  position: absolute;
-  inset-block-start: calc(100% + 6px);
-  inset-inline-end: 0;
   z-index: 260;
-  min-inline-size: 196px;
-  max-inline-size: calc(100vw - 24px);
+  inline-size: max-content;
+  min-inline-size: min(13.5rem, calc(100dvw - 24px));
+  max-inline-size: min(280px, calc(100dvw - 24px));
+  height: auto;
+  max-block-size: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 6px;
   border-radius: var(--radius-md);
   background: #0f1422;
+  color: var(--text-primary);
   border: 1px solid rgba(0, 240, 255, 0.28);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
-  display: flex;
   flex-direction: column;
   gap: 3px;
+}
+
+.text-scale-menu:is(:popover-open, .is-open) {
+  display: flex;
+}
+
+@supports not selector(:popover-open) {
+  .text-scale-menu[popover]:not(.is-open) {
+    display: none;
+  }
+}
+
+@supports (position-area: block-end) {
+  .text-scale-menu[popover] {
+    position: fixed;
+    position-anchor: --text-scale-trigger;
+    inset: auto;
+    margin: 0;
+    margin-block-start: 6px;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks:
+      flip-inline,
+      flip-block,
+      flip-block flip-inline;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .text-scale-menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-scale-menu[popover] {
+    opacity: 0;
+    translate: 0 -4px;
+    transition:
+      opacity 0.14s var(--ease-out),
+      translate 0.14s var(--ease-out),
+      display 0.14s var(--ease-out),
+      overlay 0.14s var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  .text-scale-menu[popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.1s;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
 }
 
 .text-scale-menu-head {
@@ -15878,20 +15419,16 @@ html[data-theme="light"],
   background: rgba(194, 65, 12, 0.12);
 }
 
-/* 24.7 Coupon & Bet Builder, Hot Picks & Mobile Slip Drawer */
+/* 24.7 Hot Picks & Selections Overview */
 :root[data-theme="light"] .coupon-header-panel,
-:root[data-theme="light"] .coupon-matches-column .league-section,
-:root[data-theme="light"] .coupon-card,
-:root[data-theme="light"] .coupon-slip {
+:root[data-theme="light"] .coupon-card {
   background: #fbfaf7;
   border-color: #d8d4c8;
   box-shadow: none;
 }
 
-:root[data-theme="light"] .coupon-matches-column .league-header,
 :root[data-theme="light"] .coupon-card-meta,
-:root[data-theme="light"] .coupon-xg-strip,
-:root[data-theme="light"] .coupon-leg-card {
+:root[data-theme="light"] .coupon-xg-strip {
   border-color: #e7e3d8;
 }
 
@@ -15917,8 +15454,7 @@ html[data-theme="light"],
 }
 
 :root[data-theme="light"] .hot-pick-recommendation,
-:root[data-theme="light"] .coupon-sub-metrics,
-:root[data-theme="light"] .coupon-acc-summary {
+:root[data-theme="light"] .coupon-sub-metrics {
   background: #f2f0ea;
   border-color: #e7e3d8;
 }
@@ -15973,52 +15509,9 @@ html[data-theme="light"],
   color: rgba(20, 19, 15, 0.24);
 }
 
-:root[data-theme="light"] .coupon-acc-prob-pct {
-  color: var(--text-primary);
-}
-
 :root[data-theme="light"] .coupon-acc-meter-bg {
   background: #e7e3d8;
   border-color: rgba(20, 19, 15, 0.08);
-}
-
-:root[data-theme="light"] .coupon-copy-btn {
-  color: #fbfaf7;
-}
-
-:root[data-theme="light"] #coupon-slip-dialog {
-  background: transparent;
-}
-
-:root[data-theme="light"] #coupon-slip-dialog .coupon-slip {
-  background: #fbfaf7;
-  border-color: #d8d4c8;
-  box-shadow: 0 -10px 24px -12px rgba(20, 19, 15, 0.32);
-}
-
-:root[data-theme="light"]
-  #coupon-slip-dialog[open]:where(:not([data-closing]))::backdrop {
-  background-color: rgba(20, 19, 15, 0.34);
-}
-
-:root[data-theme="light"] #coupon-slip-dialog .coupon-drawer-handle {
-  background: rgba(20, 19, 15, 0.22);
-}
-
-:root[data-theme="light"] #coupon-slip-dialog .coupon-slip-close-btn {
-  background: #f2f0ea;
-  color: var(--text-primary);
-}
-
-:root[data-theme="light"] .coupon-mobile-bar {
-  background: rgba(251, 250, 247, 0.95);
-  border-top-color: #14130f;
-  box-shadow: 0 -6px 18px -12px rgba(20, 19, 15, 0.26);
-}
-
-:root[data-theme="light"] .coupon-mobile-bar-badge,
-:root[data-theme="light"] .coupon-mobile-bar:hover .coupon-mobile-bar-btn {
-  color: #fbfaf7;
 }
 
 /* 24.7b Coupon Decision Hub, Multi-Market Standouts & Fixture Picker (Editorial Paper Light) */
@@ -16628,12 +16121,9 @@ html[data-theme="light"],
   box-shadow: none;
 }
 
-/* Editorial Cobalt Signals (Coupon & Bet Builder) */
+/* Editorial Cobalt Signals (Hot Picks & Selections Overview) */
 :root[data-theme="light"] .coupon-headline-pill,
-:root[data-theme="light"] .hot-pick-league,
-:root[data-theme="light"] .coupon-slip-badge,
-:root[data-theme="light"] .coupon-leg-pick-badge,
-:root[data-theme="light"] .coupon-payout-box {
+:root[data-theme="light"] .hot-pick-league {
   color: #2148c0;
   background: #e8ecf8;
   border-color: rgba(33, 72, 192, 0.24);
@@ -17370,6 +16860,7 @@ html[data-theme="light"],
 
 :root[data-theme="light"] .text-scale-menu {
   background: #fbfaf7;
+  color: #14130f;
   border-color: #14130f;
   box-shadow: 0 10px 24px -12px rgba(20, 19, 15, 0.35);
 }
