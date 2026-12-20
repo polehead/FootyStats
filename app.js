@@ -693,7 +693,7 @@ const FootyTextScale = (function () {
         : "team-badge-fallback " + className + "-fallback";
     if (logoUrl) {
       return (
-        `<img class="${esc(fullClass)}" src="${esc(logoUrl)}" alt="${esc(teamName)}" loading="lazy" ` +
+        `<img class="${esc(fullClass)}" src="${esc(logoUrl)}" alt="${esc(teamName)}" loading="lazy" decoding="async" ` +
         `onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';">` +
         `<span class="${esc(fullFallbackClass)}" style="display:none;" aria-hidden="true">${esc(getTeamInitials(teamName))}</span>`
       );
@@ -739,7 +739,7 @@ const FootyTextScale = (function () {
           ? "league-logo"
           : "league-logo " + className;
       return (
-        `<img class="${esc(fullClass)}" src="${esc(logoUrl)}" alt="${esc(base)}" width="${dim}" height="${dim}" decoding="async" ` +
+        `<img class="${esc(fullClass)}" src="${esc(logoUrl)}" alt="${esc(base)}" width="${dim}" height="${dim}"${isHeader ? "" : ' loading="lazy"'} decoding="async" ` +
         `onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.src.split('?')[0]+'?r=1';return;}this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-flex';">` +
         `<span class="${esc(fallbackClass)}" style="display:none;" aria-hidden="true">${esc(getLeagueInitials(base))}</span>`
       );
@@ -972,10 +972,14 @@ const FootyTextScale = (function () {
   let currentStandoutCtx = null; // cached candidates for in-place venue toggling
 
   // ── Results View State ─────────────────────────────────────────
+  const RESULTS_PAGE_SIZE = 36;
+  const RESULTS_PAGE_STEP = 48;
   let rLeague = ""; // "" = all 26/27 leagues
   let rTimeframe = "gameweek"; // "gameweek" (latest 7 days), "month" (last 30 days), "season" (all 26/27)
   let rFilter = "all"; // "all", "hits", "misses", "high_conf"
   let rSearch = ""; // search team filter
+  let rVisibleLimit = RESULTS_PAGE_SIZE;
+  let resultsEvalCache = null;
 
   // ── DOM ───────────────────────────────────────────────────────
   const $ = (id) => document.getElementById(id);
@@ -4335,12 +4339,7 @@ const FootyTextScale = (function () {
               : null;
           if (!item) return;
           const tabKey = item.dataset.tab;
-          const canonicalBtn = document.querySelector(
-            '.tab-btn[data-tab="' + tabKey + '"]',
-          );
-          if (canonicalBtn && typeof canonicalBtn.click === "function") {
-            canonicalBtn.click();
-          }
+          const isNewTab = tabKey !== activeTab;
           close();
           setHeaderHidden(false);
           try {
@@ -4349,9 +4348,15 @@ const FootyTextScale = (function () {
               window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             window.scrollTo({
               top: 0,
-              behavior: reduced ? "auto" : "smooth",
+              behavior: isNewTab || reduced ? "auto" : "smooth",
             });
           } catch (_) {}
+          const canonicalBtn = document.querySelector(
+            '.tab-btn[data-tab="' + tabKey + '"]',
+          );
+          if (canonicalBtn && typeof canonicalBtn.click === "function") {
+            canonicalBtn.click();
+          }
         });
 
         dlg.addEventListener("close", () => {
@@ -9410,77 +9415,41 @@ const FootyTextScale = (function () {
     return getTeamCrestHtml(team, "result-team-logo");
   }
 
-  function renderResultsView(fullRebuild) {
-    $filterBar.hidden = true;
-    $customBanner.classList.remove("visible");
-    if ($stats) $stats.innerHTML = "";
-
-    if (!D || !D.m || !D.m.length) {
-      $main.innerHTML =
-        '<div class="empty-state"><h2>DATA NOT LOADED</h2><p>Could not find match data in data.js.</p></div>';
-      return;
+  function getEvaluated2627Matches() {
+    const cacheKey =
+      (D && D.m ? D.m.length : 0) +
+      "|" +
+      ((ML && ML.generation) || 0) +
+      "|" +
+      ((ML && ML.updated) || "");
+    if (resultsEvalCache && resultsEvalCache.key === cacheKey) {
+      return resultsEvalCache;
     }
 
-    // Collect all 26/27 leagues
     const leagues2627 = [];
-    const seenBaseLeagues = new Set();
     D.l.forEach((lg) => {
       if (lg.includes("26/27")) {
         leagues2627.push(lg);
-        seenBaseLeagues.add(baseLeague(lg));
       }
     });
 
-    // Find all 26/27 matches & determine max date timestamp
     let maxDateTs = 0;
-    const matches2627 = [];
+    const raw2627 = [];
     for (let i = 0, len = D.m.length; i < len; i++) {
       const m = D.m[i];
       const lgName = D.l[m[M.LG]];
       if (lgName && lgName.includes("26/27")) {
         const ts = parseMatchDateTs(m[M.DATE]);
         if (ts > maxDateTs) maxDateTs = ts;
-        matches2627.push({ m, ts, lgName });
+        raw2627.push({ m, ts, lgName });
       }
     }
 
-    if (!matches2627.length) {
-      $main.innerHTML =
-        '<div class="empty-state"><h2>NO 26/27 MATCHES FOUND</h2><p>No completed matches were found for the 26/27 season.</p></div>';
-      return;
-    }
-
-    // 1. Timeframe filtering
-    const gwCutoff = maxDateTs - 7 * 86400 * 1000;
-    const monthCutoff = maxDateTs - 30 * 86400 * 1000;
-
-    const inTimeframe = matches2627.filter((item) => {
-      if (rTimeframe === "gameweek") return item.ts >= gwCutoff;
-      if (rTimeframe === "month") return item.ts >= monthCutoff;
-      return true; // "season"
-    });
-
-    // 2. League filtering
-    const inLeague = inTimeframe.filter((item) => {
-      if (!rLeague) return true;
-      return item.lgName === rLeague || baseLeague(item.lgName) === rLeague;
-    });
-
-    // 3. Search filtering (uses inline results search bar)
-    const searchLow = (rSearch || "").trim().toLowerCase();
-    const evaluatedAll = [];
-
-    inLeague.forEach((item) => {
+    const evaluated2627 = raw2627.map((item) => {
       const m = item.m;
       const home = teamName(m[M.HOME]);
       const away = teamName(m[M.AWAY]);
-
-      if (searchLow) {
-        const hMatch = home.toLowerCase().includes(searchLow);
-        const aMatch = away.toLowerCase().includes(searchLow);
-        if (!hMatch && !aMatch) return;
-      }
-
+      const baseLg = baseLeague(item.lgName);
       const matchKey = item.lgName + "|" + m[M.DATE] + "|" + home + "|" + away;
       const preMatch = MODEL_RATINGS.preMatch2627[matchKey] || null;
       const pred = predictMatchOutright(home, away, null, null, {
@@ -9501,11 +9470,10 @@ const FootyTextScale = (function () {
         pickProb = pred.probD;
       }
 
-      const actualFTR = m[M.FTR]; // 'H', 'D', 'A'
+      const actualFTR = m[M.FTR];
       const isHit = pick === actualFTR;
       const isHighConf = pickProb >= 50;
 
-      // Strict zero-lookahead calibrated sub-market predictions (Tier 1-3)
       const htGoalProb = pred.probHt05 != null ? pred.probHt05 : 0;
       const htGoalPick = htGoalProb >= 65;
       const actualHtGoal = (m[M.HTHG] || 0) + (m[M.HTAG] || 0) > 0;
@@ -9528,12 +9496,15 @@ const FootyTextScale = (function () {
       if (actualFTR === "H") actualLabel = "Home Win";
       else if (actualFTR === "A") actualLabel = "Away Win";
 
-      evaluatedAll.push({
+      return {
         m,
         ts: item.ts,
         lgName: item.lgName,
+        baseLg,
         home,
         away,
+        homeLow: home.toLowerCase(),
+        awayLow: away.toLowerCase(),
         fthg: m[M.FTHG],
         ftag: m[M.FTAG],
         hthg: m[M.HTHG],
@@ -9560,17 +9531,88 @@ const FootyTextScale = (function () {
         bttsProb,
         bttsPick,
         actualBtts,
-      });
+      };
     });
+
+    evaluated2627.sort((a, b) => b.ts - a.ts);
+
+    resultsEvalCache = {
+      key: cacheKey,
+      leagues2627,
+      maxDateTs,
+      evaluated2627,
+    };
+    return resultsEvalCache;
+  }
+
+  function renderResultsMoreBtnHtml(shownCount, totalCount) {
+    const remaining = Math.max(0, totalCount - shownCount);
+    if (remaining <= 0) return "";
+    const step = Math.min(RESULTS_PAGE_STEP, remaining);
+    return (
+      `<div class="results-more-wrap" id="results-more-wrap">` +
+      `<button type="button" class="results-more-btn" id="btn-results-show-more">` +
+      `Show ${step} More ${step === 1 ? "Result" : "Results"} ` +
+      `<span class="results-more-meta">(Showing ${shownCount} of ${totalCount})</span>` +
+      `</button>` +
+      `</div>`
+    );
+  }
+
+  function renderResultsView(fullRebuild) {
+    $filterBar.hidden = true;
+    $customBanner.classList.remove("visible");
+    if ($stats) $stats.innerHTML = "";
+
+    if (!D || !D.m || !D.m.length) {
+      $main.innerHTML =
+        '<div class="empty-state"><h2>DATA NOT LOADED</h2><p>Could not find match data in data.js.</p></div>';
+      return;
+    }
+
+    const { leagues2627, maxDateTs, evaluated2627 } = getEvaluated2627Matches();
+
+    if (!evaluated2627.length) {
+      $main.innerHTML =
+        '<div class="empty-state"><h2>NO 26/27 MATCHES FOUND</h2><p>No completed matches were found for the 26/27 season.</p></div>';
+      return;
+    }
+
+    // 1. Timeframe, league & search filtering over memoized 26/27 predictions
+    const gwCutoff = maxDateTs - 7 * 86400 * 1000;
+    const monthCutoff = maxDateTs - 30 * 86400 * 1000;
+    const searchLow = (rSearch || "").trim().toLowerCase();
+    const evaluatedAll = [];
+
+    for (let i = 0, len = evaluated2627.length; i < len; i++) {
+      const item = evaluated2627[i];
+      if (rTimeframe === "gameweek" && item.ts < gwCutoff) continue;
+      if (rTimeframe === "month" && item.ts < monthCutoff) continue;
+      if (rLeague && item.lgName !== rLeague && item.baseLg !== rLeague) {
+        continue;
+      }
+      if (
+        searchLow &&
+        !item.homeLow.includes(searchLow) &&
+        !item.awayLow.includes(searchLow)
+      ) {
+        continue;
+      }
+      evaluatedAll.push(item);
+    }
 
     // Check if search yields matches across full season if 0 in current timeframe
     let seasonMatchesForSearchCount = 0;
     if (searchLow && rTimeframe !== "season") {
-      seasonMatchesForSearchCount = matches2627.filter((item) => {
-        const h = teamName(item.m[M.HOME]).toLowerCase();
-        const a = teamName(item.m[M.AWAY]).toLowerCase();
-        return h.includes(searchLow) || a.includes(searchLow);
-      }).length;
+      for (let i = 0, len = evaluated2627.length; i < len; i++) {
+        const item = evaluated2627[i];
+        if (
+          item.homeLow.includes(searchLow) ||
+          item.awayLow.includes(searchLow)
+        ) {
+          seasonMatchesForSearchCount++;
+        }
+      }
     }
 
     // 4. Compute Executive KPIs across all evaluated matches for this timeframe & league
@@ -9610,16 +9652,13 @@ const FootyTextScale = (function () {
       ? ((bttsHits / bttsPicks.length) * 100).toFixed(1)
       : "0.0";
 
-    // 5. Outcome filtering for display feed
+    // 5. Outcome filtering for display feed (already sorted newest first)
     const displayMatches = evaluatedAll.filter((x) => {
       if (rFilter === "hits") return x.isHit;
       if (rFilter === "misses") return !x.isHit;
       if (rFilter === "high_conf") return x.isHighConf;
       return true; // "all"
     });
-
-    // Sort newest first
-    displayMatches.sort((a, b) => b.ts - a.ts);
 
     // 6. Build KPI Grid HTML
     const kpisGridHtml =
@@ -9697,10 +9736,12 @@ const FootyTextScale = (function () {
           `</div>`;
       }
     } else {
+      const visibleMatches = displayMatches.slice(0, rVisibleLimit);
       cardsHtml =
-        `<div class="results-feed">` +
-        displayMatches.map(renderResultMatchCard).join("") +
-        `</div>`;
+        `<div class="results-feed" id="results-feed">` +
+        visibleMatches.map(renderResultMatchCard).join("") +
+        `</div>` +
+        renderResultsMoreBtnHtml(visibleMatches.length, displayMatches.length);
     }
 
     // 7. Check if results container is already mounted
@@ -9724,8 +9765,9 @@ const FootyTextScale = (function () {
         $clearBtn.style.display = rSearch ? "inline-flex" : "none";
       }
 
-      // Re-bind outcome tabs and season switch button
+      // Re-bind outcome tabs, Show More button, and season switch button
       bindResultsOutcomeTabs();
+      bindResultsMoreBtn(displayMatches);
       bindSeasonSwitchBtn();
       return;
     }
@@ -9953,6 +9995,7 @@ const FootyTextScale = (function () {
 
     // 8. Bind interactive events
     bindResultsEvents();
+    bindResultsMoreBtn(displayMatches);
     bindSeasonSwitchBtn();
 
     // Restore search focus and cursor selection if it had focus
@@ -10105,6 +10148,40 @@ const FootyTextScale = (function () {
     );
   }
 
+  function bindResultsMoreBtn(displayMatches) {
+    const $moreBtn = $("btn-results-show-more");
+    if (!$moreBtn || !Array.isArray(displayMatches)) return;
+    $moreBtn.addEventListener("click", () => {
+      const prevLimit = rVisibleLimit;
+      rVisibleLimit = Math.min(
+        displayMatches.length,
+        rVisibleLimit + RESULTS_PAGE_STEP,
+      );
+      const $feed = $("results-feed");
+      const $moreWrap = $("results-more-wrap");
+      if ($feed && typeof $feed.insertAdjacentHTML === "function") {
+        const nextSlice = displayMatches.slice(prevLimit, rVisibleLimit);
+        const appendHtml = nextSlice
+          .map((res, i) => renderResultMatchCard(res, prevLimit + i))
+          .join("");
+        $feed.insertAdjacentHTML("beforeend", appendHtml);
+        if ($moreWrap) {
+          if (rVisibleLimit >= displayMatches.length) {
+            $moreWrap.remove();
+          } else {
+            $moreWrap.outerHTML = renderResultsMoreBtnHtml(
+              rVisibleLimit,
+              displayMatches.length,
+            );
+            bindResultsMoreBtn(displayMatches);
+          }
+        }
+      } else {
+        renderResultsView(false);
+      }
+    });
+  }
+
   function bindResultsOutcomeTabs() {
     document
       .querySelectorAll("#results-outcome-tabs [data-rfilter]")
@@ -10113,6 +10190,7 @@ const FootyTextScale = (function () {
           const filt = tab.dataset.rfilter;
           if (rFilter !== filt) {
             rFilter = filt;
+            rVisibleLimit = RESULTS_PAGE_SIZE;
             renderResultsView(false);
           }
         });
@@ -10124,6 +10202,7 @@ const FootyTextScale = (function () {
     if ($switchBtn) {
       $switchBtn.addEventListener("click", () => {
         rTimeframe = "season";
+        rVisibleLimit = RESULTS_PAGE_SIZE;
         renderResultsView(true);
       });
     }
@@ -10136,6 +10215,7 @@ const FootyTextScale = (function () {
         const tf = btn.dataset.rtimeframe;
         if (rTimeframe !== tf) {
           rTimeframe = tf;
+          rVisibleLimit = RESULTS_PAGE_SIZE;
           renderResultsView(true);
         }
       });
@@ -10146,6 +10226,7 @@ const FootyTextScale = (function () {
     if ($lgSelect) {
       $lgSelect.addEventListener("change", (e) => {
         rLeague = e.target.value;
+        rVisibleLimit = RESULTS_PAGE_SIZE;
         renderResultsView(true);
       });
     }
@@ -10160,6 +10241,7 @@ const FootyTextScale = (function () {
       $search.addEventListener("input", (e) => {
         clearTimeout(debTimer);
         rSearch = e.target.value; // Store raw value, preserving spaces!
+        rVisibleLimit = RESULTS_PAGE_SIZE;
         debTimer = setTimeout(() => {
           renderResultsView(false); // Non-destructive targeted update
         }, 150);
@@ -10170,12 +10252,14 @@ const FootyTextScale = (function () {
           e.preventDefault();
           clearTimeout(debTimer);
           rSearch = e.target.value;
+          rVisibleLimit = RESULTS_PAGE_SIZE;
           renderResultsView(false);
         } else if (e.key === "Escape") {
           e.preventDefault();
           clearTimeout(debTimer);
           rSearch = "";
           $search.value = "";
+          rVisibleLimit = RESULTS_PAGE_SIZE;
           renderResultsView(false);
         }
       });
@@ -10185,6 +10269,7 @@ const FootyTextScale = (function () {
     if ($clearBtn) {
       $clearBtn.addEventListener("click", () => {
         rSearch = "";
+        rVisibleLimit = RESULTS_PAGE_SIZE;
         const $sInp = $("results-search-input");
         if ($sInp) {
           $sInp.value = "";
