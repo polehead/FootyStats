@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-20T14:09:48Z",
+  "updated": "2026-12-20T15:11:41Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -1809,24 +1809,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 3.62,
-        "d": 3.55,
-        "a": 1.86
+        "h": 3.51,
+        "d": 3.54,
+        "a": 1.92
       },
       "event_id": 656590,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.67,
-        "no": 2.04
+        "yes": 1.65,
+        "no": 2.06
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.87,
-        "o25": 1.69,
+        "u15": 3.85,
+        "o25": 1.7,
         "u25": 2.0,
-        "o35": 2.71,
-        "u35": 1.39
+        "o35": 2.73,
+        "u35": 1.38
       },
       "ai_preview": "**Coupe de France chaos incoming.** Lower-league cup football is a beautiful coin flip, and this Sunday clash between **FC Bressuire** and **Genêts Anglet** has all the makings of a proper scrap. 🏆\n\nBressuire come in hot—three wins in their last five and two straight home victories with that **3-1 demolition of FC Challans**. But Genêts Anglet just won **3-0 away at RC Chambéry** and can't be slept on, even if their form is patchier (1W, 2D, 2L lately).\n\nKey storylines:\n\n- **Bressuire's home edge** has been real, but cup football punishes complacency fast\n- **Genêts Anglet's away win over Chambéry** shows they can go punch for punch on the road\n- Defensive stability will decide this—Bressuire leak goals, Anglet's shaky\n\nExpected lineups:\n\n- **FC Bressuire**: (XI not provided—expect their back-to-back home winners to start)\n- **Genêts Anglet**: E. Feltrin, B. Mendiburu, E. Martinez, F. Becaas, I. Taounti, E. Daguerre\n\nPrediction:\n\n**Genêts Anglet edge it.** Their recent away form and cup pedigree just shade Bressuire despite the home crowd. 📌",
       "ai_pred": {
@@ -1918,22 +1918,22 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Ligue 1",
       "odds": {
-        "h": 32.48,
-        "d": 16.22,
+        "h": 33.3,
+        "d": 16.38,
         "a": 1.02
       },
       "event_id": 656580,
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 2.45,
-        "no": 1.47
+        "yes": 2.42,
+        "no": 1.48
       },
       "ou": {
         "o15": 1.02,
         "u15": 12.55,
         "o25": 1.1,
-        "u25": 5.85,
+        "u25": 5.89,
         "o35": 1.3,
         "u35": 3.16
       },
@@ -2008,7 +2008,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 3.13,
+        "h": 3.12,
         "d": 3.48,
         "a": 2.05
       },
@@ -2016,7 +2016,7 @@ var FOOTYCUPS = {
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 1.64,
+        "yes": 1.65,
         "no": 2.08
       },
       "ou": {
@@ -2055,8 +2055,8 @@ var FOOTYCUPS = {
       "round": 32,
       "round_name": "Round of 64",
       "btts": {
-        "yes": 3.16,
-        "no": 1.31
+        "yes": 3.26,
+        "no": 1.3
       },
       "venue": "Stade Bollaert-Delelis",
       "inj": {
