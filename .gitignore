@@ -1,4 +1,6 @@
 backups
+.agents
+skills-lock.json
 .vscode
 *.zip
 TODO.md
