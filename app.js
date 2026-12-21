@@ -5314,14 +5314,18 @@ const FootyTextScale = (function () {
 
   function renderDrawToggleKpiCard(opts) {
     const checked = Boolean(opts && opts.checked);
+    const isCup = Boolean(opts && opts.isCup);
     const strongCount =
       opts && typeof opts.strongCount === "number" ? opts.strongCount : 0;
     const totalCount =
       opts && typeof opts.totalCount === "number" ? opts.totalCount : 0;
     const statusTxt = checked ? "Active \u00b7 Draws" : "All Outcomes";
     const countMeta = `<span class="kpi-count">${strongCount}</span> strong &middot; ${totalCount} watch+`;
+    const titleTip = isCup
+      ? "Highlight &amp; filter cup ties with 90m Draw % &ge; 25% and balanced 26/27 xG/xGA"
+      : "Highlight &amp; filter fixtures with Draw % &ge; 25% and balanced 26/27 xG/xGA";
     return (
-      `<label class="stat-kpi-card stat-kpi-toggle draw-toggle accent-amber" for="filter-draw-only" title="Highlight &amp; filter fixtures with Draw % >= 25% and balanced 26/27 xG/xGA">` +
+      `<label class="stat-kpi-card stat-kpi-toggle draw-toggle accent-amber" for="filter-draw-only" title="${titleTip}">` +
       `<input type="checkbox" role="switch" id="filter-draw-only"${checked ? " checked" : ""}>` +
       `<span class="stat-kpi-label">Model Signal</span>` +
       `<span class="stat-kpi-toggle-row">` +
@@ -8499,27 +8503,30 @@ const FootyTextScale = (function () {
       _now.getFullYear();
 
     const getFixtureDrawSignal = (fix) => {
-      if (isCup) return null;
       const h2h = getH2HAtHome(fix.home, fix.away);
       const pred = predictMatchOutright(fix.home, fix.away, h2h, fix.odds, {
         league: fix.league,
         fixDate: fix.date,
         aiPred: fix.ai_pred,
         apiH2H: fix.api_h2h,
+        btts: fix.btts,
         derby: fix.derby,
         inj: fix.inj,
-        isCup: false,
+        isCup: isCup,
+        homeTier: fix.home_tier,
+        awayTier: fix.away_tier,
+        homeTierLabel: fix.home_tier_label,
+        awayTierLabel: fix.away_tier_label,
+        neutral: fix.neutral,
       });
       return pred ? pred.drawSignal : null;
     };
 
-    const drawSigByFix = !isCup ? new Map() : null;
-    if (drawSigByFix) {
-      rawFixtures.forEach((fix) => {
-        const sig = getFixtureDrawSignal(fix);
-        if (sig) drawSigByFix.set(fix, sig);
-      });
-    }
+    const drawSigByFix = new Map();
+    rawFixtures.forEach((fix) => {
+      const sig = getFixtureDrawSignal(fix);
+      if (sig) drawSigByFix.set(fix, sig);
+    });
 
     const baseFiltered = rawFixtures.filter((fix) => {
       if (fLeague && fix.league !== fLeague) return false;
@@ -8542,7 +8549,7 @@ const FootyTextScale = (function () {
     }
 
     const activePool =
-      !isCup && fDrawOnly && drawSigByFix
+      fDrawOnly && drawSigByFix
         ? baseFiltered.filter((fix) => drawSigByFix.has(fix))
         : baseFiltered;
 
@@ -8593,6 +8600,7 @@ const FootyTextScale = (function () {
     let cupUpcomingTotal = 0;
     if (isCup) {
       rawFixtures.forEach((fix) => {
+        if (fDrawOnly && drawSigByFix && !drawSigByFix.has(fix)) return;
         if (fTodayOnly && fix.date !== _todayStr) return;
         const k = fix.league || "";
         if (!k) return;
@@ -8663,13 +8671,12 @@ const FootyTextScale = (function () {
         checked: fTodayOnly,
         todayCount: todayMatchCount,
       }) +
-      (!isCup
-        ? renderDrawToggleKpiCard({
-            checked: fDrawOnly,
-            strongCount: drawStrongCount,
-            totalCount: drawTotalCount,
-          })
-        : "");
+      renderDrawToggleKpiCard({
+        checked: fDrawOnly,
+        strongCount: drawStrongCount,
+        totalCount: drawTotalCount,
+        isCup: isCup,
+      });
 
     // Re-bind the Today Only & Draw Potential checkboxes after each render
     const $todayCb = document.getElementById("filter-today-only");
@@ -8683,6 +8690,9 @@ const FootyTextScale = (function () {
     if ($drawCb) {
       $drawCb.addEventListener("change", () => {
         fDrawOnly = $drawCb.checked;
+        if (isCup && fDrawOnly && cupSubView === "completed") {
+          cupSubView = "upcoming";
+        }
         render();
       });
     }
@@ -8712,6 +8722,7 @@ const FootyTextScale = (function () {
           filtered.length,
           "upcoming",
           fTodayOnly,
+          fDrawOnly,
         );
       }
     }
@@ -8756,8 +8767,8 @@ const FootyTextScale = (function () {
         cupFilterBarHtml +
         cupSubNavHtml +
         fixturesLeagueBarHtml +
-        (!isCup && fDrawOnly
-          ? `<div class="empty-state"><h2>No draw potential matches</h2><p>No fixtures match the Draw Potential criteria (Draw % &ge; 25% with similar 26/27 xG &amp; xGA) in the current filters.</p>${resetLeagueBtnHtml}</div>`
+        (fDrawOnly
+          ? `<div class="empty-state"><h2>No draw potential matches</h2><p>No ${isCup ? "cup ties" : "fixtures"} match the Draw Potential criteria (${isCup ? "90m " : ""}Draw % &ge; 25% with similar 26/27 xG &amp; xGA) in the current filters.</p>${resetLeagueBtnHtml}</div>`
           : fTodayOnly
             ? `<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p>${resetLeagueBtnHtml}</div>`
             : `<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the competition filter.</p>${resetLeagueBtnHtml}</div>`);
@@ -9007,6 +9018,7 @@ const FootyTextScale = (function () {
     visibleCount,
     modeLabel,
     todayOnly,
+    drawOnly,
   ) {
     const ordered = allComps
       .slice()
@@ -9060,7 +9072,12 @@ const FootyTextScale = (function () {
     const isCompleted = modeLabel === "completed";
     const nounSingular = isCompleted ? "result" : "tie";
     const nounPlural = isCompleted ? "results" : "ties";
-    const scopeSuffix = !isCompleted && todayOnly ? " &middot; Today" : "";
+    const scopeParts = [];
+    if (!isCompleted && todayOnly) scopeParts.push("Today");
+    if (!isCompleted && drawOnly) scopeParts.push("Draw Potential");
+    const scopeSuffix = scopeParts.length
+      ? ` &middot; ${scopeParts.join(" &middot; ")}`
+      : "";
 
     const summaryHtml = activeComp
       ? `Showing <strong>${esc(activeComp)}</strong> &middot; ${visibleCount} ${visibleCount === 1 ? nounSingular : nounPlural}${scopeSuffix}`
@@ -10606,7 +10623,7 @@ const FootyTextScale = (function () {
       },
     ];
 
-    var drawSig = !isCup ? outrightPred.drawSignal : null;
+    var drawSig = outrightPred.drawSignal;
     var isStrongDraw = Boolean(drawSig && drawSig.level === "strong");
 
     var marketTilesHtml = tiles
