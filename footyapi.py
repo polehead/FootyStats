@@ -64,7 +64,7 @@ PREDICTION_ENDPOINTS = [
     f"{BASE_URL}/api/predictions/",
 ]
 
-# Verified 20 / 21 FootyStats leagues available in BSD API (Scottish League One excluded for 26/27)
+# Verified 22 / 23 FootyStats leagues available in BSD API (Scottish League One excluded for 26/27)
 AVAILABLE_LEAGUE_IDS: dict[int, str] = {
     1: "Premier League",
     12: "Championship",
@@ -86,6 +86,8 @@ AVAILABLE_LEAGUE_IDS: dict[int, str] = {
     14: "Belgium First Division A",
     11: "Super Lig",
     24: "Super League Greece",
+    84: "Danish Superliga",
+    15: "Swiss Super League",
 }
 
 LEAGUE_NAME_TO_BSD_ID: dict[str, int] = {v: k for k, v in AVAILABLE_LEAGUE_IDS.items()}
@@ -111,6 +113,8 @@ LEAGUE_ID_TO_DIV: dict[int, str] = {
     14: "B1",
     11: "T1",
     24: "G1",
+    84: "DNK",
+    15: "SWZ",
 }
 
 BASE_LEAGUE_TO_COUNTRY: dict[str, str] = {
@@ -135,6 +139,8 @@ BASE_LEAGUE_TO_COUNTRY: dict[str, str] = {
     "Belgium First Division A": "belgium",
     "Super Lig": "turkey",
     "Super League Greece": "greece",
+    "Danish Superliga": "denmark",
+    "Swiss Super League": "switzerland",
 }
 
 LEAGUE_ORDER: list[str] = list(AVAILABLE_LEAGUE_IDS.values())
@@ -155,6 +161,8 @@ EURO_TIER_2_LEAGUES: tuple[str, ...] = (
     "Super Lig",
     "Scottish Premiership",
     "Super League Greece",
+    "Danish Superliga",
+    "Swiss Super League",
 )
 EURO_TIER_3_LEAGUES: tuple[str, ...] = (
     "Championship",
@@ -272,7 +280,7 @@ CUP_COMPETITIONS: dict[int, dict[str, Any]] = {
 for _cup_cfg in CUP_COMPETITIONS.values():
     BASE_LEAGUE_TO_COUNTRY[_cup_cfg["name"]] = _cup_cfg["country"]
 
-# All 21 base leagues tracked (used for --leagues audit mode)
+# All 23 base leagues tracked (used for --leagues audit mode)
 TRACKED_LEAGUES: list[dict[str, Any]] = [
     {"name": "Premier League", "countries": ["england", "united kingdom", "uk", "gb"], "aliases": ["premier league", "english premier league", "epl"]},
     {"name": "Championship", "countries": ["england", "united kingdom", "uk", "gb"], "aliases": ["championship", "efl championship", "english championship"]},
@@ -295,6 +303,8 @@ TRACKED_LEAGUES: list[dict[str, Any]] = [
     {"name": "Belgium First Division A", "countries": ["belgium"], "aliases": ["belgium first division a", "first division a", "pro league", "jupiler pro league", "belgian pro league"]},
     {"name": "Super Lig", "countries": ["turkey", "turkiye"], "aliases": ["super lig", "trendyol super lig"]},
     {"name": "Super League Greece", "countries": ["greece"], "aliases": ["super league greece", "super league", "super league 1", "stoiximan super league"]},
+    {"name": "Danish Superliga", "countries": ["denmark"], "aliases": ["danish superliga", "superliga", "3f superliga"]},
+    {"name": "Swiss Super League", "countries": ["switzerland"], "aliases": ["swiss super league", "super league", "credit suisse super league", "brack super league"]},
 ]
 
 # Explicit BSD full club name (normalized) -> canonical football-data.co.uk / data.js name
