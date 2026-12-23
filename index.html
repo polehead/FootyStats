@@ -137,7 +137,10 @@
             aria-controls="main-content"
             id="tab-coupon"
           >
-            Hot Picks<span class="tab-coupon-count" id="coupon-count-badge" hidden
+            Hot Picks<span
+              class="tab-coupon-count"
+              id="coupon-count-badge"
+              hidden
               >0</span
             >
           </button>
@@ -540,12 +543,36 @@
     </main>
 
     <footer class="site-footer">
-      FootyStats Analyser Made with 💜 by
-      <a href="https://github.com/polehead">polehead</a>
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <button type="button" class="footer-about-btn" id="btn-footer-welcome">
-        Welcome &amp; About
-      </button>
+      <div class="footer-inner">
+        <div class="footer-top-row">
+          <div class="footer-brand-block">
+            <span class="footer-brand">FootyStats<span>Analyser</span></span>
+            <span class="footer-credit">
+              Made with <span aria-hidden="true">💜</span> by
+              <a
+                class="footer-author-link"
+                href="https://github.com/polehead"
+                rel="noopener noreferrer"
+                target="_blank"
+                >polehead</a
+              >
+            </span>
+          </div>
+          <nav class="footer-legal-nav" aria-label="Legal">
+            <a class="footer-legal-link" href="./terms.html">Terms</a>
+            <a class="footer-legal-link" href="./privacy.html">Privacy</a>
+            <a class="footer-legal-link" href="./refunds.html">Refunds</a>
+          </nav>
+        </div>
+        <div class="footer-bottom-row">
+          <span class="footer-age-badge" aria-label="18 plus">18+</span>
+          <p class="footer-disclaimer">
+            Statistical analytics &amp; modelling for informational purposes
+            only<br />
+            <strong>Not betting or financial advice</strong>
+          </p>
+        </div>
+      </div>
     </footer>
 
     <!-- PWA Install Dialog (non-modal top-layer) -->
@@ -622,7 +649,8 @@
               Add Fixtures to Overview
             </h2>
             <p class="coupon-picker-sub" id="coupon-picker-sub">
-              Search domestic &amp; cup fixtures and select any outcome or market
+              Search domestic &amp; cup fixtures and select any outcome or
+              market
             </p>
           </div>
           <button

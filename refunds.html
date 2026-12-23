@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="text-scale" content="scale" />
+    <title>Refunds &amp; Cancellation Policy | FootyStats Analyser</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0e18" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("color-scheme");
+          var scheme =
+            saved === "light" || saved === "dark" ? saved : "light dark";
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = scheme;
+          var isLight =
+            scheme === "light" ||
+            (scheme === "light dark" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: light)").matches);
+          var resolved = isLight ? "light" : "dark";
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.themePref =
+            saved === "light" || saved === "dark" ? saved : "system";
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.content = isLight ? "#fbfaf7" : "#0a0e18";
+          var ts = localStorage.getItem("footystats_text_scale");
+          if (ts === "lg" || ts === "xl" || ts === "xxl") {
+            document.documentElement.dataset.textScale = ts;
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="icons/FootyStats-Dark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="legal-shell">
+      <header class="legal-header">
+        <div class="legal-header-inner">
+          <a class="legal-brand" href="./">FootyStats<span>Analyser</span></a>
+          <a class="legal-back-link" href="./">&larr; Back to FootyStats</a>
+        </div>
+      </header>
+
+      <main class="legal-main">
+        <nav class="legal-cross-nav" aria-label="Legal documents">
+          <a class="legal-cross-link" href="./terms.html">Terms of Service</a>
+          <a class="legal-cross-link" href="./privacy.html">Privacy Policy</a>
+          <a class="legal-cross-link is-active" href="./refunds.html" aria-current="page">Refunds &amp; Cancellation</a>
+        </nav>
+
+        <article class="legal-card">
+          <p class="legal-kicker">Billing &amp; Subscriptions</p>
+          <h1 class="legal-title">Refunds &amp; Cancellation Policy</h1>
+          <p class="legal-updated">Last updated: 23 December 2026 &middot; FootyStats Analyser</p>
+
+          <section class="legal-section">
+            <h2>1. Cancel Anytime</h2>
+            <p>
+              You can cancel your FootyStats Analyser subscription at any time with no
+              cancellation fees via the self-service Billing Portal (or by emailing
+              <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>).
+            </p>
+            <p>
+              When you cancel, automatic renewal stops immediately and you retain full
+              access to the Service until the end of your current paid billing period.
+            </p>
+          </section>
+
+          <section class="legal-section">
+            <h2>2. UK 14-Day Digital Content Notice</h2>
+            <p>
+              Under the UK Consumer Contracts (Information, Cancellation and Additional
+              Charges) Regulations 2013, consumers generally have a 14-day right to cancel
+              online purchases. Because FootyStats Analyser provides immediate access to
+              live digital match data and statistical models upon payment, requesting
+              immediate access at checkout constitutes your acknowledgement that the
+              statutory 14-day cooling-off right is waived once access begins.
+            </p>
+            <p>
+              This does not affect your right to cancel future renewals at any time or
+              your statutory rights if digital content is faulty.
+            </p>
+          </section>
+
+          <section class="legal-section">
+            <h2>3. Billing Errors &amp; Goodwill Refunds</h2>
+            <p>
+              We do not normally offer partial refunds for unused time within an active
+              billing cycle. However, we will gladly review and issue a refund in cases of:
+            </p>
+            <ul>
+              <li>Duplicate or accidental billing charges.</li>
+              <li>Unintended renewal reported within 48 hours of the charge where the Service has not been used in the new period.</li>
+              <li>Extended technical outages preventing access to the Service.</li>
+            </ul>
+            <p>
+              To request a billing review, email
+              <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>
+              <em>(placeholder email — update once custom domain is live)</em> within 14
+              days of the charge, including your account email and payment date.
+            </p>
+          </section>
+
+          <section class="legal-section">
+            <h2>4. Refund Processing Times</h2>
+            <p>
+              Approved refunds are returned to your original payment method and typically
+              appear on your statement within 5&ndash;10 business days, depending on your
+              card issuer or bank.
+            </p>
+          </section>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-top-row">
+            <div class="footer-brand-block">
+              <span class="footer-brand">FootyStats<span>Analyser</span></span>
+            </div>
+            <nav class="footer-legal-nav" aria-label="Footer navigation">
+              <a class="footer-legal-link" href="./">Return to App</a>
+              <a class="footer-legal-link" href="./terms.html">Terms</a>
+              <a class="footer-legal-link" href="./privacy.html">Privacy</a>
+            </nav>
+          </div>
+          <div class="footer-bottom-row">
+            <span class="footer-age-badge" aria-label="18 plus">18+</span>
+            <p class="footer-disclaimer">
+              Statistical analytics &amp; modelling for informational purposes only &mdash; not betting or financial advice.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

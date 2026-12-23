@@ -6,13 +6,16 @@
    Update flow: new SW waits → page detects it → user prompted → SKIP_WAITING → reload
 */
 
-const CACHE_NAME = "footystats-v107";
+const CACHE_NAME = "footystats-v109";
 const IMAGE_CACHE_NAME = "footystats-logos-v1";
 
 // Files to pre-cache on install (the complete runtime app shell)
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./terms.html",
+  "./privacy.html",
+  "./refunds.html",
   "./style.css",
   "./data.js",
   "./fixtures.js",

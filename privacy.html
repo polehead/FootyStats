@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="text-scale" content="scale" />
+    <title>Privacy Policy | FootyStats Analyser</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0e18" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("color-scheme");
+          var scheme =
+            saved === "light" || saved === "dark" ? saved : "light dark";
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = scheme;
+          var isLight =
+            scheme === "light" ||
+            (scheme === "light dark" &&
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: light)").matches);
+          var resolved = isLight ? "light" : "dark";
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.themePref =
+            saved === "light" || saved === "dark" ? saved : "system";
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.content = isLight ? "#fbfaf7" : "#0a0e18";
+          var ts = localStorage.getItem("footystats_text_scale");
+          if (ts === "lg" || ts === "xl" || ts === "xxl") {
+            document.documentElement.dataset.textScale = ts;
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="icons/FootyStats-Dark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="legal-shell">
+      <header class="legal-header">
+        <div class="legal-header-inner">
+          <a class="legal-brand" href="./">FootyStats<span>Analyser</span></a>
+          <a class="legal-back-link" href="./">&larr; Back to FootyStats</a>
+        </div>
+      </header>
+
+      <main class="legal-main">
+        <nav class="legal-cross-nav" aria-label="Legal documents">
+          <a class="legal-cross-link" href="./terms.html">Terms of Service</a>
+          <a class="legal-cross-link is-active" href="./privacy.html" aria-current="page">Privacy Policy</a>
+          <a class="legal-cross-link" href="./refunds.html">Refunds &amp; Cancellation</a>
+        </nav>
+
+        <article class="legal-card">
+          <p class="legal-kicker">UK GDPR &amp; Data Protection</p>
+          <h1 class="legal-title">Privacy Policy</h1>
+          <p class="legal-updated">Last updated: 23 December 2026 &middot; FootyStats Analyser</p>
+
+          <section class="legal-section">
+            <h2>1. Who We Are</h2>
+            <p>
+              <strong>FootyStats Analyser</strong> is the data controller responsible for
+              personal data processed through this web application in accordance with the
+              UK General Data Protection Regulation (UK GDPR) and the Data Protection Act
+              2018.
+            </p>
+            <p>
+              Privacy enquiries and data requests can be sent to
+              <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>
+              <em>(placeholder email — update once custom domain is live)</em>.
+            </p>
+          </section>
+
+          <section class="legal-section">
+            <h2>2. Data We Collect</h2>
+            <ul>
+              <li><strong>Account details:</strong> your email address and authentication identifiers used to sign you in.</li>
+              <li><strong>Subscription &amp; billing records:</strong> plan status, renewal dates, and payment processor customer IDs. Full payment card details are handled exclusively by our payment processor and are never stored on our servers.</li>
+              <li><strong>Local browser storage:</strong> functional preferences saved on your device (such as theme preference <code>color-scheme</code>, text size <code>footystats_text_scale</code>, and local UI selections) and PWA offline cache files. We do not use third-party advertising trackers.</li>
+              <li><strong>Technical logs:</strong> basic request metadata (such as IP address and timestamps) processed at the network edge for security, rate limiting, and service reliability.</li>
+            </ul>
+          </section>
+
+          <section class="legal-section">
+            <h2>3. How &amp; Why We Use Your Data</h2>
+            <ul>
+              <li><strong>Contract performance:</strong> to authenticate your account, verify active subscription access, and deliver the Service.</li>
+              <li><strong>Legitimate interests:</strong> to protect the Service from abuse, unauthorised scraping, and security threats.</li>
+              <li><strong>Legal obligations:</strong> to retain required billing and accounting records under UK tax law.</li>
+            </ul>
+          </section>
+
+          <section class="legal-section">
+            <h2>4. Sub-Processors &amp; Infrastructure</h2>
+            <p>We rely on trusted infrastructure providers to operate the Service:</p>
+            <ul>
+              <li><strong>Cloudflare:</strong> global edge hosting, HTTPS delivery, and access-control Workers.</li>
+              <li><strong>Supabase:</strong> user authentication and subscriber status storage.</li>
+              <li><strong>Payment Processor (e.g. Stripe):</strong> secure checkout, recurring billing, invoicing, and the Customer Portal.</li>
+              <li><strong>Transactional Email Provider:</strong> delivery of sign-in links, password resets, and essential account notices.</li>
+              <li><strong>Google Fonts:</strong> typography stylesheets and font files loaded from Google servers (which receive standard request metadata such as IP address).</li>
+            </ul>
+          </section>
+
+          <section class="legal-section">
+            <h2>5. Data Retention</h2>
+            <p>
+              We keep your account and subscription records while your account remains
+              active, and delete or anonymise account data upon request once no longer
+              needed. Financial transaction records may be retained for up to 6 years as
+              required by UK accounting and tax regulations.
+            </p>
+          </section>
+
+          <section class="legal-section">
+            <h2>6. Your UK GDPR Rights</h2>
+            <p>
+              Under UK data protection law, you have the right to access, correct, export,
+              restrict, or request deletion of your personal data, and to object to
+              processing based on legitimate interests. To exercise any right, email
+              <a href="mailto:support@yourdomain.com">support@yourdomain.com</a>. You also
+              have the right to lodge a complaint with the UK Information Commissioner&rsquo;s
+              Office (ICO) at <a href="https://ico.org.uk" rel="noopener noreferrer" target="_blank">ico.org.uk</a>.
+            </p>
+          </section>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-top-row">
+            <div class="footer-brand-block">
+              <span class="footer-brand">FootyStats<span>Analyser</span></span>
+            </div>
+            <nav class="footer-legal-nav" aria-label="Footer navigation">
+              <a class="footer-legal-link" href="./">Return to App</a>
+              <a class="footer-legal-link" href="./terms.html">Terms</a>
+              <a class="footer-legal-link" href="./refunds.html">Refunds</a>
+            </nav>
+          </div>
+          <div class="footer-bottom-row">
+            <span class="footer-age-badge" aria-label="18 plus">18+</span>
+            <p class="footer-disclaimer">
+              Statistical analytics &amp; modelling for informational purposes only &mdash; not betting or financial advice.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

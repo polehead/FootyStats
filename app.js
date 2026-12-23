@@ -4099,12 +4099,10 @@ const FootyTextScale = (function () {
 
       const dlg = $("welcome-dialog");
       const openBtn = $("btn-open-welcome");
-      const footerBtn = $("btn-footer-welcome");
       const closeBtn = $("welcome-close-btn");
       const enterBtn = $("welcome-enter-btn");
 
       if (openBtn) openBtn.addEventListener("click", () => open(openBtn));
-      if (footerBtn) footerBtn.addEventListener("click", () => open(footerBtn));
       if (closeBtn) closeBtn.addEventListener("click", close);
       if (enterBtn) enterBtn.addEventListener("click", close);
 
