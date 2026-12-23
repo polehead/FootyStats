@@ -1,6 +1,6 @@
 var FOOTYFIXTURES = {
   "source": "bsd",
-  "updated": "2026-12-23T02:02:56Z",
+  "updated": "2026-12-23T16:26:32Z",
   "leagues": [
     "Belgium First Division A",
     "Championship",
@@ -29,7 +29,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.36,
         "d": 5.11,
-        "a": 6.31
+        "a": 6.36
       },
       "event_id": 212853,
       "round": 16,
@@ -39,9 +39,9 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.09,
-        "u15": 6.08,
+        "u15": 6.14,
         "o25": 1.35,
-        "u25": 2.88,
+        "u25": 2.91,
         "o35": 1.9,
         "u35": 1.79
       },
@@ -52,16 +52,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 67.4,
+        "ph": 67.6,
         "pd": 18.0,
-        "pa": 14.6,
+        "pa": 14.4,
         "xhg": 2.08,
         "xag": 1.22,
         "o25": 68.0,
         "btts": 59.8,
         "c95": 56.6,
         "score": "2-1",
-        "conf": 0.67
+        "conf": 0.68
       }
     },
     {
@@ -72,37 +72,37 @@ var FOOTYFIXTURES = {
       "home": "Kortrijk",
       "away": "Cercle Brugge",
       "odds": {
-        "h": 2.36,
-        "d": 3.46,
-        "a": 2.64
+        "h": 2.38,
+        "d": 3.47,
+        "a": 2.63
       },
       "event_id": 212856,
       "round": 16,
       "btts": {
         "yes": 1.54,
-        "no": 2.27
+        "no": 2.28
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.04,
+        "u15": 4.05,
         "o25": 1.66,
-        "u25": 2.08,
+        "u25": 2.09,
         "o35": 2.59,
-        "u35": 1.42
+        "u35": 1.43
       },
       "venue": "Guldensporenstadion",
       "ai_pred": {
         "res": "H",
-        "ph": 38.4,
-        "pd": 26.4,
-        "pa": 35.3,
+        "ph": 38.6,
+        "pd": 26.5,
+        "pa": 34.9,
         "xhg": 1.32,
         "xag": 1.68,
-        "o25": 55.4,
-        "btts": 59.4,
-        "c95": 51.5,
+        "o25": 55.8,
+        "btts": 59.5,
+        "c95": 51.4,
         "score": "1-1",
-        "conf": 0.38
+        "conf": 0.39
       }
     },
     {
@@ -113,22 +113,22 @@ var FOOTYFIXTURES = {
       "home": "OH Leuven",
       "away": "Westerlo",
       "odds": {
-        "h": 1.96,
-        "d": 3.69,
-        "a": 3.24
+        "h": 1.94,
+        "d": 3.68,
+        "a": 3.29
       },
       "event_id": 212858,
       "round": 16,
       "btts": {
-        "yes": 1.47,
-        "no": 2.43
+        "yes": 1.46,
+        "no": 2.44
       },
       "ou": {
-        "o15": 1.15,
+        "o15": 1.14,
         "u15": 4.68,
         "o25": 1.51,
         "u25": 2.35,
-        "o35": 2.27,
+        "o35": 2.28,
         "u35": 1.55
       },
       "venue": "The King Power AT Den Dreef Stadium",
@@ -138,12 +138,12 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 46.9,
+        "ph": 46.8,
         "pd": 24.9,
-        "pa": 28.2,
+        "pa": 28.3,
         "xhg": 1.65,
         "xag": 1.41,
-        "o25": 60.5,
+        "o25": 60.7,
         "btts": 61.9,
         "c95": 60.4,
         "score": "1-1",
@@ -158,7 +158,7 @@ var FOOTYFIXTURES = {
       "home": "RAAL La Louviere",
       "away": "Beveren",
       "odds": {
-        "h": 2.74,
+        "h": 2.75,
         "d": 3.35,
         "a": 2.36
       },
@@ -170,10 +170,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.53,
+        "u15": 3.55,
         "o25": 1.78,
         "u25": 1.91,
-        "o35": 2.8,
+        "o35": 2.81,
         "u35": 1.34
       },
       "venue": "Stade Communal du Tivoli",
@@ -183,13 +183,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 33.9,
-        "pd": 27.4,
-        "pa": 38.7,
+        "ph": 33.6,
+        "pd": 27.5,
+        "pa": 39.0,
         "xhg": 1.47,
         "xag": 1.37,
-        "o25": 52.0,
-        "btts": 56.4,
+        "o25": 51.8,
+        "btts": 56.8,
         "c95": 49.0,
         "score": "1-1",
         "conf": 0.39
@@ -204,7 +204,7 @@ var FOOTYFIXTURES = {
       "away": "St. Gilloise",
       "odds": {
         "h": 5.35,
-        "d": 4.19,
+        "d": 4.2,
         "a": 1.51
       },
       "event_id": 212861,
@@ -215,10 +215,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.23,
+        "u15": 4.21,
         "o25": 1.59,
         "u25": 2.19,
-        "o35": 2.47,
+        "o35": 2.46,
         "u35": 1.46
       },
       "venue": "Maurice Dufrasne",
@@ -228,13 +228,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 17.3,
+        "ph": 17.2,
         "pd": 21.9,
-        "pa": 60.8,
+        "pa": 60.9,
         "xhg": 1.1,
         "xag": 1.74,
-        "o25": 57.5,
-        "btts": 54.4,
+        "o25": 57.7,
+        "btts": 54.2,
         "c95": 49.2,
         "score": "1-1",
         "conf": 0.61
@@ -256,7 +256,7 @@ var FOOTYFIXTURES = {
       "round": 16,
       "btts": {
         "yes": 1.47,
-        "no": 2.38
+        "no": 2.4
       },
       "ou": {
         "o15": 1.13,
@@ -273,13 +273,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 50.8,
+        "ph": 50.7,
         "pd": 24.0,
         "pa": 25.2,
         "xhg": 1.7,
         "xag": 1.34,
-        "o25": 61.1,
-        "btts": 61.2,
+        "o25": 61.3,
+        "btts": 61.4,
         "c95": 50.7,
         "score": "1-1",
         "conf": 0.51
@@ -295,17 +295,17 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.33,
         "d": 5.16,
-        "a": 6.94
+        "a": 6.97
       },
       "event_id": 212855,
       "round": 16,
       "btts": {
-        "yes": 1.58,
-        "no": 2.1
+        "yes": 1.59,
+        "no": 2.12
       },
       "ou": {
         "o15": 1.1,
-        "u15": 5.81,
+        "u15": 5.82,
         "o25": 1.37,
         "u25": 2.8,
         "o35": 1.94,
@@ -314,13 +314,13 @@ var FOOTYFIXTURES = {
       "venue": "Cegeka Arena",
       "ai_pred": {
         "res": "H",
-        "ph": 68.9,
-        "pd": 17.8,
-        "pa": 13.2,
+        "ph": 68.8,
+        "pd": 17.7,
+        "pa": 13.5,
         "xhg": 1.92,
         "xag": 1.11,
-        "o25": 66.7,
-        "btts": 56.7,
+        "o25": 66.6,
+        "btts": 56.9,
         "c95": 54.5,
         "score": "1-1",
         "conf": 0.69
@@ -335,8 +335,8 @@ var FOOTYFIXTURES = {
       "away": "Antwerp",
       "odds": {
         "h": 1.64,
-        "d": 3.8,
-        "a": 4.64
+        "d": 3.79,
+        "a": 4.63
       },
       "event_id": 212854,
       "round": 16,
@@ -346,11 +346,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.66,
+        "u15": 3.71,
         "o25": 1.73,
         "u25": 1.98,
-        "o35": 2.75,
-        "u35": 1.36
+        "o35": 2.78,
+        "u35": 1.37
       },
       "venue": "Planet Group Arena",
       "inj": {
@@ -364,7 +364,7 @@ var FOOTYFIXTURES = {
         "pa": 19.8,
         "xhg": 1.75,
         "xag": 1.09,
-        "o25": 53.5,
+        "o25": 53.4,
         "btts": 53.3,
         "c95": 53.1,
         "score": "1-1",
@@ -392,7 +392,7 @@ var FOOTYFIXTURES = {
       "ou": {
         "o15": 1.21,
         "u15": 3.88,
-        "o25": 1.71,
+        "o25": 1.72,
         "u25": 2.01,
         "o35": 2.71,
         "u35": 1.39
@@ -404,13 +404,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 33.3,
-        "pd": 27.4,
-        "pa": 39.3,
+        "ph": 33.4,
+        "pd": 27.3,
+        "pa": 39.4,
         "xhg": 1.46,
         "xag": 1.62,
         "o25": 54.3,
-        "btts": 58.1,
+        "btts": 58.4,
         "c95": 51.1,
         "score": "1-1",
         "conf": 0.39
@@ -424,9 +424,9 @@ var FOOTYFIXTURES = {
       "home": "Bolton",
       "away": "Burnley",
       "odds": {
-        "h": 2.21,
+        "h": 2.23,
         "d": 3.57,
-        "a": 2.89
+        "a": 2.87
       },
       "event_id": 214239,
       "round": 23,
@@ -449,13 +449,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 41.8,
+        "ph": 41.6,
         "pd": 26.0,
-        "pa": 32.2,
+        "pa": 32.4,
         "xhg": 1.91,
         "xag": 1.1,
         "o25": 57.4,
-        "btts": 59.6,
+        "btts": 60.0,
         "c95": 53.1,
         "score": "1-1",
         "conf": 0.42
@@ -521,21 +521,21 @@ var FOOTYFIXTURES = {
       "away": "Middlesbrough",
       "odds": {
         "h": 3.13,
-        "d": 3.45,
-        "a": 2.13
+        "d": 3.44,
+        "a": 2.14
       },
       "event_id": 214246,
       "round": 23,
       "btts": {
         "yes": 1.64,
-        "no": 2.1
+        "no": 2.09
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.51,
-        "o25": 1.78,
-        "u25": 1.92,
-        "o35": 2.89,
+        "u15": 3.5,
+        "o25": 1.79,
+        "u25": 1.91,
+        "o35": 2.92,
         "u35": 1.33
       },
       "venue": "Bramall Lane",
@@ -545,16 +545,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 29.5,
-        "pd": 26.8,
-        "pa": 43.8,
-        "xhg": 1.36,
+        "ph": 29.6,
+        "pd": 27.0,
+        "pa": 43.4,
+        "xhg": 1.35,
         "xag": 1.39,
-        "o25": 52.4,
-        "btts": 55.8,
+        "o25": 51.6,
+        "btts": 55.9,
         "c95": 53.4,
         "score": "1-1",
-        "conf": 0.44
+        "conf": 0.43
       }
     },
     {
@@ -565,7 +565,7 @@ var FOOTYFIXTURES = {
       "home": "Blackburn",
       "away": "Birmingham",
       "odds": {
-        "h": 3.32,
+        "h": 3.31,
         "d": 3.47,
         "a": 2.04
       },
@@ -577,7 +577,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.68,
+        "u15": 3.67,
         "o25": 1.77,
         "u25": 1.94,
         "o35": 2.88,
@@ -590,16 +590,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 27.7,
-        "pd": 26.8,
-        "pa": 45.5,
+        "ph": 28.0,
+        "pd": 26.7,
+        "pa": 45.4,
         "xhg": 1.31,
         "xag": 1.38,
-        "o25": 52.1,
-        "btts": 55.5,
+        "o25": 52.2,
+        "btts": 55.9,
         "c95": 53.5,
         "score": "1-1",
-        "conf": 0.46
+        "conf": 0.45
       }
     },
     {
@@ -610,9 +610,9 @@ var FOOTYFIXTURES = {
       "home": "Cardiff",
       "away": "Millwall",
       "odds": {
-        "h": 2.02,
-        "d": 3.84,
-        "a": 3.09
+        "h": 2.03,
+        "d": 3.82,
+        "a": 3.08
       },
       "event_id": 214240,
       "round": 23,
@@ -626,7 +626,7 @@ var FOOTYFIXTURES = {
         "o25": 1.41,
         "u25": 2.61,
         "o35": 2.05,
-        "u35": 1.67
+        "u35": 1.68
       },
       "venue": "Cardiff City Stadium",
       "inj": {
@@ -635,14 +635,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 45.7,
-        "pd": 24.1,
-        "pa": 30.2,
+        "ph": 45.6,
+        "pd": 24.3,
+        "pa": 30.1,
         "xhg": 1.71,
         "xag": 1.32,
         "o25": 64.5,
-        "btts": 65.4,
-        "c95": 63.2,
+        "btts": 65.5,
+        "c95": 63.1,
         "score": "1-1",
         "conf": 0.46
       }
@@ -655,9 +655,9 @@ var FOOTYFIXTURES = {
       "home": "Charlton",
       "away": "Southampton",
       "odds": {
-        "h": 3.61,
-        "d": 3.65,
-        "a": 1.89
+        "h": 3.64,
+        "d": 3.67,
+        "a": 1.88
       },
       "event_id": 214241,
       "round": 23,
@@ -667,9 +667,9 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.04,
+        "u15": 4.07,
         "o25": 1.66,
-        "u25": 2.1,
+        "u25": 2.11,
         "o35": 2.61,
         "u35": 1.42
       },
@@ -680,13 +680,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 25.6,
-        "pd": 25.4,
-        "pa": 49.0,
+        "ph": 25.5,
+        "pd": 25.2,
+        "pa": 49.3,
         "xhg": 1.33,
         "xag": 1.44,
-        "o25": 55.5,
-        "btts": 57.2,
+        "o25": 55.8,
+        "btts": 57.6,
         "c95": 56.6,
         "score": "1-1",
         "conf": 0.49
@@ -762,12 +762,12 @@ var FOOTYFIXTURES = {
         "no": 1.77
       },
       "ou": {
-        "o15": 1.32,
-        "u15": 3.05,
-        "o25": 2.02,
-        "u25": 1.71,
-        "o35": 3.51,
-        "u35": 1.25
+        "o15": 1.34,
+        "u15": 2.97,
+        "o25": 2.05,
+        "u25": 1.69,
+        "o35": 3.61,
+        "u35": 1.24
       },
       "venue": "Sincil Bank",
       "inj": {
@@ -776,13 +776,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 24.6,
-        "pd": 27.5,
-        "pa": 47.8,
-        "xhg": 1.42,
+        "ph": 24.2,
+        "pd": 27.7,
+        "pa": 48.0,
+        "xhg": 1.41,
         "xag": 1.28,
-        "o25": 46.8,
-        "btts": 50.6,
+        "o25": 45.5,
+        "btts": 49.1,
         "c95": 52.3,
         "score": "1-1",
         "conf": 0.48
@@ -798,20 +798,20 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.91,
         "d": 3.41,
-        "a": 3.81
+        "a": 3.82
       },
       "event_id": 214243,
       "round": 23,
       "btts": {
         "yes": 1.83,
-        "no": 1.84
+        "no": 1.85
       },
       "ou": {
         "o15": 1.31,
-        "u15": 3.1,
+        "u15": 3.12,
         "o25": 1.98,
         "u25": 1.74,
-        "o35": 3.47,
+        "o35": 3.48,
         "u35": 1.26
       },
       "venue": "Fratton Park",
@@ -821,16 +821,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 48.1,
-        "pd": 27.3,
-        "pa": 24.6,
+        "ph": 48.5,
+        "pd": 27.2,
+        "pa": 24.3,
         "xhg": 1.54,
         "xag": 1.03,
         "o25": 46.8,
         "btts": 50.3,
         "c95": 52.6,
         "score": "1-1",
-        "conf": 0.48
+        "conf": 0.49
       }
     },
     {
@@ -841,8 +841,8 @@ var FOOTYFIXTURES = {
       "home": "Preston",
       "away": "Derby",
       "odds": {
-        "h": 2.4,
-        "d": 3.28,
+        "h": 2.41,
+        "d": 3.27,
         "a": 2.82
       },
       "event_id": 214244,
@@ -852,12 +852,12 @@ var FOOTYFIXTURES = {
         "no": 2.0
       },
       "ou": {
-        "o15": 1.27,
-        "u15": 3.34,
-        "o25": 1.89,
-        "u25": 1.82,
-        "o35": 3.18,
-        "u35": 1.3
+        "o15": 1.28,
+        "u15": 3.27,
+        "o25": 1.91,
+        "u25": 1.8,
+        "o35": 3.27,
+        "u35": 1.29
       },
       "venue": "Deepdale",
       "inj": {
@@ -866,13 +866,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 38.8,
-        "pd": 28.0,
-        "pa": 33.1,
-        "xhg": 1.42,
+        "ph": 38.6,
+        "pd": 28.4,
+        "pa": 33.0,
+        "xhg": 1.41,
         "xag": 1.27,
-        "o25": 50.0,
-        "btts": 54.6,
+        "o25": 48.6,
+        "btts": 53.9,
         "c95": 56.1,
         "score": "1-1",
         "conf": 0.39
@@ -888,7 +888,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.65,
         "d": 3.9,
-        "a": 4.64
+        "a": 4.66
       },
       "event_id": 214245,
       "round": 23,
@@ -911,13 +911,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 56.4,
-        "pd": 23.6,
-        "pa": 20.0,
+        "ph": 56.3,
+        "pd": 23.8,
+        "pa": 19.9,
         "xhg": 1.6,
         "xag": 1.07,
         "o25": 55.2,
-        "btts": 53.9,
+        "btts": 54.3,
         "c95": 54.4,
         "score": "1-1",
         "conf": 0.56
@@ -931,22 +931,22 @@ var FOOTYFIXTURES = {
       "home": "Stoke",
       "away": "Wrexham",
       "odds": {
-        "h": 2.19,
+        "h": 2.21,
         "d": 3.04,
-        "a": 3.42
+        "a": 3.4
       },
       "event_id": 214247,
       "round": 23,
       "btts": {
-        "yes": 1.98,
+        "yes": 1.99,
         "no": 1.72
       },
       "ou": {
-        "o15": 1.42,
-        "u15": 2.58,
-        "o25": 2.32,
-        "u25": 1.53,
-        "o35": 4.29,
+        "o15": 1.43,
+        "u15": 2.56,
+        "o25": 2.35,
+        "u25": 1.52,
+        "o35": 4.32,
         "u35": 1.17
       },
       "venue": "bet365 Stadium",
@@ -956,16 +956,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 42.6,
-        "pd": 30.4,
-        "pa": 27.0,
+        "ph": 42.1,
+        "pd": 30.6,
+        "pa": 27.4,
         "xhg": 1.28,
         "xag": 1.24,
-        "o25": 40.5,
-        "btts": 47.2,
+        "o25": 39.6,
+        "btts": 46.8,
         "c95": 50.3,
         "score": "1-1",
-        "conf": 0.43
+        "conf": 0.42
       },
       "api_h2h": {
         "n": 3,
@@ -1008,21 +1008,21 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.69,
         "d": 3.92,
-        "a": 4.32
+        "a": 4.29
       },
       "event_id": 214248,
       "round": 23,
       "btts": {
-        "yes": 1.56,
-        "no": 2.22
+        "yes": 1.55,
+        "no": 2.23
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.45,
+        "u15": 4.47,
         "o25": 1.56,
-        "u25": 2.26,
-        "o35": 2.35,
-        "u35": 1.51
+        "u25": 2.27,
+        "o35": 2.38,
+        "u35": 1.5
       },
       "venue": "London Stadium",
       "inj": {
@@ -1031,13 +1031,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 55.0,
-        "pd": 23.5,
-        "pa": 21.5,
+        "ph": 54.8,
+        "pd": 23.6,
+        "pa": 21.6,
         "xhg": 1.72,
         "xag": 1.35,
-        "o25": 59.1,
-        "btts": 58.8,
+        "o25": 59.2,
+        "btts": 58.9,
         "c95": 52.1,
         "score": "1-1",
         "conf": 0.55
@@ -1051,22 +1051,22 @@ var FOOTYFIXTURES = {
       "home": "Wolves",
       "away": "Swansea",
       "odds": {
-        "h": 1.5,
+        "h": 1.51,
         "d": 4.22,
-        "a": 5.64
+        "a": 5.58
       },
       "event_id": 214249,
       "round": 23,
       "btts": {
-        "yes": 1.72,
+        "yes": 1.73,
         "no": 1.96
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.12,
+        "u15": 4.14,
         "o25": 1.62,
         "u25": 2.15,
-        "o35": 2.55,
+        "o35": 2.56,
         "u35": 1.44
       },
       "venue": "Molineux Stadium",
@@ -1076,16 +1076,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 61.8,
-        "pd": 21.9,
-        "pa": 16.3,
+        "ph": 61.4,
+        "pd": 22.0,
+        "pa": 16.6,
         "xhg": 1.5,
         "xag": 1.15,
         "o25": 56.6,
-        "btts": 53.2,
+        "btts": 53.0,
         "c95": 52.4,
         "score": "1-1",
-        "conf": 0.62
+        "conf": 0.61
       },
       "api_h2h": {
         "n": 6,
@@ -1158,6 +1158,19 @@ var FOOTYFIXTURES = {
         "u25": 1.79
       },
       "venue": "Racecourse Ground",
+      "ai_pred": {
+        "res": "H",
+        "ph": 49.7,
+        "pd": 27.2,
+        "pa": 23.1,
+        "xhg": 1.59,
+        "xag": 1.02,
+        "o25": 48.3,
+        "btts": 50.9,
+        "c95": 52.5,
+        "score": "1-1",
+        "conf": 0.5
+      },
       "api_h2h": {
         "n": 4,
         "w": 1,
@@ -1214,7 +1227,20 @@ var FOOTYFIXTURES = {
         "o25": 1.96,
         "u25": 1.74
       },
-      "venue": "Ashton Gate"
+      "venue": "Ashton Gate",
+      "ai_pred": {
+        "res": "H",
+        "ph": 37.4,
+        "pd": 29.1,
+        "pa": 33.6,
+        "xhg": 1.33,
+        "xag": 1.23,
+        "o25": 47.0,
+        "btts": 51.8,
+        "c95": 54.8,
+        "score": "1-1",
+        "conf": 0.37
+      }
     },
     {
       "div": "E1",
@@ -1235,6 +1261,19 @@ var FOOTYFIXTURES = {
         "u25": 1.99
       },
       "venue": "Turf Moor",
+      "ai_pred": {
+        "res": "H",
+        "ph": 50.4,
+        "pd": 25.9,
+        "pa": 23.7,
+        "xhg": 1.28,
+        "xag": 1.5,
+        "o25": 53.4,
+        "btts": 54.6,
+        "c95": 50.8,
+        "score": "1-1",
+        "conf": 0.5
+      },
       "api_h2h": {
         "n": 2,
         "w": 0,
@@ -1277,7 +1316,20 @@ var FOOTYFIXTURES = {
         "o25": 1.9,
         "u25": 1.8
       },
-      "venue": "Pride Park Stadium"
+      "venue": "Pride Park Stadium",
+      "ai_pred": {
+        "res": "A",
+        "ph": 28.4,
+        "pd": 28.0,
+        "pa": 43.6,
+        "xhg": 1.28,
+        "xag": 1.41,
+        "o25": 48.7,
+        "btts": 53.7,
+        "c95": 53.1,
+        "score": "1-1",
+        "conf": 0.44
+      }
     },
     {
       "div": "E1",
@@ -1289,7 +1341,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.23,
         "d": 5.8,
-        "a": 9.2
+        "a": 9.23
       },
       "event_id": 214254,
       "round": 24,
@@ -1298,6 +1350,19 @@ var FOOTYFIXTURES = {
         "u35": 1.82
       },
       "venue": "Riverside",
+      "ai_pred": {
+        "res": "H",
+        "ph": 74.3,
+        "pd": 15.8,
+        "pa": 9.9,
+        "xhg": 1.92,
+        "xag": 1.08,
+        "o25": 56.9,
+        "btts": 55.0,
+        "c95": 55.1,
+        "score": "1-1",
+        "conf": 0.74
+      },
       "api_h2h": {
         "n": 32,
         "w": 16,
@@ -1368,7 +1433,20 @@ var FOOTYFIXTURES = {
         "o25": 1.87,
         "u25": 1.82
       },
-      "venue": "The Den"
+      "venue": "The Den",
+      "ai_pred": {
+        "res": "H",
+        "ph": 44.8,
+        "pd": 27.7,
+        "pa": 27.6,
+        "xhg": 1.52,
+        "xag": 1.03,
+        "o25": 49.2,
+        "btts": 50.3,
+        "c95": 56.7,
+        "score": "1-1",
+        "conf": 0.45
+      }
     },
     {
       "div": "E1",
@@ -1389,6 +1467,19 @@ var FOOTYFIXTURES = {
         "u25": 2.34
       },
       "venue": "Carrow Road",
+      "ai_pred": {
+        "res": "H",
+        "ph": 63.9,
+        "pd": 21.2,
+        "pa": 14.9,
+        "xhg": 1.76,
+        "xag": 1.09,
+        "o25": 60.1,
+        "btts": 53.9,
+        "c95": 51.5,
+        "score": "1-1",
+        "conf": 0.64
+      },
       "api_h2h": {
         "n": 15,
         "w": 9,
@@ -1459,7 +1550,20 @@ var FOOTYFIXTURES = {
         "o25": 1.74,
         "u25": 1.96
       },
-      "venue": "Swansea.com Stadium"
+      "venue": "Swansea.com Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 41.5,
+        "pd": 27.1,
+        "pa": 31.4,
+        "xhg": 1.57,
+        "xag": 1.17,
+        "o25": 52.9,
+        "btts": 53.5,
+        "c95": 50.6,
+        "score": "1-1",
+        "conf": 0.42
+      }
     },
     {
       "div": "E1",
@@ -1479,7 +1583,20 @@ var FOOTYFIXTURES = {
         "o25": 1.62,
         "u25": 2.16
       },
-      "venue": "Vicarage Road"
+      "venue": "Vicarage Road",
+      "ai_pred": {
+        "res": "A",
+        "ph": 16.3,
+        "pd": 22.4,
+        "pa": 61.3,
+        "xhg": 1.21,
+        "xag": 1.37,
+        "o25": 56.6,
+        "btts": 51.8,
+        "c95": 51.3,
+        "score": "1-1",
+        "conf": 0.61
+      }
     },
     {
       "div": "E1",
@@ -1491,7 +1608,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.42,
         "d": 4.27,
-        "a": 6.37
+        "a": 6.35
       },
       "event_id": 214260,
       "round": 24,
@@ -1499,7 +1616,20 @@ var FOOTYFIXTURES = {
         "o25": 1.66,
         "u25": 2.09
       },
-      "venue": "The Hawthorns"
+      "venue": "The Hawthorns",
+      "ai_pred": {
+        "res": "H",
+        "ph": 64.3,
+        "pd": 21.4,
+        "pa": 14.3,
+        "xhg": 1.91,
+        "xag": 0.9,
+        "o25": 55.6,
+        "btts": 50.5,
+        "c95": 59.4,
+        "score": "1-0",
+        "conf": 0.64
+      }
     },
     {
       "div": "E1",
@@ -1519,7 +1649,20 @@ var FOOTYFIXTURES = {
         "o35": 2.14,
         "u35": 1.63
       },
-      "venue": "St. Andrew's @ Knighthead Park"
+      "venue": "St. Andrew's @ Knighthead Park",
+      "ai_pred": {
+        "res": "H",
+        "ph": 53.0,
+        "pd": 23.4,
+        "pa": 23.5,
+        "xhg": 1.79,
+        "xag": 1.32,
+        "o25": 59.1,
+        "btts": 58.5,
+        "c95": 56.0,
+        "score": "1-1",
+        "conf": 0.53
+      }
     },
     {
       "div": "E1",
@@ -1539,7 +1682,20 @@ var FOOTYFIXTURES = {
         "o25": 1.55,
         "u25": 2.29
       },
-      "venue": "St. Mary's Stadium"
+      "venue": "St. Mary's Stadium",
+      "ai_pred": {
+        "res": "A",
+        "ph": 36.4,
+        "pd": 25.9,
+        "pa": 37.7,
+        "xhg": 1.73,
+        "xag": 1.32,
+        "o25": 59.5,
+        "btts": 57.8,
+        "c95": 59.0,
+        "score": "1-1",
+        "conf": 0.38
+      }
     },
     {
       "div": "E1",
@@ -2422,8 +2578,8 @@ var FOOTYFIXTURES = {
       "home": "Bradford",
       "away": "Stockport",
       "odds": {
-        "h": 3.1,
-        "d": 3.42,
+        "h": 3.11,
+        "d": 3.4,
         "a": 2.13
       },
       "event_id": 224286,
@@ -2436,7 +2592,7 @@ var FOOTYFIXTURES = {
         "o15": 1.25,
         "u15": 3.53,
         "o25": 1.8,
-        "u25": 1.9,
+        "u25": 1.89,
         "o35": 3.03,
         "u35": 1.33
       },
@@ -2447,14 +2603,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 29.7,
-        "pd": 26.9,
-        "pa": 43.4,
+        "ph": 29.6,
+        "pd": 27.1,
+        "pa": 43.3,
         "xhg": 1.25,
-        "xag": 1.21,
-        "o25": 51.4,
-        "btts": 55.2,
-        "c95": 57.0,
+        "xag": 1.2,
+        "o25": 50.9,
+        "btts": 55.1,
+        "c95": 57.1,
         "score": "1-1",
         "conf": 0.43
       }
@@ -2467,9 +2623,9 @@ var FOOTYFIXTURES = {
       "home": "Burton",
       "away": "Sheffield Weds",
       "odds": {
-        "h": 3.44,
-        "d": 3.58,
-        "a": 1.95
+        "h": 3.38,
+        "d": 3.55,
+        "a": 1.98
       },
       "event_id": 224287,
       "round": 21,
@@ -2479,25 +2635,25 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.93,
-        "o25": 1.67,
-        "u25": 2.07,
+        "u15": 3.92,
+        "o25": 1.68,
+        "u25": 2.06,
         "o35": 2.66,
-        "u35": 1.41
+        "u35": 1.4
       },
       "venue": "Pirelli Stadium",
       "ai_pred": {
         "res": "A",
-        "ph": 25.4,
-        "pd": 25.7,
-        "pa": 49.0,
+        "ph": 27.3,
+        "pd": 26.0,
+        "pa": 46.7,
         "xhg": 1.61,
         "xag": 1.15,
-        "o25": 55.1,
-        "btts": 57.0,
+        "o25": 54.9,
+        "btts": 57.1,
         "c95": 53.7,
         "score": "1-1",
-        "conf": 0.49
+        "conf": 0.47
       }
     },
     {
@@ -2508,9 +2664,9 @@ var FOOTYFIXTURES = {
       "home": "Doncaster",
       "away": "Wigan",
       "odds": {
-        "h": 2.11,
-        "d": 3.4,
-        "a": 3.14
+        "h": 2.13,
+        "d": 3.39,
+        "a": 3.11
       },
       "event_id": 224288,
       "round": 21,
@@ -2520,25 +2676,25 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.55,
+        "u15": 3.67,
         "o25": 1.72,
         "u25": 1.98,
-        "o35": 2.71,
-        "u35": 1.35
+        "o35": 2.76,
+        "u35": 1.36
       },
       "venue": "Eco-Power Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 43.7,
-        "pd": 27.0,
-        "pa": 29.3,
+        "ph": 43.2,
+        "pd": 27.2,
+        "pa": 29.6,
         "xhg": 1.4,
-        "xag": 1.16,
-        "o25": 53.3,
-        "btts": 56.3,
-        "c95": 55.0,
+        "xag": 1.15,
+        "o25": 53.2,
+        "btts": 56.4,
+        "c95": 55.1,
         "score": "1-1",
-        "conf": 0.44
+        "conf": 0.43
       }
     },
     {
@@ -2550,18 +2706,18 @@ var FOOTYFIXTURES = {
       "away": "Blackpool",
       "odds": {
         "h": 1.32,
-        "d": 5.21,
-        "a": 7.54
+        "d": 5.19,
+        "a": 7.59
       },
       "event_id": 224289,
       "round": 21,
       "btts": {
-        "yes": 1.74,
-        "no": 1.91
+        "yes": 1.75,
+        "no": 1.94
       },
       "ou": {
         "o15": 1.13,
-        "u15": 4.98,
+        "u15": 5.01,
         "o25": 1.47,
         "u25": 2.48,
         "o35": 2.18,
@@ -2573,11 +2729,11 @@ var FOOTYFIXTURES = {
         "ph": 70.0,
         "pd": 17.8,
         "pa": 12.2,
-        "xhg": 1.85,
+        "xhg": 1.84,
         "xag": 1.05,
         "o25": 62.4,
-        "btts": 52.2,
-        "c95": 58.2,
+        "btts": 52.7,
+        "c95": 58.3,
         "score": "1-1",
         "conf": 0.7
       }
@@ -2591,33 +2747,33 @@ var FOOTYFIXTURES = {
       "away": "AFC Wimbledon",
       "odds": {
         "h": 1.27,
-        "d": 5.63,
-        "a": 8.65
+        "d": 5.61,
+        "a": 8.7
       },
       "event_id": 224290,
       "round": 21,
       "btts": {
         "yes": 1.77,
-        "no": 1.9
+        "no": 1.91
       },
       "ou": {
         "o15": 1.11,
-        "u15": 5.44,
+        "u15": 5.4,
         "o25": 1.41,
-        "u25": 2.66,
-        "o35": 2.04,
+        "u25": 2.65,
+        "o35": 2.05,
         "u35": 1.68
       },
       "venue": "King Power Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 73.3,
-        "pd": 16.2,
-        "pa": 10.4,
-        "xhg": 1.72,
+        "ph": 72.9,
+        "pd": 16.5,
+        "pa": 10.6,
+        "xhg": 1.71,
         "xag": 1.01,
-        "o25": 64.6,
-        "btts": 51.8,
+        "o25": 64.5,
+        "btts": 51.9,
         "c95": 58.1,
         "score": "1-1",
         "conf": 0.73
@@ -2632,8 +2788,8 @@ var FOOTYFIXTURES = {
       "away": "Bromley",
       "odds": {
         "h": 1.23,
-        "d": 6.05,
-        "a": 9.41
+        "d": 6.09,
+        "a": 9.3
       },
       "event_id": 224291,
       "round": 21,
@@ -2642,8 +2798,8 @@ var FOOTYFIXTURES = {
         "no": 1.91
       },
       "ou": {
-        "o15": 1.1,
-        "u15": 5.86,
+        "o15": 1.09,
+        "u15": 5.95,
         "o25": 1.37,
         "u25": 2.83,
         "o35": 1.96,
@@ -2652,14 +2808,14 @@ var FOOTYFIXTURES = {
       "venue": "Kenilworth Road",
       "ai_pred": {
         "res": "H",
-        "ph": 74.8,
-        "pd": 15.2,
-        "pa": 10.0,
+        "ph": 75.0,
+        "pd": 15.1,
+        "pa": 9.9,
         "xhg": 1.83,
         "xag": 1.1,
         "o25": 66.8,
         "btts": 52.2,
-        "c95": 57.0,
+        "c95": 57.1,
         "score": "1-1",
         "conf": 0.75
       }
@@ -2672,37 +2828,37 @@ var FOOTYFIXTURES = {
       "home": "Mansfield",
       "away": "Barnsley",
       "odds": {
-        "h": 1.92,
-        "d": 3.76,
-        "a": 3.39
+        "h": 1.93,
+        "d": 3.74,
+        "a": 3.36
       },
       "event_id": 224292,
       "round": 21,
       "btts": {
-        "yes": 1.48,
-        "no": 2.51
+        "yes": 1.47,
+        "no": 2.53
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.45,
+        "u15": 4.72,
         "o25": 1.54,
-        "u25": 2.3,
+        "u25": 2.32,
         "o35": 2.22,
         "u35": 1.58
       },
       "venue": "One Call Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 49.4,
-        "pd": 24.5,
-        "pa": 26.1,
-        "xhg": 1.79,
+        "ph": 47.8,
+        "pd": 24.7,
+        "pa": 27.5,
+        "xhg": 1.78,
         "xag": 1.23,
-        "o25": 59.1,
-        "btts": 56.8,
-        "c95": 59.0,
+        "o25": 59.9,
+        "btts": 62.6,
+        "c95": 59.6,
         "score": "1-1",
-        "conf": 0.49
+        "conf": 0.48
       }
     },
     {
@@ -2713,37 +2869,37 @@ var FOOTYFIXTURES = {
       "home": "Milton Keynes Dons",
       "away": "Leyton Orient",
       "odds": {
-        "h": 1.77,
-        "d": 3.68,
-        "a": 3.94
+        "h": 1.79,
+        "d": 3.67,
+        "a": 3.91
       },
       "event_id": 224293,
       "round": 21,
       "btts": {
-        "yes": 1.65,
-        "no": 2.05
+        "yes": 1.64,
+        "no": 2.09
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.91,
+        "u15": 3.92,
         "o25": 1.67,
         "u25": 2.06,
-        "o35": 2.62,
+        "o35": 2.65,
         "u35": 1.4
       },
       "venue": "Stadium MK",
       "ai_pred": {
         "res": "H",
-        "ph": 53.2,
-        "pd": 24.5,
-        "pa": 22.3,
-        "xhg": 1.74,
+        "ph": 51.4,
+        "pd": 25.1,
+        "pa": 23.5,
+        "xhg": 1.73,
         "xag": 1.16,
         "o25": 55.2,
-        "btts": 55.2,
-        "c95": 51.6,
+        "btts": 55.9,
+        "c95": 52.2,
         "score": "1-1",
-        "conf": 0.53
+        "conf": 0.51
       },
       "api_h2h": {
         "n": 15,
@@ -2806,36 +2962,36 @@ var FOOTYFIXTURES = {
       "away": "Cambridge",
       "odds": {
         "h": 1.88,
-        "d": 3.38,
-        "a": 3.95
+        "d": 3.37,
+        "a": 3.93
       },
       "event_id": 224294,
       "round": 21,
       "btts": {
-        "yes": 1.87,
+        "yes": 1.88,
         "no": 1.8
       },
       "ou": {
         "o15": 1.33,
-        "u15": 2.98,
+        "u15": 2.99,
         "o25": 2.05,
         "u25": 1.68,
         "o35": 3.61,
-        "u35": 1.23
+        "u35": 1.24
       },
       "venue": "Meadow Lane",
       "ai_pred": {
         "res": "H",
-        "ph": 48.4,
-        "pd": 27.5,
-        "pa": 24.2,
+        "ph": 49.1,
+        "pd": 27.4,
+        "pa": 23.5,
         "xhg": 1.51,
         "xag": 1.05,
-        "o25": 45.3,
-        "btts": 49.2,
+        "o25": 45.1,
+        "btts": 49.1,
         "c95": 51.9,
         "score": "1-1",
-        "conf": 0.48
+        "conf": 0.49
       },
       "api_h2h": {
         "n": 10,
@@ -2898,14 +3054,14 @@ var FOOTYFIXTURES = {
       "away": "Plymouth",
       "odds": {
         "h": 1.89,
-        "d": 3.61,
-        "a": 3.59
+        "d": 3.6,
+        "a": 3.6
       },
       "event_id": 224295,
       "round": 21,
       "btts": {
         "yes": 1.57,
-        "no": 2.2
+        "no": 2.21
       },
       "ou": {
         "o15": 1.19,
@@ -2918,13 +3074,13 @@ var FOOTYFIXTURES = {
       "venue": "Kassam Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 49.1,
+        "ph": 48.8,
         "pd": 25.6,
-        "pa": 25.3,
+        "pa": 25.6,
         "xhg": 1.53,
         "xag": 1.31,
-        "o25": 56.0,
-        "btts": 57.4,
+        "o25": 56.3,
+        "btts": 58.2,
         "c95": 62.2,
         "score": "1-1",
         "conf": 0.49
@@ -2938,37 +3094,37 @@ var FOOTYFIXTURES = {
       "home": "Peterborough",
       "away": "Wycombe",
       "odds": {
-        "h": 2.57,
-        "d": 3.59,
-        "a": 2.38
+        "h": 2.59,
+        "d": 3.58,
+        "a": 2.37
       },
       "event_id": 224296,
       "round": 21,
       "btts": {
-        "yes": 1.46,
-        "no": 2.46
+        "yes": 1.45,
+        "no": 2.49
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.63,
+        "u15": 4.64,
         "o25": 1.53,
-        "u25": 2.32,
-        "o35": 2.29,
-        "u35": 1.54
+        "u25": 2.31,
+        "o35": 2.3,
+        "u35": 1.53
       },
       "venue": "Weston Homes Stadium",
       "ai_pred": {
         "res": "A",
-        "ph": 35.9,
+        "ph": 35.5,
         "pd": 25.7,
-        "pa": 38.4,
+        "pa": 38.8,
         "xhg": 1.43,
         "xag": 1.55,
-        "o25": 60.0,
-        "btts": 62.2,
-        "c95": 54.7,
+        "o25": 59.9,
+        "btts": 62.6,
+        "c95": 54.8,
         "score": "1-1",
-        "conf": 0.38
+        "conf": 0.39
       },
       "api_h2h": {
         "n": 13,
@@ -3030,9 +3186,9 @@ var FOOTYFIXTURES = {
       "home": "Stevenage",
       "away": "Reading",
       "odds": {
-        "h": 3.33,
-        "d": 3.57,
-        "a": 1.98
+        "h": 3.32,
+        "d": 3.55,
+        "a": 1.99
       },
       "event_id": 224297,
       "round": 21,
@@ -3042,25 +3198,25 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.68,
+        "u15": 3.7,
         "o25": 1.75,
-        "u25": 1.95,
-        "o35": 2.86,
-        "u35": 1.35
+        "u25": 1.96,
+        "o35": 2.87,
+        "u35": 1.36
       },
       "venue": "Broadhall Way",
       "ai_pred": {
         "res": "A",
-        "ph": 27.7,
-        "pd": 25.8,
-        "pa": 46.6,
+        "ph": 27.8,
+        "pd": 25.9,
+        "pa": 46.3,
         "xhg": 1.13,
         "xag": 1.3,
-        "o25": 52.2,
+        "o25": 52.4,
         "btts": 55.3,
         "c95": 49.5,
         "score": "1-1",
-        "conf": 0.47
+        "conf": 0.46
       }
     },
     {
@@ -3074,6 +3230,19 @@ var FOOTYFIXTURES = {
       "event_id": 224298,
       "round": 22,
       "venue": "Cherry Red Records Stadium",
+      "ai_pred": {
+        "res": "A",
+        "ph": 25.2,
+        "pd": 25.9,
+        "pa": 48.9,
+        "xhg": 1.12,
+        "xag": 1.57,
+        "o25": 50.3,
+        "btts": 52.8,
+        "c95": 56.6,
+        "score": "1-1",
+        "conf": 0.49
+      },
       "api_h2h": {
         "n": 13,
         "w": 4,
@@ -3144,7 +3313,20 @@ var FOOTYFIXTURES = {
         "o35": 2.3,
         "u35": 1.54
       },
-      "venue": "Oakwell Ground"
+      "venue": "Oakwell Ground",
+      "ai_pred": {
+        "res": "H",
+        "ph": 52.3,
+        "pd": 24.0,
+        "pa": 23.6,
+        "xhg": 1.65,
+        "xag": 1.35,
+        "o25": 56.8,
+        "btts": 57.5,
+        "c95": 60.7,
+        "score": "1-1",
+        "conf": 0.52
+      }
     },
     {
       "div": "E2",
@@ -3165,6 +3347,19 @@ var FOOTYFIXTURES = {
         "u25": 1.94
       },
       "venue": "Bloomfield Road",
+      "ai_pred": {
+        "res": "A",
+        "ph": 26.5,
+        "pd": 26.8,
+        "pa": 46.7,
+        "xhg": 1.1,
+        "xag": 1.36,
+        "o25": 52.3,
+        "btts": 49.8,
+        "c95": 61.4,
+        "score": "1-1",
+        "conf": 0.47
+      },
       "api_h2h": {
         "n": 8,
         "w": 3,
@@ -3235,7 +3430,20 @@ var FOOTYFIXTURES = {
         "o25": 1.67,
         "u25": 2.05
       },
-      "venue": "Hayes Lane"
+      "venue": "Hayes Lane",
+      "ai_pred": {
+        "res": "A",
+        "ph": 22.6,
+        "pd": 24.9,
+        "pa": 52.4,
+        "xhg": 1.39,
+        "xag": 1.29,
+        "o25": 54.8,
+        "btts": 53.4,
+        "c95": 57.8,
+        "score": "1-1",
+        "conf": 0.52
+      }
     },
     {
       "div": "E2",
@@ -3256,6 +3464,19 @@ var FOOTYFIXTURES = {
         "u25": 1.94
       },
       "venue": "Cledara Abbey Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 45.3,
+        "pd": 27.1,
+        "pa": 27.6,
+        "xhg": 1.5,
+        "xag": 1.09,
+        "o25": 52.3,
+        "btts": 51.3,
+        "c95": 57.9,
+        "score": "1-1",
+        "conf": 0.45
+      },
       "api_h2h": {
         "n": 5,
         "w": 1,
@@ -3322,6 +3543,19 @@ var FOOTYFIXTURES = {
         "u35": 1.53
       },
       "venue": "Matchroom Stadium",
+      "ai_pred": {
+        "res": "A",
+        "ph": 24.3,
+        "pd": 24.6,
+        "pa": 51.1,
+        "xhg": 1.53,
+        "xag": 1.31,
+        "o25": 60.3,
+        "btts": 55.6,
+        "c95": 55.7,
+        "score": "1-1",
+        "conf": 0.51
+      },
       "api_h2h": {
         "n": 2,
         "w": 0,
@@ -3364,7 +3598,20 @@ var FOOTYFIXTURES = {
         "o25": 1.58,
         "u25": 2.2
       },
-      "venue": "Home Park"
+      "venue": "Home Park",
+      "ai_pred": {
+        "res": "H",
+        "ph": 43.2,
+        "pd": 25.9,
+        "pa": 30.9,
+        "xhg": 1.46,
+        "xag": 1.58,
+        "o25": 58.2,
+        "btts": 58.4,
+        "c95": 56.6,
+        "score": "1-1",
+        "conf": 0.43
+      }
     },
     {
       "div": "E2",
@@ -3385,6 +3632,19 @@ var FOOTYFIXTURES = {
         "u25": 2.28
       },
       "venue": "Hillsborough Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 48.2,
+        "pd": 25.2,
+        "pa": 26.6,
+        "xhg": 1.22,
+        "xag": 1.5,
+        "o25": 59.1,
+        "btts": 53.8,
+        "c95": 52.9,
+        "score": "1-1",
+        "conf": 0.48
+      },
       "api_h2h": {
         "n": 3,
         "w": 2,
@@ -3434,7 +3694,20 @@ var FOOTYFIXTURES = {
         "o25": 1.65,
         "u25": 2.08
       },
-      "venue": "Edgeley Park"
+      "venue": "Edgeley Park",
+      "ai_pred": {
+        "res": "H",
+        "ph": 44.1,
+        "pd": 26.1,
+        "pa": 29.8,
+        "xhg": 1.65,
+        "xag": 1.2,
+        "o25": 55.6,
+        "btts": 54.9,
+        "c95": 52.4,
+        "score": "1-1",
+        "conf": 0.44
+      }
     },
     {
       "div": "E2",
@@ -3455,6 +3728,19 @@ var FOOTYFIXTURES = {
         "u25": 1.76
       },
       "venue": "The Brick Community Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 39.8,
+        "pd": 28.6,
+        "pa": 31.6,
+        "xhg": 1.14,
+        "xag": 1.38,
+        "o25": 47.7,
+        "btts": 50.8,
+        "c95": 51.3,
+        "score": "1-1",
+        "conf": 0.4
+      },
       "api_h2h": {
         "n": 4,
         "w": 2,
@@ -3511,7 +3797,20 @@ var FOOTYFIXTURES = {
         "o25": 1.88,
         "u25": 1.8
       },
-      "venue": "Adams Park"
+      "venue": "Adams Park",
+      "ai_pred": {
+        "res": "H",
+        "ph": 50.0,
+        "pd": 26.5,
+        "pa": 23.5,
+        "xhg": 1.4,
+        "xag": 1.0,
+        "o25": 48.6,
+        "btts": 48.5,
+        "c95": 53.6,
+        "score": "1-1",
+        "conf": 0.5
+      }
     },
     {
       "div": "E2",
@@ -3532,6 +3831,19 @@ var FOOTYFIXTURES = {
         "u35": 1.6
       },
       "venue": "Select Car Leasing Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 58.3,
+        "pd": 22.2,
+        "pa": 19.5,
+        "xhg": 2.0,
+        "xag": 1.11,
+        "o25": 59.0,
+        "btts": 56.1,
+        "c95": 51.6,
+        "score": "1-1",
+        "conf": 0.58
+      },
       "api_h2h": {
         "n": 15,
         "w": 7,
@@ -3987,26 +4299,26 @@ var FOOTYFIXTURES = {
       "round": 21,
       "btts": {
         "yes": 1.7,
-        "no": 2.0
+        "no": 2.01
       },
       "ou": {
         "o15": 1.19,
         "u15": 4.14,
         "o25": 1.63,
         "u25": 2.14,
-        "o35": 2.6,
+        "o35": 2.61,
         "u35": 1.43
       },
       "venue": "The Hive Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 60.3,
-        "pd": 22.4,
-        "pa": 17.3,
+        "ph": 60.1,
+        "pd": 22.3,
+        "pa": 17.6,
         "xhg": 1.74,
         "xag": 0.91,
         "o25": 56.4,
-        "btts": 53.4,
+        "btts": 53.7,
         "c95": 56.8,
         "score": "1-0",
         "conf": 0.6
@@ -4072,7 +4384,7 @@ var FOOTYFIXTURES = {
       "away": "Walsall",
       "odds": {
         "h": 2.45,
-        "d": 3.42,
+        "d": 3.41,
         "a": 2.58
       },
       "event_id": 224788,
@@ -4083,9 +4395,9 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.88,
+        "u15": 3.87,
         "o25": 1.72,
-        "u25": 2.0,
+        "u25": 2.01,
         "o35": 2.74,
         "u35": 1.39
       },
@@ -4095,10 +4407,10 @@ var FOOTYFIXTURES = {
         "ph": 37.5,
         "pd": 26.9,
         "pa": 35.6,
-        "xhg": 1.21,
+        "xhg": 1.2,
         "xag": 1.41,
         "o25": 53.6,
-        "btts": 58.0,
+        "btts": 57.8,
         "c95": 51.7,
         "score": "1-1",
         "conf": 0.37
@@ -4112,9 +4424,9 @@ var FOOTYFIXTURES = {
       "home": "Cheltenham",
       "away": "Port Vale",
       "odds": {
-        "h": 3.66,
+        "h": 3.77,
         "d": 3.46,
-        "a": 1.9
+        "a": 1.87
       },
       "event_id": 224789,
       "round": 21,
@@ -4126,23 +4438,23 @@ var FOOTYFIXTURES = {
         "o15": 1.23,
         "u15": 3.71,
         "o25": 1.77,
-        "u25": 1.93,
+        "u25": 1.94,
         "o35": 2.89,
         "u35": 1.35
       },
       "venue": "Whaddon Road",
       "ai_pred": {
         "res": "A",
-        "ph": 24.9,
-        "pd": 26.6,
-        "pa": 48.4,
+        "ph": 24.4,
+        "pd": 26.5,
+        "pa": 49.1,
         "xhg": 1.47,
         "xag": 1.37,
-        "o25": 52.2,
-        "btts": 55.4,
+        "o25": 52.3,
+        "btts": 55.5,
         "c95": 49.8,
         "score": "1-1",
-        "conf": 0.48
+        "conf": 0.49
       }
     },
     {
@@ -4154,8 +4466,8 @@ var FOOTYFIXTURES = {
       "away": "Northampton",
       "odds": {
         "h": 1.55,
-        "d": 3.99,
-        "a": 5.16
+        "d": 3.97,
+        "a": 5.17
       },
       "event_id": 224790,
       "round": 21,
@@ -4168,7 +4480,7 @@ var FOOTYFIXTURES = {
         "u15": 3.94,
         "o25": 1.71,
         "u25": 2.01,
-        "o35": 2.73,
+        "o35": 2.74,
         "u35": 1.39
       },
       "venue": "SMH Group  Stadium",
@@ -4180,7 +4492,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.91,
         "xag": 0.81,
         "o25": 53.9,
-        "btts": 51.7,
+        "btts": 52.0,
         "c95": 53.2,
         "score": "1-0",
         "conf": 0.59
@@ -4245,7 +4557,7 @@ var FOOTYFIXTURES = {
       "home": "Crawley Town",
       "away": "Gillingham",
       "odds": {
-        "h": 2.85,
+        "h": 2.86,
         "d": 3.28,
         "a": 2.31
       },
@@ -4260,15 +4572,15 @@ var FOOTYFIXTURES = {
         "u15": 3.64,
         "o25": 1.78,
         "u25": 1.91,
-        "o35": 2.96,
+        "o35": 2.94,
         "u35": 1.35
       },
       "venue": "Broadfield Stadium",
       "ai_pred": {
         "res": "A",
         "ph": 32.1,
-        "pd": 28.2,
-        "pa": 39.7,
+        "pd": 28.0,
+        "pa": 39.8,
         "xhg": 1.41,
         "xag": 1.28,
         "o25": 51.7,
@@ -4286,9 +4598,9 @@ var FOOTYFIXTURES = {
       "home": "Exeter",
       "away": "Newport County",
       "odds": {
-        "h": 2.37,
+        "h": 2.38,
         "d": 3.07,
-        "a": 2.92
+        "a": 2.91
       },
       "event_id": 224792,
       "round": 21,
@@ -4308,11 +4620,11 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 38.6,
-        "pd": 30.0,
-        "pa": 31.4,
+        "pd": 29.9,
+        "pa": 31.5,
         "xhg": 1.48,
         "xag": 1.13,
-        "o25": 43.9,
+        "o25": 43.8,
         "btts": 50.4,
         "c95": 47.2,
         "score": "1-1",
@@ -4328,34 +4640,34 @@ var FOOTYFIXTURES = {
       "away": "Crewe",
       "odds": {
         "h": 1.87,
-        "d": 3.57,
+        "d": 3.59,
         "a": 3.65
       },
       "event_id": 224793,
       "round": 21,
       "btts": {
         "yes": 1.68,
-        "no": 2.02
+        "no": 2.03
       },
       "ou": {
         "o15": 1.23,
         "u15": 3.68,
         "o25": 1.76,
         "u25": 1.95,
-        "o35": 2.89,
+        "o35": 2.88,
         "u35": 1.35
       },
       "venue": "Highbury Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 49.4,
+        "ph": 49.2,
         "pd": 25.6,
-        "pa": 25.0,
+        "pa": 25.2,
         "xhg": 1.5,
         "xag": 1.17,
-        "o25": 52.3,
-        "btts": 53.9,
-        "c95": 52.7,
+        "o25": 52.4,
+        "btts": 54.5,
+        "c95": 52.6,
         "score": "1-1",
         "conf": 0.49
       }
@@ -4368,9 +4680,9 @@ var FOOTYFIXTURES = {
       "home": "Oldham",
       "away": "York",
       "odds": {
-        "h": 2.67,
-        "d": 3.45,
-        "a": 2.34
+        "h": 2.68,
+        "d": 3.43,
+        "a": 2.35
       },
       "event_id": 224794,
       "round": 21,
@@ -4380,22 +4692,22 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.26,
+        "u15": 4.21,
         "o25": 1.64,
-        "u25": 2.13,
+        "u25": 2.12,
         "o35": 2.57,
-        "u35": 1.44
+        "u35": 1.43
       },
       "venue": "Boundary Park",
       "ai_pred": {
         "res": "A",
-        "ph": 34.3,
-        "pd": 26.5,
-        "pa": 39.2,
+        "ph": 34.2,
+        "pd": 26.7,
+        "pa": 39.0,
         "xhg": 1.22,
         "xag": 1.56,
-        "o25": 56.5,
-        "btts": 60.4,
+        "o25": 56.1,
+        "btts": 60.0,
         "c95": 48.4,
         "score": "1-1",
         "conf": 0.39
@@ -4417,11 +4729,11 @@ var FOOTYFIXTURES = {
       "round": 21,
       "btts": {
         "yes": 1.61,
-        "no": 2.15
+        "no": 2.16
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.94,
+        "u15": 3.93,
         "o25": 1.69,
         "u25": 2.05,
         "o35": 2.7,
@@ -4430,13 +4742,13 @@ var FOOTYFIXTURES = {
       "venue": "New York Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 48.9,
+        "ph": 48.8,
         "pd": 25.8,
-        "pa": 25.3,
+        "pa": 25.4,
         "xhg": 1.25,
         "xag": 1.58,
         "o25": 54.7,
-        "btts": 56.8,
+        "btts": 57.1,
         "c95": 45.4,
         "score": "1-1",
         "conf": 0.49
@@ -4501,9 +4813,9 @@ var FOOTYFIXTURES = {
       "home": "Salford",
       "away": "Grimsby",
       "odds": {
-        "h": 2.2,
+        "h": 2.25,
         "d": 3.39,
-        "a": 2.95
+        "a": 2.86
       },
       "event_id": 224796,
       "round": 21,
@@ -4513,25 +4825,25 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.21,
+        "u15": 4.22,
         "o25": 1.63,
         "u25": 2.14,
-        "o35": 2.53,
+        "o35": 2.52,
         "u35": 1.45
       },
       "venue": "Peninsula",
       "ai_pred": {
         "res": "H",
-        "ph": 41.8,
+        "ph": 40.8,
         "pd": 27.1,
-        "pa": 31.1,
+        "pa": 32.1,
         "xhg": 1.56,
         "xag": 1.3,
         "o25": 56.6,
-        "btts": 60.0,
+        "btts": 60.1,
         "c95": 59.3,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.41
       }
     },
     {
@@ -4550,7 +4862,7 @@ var FOOTYFIXTURES = {
       "round": 21,
       "btts": {
         "yes": 1.66,
-        "no": 2.07
+        "no": 2.08
       },
       "ou": {
         "o15": 1.24,
@@ -4563,16 +4875,16 @@ var FOOTYFIXTURES = {
       "venue": "Croud Meadow",
       "ai_pred": {
         "res": "H",
-        "ph": 46.7,
-        "pd": 26.7,
-        "pa": 26.6,
+        "ph": 46.2,
+        "pd": 26.8,
+        "pa": 27.0,
         "xhg": 1.38,
         "xag": 1.45,
-        "o25": 51.7,
-        "btts": 55.5,
+        "o25": 52.0,
+        "btts": 55.6,
         "c95": 53.8,
         "score": "1-1",
-        "conf": 0.47
+        "conf": 0.46
       }
     },
     {
@@ -4591,29 +4903,29 @@ var FOOTYFIXTURES = {
       "round": 21,
       "btts": {
         "yes": 1.64,
-        "no": 2.11
+        "no": 2.12
       },
       "ou": {
-        "o15": 1.22,
+        "o15": 1.23,
         "u15": 3.74,
         "o25": 1.77,
-        "u25": 1.93,
-        "o35": 2.84,
+        "u25": 1.94,
+        "o35": 2.88,
         "u35": 1.36
       },
       "venue": "Prenton Park",
       "ai_pred": {
         "res": "H",
-        "ph": 46.4,
-        "pd": 27.1,
-        "pa": 26.5,
+        "ph": 46.6,
+        "pd": 27.0,
+        "pa": 26.4,
         "xhg": 1.49,
         "xag": 1.28,
-        "o25": 51.6,
-        "btts": 56.4,
+        "o25": 52.3,
+        "btts": 56.2,
         "c95": 51.1,
         "score": "1-1",
-        "conf": 0.46
+        "conf": 0.47
       }
     },
     {
@@ -4626,7 +4938,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224799,
       "round": 22,
-      "venue": "The Crown Ground"
+      "venue": "The Crown Ground",
+      "ai_pred": {
+        "res": "H",
+        "ph": 53.5,
+        "pd": 24.6,
+        "pa": 21.9,
+        "xhg": 1.7,
+        "xag": 1.06,
+        "o25": 51.7,
+        "btts": 52.7,
+        "c95": 46.4,
+        "score": "1-1",
+        "conf": 0.54
+      }
     },
     {
       "div": "E3",
@@ -4638,7 +4963,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224800,
       "round": 22,
-      "venue": "Jobserve Community Stadium"
+      "venue": "Jobserve Community Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 52.6,
+        "pd": 26.3,
+        "pa": 21.1,
+        "xhg": 1.57,
+        "xag": 0.96,
+        "o25": 46.4,
+        "btts": 49.2,
+        "c95": 53.3,
+        "score": "1-0",
+        "conf": 0.53
+      }
     },
     {
       "div": "E3",
@@ -4650,7 +4988,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224801,
       "round": 22,
-      "venue": "Alexandra Stadium"
+      "venue": "Alexandra Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 49.6,
+        "pd": 24.6,
+        "pa": 25.9,
+        "xhg": 1.69,
+        "xag": 1.21,
+        "o25": 54.6,
+        "btts": 55.4,
+        "c95": 52.3,
+        "score": "1-1",
+        "conf": 0.5
+      }
     },
     {
       "div": "E3",
@@ -4663,6 +5014,19 @@ var FOOTYFIXTURES = {
       "event_id": 224802,
       "round": 22,
       "venue": "Priestfield Stadium",
+      "ai_pred": {
+        "res": "A",
+        "ph": 24.2,
+        "pd": 24.8,
+        "pa": 51.0,
+        "xhg": 1.15,
+        "xag": 1.66,
+        "o25": 52.8,
+        "btts": 54.1,
+        "c95": 53.8,
+        "score": "1-1",
+        "conf": 0.51
+      },
       "api_h2h": {
         "n": 10,
         "w": 3,
@@ -4725,7 +5089,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224803,
       "round": 22,
-      "venue": "Blundell Park"
+      "venue": "Blundell Park",
+      "ai_pred": {
+        "res": "H",
+        "ph": 50.7,
+        "pd": 25.1,
+        "pa": 24.2,
+        "xhg": 1.65,
+        "xag": 1.12,
+        "o25": 52.0,
+        "btts": 53.5,
+        "c95": 56.7,
+        "score": "1-1",
+        "conf": 0.51
+      }
     },
     {
       "div": "E3",
@@ -4738,6 +5115,19 @@ var FOOTYFIXTURES = {
       "event_id": 224804,
       "round": 22,
       "venue": "Rodney Parade",
+      "ai_pred": {
+        "res": "H",
+        "ph": 54.2,
+        "pd": 23.4,
+        "pa": 22.4,
+        "xhg": 1.81,
+        "xag": 1.15,
+        "o25": 55.9,
+        "btts": 55.4,
+        "c95": 44.1,
+        "score": "1-1",
+        "conf": 0.54
+      },
       "api_h2h": {
         "n": 5,
         "w": 1,
@@ -4793,7 +5183,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224805,
       "round": 22,
-      "venue": "PTS Academy Stadium"
+      "venue": "PTS Academy Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 36.8,
+        "pd": 27.0,
+        "pa": 36.2,
+        "xhg": 1.35,
+        "xag": 1.33,
+        "o25": 50.1,
+        "btts": 53.6,
+        "c95": 52.8,
+        "score": "1-1",
+        "conf": 0.37
+      }
     },
     {
       "div": "E3",
@@ -4805,7 +5208,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224806,
       "round": 22,
-      "venue": "Vale Park"
+      "venue": "Vale Park",
+      "ai_pred": {
+        "res": "H",
+        "ph": 50.5,
+        "pd": 26.1,
+        "pa": 23.4,
+        "xhg": 1.57,
+        "xag": 1.04,
+        "o25": 48.4,
+        "btts": 51.1,
+        "c95": 46.7,
+        "score": "1-1",
+        "conf": 0.5
+      }
     },
     {
       "div": "E3",
@@ -4816,7 +5232,20 @@ var FOOTYFIXTURES = {
       "away": "Salford",
       "odds": null,
       "event_id": 224807,
-      "round": 22
+      "round": 22,
+      "ai_pred": {
+        "res": "H",
+        "ph": 42.7,
+        "pd": 26.1,
+        "pa": 31.2,
+        "xhg": 1.51,
+        "xag": 1.28,
+        "o25": 52.3,
+        "btts": 54.8,
+        "c95": 51.5,
+        "score": "1-1",
+        "conf": 0.43
+      }
     },
     {
       "div": "E3",
@@ -4828,7 +5257,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224808,
       "round": 22,
-      "venue": "County Ground"
+      "venue": "County Ground",
+      "ai_pred": {
+        "res": "H",
+        "ph": 42.3,
+        "pd": 27.9,
+        "pa": 29.8,
+        "xhg": 1.39,
+        "xag": 1.14,
+        "o25": 46.6,
+        "btts": 51.0,
+        "c95": 55.8,
+        "score": "1-1",
+        "conf": 0.42
+      }
     },
     {
       "div": "E3",
@@ -4840,7 +5282,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224809,
       "round": 22,
-      "venue": "Bescot Stadium"
+      "venue": "Bescot Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 40.1,
+        "pd": 26.5,
+        "pa": 33.4,
+        "xhg": 1.45,
+        "xag": 1.3,
+        "o25": 51.4,
+        "btts": 54.4,
+        "c95": 54.1,
+        "score": "1-1",
+        "conf": 0.4
+      }
     },
     {
       "div": "E3",
@@ -4852,6 +5307,19 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 224810,
       "round": 22,
+      "ai_pred": {
+        "res": "H",
+        "ph": 62.5,
+        "pd": 21.6,
+        "pa": 16.0,
+        "xhg": 1.93,
+        "xag": 0.96,
+        "o25": 54.5,
+        "btts": 52.1,
+        "c95": 51.5,
+        "score": "1-0",
+        "conf": 0.62
+      },
       "api_h2h": {
         "n": 10,
         "w": 2,
@@ -5680,37 +6148,37 @@ var FOOTYFIXTURES = {
       "home": "Aldershot",
       "away": "Woking",
       "odds": {
-        "h": 2.64,
-        "d": 3.47,
-        "a": 2.3
+        "h": 3.01,
+        "d": 3.55,
+        "a": 2.08
       },
       "event_id": 588376,
       "round": 24,
       "btts": {
         "yes": 1.51,
-        "no": 2.37
+        "no": 2.36
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.31,
-        "o25": 1.6,
-        "u25": 2.18,
-        "o35": 2.48,
+        "u15": 4.32,
+        "o25": 1.59,
+        "u25": 2.19,
+        "o35": 2.47,
         "u35": 1.46
       },
       "venue": "Recreation Ground",
       "ai_pred": {
         "res": "A",
-        "ph": 33.6,
-        "pd": 26.2,
-        "pa": 40.3,
+        "ph": 30.3,
+        "pd": 25.7,
+        "pa": 43.9,
         "xhg": 1.67,
         "xag": 1.62,
-        "o25": 58.0,
-        "btts": 61.2,
-        "c95": 57.2,
+        "o25": 58.2,
+        "btts": 61.0,
+        "c95": 56.8,
         "score": "1-1",
-        "conf": 0.4
+        "conf": 0.44
       }
     },
     {
@@ -5721,20 +6189,20 @@ var FOOTYFIXTURES = {
       "home": "Eastleigh",
       "away": "Worthing",
       "odds": {
-        "h": 2.97,
-        "d": 3.62,
-        "a": 2.06
+        "h": 2.94,
+        "d": 3.61,
+        "a": 2.08
       },
       "event_id": 588379,
       "round": 24,
       "btts": {
         "yes": 1.45,
-        "no": 2.52
+        "no": 2.53
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.87,
-        "o25": 1.5,
+        "u15": 4.88,
+        "o25": 1.49,
         "u25": 2.41,
         "o35": 2.23,
         "u35": 1.58
@@ -5742,13 +6210,13 @@ var FOOTYFIXTURES = {
       "venue": "Silverlake Stadium",
       "ai_pred": {
         "res": "A",
-        "ph": 30.8,
-        "pd": 25.1,
-        "pa": 44.1,
+        "ph": 31.0,
+        "pd": 25.2,
+        "pa": 43.8,
         "xhg": 1.62,
         "xag": 1.82,
-        "o25": 62.1,
-        "btts": 63.4,
+        "o25": 62.0,
+        "btts": 63.5,
         "c95": 54.0,
         "score": "1-1",
         "conf": 0.44
@@ -5764,12 +6232,12 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.88,
         "d": 3.69,
-        "a": 3.36
+        "a": 3.37
       },
       "event_id": 588377,
       "round": 24,
       "btts": {
-        "yes": 1.45,
+        "yes": 1.44,
         "no": 2.53
       },
       "ou": {
@@ -5777,22 +6245,22 @@ var FOOTYFIXTURES = {
         "u15": 5.0,
         "o25": 1.47,
         "u25": 2.47,
-        "o35": 2.19,
-        "u35": 1.6
+        "o35": 2.18,
+        "u35": 1.59
       },
       "venue": "Holker Street",
       "ai_pred": {
         "res": "H",
-        "ph": 48.6,
-        "pd": 24.5,
-        "pa": 26.8,
+        "ph": 48.4,
+        "pd": 24.6,
+        "pa": 27.0,
         "xhg": 1.79,
         "xag": 1.53,
-        "o25": 62.8,
+        "o25": 62.7,
         "btts": 63.5,
-        "c95": 55.2,
+        "c95": 54.9,
         "score": "1-1",
-        "conf": 0.49
+        "conf": 0.48
       },
       "api_h2h": {
         "n": 6,
@@ -5855,7 +6323,7 @@ var FOOTYFIXTURES = {
       "away": "Wealdstone",
       "odds": {
         "h": 1.29,
-        "d": 5.41,
+        "d": 5.42,
         "a": 7.11
       },
       "event_id": 588378,
@@ -5876,15 +6344,15 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 70.5,
-        "pd": 16.9,
-        "pa": 12.6,
+        "pd": 16.8,
+        "pa": 12.8,
         "xhg": 2.47,
         "xag": 1.11,
         "o25": 71.2,
         "btts": 60.3,
-        "c95": 48.4,
+        "c95": 47.6,
         "score": "2-1",
-        "conf": 0.71
+        "conf": 0.7
       }
     },
     {
@@ -5895,8 +6363,8 @@ var FOOTYFIXTURES = {
       "home": "Gateshead",
       "away": "Carlisle",
       "odds": {
-        "h": 7.44,
-        "d": 5.11,
+        "h": 7.49,
+        "d": 5.13,
         "a": 1.3
       },
       "event_id": 588380,
@@ -5907,23 +6375,23 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.11,
-        "u15": 5.52,
+        "u15": 5.49,
         "o25": 1.41,
         "u25": 2.65,
-        "o35": 2.04,
+        "o35": 2.05,
         "u35": 1.68
       },
       "venue": "Gateshead International Stadium",
       "ai_pred": {
         "res": "A",
-        "ph": 12.1,
-        "pd": 18.1,
-        "pa": 69.8,
+        "ph": 12.2,
+        "pd": 17.8,
+        "pa": 70.1,
         "xhg": 1.22,
         "xag": 2.06,
-        "o25": 65.2,
-        "btts": 55.4,
-        "c95": 52.9,
+        "o25": 65.1,
+        "btts": 55.1,
+        "c95": 52.5,
         "score": "1-2",
         "conf": 0.7
       },
@@ -5960,18 +6428,18 @@ var FOOTYFIXTURES = {
       "away": "Halifax",
       "odds": {
         "h": 2.02,
-        "d": 3.62,
+        "d": 3.63,
         "a": 3.05
       },
       "event_id": 588381,
       "round": 24,
       "btts": {
         "yes": 1.53,
-        "no": 2.32
+        "no": 2.3
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.28,
+        "u15": 4.29,
         "o25": 1.6,
         "u25": 2.17,
         "o35": 2.48,
@@ -5980,16 +6448,16 @@ var FOOTYFIXTURES = {
       "venue": "EnviroVent Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 46.7,
-        "pd": 24.9,
-        "pa": 28.4,
+        "ph": 45.1,
+        "pd": 25.1,
+        "pa": 29.8,
         "xhg": 1.52,
         "xag": 1.53,
-        "o25": 57.7,
-        "btts": 59.8,
-        "c95": 52.7,
+        "o25": 57.6,
+        "btts": 59.9,
+        "c95": 53.2,
         "score": "1-1",
-        "conf": 0.47
+        "conf": 0.45
       },
       "api_h2h": {
         "n": 5,
@@ -6045,8 +6513,8 @@ var FOOTYFIXTURES = {
       "away": "Boston Utd",
       "odds": {
         "h": 1.86,
-        "d": 3.59,
-        "a": 3.52
+        "d": 3.6,
+        "a": 3.53
       },
       "event_id": 588382,
       "round": 24,
@@ -6056,8 +6524,8 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.2,
-        "u15": 4.07,
-        "o25": 1.66,
+        "u15": 4.06,
+        "o25": 1.65,
         "u25": 2.09,
         "o35": 2.62,
         "u35": 1.42
@@ -6065,14 +6533,14 @@ var FOOTYFIXTURES = {
       "venue": "Suit Direct Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 48.8,
-        "pd": 25.4,
-        "pa": 25.9,
+        "ph": 48.9,
+        "pd": 25.3,
+        "pa": 25.8,
         "xhg": 1.73,
         "xag": 1.25,
         "o25": 55.9,
-        "btts": 57.4,
-        "c95": 55.5,
+        "btts": 57.3,
+        "c95": 55.8,
         "score": "1-1",
         "conf": 0.49
       }
@@ -6106,13 +6574,13 @@ var FOOTYFIXTURES = {
       "venue": "Aggborough",
       "ai_pred": {
         "res": "A",
-        "ph": 30.1,
+        "ph": 29.9,
         "pd": 26.2,
-        "pa": 43.7,
+        "pa": 43.9,
         "xhg": 1.53,
         "xag": 1.34,
-        "o25": 55.0,
-        "btts": 58.5,
+        "o25": 55.2,
+        "btts": 58.2,
         "c95": 56.4,
         "score": "1-1",
         "conf": 0.44
@@ -6177,9 +6645,9 @@ var FOOTYFIXTURES = {
       "home": "Scunthorpe",
       "away": "Altrincham",
       "odds": {
-        "h": 2.46,
+        "h": 2.45,
         "d": 3.52,
-        "a": 2.44
+        "a": 2.45
       },
       "event_id": 588384,
       "round": 24,
@@ -6197,15 +6665,15 @@ var FOOTYFIXTURES = {
       },
       "venue": "Glanford Park",
       "ai_pred": {
-        "res": "A",
-        "ph": 37.0,
+        "res": "H",
+        "ph": 37.1,
         "pd": 25.8,
-        "pa": 37.3,
+        "pa": 37.1,
         "xhg": 1.77,
         "xag": 1.52,
-        "o25": 61.2,
-        "btts": 63.6,
-        "c95": 52.6,
+        "o25": 61.3,
+        "btts": 63.7,
+        "c95": 51.9,
         "score": "1-1",
         "conf": 0.37
       }
@@ -6218,15 +6686,15 @@ var FOOTYFIXTURES = {
       "home": "Solihull",
       "away": "Tamworth",
       "odds": {
-        "h": 1.8,
-        "d": 3.73,
+        "h": 1.81,
+        "d": 3.74,
         "a": 3.6
       },
       "event_id": 588385,
       "round": 24,
       "btts": {
         "yes": 1.49,
-        "no": 2.42
+        "no": 2.44
       },
       "ou": {
         "o15": 1.14,
@@ -6239,14 +6707,14 @@ var FOOTYFIXTURES = {
       "venue": "Damson Park",
       "ai_pred": {
         "res": "H",
-        "ph": 50.4,
-        "pd": 24.1,
-        "pa": 25.4,
+        "ph": 50.3,
+        "pd": 24.4,
+        "pa": 25.3,
         "xhg": 1.82,
         "xag": 1.55,
-        "o25": 60.6,
-        "btts": 61.7,
-        "c95": 50.8,
+        "o25": 62.0,
+        "btts": 62.1,
+        "c95": 51.7,
         "score": "1-1",
         "conf": 0.5
       }
@@ -6261,7 +6729,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.34,
         "d": 4.78,
-        "a": 6.8
+        "a": 6.82
       },
       "event_id": 588386,
       "round": 24,
@@ -6274,20 +6742,20 @@ var FOOTYFIXTURES = {
         "u15": 4.92,
         "o25": 1.47,
         "u25": 2.44,
-        "o35": 2.21,
+        "o35": 2.2,
         "u35": 1.58
       },
       "venue": "Roots Hall",
       "ai_pred": {
         "res": "H",
-        "ph": 67.8,
+        "ph": 67.7,
         "pd": 19.0,
-        "pa": 13.2,
+        "pa": 13.3,
         "xhg": 2.23,
         "xag": 1.01,
         "o25": 62.4,
         "btts": 53.9,
-        "c95": 53.7,
+        "c95": 52.9,
         "score": "2-1",
         "conf": 0.68
       }
@@ -6300,20 +6768,20 @@ var FOOTYFIXTURES = {
       "home": "Yeovil",
       "away": "Sutton",
       "odds": {
-        "h": 2.02,
+        "h": 2.0,
         "d": 3.37,
-        "a": 3.24
+        "a": 3.29
       },
       "event_id": 588387,
       "round": 24,
       "btts": {
         "yes": 1.66,
-        "no": 2.08
+        "no": 2.07
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.61,
-        "o25": 1.78,
+        "u15": 3.6,
+        "o25": 1.79,
         "u25": 1.9,
         "o35": 2.99,
         "u35": 1.33
@@ -6321,14 +6789,14 @@ var FOOTYFIXTURES = {
       "venue": "Huish Park",
       "ai_pred": {
         "res": "H",
-        "ph": 44.5,
-        "pd": 26.8,
-        "pa": 28.6,
+        "ph": 45.4,
+        "pd": 27.0,
+        "pa": 27.6,
         "xhg": 1.87,
         "xag": 1.19,
-        "o25": 52.0,
-        "btts": 55.7,
-        "c95": 52.5,
+        "o25": 51.8,
+        "btts": 55.6,
+        "c95": 52.9,
         "score": "1-1",
         "conf": 0.45
       }
@@ -6346,14 +6814,14 @@ var FOOTYFIXTURES = {
       "venue": "Mill Farm",
       "ai_pred": {
         "res": "H",
-        "ph": 69.2,
+        "ph": 69.3,
         "pd": 16.8,
-        "pa": 14.0,
+        "pa": 13.9,
         "xhg": 2.44,
         "xag": 1.14,
         "o25": 67.5,
         "btts": 59.1,
-        "c95": 52.6,
+        "c95": 52.5,
         "score": "2-1",
         "conf": 0.69
       },
@@ -6429,7 +6897,7 @@ var FOOTYFIXTURES = {
         "xag": 1.37,
         "o25": 56.2,
         "btts": 57.3,
-        "c95": 55.3,
+        "c95": 54.4,
         "score": "1-1",
         "conf": 0.43
       },
@@ -6505,7 +6973,7 @@ var FOOTYFIXTURES = {
         "xag": 1.17,
         "o25": 59.8,
         "btts": 57.2,
-        "c95": 54.8,
+        "c95": 54.5,
         "score": "1-1",
         "conf": 0.58
       }
@@ -6523,14 +6991,14 @@ var FOOTYFIXTURES = {
       "venue": "The Shay",
       "ai_pred": {
         "res": "H",
-        "ph": 53.6,
+        "ph": 53.7,
         "pd": 21.9,
         "pa": 24.4,
         "xhg": 1.96,
         "xag": 1.33,
-        "o25": 62.3,
+        "o25": 62.4,
         "btts": 60.0,
-        "c95": 51.5,
+        "c95": 52.4,
         "score": "1-1",
         "conf": 0.54
       }
@@ -6549,13 +7017,13 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 20.7,
-        "pd": 21.4,
+        "pd": 21.3,
         "pa": 57.9,
         "xhg": 1.22,
-        "xag": 1.99,
+        "xag": 2.0,
         "o25": 60.9,
         "btts": 58.2,
-        "c95": 51.8,
+        "c95": 50.3,
         "score": "1-1",
         "conf": 0.58
       }
@@ -6598,13 +7066,13 @@ var FOOTYFIXTURES = {
       "venue": "The Lamb Ground",
       "ai_pred": {
         "res": "A",
-        "ph": 35.1,
-        "pd": 25.1,
-        "pa": 39.9,
+        "ph": 35.0,
+        "pd": 25.0,
+        "pa": 40.0,
         "xhg": 1.45,
         "xag": 1.53,
         "o25": 56.3,
-        "btts": 57.5,
+        "btts": 57.6,
         "c95": 52.7,
         "score": "1-1",
         "conf": 0.4
@@ -6674,13 +7142,13 @@ var FOOTYFIXTURES = {
       "venue": "Kingfield Stadium",
       "ai_pred": {
         "res": "H",
-        "ph": 46.1,
-        "pd": 23.0,
+        "ph": 46.0,
+        "pd": 22.9,
         "pa": 31.0,
         "xhg": 1.81,
         "xag": 1.48,
-        "o25": 62.4,
-        "btts": 61.1,
+        "o25": 62.5,
+        "btts": 61.2,
         "c95": 55.2,
         "score": "1-1",
         "conf": 0.46
@@ -6705,8 +7173,8 @@ var FOOTYFIXTURES = {
         "xhg": 2.17,
         "xag": 1.43,
         "o25": 67.7,
-        "btts": 63.1,
-        "c95": 58.1,
+        "btts": 63.2,
+        "c95": 57.7,
         "score": "2-1",
         "conf": 0.56
       }
@@ -6721,7 +7189,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 588398,
       "round": 25,
-      "venue": "The New Lawn"
+      "venue": "The New Lawn",
+      "ai_pred": {
+        "res": "H",
+        "ph": 60.6,
+        "pd": 20.2,
+        "pa": 19.2,
+        "xhg": 2.12,
+        "xag": 1.21,
+        "o25": 63.2,
+        "btts": 59.0,
+        "c95": 58.2,
+        "score": "2-1",
+        "conf": 0.61
+      }
     },
     {
       "div": "EC",
@@ -6733,7 +7214,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 588390,
       "round": 25,
-      "venue": "York Street"
+      "venue": "York Street",
+      "ai_pred": {
+        "res": "H",
+        "ph": 39.6,
+        "pd": 24.4,
+        "pa": 36.0,
+        "xhg": 1.59,
+        "xag": 1.5,
+        "o25": 58.7,
+        "btts": 59.1,
+        "c95": 55.5,
+        "score": "1-1",
+        "conf": 0.4
+      }
     },
     {
       "div": "EC",
@@ -6745,7 +7239,20 @@ var FOOTYFIXTURES = {
       "odds": null,
       "event_id": 588399,
       "round": 25,
-      "venue": "St Georges Stadium"
+      "venue": "St Georges Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 49.5,
+        "pd": 23.1,
+        "pa": 27.5,
+        "xhg": 1.83,
+        "xag": 1.36,
+        "o25": 60.5,
+        "btts": 59.4,
+        "c95": 47.7,
+        "score": "1-1",
+        "conf": 0.49
+      }
     },
     {
       "div": "EC",
@@ -7059,23 +7566,23 @@ var FOOTYFIXTURES = {
       "home": "Aston Villa",
       "away": "Leeds",
       "odds": {
-        "h": 2.18,
-        "d": 3.4,
-        "a": 3.22
+        "h": 2.19,
+        "d": 3.41,
+        "a": 3.23
       },
       "event_id": 209695,
       "round": 17,
       "btts": {
-        "yes": 1.68,
-        "no": 2.09
+        "yes": 1.67,
+        "no": 2.1
       },
       "ou": {
-        "o15": 1.28,
-        "u15": 3.56,
+        "o15": 1.27,
+        "u15": 3.6,
         "o25": 1.89,
         "u25": 1.89,
         "o35": 3.1,
-        "u35": 1.36
+        "u35": 1.35
       },
       "venue": "Villa Park",
       "inj": {
@@ -7084,16 +7591,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 41.8,
-        "pd": 27.6,
-        "pa": 30.6,
+        "ph": 43.1,
+        "pd": 27.7,
+        "pa": 29.2,
         "xhg": 1.5,
         "xag": 1.36,
-        "o25": 50.7,
+        "o25": 50.2,
         "btts": 55.7,
         "c95": 46.4,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.43
       }
     },
     {
@@ -7105,22 +7612,22 @@ var FOOTYFIXTURES = {
       "away": "Sunderland",
       "odds": {
         "h": 1.83,
-        "d": 3.44,
-        "a": 4.39
+        "d": 3.43,
+        "a": 4.41
       },
       "event_id": 209698,
       "round": 17,
       "btts": {
-        "yes": 1.89,
-        "no": 1.82
+        "yes": 1.9,
+        "no": 1.81
       },
       "ou": {
         "o15": 1.33,
-        "u15": 3.1,
-        "o25": 2.05,
-        "u25": 1.72,
-        "o35": 3.57,
-        "u35": 1.26
+        "u15": 3.08,
+        "o25": 2.06,
+        "u25": 1.71,
+        "o35": 3.6,
+        "u35": 1.25
       },
       "venue": "Hill Dickinson Stadium",
       "inj": {
@@ -7129,13 +7636,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 51.1,
-        "pd": 27.3,
-        "pa": 21.6,
+        "ph": 51.3,
+        "pd": 27.4,
+        "pa": 21.3,
         "xhg": 1.52,
         "xag": 1.09,
-        "o25": 45.8,
-        "btts": 49.3,
+        "o25": 45.5,
+        "btts": 49.1,
         "c95": 48.3,
         "score": "1-1",
         "conf": 0.51
@@ -7200,8 +7707,8 @@ var FOOTYFIXTURES = {
       "home": "Fulham",
       "away": "Brighton",
       "odds": {
-        "h": 3.89,
-        "d": 3.63,
+        "h": 3.87,
+        "d": 3.62,
         "a": 1.88
       },
       "event_id": 209699,
@@ -7221,18 +7728,18 @@ var FOOTYFIXTURES = {
       "venue": "Craven Cottage",
       "inj": {
         "h": 6,
-        "a": 4
+        "a": 3
       },
       "ai_pred": {
         "res": "A",
         "ph": 24.2,
-        "pd": 25.8,
-        "pa": 50.0,
+        "pd": 25.9,
+        "pa": 49.9,
         "xhg": 1.17,
         "xag": 1.5,
-        "o25": 53.5,
-        "btts": 56.3,
-        "c95": 50.2,
+        "o25": 53.0,
+        "btts": 55.8,
+        "c95": 50.3,
         "score": "1-1",
         "conf": 0.5
       }
@@ -7245,21 +7752,21 @@ var FOOTYFIXTURES = {
       "home": "Ipswich",
       "away": "Brentford",
       "odds": {
-        "h": 4.44,
-        "d": 4.04,
-        "a": 1.69
+        "h": 4.46,
+        "d": 4.08,
+        "a": 1.68
       },
       "event_id": 209701,
       "round": 17,
       "btts": {
-        "yes": 1.59,
-        "no": 2.2
+        "yes": 1.6,
+        "no": 2.21
       },
       "ou": {
         "o15": 1.17,
         "u15": 4.45,
         "o25": 1.59,
-        "u25": 2.26,
+        "u25": 2.27,
         "o35": 2.45,
         "u35": 1.5
       },
@@ -7270,16 +7777,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 21.7,
-        "pd": 23.4,
-        "pa": 54.9,
+        "ph": 21.0,
+        "pd": 23.0,
+        "pa": 55.9,
         "xhg": 1.61,
         "xag": 1.57,
-        "o25": 58.7,
-        "btts": 58.3,
+        "o25": 58.9,
+        "btts": 58.2,
         "c95": 47.4,
         "score": "1-1",
-        "conf": 0.55
+        "conf": 0.56
       },
       "api_h2h": {
         "n": 12,
@@ -7341,9 +7848,9 @@ var FOOTYFIXTURES = {
       "home": "Tottenham",
       "away": "Bournemouth",
       "odds": {
-        "h": 2.18,
+        "h": 2.19,
         "d": 3.51,
-        "a": 3.11
+        "a": 3.08
       },
       "event_id": 209704,
       "round": 17,
@@ -7353,10 +7860,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.84,
-        "o25": 1.74,
-        "u25": 2.02,
-        "o35": 2.75,
+        "u15": 3.88,
+        "o25": 1.73,
+        "u25": 2.03,
+        "o35": 2.74,
         "u35": 1.4
       },
       "venue": "Tottenham Hotspur Stadium",
@@ -7366,13 +7873,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 43.3,
+        "ph": 42.8,
         "pd": 26.7,
-        "pa": 29.9,
+        "pa": 30.4,
         "xhg": 1.48,
         "xag": 1.45,
-        "o25": 53.9,
-        "btts": 57.8,
+        "o25": 54.1,
+        "btts": 57.9,
         "c95": 55.4,
         "score": "1-1",
         "conf": 0.43
@@ -7386,8 +7893,8 @@ var FOOTYFIXTURES = {
       "home": "Hull",
       "away": "Liverpool",
       "odds": {
-        "h": 5.63,
-        "d": 4.42,
+        "h": 5.64,
+        "d": 4.41,
         "a": 1.51
       },
       "event_id": 209700,
@@ -7398,7 +7905,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.5,
+        "u15": 4.52,
         "o25": 1.57,
         "u25": 2.3,
         "o35": 2.42,
@@ -7411,14 +7918,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 16.9,
-        "pd": 21.4,
-        "pa": 61.7,
-        "xhg": 1.3,
+        "ph": 16.7,
+        "pd": 21.2,
+        "pa": 62.1,
+        "xhg": 1.29,
         "xag": 1.66,
-        "o25": 58.8,
-        "btts": 56.0,
-        "c95": 57.1,
+        "o25": 59.2,
+        "btts": 56.2,
+        "c95": 57.2,
         "score": "1-1",
         "conf": 0.62
       },
@@ -7482,7 +7989,7 @@ var FOOTYFIXTURES = {
       "home": "Newcastle",
       "away": "Man City",
       "odds": {
-        "h": 3.77,
+        "h": 3.79,
         "d": 3.98,
         "a": 1.82
       },
@@ -7490,14 +7997,14 @@ var FOOTYFIXTURES = {
       "round": 17,
       "btts": {
         "yes": 1.48,
-        "no": 2.48
+        "no": 2.49
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.94,
-        "o25": 1.49,
+        "u15": 4.96,
+        "o25": 1.5,
         "u25": 2.47,
-        "o35": 2.26,
+        "o35": 2.25,
         "u35": 1.59
       },
       "venue": "St James' Park",
@@ -7508,12 +8015,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 24.9,
-        "pd": 23.5,
-        "pa": 51.6,
+        "pd": 23.6,
+        "pa": 51.5,
         "xhg": 1.33,
         "xag": 1.72,
-        "o25": 62.2,
-        "btts": 62.1,
+        "o25": 62.1,
+        "btts": 62.2,
         "c95": 52.5,
         "score": "1-1",
         "conf": 0.52
@@ -7527,23 +8034,23 @@ var FOOTYFIXTURES = {
       "home": "Coventry",
       "away": "Chelsea",
       "odds": {
-        "h": 4.59,
-        "d": 4.27,
+        "h": 4.63,
+        "d": 4.28,
         "a": 1.63
       },
       "event_id": 209696,
       "round": 17,
       "btts": {
         "yes": 1.54,
-        "no": 2.26
+        "no": 2.28
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.76,
+        "u15": 4.74,
         "o25": 1.5,
         "u25": 2.45,
-        "o35": 2.25,
-        "u35": 1.59
+        "o35": 2.24,
+        "u35": 1.6
       },
       "venue": "Coventry Building Society Arena",
       "inj": {
@@ -7558,7 +8065,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.71,
         "xag": 1.57,
         "o25": 62.0,
-        "btts": 59.4,
+        "btts": 59.7,
         "c95": 48.2,
         "score": "1-1",
         "conf": 0.58
@@ -7624,17 +8131,17 @@ var FOOTYFIXTURES = {
       "away": "Nott'm Forest",
       "odds": {
         "h": 2.07,
-        "d": 3.67,
-        "a": 3.21
+        "d": 3.68,
+        "a": 3.22
       },
       "event_id": 209702,
       "round": 17,
       "btts": {
-        "yes": 1.57,
-        "no": 2.25
+        "yes": 1.56,
+        "no": 2.27
       },
       "ou": {
-        "o15": 1.19,
+        "o15": 1.2,
         "u15": 4.11,
         "o25": 1.66,
         "u25": 2.14,
@@ -7648,14 +8155,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 44.9,
-        "pd": 25.6,
-        "pa": 29.5,
-        "xhg": 1.66,
+        "ph": 45.3,
+        "pd": 25.5,
+        "pa": 29.2,
+        "xhg": 1.67,
         "xag": 1.37,
-        "o25": 55.7,
-        "btts": 58.2,
-        "c95": 46.7,
+        "o25": 56.4,
+        "btts": 58.8,
+        "c95": 46.6,
         "score": "1-1",
         "conf": 0.45
       }
@@ -7668,19 +8175,19 @@ var FOOTYFIXTURES = {
       "home": "Crystal Palace",
       "away": "Arsenal",
       "odds": {
-        "h": 6.62,
-        "d": 4.72,
+        "h": 6.63,
+        "d": 4.73,
         "a": 1.42
       },
       "event_id": 209697,
       "round": 17,
       "btts": {
-        "yes": 1.71,
-        "no": 2.0
+        "yes": 1.72,
+        "no": 1.99
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.63,
+        "u15": 4.61,
         "o25": 1.55,
         "u25": 2.34,
         "o35": 2.37,
@@ -7693,13 +8200,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 14.4,
-        "pd": 20.1,
-        "pa": 65.5,
+        "ph": 14.2,
+        "pd": 19.9,
+        "pa": 66.0,
         "xhg": 1.15,
         "xag": 1.64,
         "o25": 59.7,
-        "btts": 54.1,
+        "btts": 53.9,
         "c95": 45.1,
         "score": "1-1",
         "conf": 0.66
@@ -7713,7 +8220,7 @@ var FOOTYFIXTURES = {
       "home": "Hull",
       "away": "Leeds",
       "odds": {
-        "h": 4.78,
+        "h": 4.76,
         "d": 3.61,
         "a": 1.72
       },
@@ -7721,17 +8228,30 @@ var FOOTYFIXTURES = {
       "round": 18,
       "btts": {
         "yes": 1.89,
-        "no": 1.75
+        "no": 1.8
       },
       "ou": {
-        "o15": 1.3,
-        "u15": 2.97,
+        "o15": 1.31,
+        "u15": 3.14,
         "o25": 2.0,
-        "u25": 1.74,
-        "o35": 3.27,
-        "u35": 1.25
+        "u25": 1.75,
+        "o35": 3.47,
+        "u35": 1.27
       },
-      "venue": "MKM Stadium"
+      "venue": "MKM Stadium",
+      "ai_pred": {
+        "res": "A",
+        "ph": 19.6,
+        "pd": 25.9,
+        "pa": 54.5,
+        "xhg": 1.29,
+        "xag": 1.52,
+        "o25": 46.9,
+        "btts": 48.8,
+        "c95": 48.9,
+        "score": "1-1",
+        "conf": 0.54
+      }
     },
     {
       "div": "E0",
@@ -7742,24 +8262,37 @@ var FOOTYFIXTURES = {
       "away": "Brighton",
       "odds": {
         "h": 2.51,
-        "d": 3.48,
-        "a": 2.59
+        "d": 3.47,
+        "a": 2.6
       },
       "event_id": 209714,
       "round": 18,
       "btts": {
         "yes": 1.56,
-        "no": 2.16
+        "no": 2.17
       },
       "ou": {
-        "o15": 1.21,
-        "u15": 3.83,
+        "o15": 1.22,
+        "u15": 3.94,
         "o25": 1.72,
         "u25": 2.04,
-        "o35": 2.66,
-        "u35": 1.4
+        "o35": 2.73,
+        "u35": 1.41
       },
-      "venue": "Tottenham Hotspur Stadium"
+      "venue": "Tottenham Hotspur Stadium",
+      "ai_pred": {
+        "res": "H",
+        "ph": 37.2,
+        "pd": 26.8,
+        "pa": 36.0,
+        "xhg": 1.26,
+        "xag": 1.47,
+        "o25": 54.1,
+        "btts": 57.7,
+        "c95": 52.8,
+        "score": "1-1",
+        "conf": 0.37
+      }
     },
     {
       "div": "E0",
@@ -7769,25 +8302,38 @@ var FOOTYFIXTURES = {
       "home": "Everton",
       "away": "Man City",
       "odds": {
-        "h": 4.56,
-        "d": 4.07,
+        "h": 4.55,
+        "d": 4.06,
         "a": 1.65
       },
       "event_id": 209708,
       "round": 18,
       "btts": {
-        "yes": 1.59,
-        "no": 2.18
+        "yes": 1.6,
+        "no": 2.21
       },
       "ou": {
-        "o15": 1.15,
-        "u15": 4.25,
+        "o15": 1.16,
+        "u15": 4.51,
         "o25": 1.57,
-        "u25": 2.28,
-        "o35": 2.31,
-        "u35": 1.49
+        "u25": 2.29,
+        "o35": 2.39,
+        "u35": 1.51
       },
-      "venue": "Hill Dickinson Stadium"
+      "venue": "Hill Dickinson Stadium",
+      "ai_pred": {
+        "res": "A",
+        "ph": 20.5,
+        "pd": 22.9,
+        "pa": 56.6,
+        "xhg": 1.18,
+        "xag": 1.67,
+        "o25": 58.9,
+        "btts": 57.5,
+        "c95": 51.0,
+        "score": "1-1",
+        "conf": 0.57
+      }
     },
     {
       "div": "E0",
@@ -7797,9 +8343,9 @@ var FOOTYFIXTURES = {
       "home": "Coventry",
       "away": "Brentford",
       "odds": {
-        "h": 3.81,
-        "d": 3.89,
-        "a": 1.81
+        "h": 3.78,
+        "d": 3.88,
+        "a": 1.82
       },
       "event_id": 209706,
       "round": 18,
@@ -7868,9 +8414,9 @@ var FOOTYFIXTURES = {
       "home": "Crystal Palace",
       "away": "Bournemouth",
       "odds": {
-        "h": 3.55,
-        "d": 3.72,
-        "a": 1.92
+        "h": 3.53,
+        "d": 3.73,
+        "a": 1.93
       },
       "event_id": 209707,
       "round": 18,
@@ -7888,15 +8434,15 @@ var FOOTYFIXTURES = {
       "home": "Fulham",
       "away": "Arsenal",
       "odds": {
-        "h": 5.18,
-        "d": 4.03,
-        "a": 1.59
+        "h": 5.31,
+        "d": 4.07,
+        "a": 1.57
       },
       "event_id": 209709,
       "round": 18,
       "ou": {
         "o25": 1.75,
-        "u25": 2.04
+        "u25": 2.05
       },
       "venue": "Craven Cottage"
     },
@@ -7908,15 +8454,15 @@ var FOOTYFIXTURES = {
       "home": "Man United",
       "away": "Sunderland",
       "odds": {
-        "h": 1.63,
+        "h": 1.62,
         "d": 3.96,
-        "a": 4.97
+        "a": 5.01
       },
       "event_id": 209712,
       "round": 18,
       "ou": {
-        "o25": 1.73,
-        "u25": 2.07
+        "o25": 1.74,
+        "u25": 2.06
       },
       "venue": "Old Trafford",
       "api_h2h": {
@@ -7980,7 +8526,7 @@ var FOOTYFIXTURES = {
       "away": "Nott'm Forest",
       "odds": {
         "h": 2.08,
-        "d": 3.57,
+        "d": 3.56,
         "a": 3.25
       },
       "event_id": 209713,
@@ -8021,9 +8567,9 @@ var FOOTYFIXTURES = {
       "home": "Ipswich",
       "away": "Chelsea",
       "odds": {
-        "h": 4.33,
+        "h": 4.32,
         "d": 4.14,
-        "a": 1.68
+        "a": 1.67
       },
       "event_id": 209711,
       "round": 18,
@@ -8475,9 +9021,9 @@ var FOOTYFIXTURES = {
       "home": "Santa Clara",
       "away": "Estrela",
       "odds": {
-        "h": 1.98,
+        "h": 1.97,
         "d": 3.34,
-        "a": 3.61
+        "a": 3.63
       },
       "event_id": 215615,
       "round": 16,
@@ -8490,7 +9036,7 @@ var FOOTYFIXTURES = {
         "u15": 3.14,
         "o25": 1.98,
         "u25": 1.73,
-        "o35": 3.37,
+        "o35": 3.38,
         "u35": 1.27
       },
       "venue": "Estadio de São Miguel",
@@ -8500,14 +9046,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 47.0,
+        "ph": 46.6,
         "pd": 27.7,
-        "pa": 25.3,
-        "xhg": 1.5,
+        "pa": 25.7,
+        "xhg": 1.51,
         "xag": 0.97,
         "o25": 46.6,
-        "btts": 51.2,
-        "c95": 49.5,
+        "btts": 51.4,
+        "c95": 49.7,
         "score": "1-1",
         "conf": 0.47
       }
@@ -8520,37 +9066,37 @@ var FOOTYFIXTURES = {
       "home": "Maritimo",
       "away": "Sp Braga",
       "odds": {
-        "h": 5.33,
-        "d": 3.77,
-        "a": 1.59
+        "h": 5.22,
+        "d": 3.75,
+        "a": 1.61
       },
       "event_id": 215609,
       "round": 16,
       "btts": {
         "yes": 1.85,
-        "no": 1.81
+        "no": 1.82
       },
       "ou": {
-        "o15": 1.26,
-        "u15": 3.46,
-        "o25": 1.84,
-        "u25": 1.85,
-        "o35": 3.05,
-        "u35": 1.32
+        "o15": 1.27,
+        "u15": 3.38,
+        "o25": 1.86,
+        "u25": 1.83,
+        "o35": 3.13,
+        "u35": 1.31
       },
       "venue": "Estadio do Maritimo",
       "ai_pred": {
         "res": "A",
-        "ph": 15.9,
-        "pd": 23.8,
-        "pa": 60.3,
-        "xhg": 1.14,
-        "xag": 1.46,
-        "o25": 50.3,
-        "btts": 48.9,
-        "c95": 37.9,
+        "ph": 17.3,
+        "pd": 24.5,
+        "pa": 58.1,
+        "xhg": 1.15,
+        "xag": 1.47,
+        "o25": 50.1,
+        "btts": 49.7,
+        "c95": 38.7,
         "score": "1-1",
-        "conf": 0.6
+        "conf": 0.58
       }
     },
     {
@@ -8561,35 +9107,35 @@ var FOOTYFIXTURES = {
       "home": "Gil Vicente",
       "away": "Arouca",
       "odds": {
-        "h": 2.03,
+        "h": 2.04,
         "d": 3.27,
-        "a": 3.5
+        "a": 3.51
       },
       "event_id": 215613,
       "round": 16,
       "btts": {
-        "yes": 1.8,
+        "yes": 1.81,
         "no": 1.86
       },
       "ou": {
         "o15": 1.29,
-        "u15": 2.91,
-        "o25": 1.99,
-        "u25": 1.68,
-        "o35": 3.26,
+        "u15": 2.9,
+        "o25": 1.98,
+        "u25": 1.69,
+        "o35": 3.27,
         "u35": 1.24
       },
       "venue": "Estádio Cidade de Barcelos",
       "ai_pred": {
         "res": "H",
-        "ph": 45.2,
+        "ph": 45.4,
         "pd": 28.2,
-        "pa": 26.6,
-        "xhg": 1.44,
+        "pa": 26.4,
+        "xhg": 1.45,
         "xag": 1.12,
-        "o25": 46.0,
-        "btts": 51.0,
-        "c95": 45.7,
+        "o25": 45.9,
+        "btts": 50.9,
+        "c95": 45.9,
         "score": "1-1",
         "conf": 0.45
       }
@@ -8603,8 +9149,8 @@ var FOOTYFIXTURES = {
       "away": "Nacional",
       "odds": {
         "h": 1.09,
-        "d": 9.21,
-        "a": 19.38
+        "d": 9.19,
+        "a": 19.77
       },
       "event_id": 215612,
       "round": 16,
@@ -8614,25 +9160,25 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.1,
-        "u15": 5.7,
+        "u15": 5.71,
         "o25": 1.37,
         "u25": 2.78,
-        "o35": 1.94,
+        "o35": 1.93,
         "u35": 1.76
       },
       "venue": "Estádio do Dragão",
       "ai_pred": {
         "res": "H",
-        "ph": 84.5,
-        "pd": 10.7,
-        "pa": 4.9,
-        "xhg": 2.06,
+        "ph": 85.1,
+        "pd": 10.1,
+        "pa": 4.8,
+        "xhg": 2.07,
         "xag": 0.67,
-        "o25": 65.1,
-        "btts": 37.7,
-        "c95": 52.9,
+        "o25": 66.2,
+        "btts": 38.5,
+        "c95": 53.1,
         "score": "2-0",
-        "conf": 0.84
+        "conf": 0.85
       }
     },
     {
@@ -8643,25 +9189,38 @@ var FOOTYFIXTURES = {
       "home": "Casa Pia",
       "away": "Famalicao",
       "odds": {
-        "h": 2.84,
-        "d": 3.19,
-        "a": 2.34
+        "h": 2.85,
+        "d": 3.23,
+        "a": 2.35
       },
       "event_id": 215610,
       "round": 16,
       "btts": {
-        "yes": 1.79,
-        "no": 1.83
+        "yes": 1.78,
+        "no": 1.88
       },
       "ou": {
-        "o15": 1.31,
-        "u15": 2.81,
-        "o25": 2.07,
-        "u25": 1.64,
-        "o35": 3.34,
-        "u35": 1.23
+        "o15": 1.3,
+        "u15": 3.04,
+        "o25": 2.03,
+        "u25": 1.68,
+        "o35": 3.4,
+        "u35": 1.25
       },
-      "venue": "Estádio Municipal de Rio Maior"
+      "venue": "Estádio Municipal de Rio Maior",
+      "ai_pred": {
+        "res": "A",
+        "ph": 32.2,
+        "pd": 28.7,
+        "pa": 39.1,
+        "xhg": 1.1,
+        "xag": 1.35,
+        "o25": 44.2,
+        "btts": 50.5,
+        "c95": 53.3,
+        "score": "1-1",
+        "conf": 0.39
+      }
     },
     {
       "div": "P1",
@@ -8671,9 +9230,9 @@ var FOOTYFIXTURES = {
       "home": "Benfica",
       "away": "Sp Lisbon",
       "odds": {
-        "h": 1.64,
+        "h": 1.65,
         "d": 4.1,
-        "a": 4.22
+        "a": 4.17
       },
       "event_id": 213437,
       "round": 16,
@@ -8683,13 +9242,26 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.12,
-        "u15": 5.23,
-        "o25": 1.44,
+        "u15": 5.2,
+        "o25": 1.45,
         "u25": 2.54,
-        "o35": 2.1,
-        "u35": 1.65
+        "o35": 2.11,
+        "u35": 1.64
       },
-      "venue": "Estádio da Luz"
+      "venue": "Estádio da Luz",
+      "ai_pred": {
+        "res": "H",
+        "ph": 55.9,
+        "pd": 22.4,
+        "pa": 21.7,
+        "xhg": 1.7,
+        "xag": 1.27,
+        "o25": 63.4,
+        "btts": 61.8,
+        "c95": 47.1,
+        "score": "1-1",
+        "conf": 0.56
+      }
     },
     {
       "div": "P1",
@@ -8699,9 +9271,9 @@ var FOOTYFIXTURES = {
       "home": "Estoril",
       "away": "Alverca",
       "odds": {
-        "h": 2.77,
-        "d": 3.31,
-        "a": 2.29
+        "h": 2.69,
+        "d": 3.33,
+        "a": 2.38
       },
       "event_id": 215611,
       "round": 16,
@@ -8834,9 +9406,9 @@ var FOOTYFIXTURES = {
       "home": "Celtic",
       "away": "Motherwell",
       "odds": {
-        "h": 1.2,
-        "d": 6.74,
-        "a": 10.27
+        "h": 1.19,
+        "d": 6.85,
+        "a": 10.45
       },
       "event_id": 211219,
       "round": 20,
@@ -8846,11 +9418,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.06,
-        "u15": 6.72,
+        "u15": 6.77,
         "o25": 1.28,
         "u25": 3.23,
-        "o35": 1.73,
-        "u35": 1.94
+        "o35": 1.74,
+        "u35": 1.95
       },
       "venue": "Celtic Park",
       "inj": {
@@ -8859,16 +9431,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 75.3,
-        "pd": 14.7,
-        "pa": 10.0,
+        "ph": 77.7,
+        "pd": 13.5,
+        "pa": 8.8,
         "xhg": 2.23,
         "xag": 1.07,
-        "o25": 69.8,
-        "btts": 54.9,
+        "o25": 71.2,
+        "btts": 53.8,
         "c95": 60.1,
         "score": "2-1",
-        "conf": 0.75
+        "conf": 0.78
       }
     },
     {
@@ -8879,23 +9451,23 @@ var FOOTYFIXTURES = {
       "home": "Dundee",
       "away": "St Mirren",
       "odds": {
-        "h": 2.28,
-        "d": 3.42,
-        "a": 2.82
+        "h": 2.42,
+        "d": 3.39,
+        "a": 2.67
       },
       "event_id": 211220,
       "round": 20,
       "btts": {
-        "yes": 1.61,
-        "no": 2.14
+        "yes": 1.6,
+        "no": 2.16
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.64,
+        "u15": 3.71,
         "o25": 1.73,
-        "u25": 1.96,
-        "o35": 2.77,
-        "u35": 1.36
+        "u25": 1.97,
+        "o35": 2.8,
+        "u35": 1.37
       },
       "venue": "Dens Park",
       "inj": {
@@ -8904,16 +9476,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 41.1,
-        "pd": 26.9,
-        "pa": 32.0,
+        "ph": 38.2,
+        "pd": 27.2,
+        "pa": 34.6,
         "xhg": 1.56,
         "xag": 1.41,
-        "o25": 53.3,
-        "btts": 57.0,
+        "o25": 53.4,
+        "btts": 57.5,
         "c95": 51.6,
         "score": "1-1",
-        "conf": 0.41
+        "conf": 0.38
       }
     },
     {
@@ -8924,9 +9496,9 @@ var FOOTYFIXTURES = {
       "home": "Falkirk",
       "away": "Dundee United",
       "odds": {
-        "h": 2.61,
-        "d": 3.57,
-        "a": 2.37
+        "h": 2.57,
+        "d": 3.56,
+        "a": 2.41
       },
       "event_id": 211221,
       "round": 20,
@@ -8937,7 +9509,7 @@ var FOOTYFIXTURES = {
       "ou": {
         "o15": 1.14,
         "u15": 4.7,
-        "o25": 1.51,
+        "o25": 1.52,
         "u25": 2.33,
         "o35": 2.25,
         "u35": 1.56
@@ -8950,12 +9522,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 35.9,
-        "pd": 25.7,
-        "pa": 38.4,
+        "pd": 25.9,
+        "pa": 38.2,
         "xhg": 1.69,
         "xag": 1.35,
-        "o25": 60.5,
-        "btts": 63.1,
+        "o25": 60.4,
+        "btts": 63.2,
         "c95": 59.9,
         "score": "1-1",
         "conf": 0.38
@@ -8971,17 +9543,17 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 2.35,
         "d": 3.42,
-        "a": 2.71
+        "a": 2.73
       },
       "event_id": 211224,
       "round": 20,
       "btts": {
-        "yes": 1.54,
-        "no": 2.28
+        "yes": 1.55,
+        "no": 2.26
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.98,
+        "u15": 3.99,
         "o25": 1.67,
         "u25": 2.06,
         "o35": 2.64,
@@ -8994,13 +9566,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 38.6,
-        "pd": 26.9,
-        "pa": 34.5,
-        "xhg": 1.69,
-        "xag": 1.36,
+        "ph": 39.2,
+        "pd": 27.0,
+        "pa": 33.8,
+        "xhg": 1.68,
+        "xag": 1.35,
         "o25": 55.4,
-        "btts": 59.6,
+        "btts": 59.2,
         "c95": 57.9,
         "score": "1-1",
         "conf": 0.39
@@ -9014,15 +9586,15 @@ var FOOTYFIXTURES = {
       "home": "Kilmarnock",
       "away": "Rangers",
       "odds": {
-        "h": 7.41,
-        "d": 5.37,
-        "a": 1.32
+        "h": 7.51,
+        "d": 5.39,
+        "a": 1.31
       },
       "event_id": 211223,
       "round": 20,
       "btts": {
         "yes": 1.68,
-        "no": 2.04
+        "no": 2.03
       },
       "ou": {
         "o15": 1.1,
@@ -9030,7 +9602,7 @@ var FOOTYFIXTURES = {
         "o25": 1.39,
         "u25": 2.74,
         "o35": 1.99,
-        "u35": 1.71
+        "u35": 1.72
       },
       "venue": "BBSP Rugby Park",
       "inj": {
@@ -9039,16 +9611,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 14.0,
-        "pd": 18.1,
-        "pa": 67.9,
+        "ph": 12.5,
+        "pd": 17.3,
+        "pa": 70.2,
         "xhg": 1.22,
         "xag": 2.08,
         "o25": 66.1,
-        "btts": 57.8,
+        "btts": 55.2,
         "c95": 52.7,
         "score": "1-2",
-        "conf": 0.68
+        "conf": 0.7
       }
     },
     {
@@ -9060,18 +9632,18 @@ var FOOTYFIXTURES = {
       "away": "Hibernian",
       "odds": {
         "h": 1.55,
-        "d": 4.14,
-        "a": 4.99
+        "d": 4.15,
+        "a": 5.0
       },
       "event_id": 211222,
       "round": 20,
       "btts": {
         "yes": 1.61,
-        "no": 2.13
+        "no": 2.14
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.34,
+        "u15": 4.36,
         "o25": 1.53,
         "u25": 2.24,
         "o35": 2.31,
@@ -9084,13 +9656,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 59.2,
-        "pd": 22.1,
-        "pa": 18.7,
+        "ph": 59.4,
+        "pd": 22.2,
+        "pa": 18.4,
         "xhg": 1.87,
         "xag": 1.28,
-        "o25": 59.7,
-        "btts": 57.0,
+        "o25": 59.4,
+        "btts": 57.1,
         "c95": 56.7,
         "score": "1-1",
         "conf": 0.59
@@ -9104,15 +9676,15 @@ var FOOTYFIXTURES = {
       "home": "Aberdeen",
       "away": "Motherwell",
       "odds": {
-        "h": 2.04,
-        "d": 3.41,
-        "a": 3.03
+        "h": 2.1,
+        "d": 3.48,
+        "a": 3.06
       },
       "event_id": 211225,
       "round": 21,
       "ou": {
-        "o25": 1.7,
-        "u25": 2.03
+        "o25": 1.65,
+        "u25": 2.12
       },
       "venue": "Pittodrie Stadium"
     },
@@ -9124,17 +9696,17 @@ var FOOTYFIXTURES = {
       "home": "Dundee United",
       "away": "Celtic",
       "odds": {
-        "h": 5.06,
-        "d": 4.7,
-        "a": 1.45
+        "h": 5.24,
+        "d": 4.63,
+        "a": 1.46
       },
       "event_id": 211226,
       "round": 21,
       "ou": {
         "o25": 1.37,
         "u25": 2.95,
-        "o35": 1.91,
-        "u35": 1.77
+        "o35": 1.9,
+        "u35": 1.79
       },
       "venue": "Tannadice Park"
     },
@@ -9146,15 +9718,15 @@ var FOOTYFIXTURES = {
       "home": "Hibernian",
       "away": "St Mirren",
       "odds": {
-        "h": 1.58,
-        "d": 3.82,
-        "a": 4.7
+        "h": 1.59,
+        "d": 3.95,
+        "a": 4.83
       },
       "event_id": 211227,
       "round": 21,
       "ou": {
-        "o25": 1.59,
-        "u25": 2.21
+        "o25": 1.55,
+        "u25": 2.3
       },
       "venue": "Easter Road"
     },
@@ -9166,15 +9738,15 @@ var FOOTYFIXTURES = {
       "home": "Kilmarnock",
       "away": "Falkirk",
       "odds": {
-        "h": 1.96,
-        "d": 3.47,
-        "a": 3.16
+        "h": 2.0,
+        "d": 3.55,
+        "a": 3.24
       },
       "event_id": 211228,
       "round": 21,
       "ou": {
-        "o25": 1.64,
-        "u25": 2.12
+        "o25": 1.61,
+        "u25": 2.18
       },
       "venue": "BBSP Rugby Park"
     },
@@ -9187,16 +9759,16 @@ var FOOTYFIXTURES = {
       "away": "Dundee",
       "odds": {
         "h": 1.13,
-        "d": 7.73,
-        "a": 14.51
+        "d": 7.62,
+        "a": 14.67
       },
       "event_id": 211229,
       "round": 21,
       "ou": {
         "o25": 1.32,
         "u25": 3.15,
-        "o35": 1.83,
-        "u35": 1.84
+        "o35": 1.81,
+        "u35": 1.88
       },
       "venue": "Ibrox"
     },
@@ -9611,7 +10183,7 @@ var FOOTYFIXTURES = {
       "away": "Juve Stabia",
       "odds": {
         "h": 1.84,
-        "d": 3.51,
+        "d": 3.5,
         "a": 3.82
       },
       "event_id": 605788,
@@ -9635,13 +10207,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 49.6,
-        "pd": 26.3,
+        "ph": 49.9,
+        "pd": 26.1,
         "pa": 24.0,
         "xhg": 1.54,
         "xag": 1.06,
-        "o25": 51.8,
-        "btts": 54.5,
+        "o25": 52.3,
+        "btts": 54.9,
         "c95": 47.7,
         "score": "1-1",
         "conf": 0.5
@@ -9707,8 +10279,8 @@ var FOOTYFIXTURES = {
       "away": "Palermo",
       "odds": {
         "h": 2.16,
-        "d": 3.21,
-        "a": 3.16
+        "d": 3.2,
+        "a": 3.15
       },
       "event_id": 605785,
       "round": 19,
@@ -9718,10 +10290,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.7,
-        "o25": 1.74,
-        "u25": 1.95,
-        "o35": 2.81,
+        "u15": 3.69,
+        "o25": 1.75,
+        "u25": 1.94,
+        "o35": 2.82,
         "u35": 1.36
       },
       "venue": "Alberto Braglia",
@@ -9731,16 +10303,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 42.7,
-        "pd": 28.3,
+        "ph": 42.4,
+        "pd": 28.6,
         "pa": 29.0,
         "xhg": 1.52,
         "xag": 1.23,
         "o25": 52.8,
-        "btts": 57.2,
+        "btts": 57.4,
         "c95": 46.4,
         "score": "1-1",
-        "conf": 0.43
+        "conf": 0.42
       }
     },
     {
@@ -9758,15 +10330,15 @@ var FOOTYFIXTURES = {
       "event_id": 605780,
       "round": 19,
       "btts": {
-        "yes": 1.81,
-        "no": 1.82
+        "yes": 1.83,
+        "no": 1.83
       },
       "ou": {
-        "o15": 1.33,
-        "u15": 2.88,
-        "o25": 2.07,
+        "o15": 1.34,
+        "u15": 2.91,
+        "o25": 2.08,
         "u25": 1.65,
-        "o35": 3.63,
+        "o35": 3.7,
         "u35": 1.22
       },
       "venue": "Stadio Città di Arezzo",
@@ -9776,12 +10348,12 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 42.6,
+        "ph": 42.5,
         "pd": 29.1,
         "pa": 28.3,
         "xhg": 1.6,
         "xag": 1.21,
-        "o25": 44.7,
+        "o25": 44.8,
         "btts": 50.6,
         "c95": 48.4,
         "score": "1-1",
@@ -9796,22 +10368,22 @@ var FOOTYFIXTURES = {
       "home": "Catanzaro",
       "away": "Empoli",
       "odds": {
-        "h": 1.79,
+        "h": 1.78,
         "d": 3.58,
         "a": 3.93
       },
       "event_id": 605781,
       "round": 19,
       "btts": {
-        "yes": 1.63,
+        "yes": 1.64,
         "no": 2.07
       },
       "ou": {
-        "o15": 1.2,
-        "u15": 3.82,
+        "o15": 1.21,
+        "u15": 3.83,
         "o25": 1.7,
         "u25": 1.99,
-        "o35": 2.69,
+        "o35": 2.7,
         "u35": 1.38
       },
       "venue": "Stadio Nicola Ceravolo",
@@ -9821,13 +10393,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 51.0,
-        "pd": 25.6,
-        "pa": 23.4,
+        "ph": 51.2,
+        "pd": 25.5,
+        "pa": 23.3,
         "xhg": 1.87,
         "xag": 1.09,
-        "o25": 53.8,
-        "btts": 55.7,
+        "o25": 54.0,
+        "btts": 55.8,
         "c95": 49.7,
         "score": "1-1",
         "conf": 0.51
@@ -9872,7 +10444,7 @@ var FOOTYFIXTURES = {
       "away": "Ascoli",
       "odds": {
         "h": 1.97,
-        "d": 3.5,
+        "d": 3.49,
         "a": 3.34
       },
       "event_id": 605783,
@@ -9896,16 +10468,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 47.0,
-        "pd": 26.0,
-        "pa": 27.1,
+        "ph": 46.5,
+        "pd": 26.2,
+        "pa": 27.4,
         "xhg": 1.37,
         "xag": 1.39,
-        "o25": 54.7,
+        "o25": 55.1,
         "btts": 57.9,
         "c95": 50.3,
         "score": "1-1",
-        "conf": 0.47
+        "conf": 0.46
       }
     },
     {
@@ -9918,7 +10490,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.47,
         "d": 4.22,
-        "a": 5.7
+        "a": 5.68
       },
       "event_id": 605784,
       "round": 19,
@@ -9928,10 +10500,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.15,
+        "u15": 4.16,
         "o25": 1.6,
         "u25": 2.14,
-        "o35": 2.47,
+        "o35": 2.48,
         "u35": 1.45
       },
       "venue": "Stadio Danilo Martelli",
@@ -9941,13 +10513,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 62.1,
+        "ph": 62.2,
         "pd": 21.7,
-        "pa": 16.2,
+        "pa": 16.1,
         "xhg": 1.75,
         "xag": 1.1,
-        "o25": 56.8,
-        "btts": 52.9,
+        "o25": 57.0,
+        "btts": 53.5,
         "c95": 50.9,
         "score": "1-1",
         "conf": 0.62
@@ -10013,21 +10585,21 @@ var FOOTYFIXTURES = {
       "away": "Carrarese",
       "odds": {
         "h": 2.72,
-        "d": 2.87,
-        "a": 2.66
+        "d": 2.86,
+        "a": 2.65
       },
       "event_id": 605787,
       "round": 19,
       "btts": {
         "yes": 1.78,
-        "no": 1.88
+        "no": 1.87
       },
       "ou": {
         "o15": 1.34,
-        "u15": 2.84,
-        "o25": 2.11,
+        "u15": 2.85,
+        "o25": 2.13,
         "u25": 1.61,
-        "o35": 3.65,
+        "o35": 3.67,
         "u35": 1.21
       },
       "venue": "Stadio Druso",
@@ -10038,15 +10610,15 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 33.7,
-        "pd": 31.8,
-        "pa": 34.5,
+        "pd": 31.9,
+        "pa": 34.4,
         "xhg": 1.31,
         "xag": 1.13,
-        "o25": 43.5,
-        "btts": 51.1,
+        "o25": 43.4,
+        "btts": 51.2,
         "c95": 47.2,
         "score": "1-1",
-        "conf": 0.35
+        "conf": 0.34
       }
     },
     {
@@ -10057,23 +10629,23 @@ var FOOTYFIXTURES = {
       "home": "Virtus Entella",
       "away": "Benevento",
       "odds": {
-        "h": 3.29,
+        "h": 3.32,
         "d": 3.17,
-        "a": 2.12
+        "a": 2.1
       },
       "event_id": 605789,
       "round": 19,
       "btts": {
-        "yes": 1.8,
+        "yes": 1.81,
         "no": 1.85
       },
       "ou": {
         "o15": 1.33,
-        "u15": 2.91,
+        "u15": 2.94,
         "o25": 2.06,
-        "u25": 1.65,
-        "o35": 3.58,
-        "u35": 1.22
+        "u25": 1.66,
+        "o35": 3.6,
+        "u35": 1.23
       },
       "venue": "Stadio Comunale di Chiavari",
       "inj": {
@@ -10082,16 +10654,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 28.7,
-        "pd": 29.1,
-        "pa": 42.2,
+        "ph": 27.9,
+        "pd": 28.9,
+        "pa": 43.2,
         "xhg": 1.17,
         "xag": 1.46,
         "o25": 44.7,
-        "btts": 51.0,
+        "btts": 50.8,
         "c95": 45.7,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.43
       },
       "api_h2h": {
         "n": 5,
@@ -10146,9 +10718,9 @@ var FOOTYFIXTURES = {
       "home": "Cesena",
       "away": "Pisa",
       "odds": {
-        "h": 3.11,
+        "h": 3.16,
         "d": 3.34,
-        "a": 2.12
+        "a": 2.1
       },
       "event_id": 605782,
       "round": 19,
@@ -10159,9 +10731,9 @@ var FOOTYFIXTURES = {
       "ou": {
         "o15": 1.22,
         "u15": 3.71,
-        "o25": 1.76,
+        "o25": 1.75,
         "u25": 1.94,
-        "o35": 2.81,
+        "o35": 2.8,
         "u35": 1.36
       },
       "venue": "Orogel Stadium-Dino Manuzzi",
@@ -10171,13 +10743,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 29.6,
+        "ph": 29.4,
         "pd": 27.4,
-        "pa": 43.1,
+        "pa": 43.2,
         "xhg": 1.64,
         "xag": 1.19,
-        "o25": 52.3,
-        "btts": 56.7,
+        "o25": 52.5,
+        "btts": 56.9,
         "c95": 51.3,
         "score": "1-1",
         "conf": 0.43
@@ -10242,8 +10814,8 @@ var FOOTYFIXTURES = {
       "home": "Sampdoria",
       "away": "Verona",
       "odds": {
-        "h": 2.76,
-        "d": 3.11,
+        "h": 2.77,
+        "d": 3.08,
         "a": 2.44
       },
       "event_id": 605786,
@@ -10267,13 +10839,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 33.3,
-        "pd": 29.1,
+        "ph": 33.2,
+        "pd": 29.3,
         "pa": 37.5,
         "xhg": 1.44,
         "xag": 1.06,
-        "o25": 46.4,
-        "btts": 52.0,
+        "o25": 46.3,
+        "btts": 52.1,
         "c95": 52.6,
         "score": "1-1",
         "conf": 0.38
@@ -10287,23 +10859,23 @@ var FOOTYFIXTURES = {
       "home": "Olympiakos",
       "away": "AEK",
       "odds": {
-        "h": 1.83,
-        "d": 3.52,
-        "a": 3.95
+        "h": 1.82,
+        "d": 3.5,
+        "a": 4.0
       },
       "event_id": 656643,
       "round": 13,
       "btts": {
         "yes": 1.73,
-        "no": 1.97
+        "no": 1.96
       },
       "ou": {
-        "o15": 1.25,
-        "u15": 3.52,
-        "o25": 1.83,
+        "o15": 1.26,
+        "u15": 3.45,
+        "o25": 1.84,
         "u25": 1.86,
-        "o35": 3.05,
-        "u35": 1.32
+        "o35": 3.12,
+        "u35": 1.31
       },
       "venue": "Georgios Karaiskakis Stadium",
       "derby": true,
@@ -10319,16 +10891,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**A Greek derby that's part Super League title race, part holiday gift-wrap chaos.** Olympiacos rolls in hot off a demolition of Panetolikos, while AEK's been grinding through draws and blowouts — this could be tighter than the fixture stats suggest. 🔴\n\nOlympiacos' form screams dominant (3W in five), but **AEK hasn't lost in five straight** and always shows up in derbies. The Piraeus crowd will be wild, though — that's worth half a team on the night.\n\nKey storylines:\n\n- **Olympiacos** looking to extend their derby edge (49 wins in the H2H) with **Chiquinho** and **R. Yaremchuk** leading the charge\n- **AEK Athens** missing **K. Arriaga** and **O. Zubkov** but riding a clean sheet streak — expect a stubborn defensive setup\n- Both teams hunting European spots; every point in mid-December matters\n\nExpected lineups:\n\n- **Olympiacos FC**: S. Ortega, P. Retsos, L. Pirola, M. Saliakas, N. Tiknizyan, R. Freuler, J. Silva, K. Fortounis, Chiquinho, A. González, R. Yaremchuk\n- **AEK Athens**: T. Strakosha, F. Relvas, H. Moukoudi, S. Pilios, L. Rota, A. Koita, R. Marin, L. Majer, M. Gaćinović, L. Jović, Zini\n\nPrediction: **1-1**. Home advantage edges it for Olympiacos on paper, but AEK's defensive solidity and injury-time resilience suggest a stalemate under the lights. 🎄",
       "ai_pred": {
         "res": "H",
-        "ph": 50.1,
-        "pd": 26.2,
-        "pa": 23.7,
+        "ph": 50.6,
+        "pd": 26.3,
+        "pa": 23.0,
         "xhg": 1.51,
         "xag": 1.01,
-        "o25": 50.2,
-        "btts": 53.0,
+        "o25": 50.1,
+        "btts": 52.8,
         "c95": 47.0,
         "score": "1-1",
-        "conf": 0.5
+        "conf": 0.51
       }
     }
   ]
