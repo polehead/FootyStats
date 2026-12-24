@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-23T16:26:52Z",
+  "updated": "2026-12-24T02:21:08Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -678,6 +678,397 @@ var FOOTYCUPS = {
       "event_id": 601150,
       "round": 7,
       "venue": "Lyse Arena"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "Besiktas",
+      "away": "St. Gilloise",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Belgium First Division A",
+      "odds": null,
+      "event_id": 601194,
+      "round": 7,
+      "venue": "Tüpraş Stadyumu"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "FC Ararat-Armenia",
+      "away": "NK Celje",
+      "home_tier": 3,
+      "away_tier": 3,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601215,
+      "round": 7,
+      "venue": "Vazgen Sargsyan Republican Stadium",
+      "api_h2h": {
+        "n": 3,
+        "w": 2,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "11/08/2026",
+            0,
+            2,
+            0,
+            "L"
+          ],
+          [
+            "04/08/2026",
+            1,
+            2,
+            1,
+            "W"
+          ],
+          [
+            "24/09/2020",
+            1,
+            1,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 2.0
+      }
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "Ferencváros TC",
+      "away": "Juventus",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Serie A",
+      "odds": null,
+      "event_id": 601221,
+      "round": 7,
+      "venue": "Groupama Aréna",
+      "api_h2h": {
+        "n": 2,
+        "w": 0,
+        "d": 0,
+        "l": 2,
+        "m": [
+          [
+            "24/11/2020",
+            0,
+            2,
+            1,
+            "L"
+          ],
+          [
+            "04/11/2020",
+            1,
+            1,
+            4,
+            "L"
+          ]
+        ],
+        "ag": 4.0
+      }
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "Jagiellonia Białystok",
+      "away": "Lyon",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 601233,
+      "round": 7,
+      "venue": "Chorten Arena"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "Lillestrøm SK",
+      "away": "Bournemouth",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 601251,
+      "round": 7,
+      "venue": "Åråsen"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "Nijmegen",
+      "away": "Benfica",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Eredivisie",
+      "away_tier_label": "Primeira Liga",
+      "odds": null,
+      "event_id": 601253,
+      "round": 7,
+      "venue": "Stadion de Goffert"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "Olympiakos",
+      "away": "Hoffenheim",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Super League Greece",
+      "away_tier_label": "Bundesliga",
+      "odds": null,
+      "event_id": 601268,
+      "round": 7,
+      "venue": "Georgios Karaiskakis Stadium"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "SK Sturm Graz",
+      "away": "OFI Crete",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Super League Greece",
+      "odds": null,
+      "event_id": 601300,
+      "round": 7,
+      "venue": "Merkur Arena"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "17:45",
+      "home": "Sociedad",
+      "away": "FC Viktoria Plzeň",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "La Liga",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601286,
+      "round": 7,
+      "venue": "Reale Arena",
+      "api_h2h": {
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "07/11/2024",
+            0,
+            2,
+            1,
+            "L"
+          ]
+        ],
+        "ag": 3.0
+      }
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "AZ Alkmaar",
+      "away": "GNK Dinamo Zagreb",
+      "home_tier": 2,
+      "away_tier": 3,
+      "home_tier_label": "Eredivisie",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601182,
+      "round": 7,
+      "venue": "AFAS Stadion"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "Anderlecht",
+      "away": "Sunderland",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Belgium First Division A",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 601283,
+      "round": 7,
+      "venue": "Lotto Park"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "Celtic",
+      "away": "Marseille",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Scottish Premiership",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 601205,
+      "round": 7,
+      "venue": "Celtic Park"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "Crystal Palace",
+      "away": "AC Sparta Praha",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601210,
+      "round": 7,
+      "venue": "Selhurst Park"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "Hapoel Be'er Sheva",
+      "away": "Celta",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "La Liga",
+      "odds": null,
+      "event_id": 601231,
+      "round": 7,
+      "venue": "Rapid-Giulești Stadium"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "Lech Poznań",
+      "away": "Torreense",
+      "home_tier": 3,
+      "away_tier": 3,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601244,
+      "round": 7,
+      "venue": "Enea Poznań"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "Leverkusen",
+      "away": "Red Bull Salzburg",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Bundesliga",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601186,
+      "round": 7,
+      "venue": "BayArena",
+      "api_h2h": {
+        "n": 1,
+        "w": 1,
+        "d": 0,
+        "l": 0,
+        "m": [
+          [
+            "26/11/2024",
+            1,
+            5,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 5.0
+      }
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "Levski Sofia",
+      "away": "Milan",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Serie A",
+      "odds": null,
+      "event_id": 601245,
+      "round": 7,
+      "venue": "Vasil Levski National Stadium"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "21/01/2027",
+      "time": "20:00",
+      "home": "Rennes",
+      "away": "Omonia Nicosia",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Ligue 1",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601303,
+      "round": 7,
+      "venue": "Roazhon Park"
     },
     {
       "div": "ENC",
@@ -2751,7 +3142,11 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 656542,
       "round": 5,
-      "round_name": "Round 5"
+      "round_name": "Round 5",
+      "inj": {
+        "h": 0,
+        "a": 3
+      }
     },
     {
       "div": "PTC",
@@ -2880,58 +3275,6 @@ var FOOTYCUPS = {
       "div": "TRC",
       "league": "Ziraat Turkiye Kupasi",
       "is_cup": true,
-      "date": "23/12/2026",
-      "time": "17:30",
-      "home": "Galatasaray",
-      "away": "Muş Spor Kulübü",
-      "home_tier": 1,
-      "away_tier": 3,
-      "home_tier_label": "Super Lig",
-      "away_tier_label": "Lower Tier",
-      "odds": {
-        "h": 1.07,
-        "d": 10.54,
-        "a": 19.39
-      },
-      "event_id": 656673,
-      "round": 5,
-      "round_name": "Round 5",
-      "btts": {
-        "yes": 1.76,
-        "no": 1.91
-      },
-      "ou": {
-        "o15": 1.03,
-        "u15": 10.41,
-        "o25": 1.14,
-        "u25": 4.79,
-        "o35": 1.41,
-        "u35": 2.65
-      },
-      "venue": "Rams Park Stadyumu",
-      "inj": {
-        "h": 1,
-        "a": 0
-      },
-      "funfacts": [
-        "Galatasaray haven't lost in their last 12 games.",
-        "Galatasaray have won 6 home matches in a row."
-      ],
-      "ai_preview": "**Galatasaray rolls into the Cup proper looking for a statement win**, and Muş Spor—a genuinely scrappy lower-tier outfit—are walking into the lion's den. This is qualification math, not drama. 🦁\n\nGala's bounced between draws and blowouts lately, but their last outing was a clinical 4-0 at Eyüpspor. Muş have scraped wins on the road, so they're not *entirely* asleep, but the gap in class is astronomical here.\n\nKey storylines:\n\n- **Galatasaray's attack** (Yilmaz, Akgün, Gül) faces a third-tier backline with zero European experience—this should be a training-ground rout\n- **Muş's road resilience** (2-1 wins away recently) matters zero when **Sallai and Torreira** control the midfield\n- **R. Leão's absence** (hamstring) is notable but won't stop the orange cavalry\n\nExpected lineups:\n\n- **Galatasaray**: U. Çakır, I. Jakobs, D. Sánchez, W. Singo, R. Sallai, L. Torreira, G. Sara, B. A. Yılmaz, A. Batrakov, Y. Akgün, D. Gül\n- **Muş Spor Kulübü**: E. Çetin, A. Dere, A. Tekin, M. Çizgili, M. Karaahmet, A. Korkmazer, İ. Halidi, O. R. Toprak, B. Budak, S. C. Koç, H. Kilic\n\nPrediction:\n\n**Galatasaray 3-0 Muş Spor Kulübü**. Comfortable Cup business; Gala advances without breaking a sweat. ✓",
-      "ai_pred": {
-        "res": "H",
-        "ph": 85.4,
-        "pd": 9.4,
-        "pa": 5.2,
-        "o25": 80.7,
-        "btts": 52.0,
-        "conf": 0.85
-      }
-    },
-    {
-      "div": "TRC",
-      "league": "Ziraat Turkiye Kupasi",
-      "is_cup": true,
       "date": "24/12/2026",
       "time": "10:00",
       "home": "Gaziantep",
@@ -2941,24 +3284,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Super Lig",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 1.15,
-        "d": 7.16,
-        "a": 12.41
+        "h": 1.14,
+        "d": 7.46,
+        "a": 12.96
       },
       "event_id": 656687,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 1.96,
-        "no": 1.72
+        "yes": 1.81,
+        "no": 1.86
       },
       "ou": {
-        "o15": 1.08,
-        "u15": 6.14,
-        "o25": 1.32,
-        "u25": 2.92,
-        "o35": 1.83,
-        "u35": 1.81
+        "o15": 1.06,
+        "u15": 7.33,
+        "o25": 1.26,
+        "u25": 3.41,
+        "o35": 1.7,
+        "u35": 2.01
       },
       "venue": "Gaziantep Stadium",
       "inj": {
@@ -2972,16 +3315,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Gaziantep hosting Balıkesirspor in a Cup clash that smells like a classic holiday stalemate** — one side's form is choppy, the other's just hit a hot streak. 🎄\n\nGaziantep's been all over the map lately (1W-1D-3L), but they've got the home crowd and the pitch. Balıkesirspor rolled in hot with three straight wins, though the cupboard's lighter against top-tier opposition.\n\nKey storylines:\n\n- **Gaziantep** need to tighten up defensively after conceding 3 at home to Beşiktaş last time out\n- **Balıkesirspor's** attacking form is sharp (3-0, 3-1 wins recently) but they're winless head-to-head vs Gaziantep in the last decade\n- **H2H history** favors Balıkesirspor overall (5 wins to 2), yet draws keep creeping in — three of the last ten meetings ended level\n\nExpected lineups:\n\n- **Gaziantep FK**: K. Tobiasz, M. Abena, D. Sorescu, E. Sarıkaya, L. Pérez, U. Meleke, D. Camara, H. Dervişoğlu, K. Kozłowski, S. Dursun, T. Stewart\n- **Balıkesirspor**: Y. Berber, F. Özler, F. Cetinkaya, H. Toprak, A. Kaygisiz, H. Ayan, E. Dede, G. Yılmaz, S. Y. Kurnaz, A. Uzun, A. Topçu\n\nPrediction:\n\n**Gaziantep FK 1-1 Balıkesirspor**. Cup logic and the xG split suggest a tight, draw-heavy affair. Gaziantep's slight lean at home, but expect both sides to leave with a point. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 79.8,
-        "pd": 12.8,
-        "pa": 7.4,
-        "xhg": 2.25,
-        "xag": 1.25,
-        "o25": 68.7,
-        "btts": 47.8,
-        "c95": 32.9,
+        "ph": 80.6,
+        "pd": 12.3,
+        "pa": 7.1,
+        "xhg": 2.38,
+        "xag": 1.19,
+        "o25": 72.7,
+        "btts": 51.9,
+        "c95": 31.3,
         "score": "2-1",
-        "conf": 0.8
+        "conf": 0.81
       },
       "api_h2h": {
         "n": 10,
@@ -3048,23 +3391,23 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Super Lig",
       "odds": {
-        "h": 3.59,
-        "d": 3.84,
-        "a": 1.77
+        "h": 3.42,
+        "d": 3.76,
+        "a": 1.86
       },
       "event_id": 656686,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
         "yes": 1.56,
-        "no": 2.22
+        "no": 2.24
       },
       "ou": {
-        "o15": 1.16,
-        "u15": 4.05,
-        "o25": 1.55,
-        "u25": 2.16,
-        "o35": 2.36,
+        "o15": 1.17,
+        "u15": 4.33,
+        "o25": 1.59,
+        "u25": 2.19,
+        "o35": 2.48,
         "u35": 1.46
       },
       "inj": {
@@ -3079,16 +3422,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Kocaelispor roll into the Cup with a sledgehammer, and Keçiörengücü are about to feel it.** The visitors are absolutely rolling right now — four wins in their last five — while the hosts have wobbled just enough to invite a smash-and-grab. ⚽\n\nKeçiörengücü's form is mixed (3W-1D-1L), but here's the kicker: they're 0-5-1 lifetime against Kocaelispor in head-to-head. That's a *brutal* record. Kocaelispor aren't just confident; they're seasoned in this matchup, fresh off beating Trabzonspor away and posting 2.2 expected goals per game.\n\nKey storylines:\n\n- **Kocaelispor's firepower vs Keçiörengücü's defensive vulnerability** — the visitors have outshot their hosts in every recent outing and show no signs of stopping 🔥\n\n- **H2H dominance**: Kocaelispor's 5-1 edge in their last six clashes says everything about who owns this fixture\n\n- **Missing bodies**: Kocaelispor are without D. Agyei, M. Haïdara, and Show, but their depth up front (G. Sousa, F. Ayé, B. Petković) is still lethal\n\nExpected lineups:\n\n- **Keçiörengücü**: M. Erdoğan, B. M. Keskin, W. Nascimento, A. Celik, D. Aksu, E. Develi, O. Roshi, M. B. Diouf\n\n- **Kocaelispor**: S. Öztaşdelen, A. Dijksteel, U. K. Yıldız, M. Maglica, E. Ortakaya, B. Kutlu, R. Rivas, M. Baku, G. Sousa\n\nPrediction:\n\n**Keçiörengücü 1–2 Kocaelispor**. The visitors' form and history here make them a slight favorite to nick this one away.",
       "ai_pred": {
         "res": "A",
-        "ph": 25.2,
-        "pd": 23.6,
-        "pa": 51.2,
-        "xhg": 1.06,
-        "xag": 2.56,
-        "o25": 58.8,
-        "btts": 58.6,
-        "c95": 30.7,
+        "ph": 26.7,
+        "pd": 24.3,
+        "pa": 49.0,
+        "xhg": 1.05,
+        "xag": 2.63,
+        "o25": 58.6,
+        "btts": 58.8,
+        "c95": 29.2,
         "score": "1-2",
-        "conf": 0.51
+        "conf": 0.49
       },
       "api_h2h": {
         "n": 6,
@@ -3155,24 +3498,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Super Lig",
       "away_tier_label": "Super Lig",
       "odds": {
-        "h": 1.83,
-        "d": 3.73,
-        "a": 3.45
+        "h": 1.64,
+        "d": 4.04,
+        "a": 4.57
       },
       "event_id": 657427,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 1.57,
-        "no": 2.21
+        "yes": 1.69,
+        "no": 2.03
       },
       "ou": {
-        "o15": 1.18,
-        "u15": 3.86,
-        "o25": 1.58,
-        "u25": 2.11,
-        "o35": 2.45,
-        "u35": 1.44
+        "o15": 1.17,
+        "u15": 4.32,
+        "o25": 1.59,
+        "u25": 2.18,
+        "o35": 2.47,
+        "u35": 1.48
       },
       "venue": "Gursel Aksel Stadium",
       "inj": {
@@ -3182,16 +3525,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Göztepe's cup dreams meet a Çorum FK side desperately chasing form** — this is the kind of tie where home advantage should tell, but the visitors aren't done yet. 🏆\n\nGöztepe's mixed December has them sitting 2W–1D–2L, with a resounding win over Konyaspor sandwiched between losses. **Çorum FK**, meanwhile, are in freefall at 1W–4L over five, shipping four goals to Amedspor just last time out. The head-to-head is genuinely even (1–1–1), so there's a wrinkle here.\n\nKey storylines:\n\n- **Göztepe's midfield engine** around Rhaldney and **N. Sonko** will likely dominate possession, but injuries to E. Bekiroğlu and T. Anjorin leave gaps in creativity\n- **Çorum FK's battered backline** — B. Özdemir, C. Ünder, and G. Sazdağı all out — means **H. Smolčić** and **A. Penetra** face a baptism of fire\n- **Juan and A. Antunes** up top for Göztepe should find joy against a leaky Çorum defence\n\nExpected lineups:\n\n- **Göztepe**: A. Özçimen, R. Akonnor, M. Bokele, T. Altıkardeş, Rhaldney, N. Sonko, A. Antunes, Juan\n- **Çorum FK**: M. Felipe, Ç. Söyüncü, H. Smolčić, A. Penetra, Y. Ramadani, M. Diomande, J. Ramírez, Y. Moukoko\n\nPrediction:\n\n**1–1 draw**. Göztepe should edge it on the balance, but Çorum's desperation and Göztepe's mounting absences suggest a cagey cup tie that neither side quite puts away.",
       "ai_pred": {
         "res": "H",
-        "ph": 49.5,
-        "pd": 24.3,
-        "pa": 26.2,
-        "xhg": 2.04,
-        "xag": 1.66,
-        "o25": 57.9,
-        "btts": 59.2,
-        "c95": 33.4,
-        "score": "1-1",
-        "conf": 0.49
+        "ph": 56.7,
+        "pd": 23.0,
+        "pa": 20.3,
+        "xhg": 2.1,
+        "xag": 1.65,
+        "o25": 58.5,
+        "btts": 55.8,
+        "c95": 31.7,
+        "score": "2-1",
+        "conf": 0.57
       },
       "api_h2h": {
         "n": 3,
@@ -3237,24 +3580,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Super Lig",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 1.19,
-        "d": 6.42,
-        "a": 9.5
+        "h": 1.16,
+        "d": 7.48,
+        "a": 11.62
       },
       "event_id": 656676,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 1.64,
-        "no": 1.99
+        "yes": 1.59,
+        "no": 2.19
       },
       "ou": {
         "o15": 1.04,
-        "u15": 8.18,
-        "o25": 1.21,
-        "u25": 3.77,
-        "o35": 1.58,
-        "u35": 2.15
+        "u15": 8.73,
+        "o25": 1.19,
+        "u25": 4.02,
+        "o35": 1.51,
+        "u35": 2.34
       },
       "venue": "Papara Park",
       "inj": {
@@ -3264,12 +3607,12 @@ var FOOTYCUPS = {
       "ai_preview": "**Trabzonspor's cup-break reprieve against lower-division opposition** — a perfect Christmas palate cleanser after a rough run in the league. 🎄\n\nTrabzonspor have stumbled lately (2W-3L in their last five), but this is a **Ziraat Kupası round 5**, and Sebat are coming off two wins in the lower divisions. Cup replays can bite, though — the gap in class should still tell.\n\nKey storylines:\n\n- **Trabzonspor's injury pile** (Fabinho, M. Salah, O. Yokuşlu among others) means rotation or makeshift lineups, but depth matters here\n- **Sebat's cup run** has built momentum; they've scored freely (4-1, 2-1 wins) and won't roll over for a Super Lig side\n- **P. Onuachu and B. Bouchouari** are the attacking fulcrum Trabzonspor lean on to convert chances\n\nExpected lineups:\n\n- **Trabzonspor**: O. Çevikkan, W. Pina, C. Nwaiwu, C. Özkaçar, S. L. Cabral, N. Saviolo, B. Mendy, B. Bouchouari, P. Onuachu, E. Muçi, A. Onana\n- **Sebat Spor Kulübü**: E. E. Sancak, R. Dönmez, M. Yildiz, F. Şan, H. Acun, M. Önal, A. A. Tuzcu, H. Özcan, B. Uysal, G. Guventurk, T. Karadeniz\n\nPrediction:\n\n**Trabzonspor edges through despite the rust** — class difference should prevail, but Sebat's form makes it tighter than the pen-and-paper gaps suggest. 📋",
       "ai_pred": {
         "res": "H",
-        "ph": 76.3,
-        "pd": 14.1,
-        "pa": 9.6,
-        "o25": 75.7,
-        "btts": 54.8,
-        "conf": 0.76
+        "ph": 79.7,
+        "pd": 12.4,
+        "pa": 8.0,
+        "o25": 77.2,
+        "btts": 57.9,
+        "conf": 0.8
       }
     },
     {
@@ -3285,40 +3628,45 @@ var FOOTYCUPS = {
       "home_tier_label": "Super Lig",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 1.08,
-        "d": 9.58,
-        "a": 20.67
+        "h": 1.04,
+        "d": 12.29,
+        "a": 24.75
       },
       "event_id": 656675,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 1.83,
-        "no": 1.76
+        "yes": 2.01,
+        "no": 1.69
       },
       "ou": {
-        "o15": 1.05,
-        "u15": 9.16,
-        "o25": 1.18,
-        "u25": 4.02,
-        "o35": 1.49,
-        "u35": 2.34
+        "o15": 1.04,
+        "u15": 10.76,
+        "o25": 1.15,
+        "u25": 4.71,
+        "o35": 1.41,
+        "u35": 2.65
       },
       "venue": "Tüpraş Stadyumu",
       "inj": {
         "h": 3,
         "a": 0
       },
+      "funfacts": [
+        "When playing at home, Besiktas have not lost to Eskisehirspor in their last 9 encounters.",
+        "Eskisehirspor haven't lost in their last 17 games.",
+        "Besiktas haven't lost in any of their last 14 home matches."
+      ],
       "ai_preview": "**Beşiktaş roll into the Ziraat Kupasi with their heavyweights still warming up — this should be a cup-tie stroll, not a thriller.** The hosts have demolished everyone at home lately (3-0, 3-1), while Eskişehir's mixing wins with losses in the lower tier. Massive gulf on paper. 🏆\n\nBeşiktaş are cruising form-wise despite that Leverkusen humbling; their domestic wins are emphatic. Eskişehir showed grit with three wins in five but face a step up in class here, especially with Beşiktaş rotating their squad and still fielding world-class names.\n\nKey storylines:\n\n- **D. Vlahović** leads the attack for a Beşiktaş side looking to rack up goals on home turf\n- **S. Özcan** anchors the midfield while **L. Trossard** and **W. Ndidi** sit out with injury — depth test for the hosts\n- Cup momentum favors **Beşiktaş** massively; H2H record is utterly one-sided (23-4-5)\n\nExpected lineups:\n\n- **Beşiktaş JK**: A. Nübel, A. Murillo, E. Topçu, T. Djaló, R. Yılmaz, S. Özcan, O. Kökçü, J. Olaitan, V. Černý, I. Fakili, D. Vlahović\n- **Eskişehirspor**: A. Pehlivan, A. Okumuş, O. Koç, A. Öksüz, İ. Kulet, T. Tatli, E. Kurtulus, O. Arslantaş, E. Tangeldi, H. Kaya, A. Dereli\n\nPrediction:\n\n**Beşiktaş win comfortably.** Class tells in cup ties, and this matchup screams a one-sided affair at the Vodafone Park.",
       "ai_pred": {
         "res": "H",
-        "ph": 85.8,
-        "pd": 9.7,
-        "pa": 4.5,
-        "o25": 77.3,
-        "btts": 49.0,
-        "c95": 36.8,
-        "conf": 0.86
+        "ph": 88.8,
+        "pd": 7.5,
+        "pa": 3.7,
+        "o25": 80.4,
+        "btts": 45.7,
+        "c95": 35.3,
+        "conf": 0.89
       },
       "api_h2h": {
         "n": 32,
@@ -37309,6 +37657,50 @@ var FOOTYCUPS = {
       "hc": 1,
       "ac": 4,
       "tc": 5,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 656685,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "23/12/2026",
+      "round": 5,
+      "home": "Alanyaspor",
+      "away": "1461 Trabzon",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "fthg": 3,
+      "ftag": 2,
+      "ftr": "H",
+      "hthg": 0,
+      "htag": 1,
+      "hc": 2,
+      "ac": 0,
+      "tc": 2,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 656673,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "23/12/2026",
+      "round": 5,
+      "home": "Galatasaray",
+      "away": "Muş Spor Kulübü",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "fthg": 7,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 4,
+      "htag": 0,
+      "hc": 4,
+      "ac": 0,
+      "tc": 4,
       "round_name": "Round 5"
     }
   ]
