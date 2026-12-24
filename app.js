@@ -11503,11 +11503,6 @@ const FootyTextScale = (function () {
             )
             .join("")
         : "";
-      const scoreBadge = pred.score
-        ? '<span class="fixture-ai-score-pill" title="Most likely scoreline">' +
-          esc(pred.score) +
-          "</span>"
-        : "";
       const xgStr =
         pred.xhg != null && pred.xag != null
           ? Number(pred.xhg).toFixed(2) + "–" + Number(pred.xag).toFixed(2)
@@ -11521,10 +11516,9 @@ const FootyTextScale = (function () {
           ? ': <strong class="fixture-ai-pick">' + pickText + "</strong>"
           : "") +
         "</span>" +
-        '<div class="fixture-ai-badges">' +
-        recBadges +
-        scoreBadge +
-        "</div>" +
+        (recBadges
+          ? '<div class="fixture-ai-badges">' + recBadges + "</div>"
+          : "") +
         "</div>" +
         '<div class="fixture-ai-metrics">' +
         (pred.ph != null
@@ -11606,7 +11600,7 @@ const FootyTextScale = (function () {
       accordionsHtml +=
         '<details class="fixture-intel-details ai-preview">' +
         '<summary class="fixture-intel-summary">' +
-        '<span class="fixture-intel-title">AI Match Preview</span>' +
+        '<span class="fixture-intel-title">Match Preview</span>' +
         (teaser
           ? '<span class="fixture-intel-pill purple">' + esc(teaser) + "</span>"
           : "") +

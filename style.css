@@ -4188,19 +4188,6 @@ dialog::backdrop {
   flex-wrap: wrap;
 }
 
-.fixture-ai-score-pill {
-  font-family: var(--font-mono);
-  font-size: max(0.66rem, var(--fs-floor));
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--neon-cyan);
-  background: rgba(0, 240, 255, 0.08);
-  border: 1px solid rgba(0, 240, 255, 0.26);
-  border-radius: 4px;
-  padding: 2px 6px;
-  line-height: 1.2;
-}
-
 .fixture-ai-rec-pill {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -16306,7 +16293,6 @@ html[data-theme="light"],
 
 :root[data-theme="light"] .h2h-c10-pill,
 :root[data-theme="light"] .h2h-venue-pill.is-home,
-:root[data-theme="light"] .fixture-ai-score-pill,
 :root[data-theme="light"] .fixture-intel-pill.cyan,
 :root[data-theme="light"] .mls-badge.odds-free,
 :root[data-theme="light"] .result-league-badge,
