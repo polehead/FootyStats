@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-24T02:21:08Z",
+  "updated": "2026-12-24T16:15:48Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -3276,350 +3276,6 @@ var FOOTYCUPS = {
       "league": "Ziraat Turkiye Kupasi",
       "is_cup": true,
       "date": "24/12/2026",
-      "time": "10:00",
-      "home": "Gaziantep",
-      "away": "Balıkesirspor",
-      "home_tier": 1,
-      "away_tier": 3,
-      "home_tier_label": "Super Lig",
-      "away_tier_label": "Lower Tier",
-      "odds": {
-        "h": 1.14,
-        "d": 7.46,
-        "a": 12.96
-      },
-      "event_id": 656687,
-      "round": 5,
-      "round_name": "Round 5",
-      "btts": {
-        "yes": 1.81,
-        "no": 1.86
-      },
-      "ou": {
-        "o15": 1.06,
-        "u15": 7.33,
-        "o25": 1.26,
-        "u25": 3.41,
-        "o35": 1.7,
-        "u35": 2.01
-      },
-      "venue": "Gaziantep Stadium",
-      "inj": {
-        "h": 1,
-        "a": 0
-      },
-      "funfacts": [
-        "Gaziantep's last home win against Balikesir was in 2013.",
-        "During the last 5 meetings with Gaziantep playing at home, Gaziantep have won 1 times, there have been 1 draws while Balikesir have won 3 times. The goal difference is 7-4 in favour of Balikesir."
-      ],
-      "ai_preview": "**Gaziantep hosting Balıkesirspor in a Cup clash that smells like a classic holiday stalemate** — one side's form is choppy, the other's just hit a hot streak. 🎄\n\nGaziantep's been all over the map lately (1W-1D-3L), but they've got the home crowd and the pitch. Balıkesirspor rolled in hot with three straight wins, though the cupboard's lighter against top-tier opposition.\n\nKey storylines:\n\n- **Gaziantep** need to tighten up defensively after conceding 3 at home to Beşiktaş last time out\n- **Balıkesirspor's** attacking form is sharp (3-0, 3-1 wins recently) but they're winless head-to-head vs Gaziantep in the last decade\n- **H2H history** favors Balıkesirspor overall (5 wins to 2), yet draws keep creeping in — three of the last ten meetings ended level\n\nExpected lineups:\n\n- **Gaziantep FK**: K. Tobiasz, M. Abena, D. Sorescu, E. Sarıkaya, L. Pérez, U. Meleke, D. Camara, H. Dervişoğlu, K. Kozłowski, S. Dursun, T. Stewart\n- **Balıkesirspor**: Y. Berber, F. Özler, F. Cetinkaya, H. Toprak, A. Kaygisiz, H. Ayan, E. Dede, G. Yılmaz, S. Y. Kurnaz, A. Uzun, A. Topçu\n\nPrediction:\n\n**Gaziantep FK 1-1 Balıkesirspor**. Cup logic and the xG split suggest a tight, draw-heavy affair. Gaziantep's slight lean at home, but expect both sides to leave with a point. 🤝",
-      "ai_pred": {
-        "res": "H",
-        "ph": 80.6,
-        "pd": 12.3,
-        "pa": 7.1,
-        "xhg": 2.38,
-        "xag": 1.19,
-        "o25": 72.7,
-        "btts": 51.9,
-        "c95": 31.3,
-        "score": "2-1",
-        "conf": 0.81
-      },
-      "api_h2h": {
-        "n": 10,
-        "w": 2,
-        "d": 3,
-        "l": 5,
-        "m": [
-          [
-            "05/05/2019",
-            0,
-            1,
-            2,
-            "W"
-          ],
-          [
-            "10/12/2018",
-            1,
-            0,
-            2,
-            "L"
-          ],
-          [
-            "28/04/2018",
-            1,
-            0,
-            1,
-            "L"
-          ],
-          [
-            "15/12/2017",
-            0,
-            1,
-            0,
-            "L"
-          ],
-          [
-            "20/04/2017",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "19/11/2016",
-            0,
-            0,
-            0,
-            "D"
-          ]
-        ],
-        "ag": 1.6
-      }
-    },
-    {
-      "div": "TRC",
-      "league": "Ziraat Turkiye Kupasi",
-      "is_cup": true,
-      "date": "24/12/2026",
-      "time": "12:00",
-      "home": "Keçiörengücü",
-      "away": "Kocaelispor",
-      "home_tier": 3,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Super Lig",
-      "odds": {
-        "h": 3.42,
-        "d": 3.76,
-        "a": 1.86
-      },
-      "event_id": 656686,
-      "round": 5,
-      "round_name": "Round 5",
-      "btts": {
-        "yes": 1.56,
-        "no": 2.24
-      },
-      "ou": {
-        "o15": 1.17,
-        "u15": 4.33,
-        "o25": 1.59,
-        "u25": 2.19,
-        "o35": 2.48,
-        "u35": 1.46
-      },
-      "inj": {
-        "h": 0,
-        "a": 3
-      },
-      "funfacts": [
-        "Kocaeli haven't lost in their last 9 games.",
-        "Kocaeli have lost none of their last 4 away matches.",
-        "Keciorengucu's last home win against Kocaeli was in 2013."
-      ],
-      "ai_preview": "**Kocaelispor roll into the Cup with a sledgehammer, and Keçiörengücü are about to feel it.** The visitors are absolutely rolling right now — four wins in their last five — while the hosts have wobbled just enough to invite a smash-and-grab. ⚽\n\nKeçiörengücü's form is mixed (3W-1D-1L), but here's the kicker: they're 0-5-1 lifetime against Kocaelispor in head-to-head. That's a *brutal* record. Kocaelispor aren't just confident; they're seasoned in this matchup, fresh off beating Trabzonspor away and posting 2.2 expected goals per game.\n\nKey storylines:\n\n- **Kocaelispor's firepower vs Keçiörengücü's defensive vulnerability** — the visitors have outshot their hosts in every recent outing and show no signs of stopping 🔥\n\n- **H2H dominance**: Kocaelispor's 5-1 edge in their last six clashes says everything about who owns this fixture\n\n- **Missing bodies**: Kocaelispor are without D. Agyei, M. Haïdara, and Show, but their depth up front (G. Sousa, F. Ayé, B. Petković) is still lethal\n\nExpected lineups:\n\n- **Keçiörengücü**: M. Erdoğan, B. M. Keskin, W. Nascimento, A. Celik, D. Aksu, E. Develi, O. Roshi, M. B. Diouf\n\n- **Kocaelispor**: S. Öztaşdelen, A. Dijksteel, U. K. Yıldız, M. Maglica, E. Ortakaya, B. Kutlu, R. Rivas, M. Baku, G. Sousa\n\nPrediction:\n\n**Keçiörengücü 1–2 Kocaelispor**. The visitors' form and history here make them a slight favorite to nick this one away.",
-      "ai_pred": {
-        "res": "A",
-        "ph": 26.7,
-        "pd": 24.3,
-        "pa": 49.0,
-        "xhg": 1.05,
-        "xag": 2.63,
-        "o25": 58.6,
-        "btts": 58.8,
-        "c95": 29.2,
-        "score": "1-2",
-        "conf": 0.49
-      },
-      "api_h2h": {
-        "n": 6,
-        "w": 0,
-        "d": 1,
-        "l": 5,
-        "m": [
-          [
-            "11/05/2025",
-            0,
-            4,
-            1,
-            "L"
-          ],
-          [
-            "12/01/2025",
-            1,
-            0,
-            1,
-            "L"
-          ],
-          [
-            "25/02/2024",
-            1,
-            2,
-            2,
-            "D"
-          ],
-          [
-            "01/10/2023",
-            0,
-            3,
-            0,
-            "L"
-          ],
-          [
-            "04/03/2022",
-            0,
-            1,
-            0,
-            "L"
-          ],
-          [
-            "17/10/2021",
-            1,
-            0,
-            1,
-            "L"
-          ]
-        ],
-        "ag": 2.5
-      }
-    },
-    {
-      "div": "TRC",
-      "league": "Ziraat Turkiye Kupasi",
-      "is_cup": true,
-      "date": "24/12/2026",
-      "time": "14:00",
-      "home": "Goztep",
-      "away": "Corum",
-      "home_tier": 1,
-      "away_tier": 1,
-      "home_tier_label": "Super Lig",
-      "away_tier_label": "Super Lig",
-      "odds": {
-        "h": 1.64,
-        "d": 4.04,
-        "a": 4.57
-      },
-      "event_id": 657427,
-      "round": 5,
-      "round_name": "Round 5",
-      "btts": {
-        "yes": 1.69,
-        "no": 2.03
-      },
-      "ou": {
-        "o15": 1.17,
-        "u15": 4.32,
-        "o25": 1.59,
-        "u25": 2.18,
-        "o35": 2.47,
-        "u35": 1.48
-      },
-      "venue": "Gursel Aksel Stadium",
-      "inj": {
-        "h": 5,
-        "a": 3
-      },
-      "ai_preview": "**Göztepe's cup dreams meet a Çorum FK side desperately chasing form** — this is the kind of tie where home advantage should tell, but the visitors aren't done yet. 🏆\n\nGöztepe's mixed December has them sitting 2W–1D–2L, with a resounding win over Konyaspor sandwiched between losses. **Çorum FK**, meanwhile, are in freefall at 1W–4L over five, shipping four goals to Amedspor just last time out. The head-to-head is genuinely even (1–1–1), so there's a wrinkle here.\n\nKey storylines:\n\n- **Göztepe's midfield engine** around Rhaldney and **N. Sonko** will likely dominate possession, but injuries to E. Bekiroğlu and T. Anjorin leave gaps in creativity\n- **Çorum FK's battered backline** — B. Özdemir, C. Ünder, and G. Sazdağı all out — means **H. Smolčić** and **A. Penetra** face a baptism of fire\n- **Juan and A. Antunes** up top for Göztepe should find joy against a leaky Çorum defence\n\nExpected lineups:\n\n- **Göztepe**: A. Özçimen, R. Akonnor, M. Bokele, T. Altıkardeş, Rhaldney, N. Sonko, A. Antunes, Juan\n- **Çorum FK**: M. Felipe, Ç. Söyüncü, H. Smolčić, A. Penetra, Y. Ramadani, M. Diomande, J. Ramírez, Y. Moukoko\n\nPrediction:\n\n**1–1 draw**. Göztepe should edge it on the balance, but Çorum's desperation and Göztepe's mounting absences suggest a cagey cup tie that neither side quite puts away.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 56.7,
-        "pd": 23.0,
-        "pa": 20.3,
-        "xhg": 2.1,
-        "xag": 1.65,
-        "o25": 58.5,
-        "btts": 55.8,
-        "c95": 31.7,
-        "score": "2-1",
-        "conf": 0.57
-      },
-      "api_h2h": {
-        "n": 3,
-        "w": 1,
-        "d": 1,
-        "l": 1,
-        "m": [
-          [
-            "25/10/2026",
-            1,
-            2,
-            0,
-            "W"
-          ],
-          [
-            "27/01/2024",
-            0,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "26/08/2023",
-            1,
-            1,
-            2,
-            "L"
-          ]
-        ],
-        "ag": 2.33
-      }
-    },
-    {
-      "div": "TRC",
-      "league": "Ziraat Turkiye Kupasi",
-      "is_cup": true,
-      "date": "24/12/2026",
-      "time": "16:00",
-      "home": "Trabzonspor",
-      "away": "Sebat Spor Kulübü",
-      "home_tier": 1,
-      "away_tier": 3,
-      "home_tier_label": "Super Lig",
-      "away_tier_label": "Lower Tier",
-      "odds": {
-        "h": 1.16,
-        "d": 7.48,
-        "a": 11.62
-      },
-      "event_id": 656676,
-      "round": 5,
-      "round_name": "Round 5",
-      "btts": {
-        "yes": 1.59,
-        "no": 2.19
-      },
-      "ou": {
-        "o15": 1.04,
-        "u15": 8.73,
-        "o25": 1.19,
-        "u25": 4.02,
-        "o35": 1.51,
-        "u35": 2.34
-      },
-      "venue": "Papara Park",
-      "inj": {
-        "h": 4,
-        "a": 0
-      },
-      "ai_preview": "**Trabzonspor's cup-break reprieve against lower-division opposition** — a perfect Christmas palate cleanser after a rough run in the league. 🎄\n\nTrabzonspor have stumbled lately (2W-3L in their last five), but this is a **Ziraat Kupası round 5**, and Sebat are coming off two wins in the lower divisions. Cup replays can bite, though — the gap in class should still tell.\n\nKey storylines:\n\n- **Trabzonspor's injury pile** (Fabinho, M. Salah, O. Yokuşlu among others) means rotation or makeshift lineups, but depth matters here\n- **Sebat's cup run** has built momentum; they've scored freely (4-1, 2-1 wins) and won't roll over for a Super Lig side\n- **P. Onuachu and B. Bouchouari** are the attacking fulcrum Trabzonspor lean on to convert chances\n\nExpected lineups:\n\n- **Trabzonspor**: O. Çevikkan, W. Pina, C. Nwaiwu, C. Özkaçar, S. L. Cabral, N. Saviolo, B. Mendy, B. Bouchouari, P. Onuachu, E. Muçi, A. Onana\n- **Sebat Spor Kulübü**: E. E. Sancak, R. Dönmez, M. Yildiz, F. Şan, H. Acun, M. Önal, A. A. Tuzcu, H. Özcan, B. Uysal, G. Guventurk, T. Karadeniz\n\nPrediction:\n\n**Trabzonspor edges through despite the rust** — class difference should prevail, but Sebat's form makes it tighter than the pen-and-paper gaps suggest. 📋",
-      "ai_pred": {
-        "res": "H",
-        "ph": 79.7,
-        "pd": 12.4,
-        "pa": 8.0,
-        "o25": 77.2,
-        "btts": 57.9,
-        "conf": 0.8
-      }
-    },
-    {
-      "div": "TRC",
-      "league": "Ziraat Turkiye Kupasi",
-      "is_cup": true,
-      "date": "24/12/2026",
       "time": "17:30",
       "home": "Besiktas",
       "away": "Eskişehirspor",
@@ -3628,24 +3284,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Super Lig",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 1.04,
-        "d": 12.29,
-        "a": 24.75
+        "h": 1.03,
+        "d": 13.98,
+        "a": 29.34
       },
       "event_id": 656675,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 2.01,
+        "yes": 2.02,
         "no": 1.69
       },
       "ou": {
-        "o15": 1.04,
-        "u15": 10.76,
-        "o25": 1.15,
-        "u25": 4.71,
-        "o35": 1.41,
-        "u35": 2.65
+        "o15": 1.03,
+        "u15": 12.62,
+        "o25": 1.1,
+        "u25": 6.09,
+        "o35": 1.25,
+        "u35": 3.57
       },
       "venue": "Tüpraş Stadyumu",
       "inj": {
@@ -3660,13 +3316,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Beşiktaş roll into the Ziraat Kupasi with their heavyweights still warming up — this should be a cup-tie stroll, not a thriller.** The hosts have demolished everyone at home lately (3-0, 3-1), while Eskişehir's mixing wins with losses in the lower tier. Massive gulf on paper. 🏆\n\nBeşiktaş are cruising form-wise despite that Leverkusen humbling; their domestic wins are emphatic. Eskişehir showed grit with three wins in five but face a step up in class here, especially with Beşiktaş rotating their squad and still fielding world-class names.\n\nKey storylines:\n\n- **D. Vlahović** leads the attack for a Beşiktaş side looking to rack up goals on home turf\n- **S. Özcan** anchors the midfield while **L. Trossard** and **W. Ndidi** sit out with injury — depth test for the hosts\n- Cup momentum favors **Beşiktaş** massively; H2H record is utterly one-sided (23-4-5)\n\nExpected lineups:\n\n- **Beşiktaş JK**: A. Nübel, A. Murillo, E. Topçu, T. Djaló, R. Yılmaz, S. Özcan, O. Kökçü, J. Olaitan, V. Černý, I. Fakili, D. Vlahović\n- **Eskişehirspor**: A. Pehlivan, A. Okumuş, O. Koç, A. Öksüz, İ. Kulet, T. Tatli, E. Kurtulus, O. Arslantaş, E. Tangeldi, H. Kaya, A. Dereli\n\nPrediction:\n\n**Beşiktaş win comfortably.** Class tells in cup ties, and this matchup screams a one-sided affair at the Vodafone Park.",
       "ai_pred": {
         "res": "H",
-        "ph": 88.8,
-        "pd": 7.5,
-        "pa": 3.7,
-        "o25": 80.4,
-        "btts": 45.7,
+        "ph": 90.2,
+        "pd": 6.6,
+        "pa": 3.1,
+        "o25": 84.5,
+        "btts": 45.6,
         "c95": 35.3,
-        "conf": 0.89
+        "conf": 0.9
       },
       "api_h2h": {
         "n": 32,
@@ -37701,6 +37357,50 @@ var FOOTYCUPS = {
       "hc": 4,
       "ac": 0,
       "tc": 4,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 656687,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "24/12/2026",
+      "round": 5,
+      "home": "Gaziantep",
+      "away": "Balıkesirspor",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "fthg": 5,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 3,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 656686,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "24/12/2026",
+      "round": 5,
+      "home": "Keçiörengücü",
+      "away": "Kocaelispor",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Super Lig",
+      "fthg": 2,
+      "ftag": 4,
+      "ftr": "A",
+      "hthg": 1,
+      "htag": 3,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
       "round_name": "Round 5"
     }
   ]
