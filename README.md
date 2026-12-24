@@ -1,15 +1,15 @@
 # Football Match Analytics
 
-## WIP - README STILL IN PROGRESS.
+## WIP - README STILL IN PROGRESS
 
 ## Data sources
 
-| Season                                        | Source                                                | How it is generated                                             |
-| --------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------- |
-| 26/27 results, stats, xG                      | [Bzzoiro Sports Data API v2](https://sports.bzzoiro.com) | `python footyapi.py --export-results` → `data.js`, `bsd_cache/` (enriches corners, xG & attack stats from `/api/v2/events/{id}/stats/`) |
-| 26/27 upcoming fixtures, odds, my modelled predictions | Bzzoiro Sports Data API v2                               | `python footyapi.py --export-fixtures` → `fixtures.js`, `cups.js` (uses `/api/v2/predictions/`, `/odds/`, `/lineups/`, `/metadata/`, `/venues/`) |
+| Season | Source | How it is generated |
+| --- | --- | --- |
+| 26/27 results, stats, xG | [Bzzoiro Sports Data API v2](https://sports.bzzoiro.com) | `python footyapi.py --export-results` → `data.js`, `bsd_cache/` (enriches corners, xG & attack stats from `/api/v2/events/{id}/stats/`) |
+| 26/27 upcoming fixtures, odds, my modelled predictions | Bzzoiro Sports Data API v2 | `python footyapi.py --export-fixtures` → `fixtures.js`, `cups.js` (uses `/api/v2/predictions/`, `/odds/`, `/lineups/`, `/metadata/`, `/venues/`) |
 | 26/27 domestic cups (FA Cup, Carabao Cup, Copa del Rey, Coppa Italia, DFB Pokal, Coupe de France, Taça de Portugal, Taça da Liga, Ziraat Turkiye Kupasi) | Bzzoiro Sports Data API v2 | `python footyapi.py --export-cups` → `cups.js`, `bsd_cache/cup_results_2627.json` |
-| 19/20 – 25/26 history                         | football-data.co.uk (static cached CSVs)              | `./csv_cache/` (read by `footyapi.py`)                          |
+| 19/20 – 25/26 history | football-data.co.uk (static cached CSVs) | `./csv_cache/` (read by `footyapi.py`) |
 
 ## Automation
 
@@ -18,6 +18,7 @@ The [Update Match Data](.github/workflows/update_data.yml) GitHub Action refresh
 ## Appearance & Theme Support
 
 FootyStats Analyser supports **Auto (OS Theme)**, **Light (Daylight Precision Terminal)**, and **Dark (Neon Precision Terminal)** modes via the header theme switcher:
+
 - **OS Auto-Detect by Default:** Uses `<meta name="color-scheme" content="light dark">` and `prefers-color-scheme` with a synchronous pre-paint inline script in `index.html` for zero flash of un-themed content (FOUC), dynamically tracking live OS theme changes while in `Auto` mode.
 - **Manual Override & Cross-Tab Sync:** Choosing `Light` or `Dark` saves `"color-scheme"` in `localStorage` (and stays pinned even if the OS schedule shifts); selecting `Auto` clears the override to follow the OS again. Changes synchronize across open browser tabs via the `storage` event.
 
@@ -864,8 +865,13 @@ downloadComboCSV("matches");
 Export ALL consistent matchups to CSV
 
 ```js
-downloadComboCSV('matchups')
-Filter for 5+ seasons of consistency: console.table(window.comboMatchups.filter(m => parseInt(m.Seasons, 10) >= 5))
+downloadComboCSV("matchups");
+```
+
+Filter for 5+ meetings of consistency:
+
+```js
+console.table(window.comboMatchups.filter((m) => m.Meetings >= 5));
 ```
 
 ## All fixtures 80%+ HT goals
@@ -1153,6 +1159,7 @@ Filter for 5+ seasons of consistency: console.table(window.comboMatchups.filter(
   console.table(issues);
 })();
 ```
+
 ## Random corner picks
 
 ```js
