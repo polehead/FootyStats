@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-24T16:15:48Z",
+  "updated": "2026-12-24T22:23:57Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -3270,111 +3270,6 @@ var FOOTYCUPS = {
       "round": 28,
       "round_name": "Semifinals",
       "venue": "Estádio José Alvalade"
-    },
-    {
-      "div": "TRC",
-      "league": "Ziraat Turkiye Kupasi",
-      "is_cup": true,
-      "date": "24/12/2026",
-      "time": "17:30",
-      "home": "Besiktas",
-      "away": "Eskişehirspor",
-      "home_tier": 1,
-      "away_tier": 3,
-      "home_tier_label": "Super Lig",
-      "away_tier_label": "Lower Tier",
-      "odds": {
-        "h": 1.03,
-        "d": 13.98,
-        "a": 29.34
-      },
-      "event_id": 656675,
-      "round": 5,
-      "round_name": "Round 5",
-      "btts": {
-        "yes": 2.02,
-        "no": 1.69
-      },
-      "ou": {
-        "o15": 1.03,
-        "u15": 12.62,
-        "o25": 1.1,
-        "u25": 6.09,
-        "o35": 1.25,
-        "u35": 3.57
-      },
-      "venue": "Tüpraş Stadyumu",
-      "inj": {
-        "h": 3,
-        "a": 0
-      },
-      "funfacts": [
-        "When playing at home, Besiktas have not lost to Eskisehirspor in their last 9 encounters.",
-        "Eskisehirspor haven't lost in their last 17 games.",
-        "Besiktas haven't lost in any of their last 14 home matches."
-      ],
-      "ai_preview": "**Beşiktaş roll into the Ziraat Kupasi with their heavyweights still warming up — this should be a cup-tie stroll, not a thriller.** The hosts have demolished everyone at home lately (3-0, 3-1), while Eskişehir's mixing wins with losses in the lower tier. Massive gulf on paper. 🏆\n\nBeşiktaş are cruising form-wise despite that Leverkusen humbling; their domestic wins are emphatic. Eskişehir showed grit with three wins in five but face a step up in class here, especially with Beşiktaş rotating their squad and still fielding world-class names.\n\nKey storylines:\n\n- **D. Vlahović** leads the attack for a Beşiktaş side looking to rack up goals on home turf\n- **S. Özcan** anchors the midfield while **L. Trossard** and **W. Ndidi** sit out with injury — depth test for the hosts\n- Cup momentum favors **Beşiktaş** massively; H2H record is utterly one-sided (23-4-5)\n\nExpected lineups:\n\n- **Beşiktaş JK**: A. Nübel, A. Murillo, E. Topçu, T. Djaló, R. Yılmaz, S. Özcan, O. Kökçü, J. Olaitan, V. Černý, I. Fakili, D. Vlahović\n- **Eskişehirspor**: A. Pehlivan, A. Okumuş, O. Koç, A. Öksüz, İ. Kulet, T. Tatli, E. Kurtulus, O. Arslantaş, E. Tangeldi, H. Kaya, A. Dereli\n\nPrediction:\n\n**Beşiktaş win comfortably.** Class tells in cup ties, and this matchup screams a one-sided affair at the Vodafone Park.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 90.2,
-        "pd": 6.6,
-        "pa": 3.1,
-        "o25": 84.5,
-        "btts": 45.6,
-        "c95": 35.3,
-        "conf": 0.9
-      },
-      "api_h2h": {
-        "n": 32,
-        "w": 23,
-        "d": 5,
-        "l": 4,
-        "m": [
-          [
-            "07/03/2016",
-            1,
-            3,
-            1,
-            "W"
-          ],
-          [
-            "04/10/2015",
-            0,
-            1,
-            2,
-            "W"
-          ],
-          [
-            "22/02/2015",
-            0,
-            1,
-            0,
-            "L"
-          ],
-          [
-            "27/09/2014",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "09/03/2014",
-            1,
-            1,
-            0,
-            "W"
-          ],
-          [
-            "05/10/2013",
-            0,
-            0,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 2.31
-      }
     }
   ],
   "results": [
@@ -37398,6 +37293,72 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 1,
       "htag": 3,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 657427,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "24/12/2026",
+      "round": 5,
+      "home": "Goztep",
+      "away": "Corum",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "fthg": 0,
+      "ftag": 1,
+      "ftr": "A",
+      "hthg": 0,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 656676,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "24/12/2026",
+      "round": 5,
+      "home": "Trabzonspor",
+      "away": "Sebat Spor Kulübü",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "fthg": 4,
+      "ftag": 1,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 656675,
+      "comp": "Ziraat Turkiye Kupasi",
+      "div": "TRC",
+      "date": "24/12/2026",
+      "round": 5,
+      "home": "Besiktas",
+      "away": "Eskişehirspor",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Lower Tier",
+      "fthg": 5,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 2,
+      "htag": 0,
       "hc": 0,
       "ac": 0,
       "tc": 0,
