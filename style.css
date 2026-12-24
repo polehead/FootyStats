@@ -2343,7 +2343,7 @@ dialog::backdrop {
 
 .fixture-meta-tags {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 5px;
   max-width: 100%;
@@ -6004,9 +6004,28 @@ dialog::backdrop {
 
 .spc-top {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+
+.spc-cat-row {
+  display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  justify-content: flex-start;
+}
+
+.spc-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.spc-meta-row .spc-league {
+  min-inline-size: 0;
+  flex: 1 1 auto;
 }
 
 .spc-cat-badge {
@@ -18060,6 +18079,313 @@ html[data-theme="light"],
     background: #14130f;
     border-color: #14130f;
     color: #fbfaf7;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   24b. Club Color Accents (Option C: 3px Accent Bar + Soft Crest Halo)
+   ═══════════════════════════════════════════════════════════════════ */
+.fixture-team.home.has-club-color,
+.result-team.home.has-club-color,
+.spc-team.is-home.has-club-color {
+  border-left: 3px solid var(--club-color);
+  padding-left: 8px;
+  border-radius: 2px 0 0 2px;
+}
+
+.fixture-team.away.has-club-color,
+.result-team.away.has-club-color,
+.spc-team.is-away.has-club-color {
+  border-right: 3px solid var(--club-color);
+  padding-right: 8px;
+  border-radius: 0 2px 2px 0;
+}
+
+.analytics-team-card.has-club-color .atc-identity {
+  border-left: 3px solid var(--club-color);
+  padding-left: 9px;
+  border-radius: 2px 0 0 2px;
+}
+
+.fixture-team.has-club-color .fixture-team-badge,
+.result-team.has-club-color .result-team-logo,
+.spc-team.has-club-color .spc-team-crest {
+  width: 36px;
+  height: 36px;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--club-color) 15%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--club-color) 32%, transparent),
+    0 0 11px color-mix(in srgb, var(--club-color) 28%, transparent);
+}
+
+.analytics-team-card.has-club-color .atc-crest {
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--club-color) 15%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--club-color) 32%, transparent),
+    0 0 10px color-mix(in srgb, var(--club-color) 26%, transparent);
+}
+
+:root[data-theme="light"] .fixture-team.has-club-color .fixture-team-badge,
+:root[data-theme="light"] .result-team.has-club-color .result-team-logo,
+:root[data-theme="light"] .spc-team.has-club-color .spc-team-crest,
+:root[data-theme="light"] .analytics-team-card.has-club-color .atc-crest {
+  background: color-mix(in srgb, var(--club-color) 10%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--club-color) 28%, transparent),
+    0 0 8px color-mix(in srgb, var(--club-color) 14%, transparent);
+}
+
+/* Dark-crest contrast recovery (Dark Mode only — Light Mode leaves dark crests natural) */
+:root:not([data-theme="light"]) .team-badge.is-dark-crest-invert {
+  background: transparent;
+  box-shadow: none;
+  filter: brightness(0) invert(0.92) drop-shadow(0 0 7px rgba(226, 232, 240, 0.34));
+}
+
+:root:not([data-theme="light"]) .team-badge.is-dark-crest-medallion {
+  padding: 3px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(241, 245, 249, 0.94) 0%,
+    rgba(203, 213, 225, 0.84) 100%
+  );
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--club-color, #94a3b8) 52%, transparent),
+    0 0 11px color-mix(in srgb, var(--club-color, #94a3b8) 30%, transparent);
+}
+
+@media (forced-colors: active) {
+  .fixture-team.has-club-color .fixture-team-badge,
+  .result-team.has-club-color .result-team-logo,
+  .spc-team.has-club-color .spc-team-crest,
+  .analytics-team-card.has-club-color .atc-crest,
+  .team-badge.is-dark-crest-invert,
+  .team-badge.is-dark-crest-medallion {
+    background: transparent;
+    box-shadow: none;
+    filter: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   24c. Calendar-Tile Kickoff & Date Badge (Fixtures, Cups, Results, Hot Picks)
+   ═══════════════════════════════════════════════════════════════════ */
+.kickoff-badge {
+  display: inline-grid;
+  grid-template-columns: 30px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 10px 2px 2px;
+  background: #141c2e;
+  border: 1px solid rgba(34, 228, 245, 0.22);
+  border-radius: 9px;
+  color: #f3f7fc;
+  font-family: var(--font-metrics);
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.kickoff-badge--fallback {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: max(0.66rem, var(--fs-floor));
+  color: var(--text-secondary);
+}
+
+.kickoff-badge__date {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--neon-blue);
+  color: #06202b;
+}
+
+.kickoff-badge__day {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.kickoff-badge__month {
+  font-size: 0.56rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.kickoff-badge__info {
+  display: grid;
+  gap: 2px;
+}
+
+.kickoff-badge__time {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f8fbff;
+}
+
+.kickoff-badge__weekday {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #9aa6bd;
+}
+
+/* Hot Picks compact variant */
+.kickoff-badge.is-compact {
+  grid-template-columns: 28px auto;
+  gap: 7px;
+  padding: 2px 8px 2px 2px;
+  border-radius: 8px;
+}
+
+.kickoff-badge.is-compact .kickoff-badge__date {
+  height: 28px;
+  border-radius: 6px;
+}
+
+.kickoff-badge.is-compact .kickoff-badge__day {
+  font-size: 0.72rem;
+}
+
+.kickoff-badge.is-compact .kickoff-badge__month {
+  font-size: 0.52rem;
+}
+
+.kickoff-badge.is-compact .kickoff-badge__time {
+  font-size: 0.72rem;
+}
+
+.kickoff-badge.is-compact .kickoff-badge__weekday {
+  font-size: 0.58rem;
+}
+
+.spc-kickoff-badge {
+  margin-inline-start: auto;
+}
+
+/* Results slim date-only variant */
+.kickoff-badge.is-result {
+  grid-template-columns: 26px auto;
+  gap: 6px;
+  padding: 2px 8px 2px 2px;
+  border-radius: 8px;
+}
+
+.kickoff-badge.is-result .kickoff-badge__date {
+  height: 26px;
+  border-radius: 6px;
+}
+
+.kickoff-badge.is-result .kickoff-badge__day {
+  font-size: 0.7rem;
+}
+
+.kickoff-badge.is-result .kickoff-badge__month {
+  font-size: 0.5rem;
+}
+
+.kickoff-badge.is-result .kickoff-badge__weekday.is-primary {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #e6eefb;
+}
+
+.kickoff-badge.is-result .kickoff-badge__sub {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: #8493ad;
+}
+
+/* Results card header: Row 1 meta (date + league), Row 2 HC left + verdict right */
+.result-match-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+
+.result-header-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.result-header-bottom .result-verdict-pill {
+  margin-inline-start: auto;
+}
+
+/* Cup Fixtures: kickoff badge left-aligned, meta tags centered below */
+.fixture-card.is-cup .fixture-header {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.fixture-card.is-cup .fixture-kickoff-badge {
+  align-self: flex-start;
+}
+
+.fixture-card.is-cup .fixture-meta-tags {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+/* Light Mode — Daylight Precision Terminal */
+:root[data-theme="light"] .kickoff-badge {
+  background: #f5f3ed;
+  border-color: #d8d4c8;
+  color: #14130f;
+}
+
+:root[data-theme="light"] .kickoff-badge__date {
+  background: #0d615a;
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .kickoff-badge__time,
+:root[data-theme="light"]
+  .kickoff-badge.is-result
+  .kickoff-badge__weekday.is-primary {
+  color: #14130f;
+}
+
+:root[data-theme="light"] .kickoff-badge__weekday,
+:root[data-theme="light"] .kickoff-badge.is-result .kickoff-badge__sub {
+  color: #5c5a52;
+}
+
+@media (forced-colors: active) {
+  .kickoff-badge {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .kickoff-badge__date {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
   }
 }
 

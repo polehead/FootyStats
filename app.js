@@ -687,8 +687,19 @@ const FootyTextScale = (function () {
         TEAM_LOGOS &&
         TEAM_LOGOS[teamName]) ||
       "";
+    const darkMode =
+      typeof TEAM_DARK_CRESTS !== "undefined" && TEAM_DARK_CRESTS
+        ? TEAM_DARK_CRESTS[teamName] || ""
+        : "";
+    const darkCls =
+      darkMode === "invert"
+        ? " is-dark-crest-invert"
+        : darkMode === "medallion"
+          ? " is-dark-crest-medallion"
+          : "";
     const fullClass =
-      className === "team-badge" ? "team-badge" : "team-badge " + className;
+      (className === "team-badge" ? "team-badge" : "team-badge " + className) +
+      darkCls;
     const fullFallbackClass =
       className === "team-badge"
         ? "team-badge-fallback"
@@ -703,6 +714,14 @@ const FootyTextScale = (function () {
     return `<span class="${esc(fullFallbackClass)}" aria-hidden="true">${esc(getTeamInitials(teamName))}</span>`;
   }
   const getTeamCrestHtml = getTeamBadgeHtml;
+
+  function getTeamColor(teamName) {
+    const c =
+      typeof TEAM_COLORS !== "undefined" && TEAM_COLORS
+        ? TEAM_COLORS[teamName]
+        : "";
+    return c && /^#[0-9a-fA-F]{6}$/.test(c) ? c : "";
+  }
 
   function getLeagueInitials(leagueName) {
     const base = String(leagueName || "")
@@ -6442,9 +6461,11 @@ const FootyTextScale = (function () {
       hasCustomScorelineCriteria() &&
       analyticsQualOnly &&
       met.totalHits === 0;
+    const clubColor = getTeamColor(name);
 
     return (
-      `<article class="team-block team-bento-card analytics-team-card mode-${modeCfg.mode}"` +
+      `<article class="team-block team-bento-card analytics-team-card mode-${modeCfg.mode}${clubColor ? " has-club-color" : ""}"` +
+      `${clubColor ? ` style="--club-color:${clubColor}"` : ""}` +
       ` data-team="${esc(name)}"` +
       ` data-league="${esc(lg || "")}"` +
       ` data-rate="${met.totalRate.toFixed(6)}"` +
@@ -7687,33 +7708,55 @@ const FootyTextScale = (function () {
       esc(item.matchId) +
       '">' +
       '<header class="spc-top">' +
+      '<div class="spc-cat-row">' +
       '<span class="spc-cat-badge is-' +
       cand.tone +
       '">' +
       esc(cand.badge) +
       "</span>" +
+      "</div>" +
+      '<div class="spc-meta-row">' +
       '<span class="spc-league">' +
       getLeagueCrestHtml(leg.league, "hot-pick-league-logo") +
       "<span>" +
       esc(leg.league) +
       "</span></span>" +
-      '<span class="spc-date">' +
-      esc(leg.date) +
-      (leg.time ? " · " + esc(leg.time) : "") +
-      "</span>" +
+      renderKickoffBadgeHtml(leg.date, leg.time || "", {
+        variant: "fixture",
+        extraClass: "spc-kickoff-badge",
+      }) +
+      "</div>" +
       "</header>" +
       '<div class="spc-matchup">' +
-      '<div class="spc-team is-home">' +
-      getTeamBadgeHtml(leg.home, "spc-team-crest") +
-      '<span class="spc-team-name">' +
-      esc(leg.home) +
-      "</span></div>" +
+      (() => {
+        const hc = getTeamColor(leg.home);
+        return (
+          '<div class="spc-team is-home' +
+          (hc ? " has-club-color" : "") +
+          '"' +
+          (hc ? ' style="--club-color:' + hc + '"' : "") +
+          ">" +
+          getTeamBadgeHtml(leg.home, "spc-team-crest") +
+          '<span class="spc-team-name">' +
+          esc(leg.home) +
+          "</span></div>"
+        );
+      })() +
       '<span class="spc-vs" aria-hidden="true">VS</span>' +
-      '<div class="spc-team is-away">' +
-      getTeamBadgeHtml(leg.away, "spc-team-crest") +
-      '<span class="spc-team-name">' +
-      esc(leg.away) +
-      "</span></div>" +
+      (() => {
+        const ac = getTeamColor(leg.away);
+        return (
+          '<div class="spc-team is-away' +
+          (ac ? " has-club-color" : "") +
+          '"' +
+          (ac ? ' style="--club-color:' + ac + '"' : "") +
+          ">" +
+          getTeamBadgeHtml(leg.away, "spc-team-crest") +
+          '<span class="spc-team-name">' +
+          esc(leg.away) +
+          "</span></div>"
+        );
+      })() +
       "</div>" +
       '<div class="hot-pick-recommendation spc-rec">' +
       '<div class="hot-pick-selection-title">' +
@@ -10109,29 +10152,41 @@ const FootyTextScale = (function () {
       // Top header row: League, Date, HC badge, Verdict Pill
       `<div class="result-match-header">` +
       `<div class="result-match-meta">` +
+      `${renderKickoffBadgeHtml(res.m[M.DATE], "", { variant: "result", extraClass: "result-kickoff-badge", title: fullDate })}` +
       `<span class="result-league-badge">${getLeagueCrestHtml(lgNameClean, "result-league-logo")}<span class="result-league-text">${esc(lgNameClean)}</span></span>` +
-      `<span class="result-match-date" title="${esc(fullDate)}">${esc(shortDate)}</span>` +
-      isHighConfBadge +
       `</div>` +
+      `<div class="result-header-bottom">` +
+      isHighConfBadge +
       `<div class="result-verdict-pill ${verdictClass}">` +
       `<span class="result-verdict-icon" aria-hidden="true">${verdictIcon}</span>` +
       `<span class="result-verdict-text">${verdictText}</span>` +
       `</div>` +
       `</div>` +
+      `</div>` +
       // Broadcast symmetric scoreboard (crest above team name)
       `<div class="result-scoreboard">` +
-      `<div class="result-team home">` +
-      homeCrestHtml +
-      `<span class="result-team-name">${esc(res.home)}</span>` +
-      `</div>` +
+      (() => {
+        const hc = getTeamColor(res.home);
+        return (
+          `<div class="result-team home${hc ? " has-club-color" : ""}"${hc ? ` style="--club-color:${hc}"` : ""}>` +
+          homeCrestHtml +
+          `<span class="result-team-name">${esc(res.home)}</span>` +
+          `</div>`
+        );
+      })() +
       `<div class="result-score-block">` +
       `<div class="result-ft-score">${res.fthg}–${res.ftag}</div>` +
       `<div class="result-ht-score">HT ${res.hthg}–${res.htag}</div>` +
       `</div>` +
-      `<div class="result-team away">` +
-      awayCrestHtml +
-      `<span class="result-team-name">${esc(res.away)}</span>` +
-      `</div>` +
+      (() => {
+        const ac = getTeamColor(res.away);
+        return (
+          `<div class="result-team away${ac ? " has-club-color" : ""}"${ac ? ` style="--club-color:${ac}"` : ""}>` +
+          awayCrestHtml +
+          `<span class="result-team-name">${esc(res.away)}</span>` +
+          `</div>`
+        );
+      })() +
       `</div>` +
       // Prediction calibration panel
       `<div class="result-pred-banner">` +
@@ -10489,20 +10544,248 @@ const FootyTextScale = (function () {
     return String(dStr);
   }
 
+  function renderKickoffBadgeHtml(dateStr, timeStr, opts) {
+    opts = opts || {};
+    var variant = opts.variant || "fixture";
+    var extraClass = opts.extraClass ? " " + opts.extraClass : "";
+    var rawDate = String(dateStr || "").trim();
+    var rawTime = String(timeStr || "").trim();
+
+    var y = 0,
+      m = 0,
+      day = 0;
+    var slash = rawDate.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+    var iso = rawDate.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (slash) {
+      day = parseInt(slash[1], 10);
+      m = parseInt(slash[2], 10);
+      y = parseInt(slash[3], 10);
+      if (y < 100) y += 2000;
+    } else if (iso) {
+      y = parseInt(iso[1], 10);
+      m = parseInt(iso[2], 10);
+      day = parseInt(iso[3], 10);
+    }
+
+    var d = y && m && day ? new Date(y, m - 1, day) : null;
+    if (!d || isNaN(d.getTime())) {
+      var fallbackTxt = rawDate + (rawTime ? " · " + rawTime : "");
+      return (
+        '<span class="kickoff-badge kickoff-badge--fallback' +
+        esc(extraClass) +
+        '">' +
+        esc(fallbackTxt || "TBD") +
+        "</span>"
+      );
+    }
+
+    var monthsShort = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+    var monthsFull = [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December",
+    ];
+    var weekdaysFull = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ];
+    var weekdaysShort = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    var dayNum = d.getDate();
+    var monShort = monthsShort[d.getMonth()];
+    var monFull = monthsFull[d.getMonth()];
+    var wkFull = weekdaysFull[d.getDay()];
+    var wkShort = weekdaysShort[d.getDay()];
+
+    var isoDate =
+      y +
+      "-" +
+      String(m).padStart(2, "0") +
+      "-" +
+      String(dayNum).padStart(2, "0");
+    var hasClock = /^\d{1,2}:\d{2}/.test(rawTime);
+    var dtAttr = hasClock ? isoDate + "T" + rawTime.slice(0, 5) : isoDate;
+    var ariaLabel =
+      wkFull + " " + dayNum + " " + monFull + (rawTime ? ", " + rawTime : "");
+
+    var cls = "kickoff-badge";
+    if (variant === "compact") cls += " is-compact";
+    else if (variant === "result") cls += " is-result";
+    cls += extraClass;
+
+    var infoHtml = "";
+    if (variant === "result") {
+      infoHtml =
+        '<span class="kickoff-badge__info">' +
+        '<span class="kickoff-badge__weekday is-primary">' +
+        esc(wkShort) +
+        "</span>" +
+        '<span class="kickoff-badge__sub">' +
+        esc(String(y)) +
+        "</span>" +
+        "</span>";
+    } else {
+      infoHtml =
+        '<span class="kickoff-badge__info">' +
+        '<span class="kickoff-badge__time">' +
+        esc(rawTime || "TBD") +
+        "</span>" +
+        '<span class="kickoff-badge__weekday">' +
+        esc(variant === "compact" ? wkShort : wkFull) +
+        "</span>" +
+        "</span>";
+    }
+
+    var titleAttr = opts.title ? ' title="' + esc(opts.title) + '"' : "";
+
+    return (
+      '<time class="' +
+      esc(cls) +
+      '" datetime="' +
+      esc(dtAttr) +
+      '" aria-label="' +
+      esc(ariaLabel) +
+      '"' +
+      titleAttr +
+      ">" +
+      '<span class="kickoff-badge__date" aria-hidden="true">' +
+      '<span class="kickoff-badge__day">' +
+      dayNum +
+      "</span>" +
+      '<span class="kickoff-badge__month">' +
+      monShort +
+      "</span>" +
+      "</span>" +
+      infoHtml +
+      "</time>"
+    );
+  }
+
+  var _cupTeamStatsCache = null;
+  function getCupTeamStats() {
+    if (_cupTeamStatsCache) return _cupTeamStatsCache;
+    var map = {};
+    var rows =
+      typeof FOOTYCUPS !== "undefined" &&
+      FOOTYCUPS &&
+      Array.isArray(FOOTYCUPS.results)
+        ? FOOTYCUPS.results
+        : [];
+    function ensure(name) {
+      if (!map[name]) {
+        map[name] = {
+          homeMatches: 0,
+          awayMatches: 0,
+          hW: 0,
+          hD: 0,
+          hL: 0,
+          hGF: 0,
+          hGA: 0,
+          aW: 0,
+          aD: 0,
+          aL: 0,
+          aGF: 0,
+          aGA: 0,
+        };
+      }
+      return map[name];
+    }
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r || !r.home || !r.away) continue;
+      var hg = Number(r.fthg);
+      var ag = Number(r.ftag);
+      if (isNaN(hg) || isNaN(ag)) continue;
+      var h = ensure(r.home);
+      var a = ensure(r.away);
+      h.homeMatches++;
+      h.hGF += hg;
+      h.hGA += ag;
+      a.awayMatches++;
+      a.aGF += ag;
+      a.aGA += hg;
+      if (hg > ag) {
+        h.hW++;
+        a.aL++;
+      } else if (hg < ag) {
+        h.hL++;
+        a.aW++;
+      } else {
+        h.hD++;
+        a.aD++;
+      }
+    }
+    _cupTeamStatsCache = map;
+    return map;
+  }
+
   function renderVenueFormHint(team, isHome) {
     var st = TEAM_STATS[team];
-    if (!st) return "";
-    var played = isHome ? st.homeMatches : st.awayMatches;
-    if (!played) return "";
-    var w = isHome ? st.hW : st.aW;
-    var d = isHome ? st.hD : st.aD;
-    var l = isHome ? st.hL : st.aL;
-    var gf = isHome ? st.hGF : st.aGF;
-    var ga = isHome ? st.hGA : st.aGA;
+    var played = st ? (isHome ? st.homeMatches : st.awayMatches) : 0;
+    var isCupFallback = false;
+    var useOverallCup = false;
+
+    if (!played) {
+      var cupSt = getCupTeamStats()[team];
+      if (!cupSt) return "";
+      var cupVenuePlayed = isHome ? cupSt.homeMatches : cupSt.awayMatches;
+      var cupTotalPlayed = cupSt.homeMatches + cupSt.awayMatches;
+      if (cupVenuePlayed > 0) {
+        st = cupSt;
+        played = cupVenuePlayed;
+        isCupFallback = true;
+      } else if (cupTotalPlayed > 0) {
+        st = cupSt;
+        played = cupTotalPlayed;
+        isCupFallback = true;
+        useOverallCup = true;
+      } else {
+        return "";
+      }
+    }
+
+    var w = useOverallCup ? st.hW + st.aW : isHome ? st.hW : st.aW;
+    var d = useOverallCup ? st.hD + st.aD : isHome ? st.hD : st.aD;
+    var l = useOverallCup ? st.hL + st.aL : isHome ? st.hL : st.aL;
+    var gf = useOverallCup ? st.hGF + st.aGF : isHome ? st.hGF : st.aGF;
+    var ga = useOverallCup ? st.hGA + st.aGA : isHome ? st.hGA : st.aGA;
     var winPct = Math.round((w / played) * 100);
     var avgGf = (gf / played).toFixed(2);
     var avgGa = (ga / played).toFixed(2);
-    var venueLabel = isHome ? "Home" : "Away";
+    var venueLabel = isCupFallback
+      ? useOverallCup
+        ? "Cup (" + played + "m)"
+        : "Cup " + (isHome ? "Home" : "Away") + " (" + played + "m)"
+      : isHome
+        ? "Home"
+        : "Away";
     var titleAttr =
       venueLabel +
       " record: " +
@@ -10517,7 +10800,9 @@ const FootyTextScale = (function () {
       avgGa +
       " GA";
     return (
-      '<span class="fixture-stats-hint" title="' +
+      '<span class="fixture-stats-hint' +
+      (isCupFallback ? " is-cup-fallback" : "") +
+      '" title="' +
       esc(titleAttr) +
       '"><strong>' +
       winPct +
@@ -11160,20 +11445,16 @@ const FootyTextScale = (function () {
 
     return (
       '<article class="fixture-card' +
+      (isCup ? " is-cup" : "") +
       (isStrongDraw ? " is-strong-draw" : "") +
       '">' +
       '<div class="fixture-header"' +
       (venueTitle ? ' title="Venue: ' + esc(venueTitle) + '"' : "") +
       ">" +
-      '<div class="fixture-date-chip">' +
-      "<span>" +
-      esc(formatFixtureDateShort(fix.date)) +
-      "</span>" +
-      '<span class="fixture-meta-sep" aria-hidden="true">&middot;</span>' +
-      '<span class="fixture-time-badge">' +
-      esc(fix.time || "TBD") +
-      "</span>" +
-      "</div>" +
+      renderKickoffBadgeHtml(fix.date, fix.time || "TBD", {
+        variant: "fixture",
+        extraClass: "fixture-kickoff-badge",
+      }) +
       (leagueChipHtml || metaTagsHtml
         ? '<div class="fixture-meta-tags">' +
           leagueChipHtml +
@@ -11183,23 +11464,41 @@ const FootyTextScale = (function () {
       "</div>" +
       '<div class="fixture-teams">' +
       '<div class="fixture-scoreboard-row">' +
-      '<div class="fixture-team home">' +
-      '<div class="fixture-team-row">' +
-      getTeamBadgeHtml(home, "fixture-team-badge") +
-      '<span class="fixture-team-name">' +
-      esc(home) +
-      "</span>" +
-      "</div>" +
-      "</div>" +
+      (() => {
+        const hc = getTeamColor(home);
+        return (
+          '<div class="fixture-team home' +
+          (hc ? " has-club-color" : "") +
+          '"' +
+          (hc ? ' style="--club-color:' + hc + '"' : "") +
+          ">" +
+          '<div class="fixture-team-row">' +
+          getTeamBadgeHtml(home, "fixture-team-badge") +
+          '<span class="fixture-team-name">' +
+          esc(home) +
+          "</span>" +
+          "</div>" +
+          "</div>"
+        );
+      })() +
       '<div class="fixture-vs" aria-hidden="true">VS</div>' +
-      '<div class="fixture-team away">' +
-      '<div class="fixture-team-row">' +
-      getTeamBadgeHtml(away, "fixture-team-badge") +
-      '<span class="fixture-team-name">' +
-      esc(away) +
-      "</span>" +
-      "</div>" +
-      "</div>" +
+      (() => {
+        const ac = getTeamColor(away);
+        return (
+          '<div class="fixture-team away' +
+          (ac ? " has-club-color" : "") +
+          '"' +
+          (ac ? ' style="--club-color:' + ac + '"' : "") +
+          ">" +
+          '<div class="fixture-team-row">' +
+          getTeamBadgeHtml(away, "fixture-team-badge") +
+          '<span class="fixture-team-name">' +
+          esc(away) +
+          "</span>" +
+          "</div>" +
+          "</div>"
+        );
+      })() +
       "</div>" +
       fixtureMetaRowHtml +
       "</div>" +
