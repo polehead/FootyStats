@@ -18517,6 +18517,67 @@ html[data-theme="light"],
   flex-shrink: 0;
 }
 
+/* Feed Synced KPI calendar-tile badge (harmonized with card's amber/gold accent) */
+.stat-kpi-val.is-html {
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  padding-top: 2px;
+  padding-bottom: 1px;
+}
+
+.kpi-sync-badge {
+  grid-template-columns: 34px auto;
+  gap: 9px;
+  padding: 2px 12px 2px 2px;
+  background: rgba(11, 17, 30, 0.72);
+  border-color: color-mix(in srgb, var(--kpi-accent, #facc15) 32%, transparent);
+  border-radius: 10px;
+}
+
+.kpi-sync-badge .kickoff-badge__date {
+  height: 34px;
+  border-radius: 8px;
+  background: var(--kpi-accent, #facc15);
+  color: #1a1400;
+}
+
+.kpi-sync-badge .kickoff-badge__day {
+  font-size: 0.86rem;
+}
+
+.kpi-sync-badge .kickoff-badge__month {
+  font-size: 0.58rem;
+}
+
+.kpi-sync-badge .kickoff-badge__time {
+  font-size: 0.92rem;
+  color: #f8fbff;
+}
+
+.kpi-sync-badge .kickoff-badge__weekday {
+  font-size: 0.66rem;
+  color: #9aa7bd;
+}
+
+:root[data-theme="light"] .kpi-sync-badge {
+  background: #f8f6f0;
+  border-color: color-mix(in srgb, var(--kpi-accent, #b45309) 34%, #d8d4c8);
+}
+
+:root[data-theme="light"] .kpi-sync-badge .kickoff-badge__date {
+  background: var(--kpi-accent, #b45309);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .kpi-sync-badge .kickoff-badge__time {
+  color: #14130f;
+}
+
+:root[data-theme="light"] .kpi-sync-badge .kickoff-badge__weekday {
+  color: #5c5a52;
+}
+
 /* Light Mode — Daylight Precision Terminal */
 :root[data-theme="light"] .stat-kpi-card,
 :root[data-theme="light"] .results-kpi-card {

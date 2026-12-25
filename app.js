@@ -5301,7 +5301,13 @@ const FootyTextScale = (function () {
     const extraCls = opts && opts.extraClass ? ` ${opts.extraClass}` : "";
     const titleAttr = opts && opts.title ? ` title="${esc(opts.title)}"` : "";
     const valCls =
-      opts && opts.compactValue ? "stat-kpi-val is-compact" : "stat-kpi-val";
+      opts && opts.valueHtml
+        ? "stat-kpi-val is-html"
+        : opts && opts.compactValue
+          ? "stat-kpi-val is-compact"
+          : "stat-kpi-val";
+    const valContent =
+      opts && opts.valueHtml ? opts.valueHtml : esc(String(opts.value));
     const metaHtml =
       opts && opts.meta ? `<div class="stat-kpi-meta">${opts.meta}</div>` : "";
     const hasPct =
@@ -5315,7 +5321,7 @@ const FootyTextScale = (function () {
     return (
       `<div class="stat-kpi-card accent-${esc(accent)}${extraCls}"${idAttr}${titleAttr}>` +
       `<div class="stat-kpi-label">${esc(opts.label)}</div>` +
-      `<div class="${valCls}">${esc(String(opts.value))}</div>` +
+      `<div class="${valCls}">${valContent}</div>` +
       metaHtml +
       barHtml +
       `</div>`
@@ -8686,15 +8692,22 @@ const FootyTextScale = (function () {
     const activeLeagueCount = new Set(filtered.map((fix) => fix.league)).size;
 
     // Stats strip — identical KPI card architecture for domestic & cup fixtures
-    const updatedDate =
-      sourceObj && sourceObj.updated
-        ? new Date(sourceObj.updated).toLocaleDateString(undefined, {
-            month: "short",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-          })
-        : "";
+    const updatedObj =
+      sourceObj && sourceObj.updated ? new Date(sourceObj.updated) : null;
+    const hasValidUpdated = updatedObj && !isNaN(updatedObj.getTime());
+    const syncBadgeHtml = hasValidUpdated
+      ? renderKickoffBadgeHtml(
+          String(updatedObj.getDate()).padStart(2, "0") +
+            "/" +
+            String(updatedObj.getMonth() + 1).padStart(2, "0") +
+            "/" +
+            updatedObj.getFullYear(),
+          String(updatedObj.getHours()).padStart(2, "0") +
+            ":" +
+            String(updatedObj.getMinutes()).padStart(2, "0"),
+          { variant: "fixture", extraClass: "kpi-sync-badge" },
+        )
+      : "";
 
     $stats.innerHTML =
       renderStatKpiCard({
@@ -8716,15 +8729,14 @@ const FootyTextScale = (function () {
           : `${baseFiltered.length.toLocaleString()} total in feed`,
         accent: "green",
       }) +
-      (updatedDate
+      (syncBadgeHtml
         ? renderStatKpiCard({
             label: "Feed Synced",
-            value: updatedDate,
+            valueHtml: syncBadgeHtml,
             meta: isCup
               ? '<span class="kpi-live-dot" aria-hidden="true"></span>Cup safeguard active'
               : "Latest fixtures snapshot",
             accent: "amber",
-            compactValue: true,
           })
         : "") +
       renderTodayToggleKpiCard({
