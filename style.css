@@ -18390,6 +18390,209 @@ html[data-theme="light"],
 }
 
 /* ═══════════════════════════════════════════════════════════════════
+   24d. Enhanced Glow-Rail KPI Cards (Fixtures, Cups, Results, Hot Picks, Analytics)
+   ═══════════════════════════════════════════════════════════════════ */
+.results-kpi-card {
+  --kpi-accent: var(--neon-cyan);
+}
+
+.results-kpi-card.accent-green {
+  --kpi-accent: var(--neon-green);
+}
+.results-kpi-card.accent-cyan {
+  --kpi-accent: var(--neon-cyan);
+}
+.results-kpi-card.accent-purple {
+  --kpi-accent: var(--neon-purple);
+}
+.results-kpi-card.accent-magenta {
+  --kpi-accent: var(--neon-magenta);
+}
+.results-kpi-card.accent-amber {
+  --kpi-accent: var(--neon-yellow);
+}
+.results-kpi-card.accent-blue {
+  --kpi-accent: var(--neon-blue);
+}
+
+.stat-kpi-card,
+.results-kpi-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--kpi-accent) 24%, transparent);
+  background:
+    radial-gradient(
+      120% 90% at 0 0,
+      color-mix(in srgb, var(--kpi-accent) 16%, transparent),
+      transparent 65%
+    ),
+    #0f1524;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.stat-kpi-card::before,
+.results-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--kpi-accent);
+  box-shadow: 0 0 16px 2px var(--kpi-accent);
+  pointer-events: none;
+}
+
+.stat-kpi-card:hover,
+.results-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--kpi-accent) 44%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 22px rgba(0, 0, 0, 0.38);
+}
+
+.stat-kpi-val {
+  font-size: 1.8rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.stat-kpi-val.is-compact {
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.results-kpi-val {
+  font-size: 1.85rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Toggle KPI cards: title left, switch track right, full accent border when active */
+.stat-kpi-toggle-row {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+
+.stat-kpi-toggle-title {
+  font-size: 1.04rem;
+}
+
+.stat-kpi-toggle:has(input:checked),
+.stat-kpi-toggle.coupon-toggle:has(input:checked),
+.stat-kpi-toggle.draw-toggle:has(input:checked) {
+  border-color: var(--kpi-accent);
+  background:
+    radial-gradient(
+      125% 95% at 0 0,
+      color-mix(in srgb, var(--kpi-accent) 24%, transparent),
+      transparent 68%
+    ),
+    #10182b;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 18px -4px color-mix(in srgb, var(--kpi-accent) 48%, transparent),
+    0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+/* Cup safeguard glowing green live dot (Cup Fixtures page only) */
+.kpi-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  flex-shrink: 0;
+}
+
+/* Light Mode — Daylight Precision Terminal */
+:root[data-theme="light"] .stat-kpi-card,
+:root[data-theme="light"] .results-kpi-card {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--kpi-accent) 28%, #d8d4c8);
+  background:
+    radial-gradient(
+      120% 90% at 0 0,
+      color-mix(in srgb, var(--kpi-accent) 9%, transparent),
+      transparent 65%
+    ),
+    #ffffff;
+  box-shadow: 0 2px 10px rgba(20, 19, 15, 0.05);
+}
+
+:root[data-theme="light"] .stat-kpi-card::before,
+:root[data-theme="light"] .results-kpi-card::before {
+  box-shadow: none;
+  opacity: 0.9;
+}
+
+:root[data-theme="light"] .stat-kpi-card:hover,
+:root[data-theme="light"] .results-kpi-card:hover {
+  border-color: color-mix(in srgb, var(--kpi-accent) 52%, #c9c4b5);
+  box-shadow: 0 6px 16px rgba(20, 19, 15, 0.09);
+}
+
+:root[data-theme="light"] .stat-kpi-toggle:has(input:checked),
+:root[data-theme="light"] .stat-kpi-toggle.coupon-toggle:has(input:checked),
+:root[data-theme="light"] .stat-kpi-toggle.draw-toggle:has(input:checked) {
+  border-color: var(--kpi-accent);
+  background:
+    radial-gradient(
+      125% 95% at 0 0,
+      color-mix(in srgb, var(--kpi-accent) 14%, transparent),
+      transparent 68%
+    ),
+    #ffffff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--kpi-accent) 18%, transparent);
+}
+
+:root[data-theme="light"] .kpi-live-dot {
+  background: #15803d;
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.18);
+}
+
+@media (max-width: 900px) {
+  .stat-kpi-val,
+  .results-kpi-val {
+    font-size: 1.5rem;
+  }
+
+  .stat-kpi-val.is-compact {
+    font-size: 1.02rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .stat-kpi-card::before,
+  .results-kpi-card::before {
+    display: none;
+  }
+
+  .stat-kpi-card,
+  .results-kpi-card {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .kpi-live-dot {
+    background: CanvasText;
+    box-shadow: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
    25. Accessibility & Compatibility — Reduced Motion Support
    ═══════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {

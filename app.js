@@ -5360,7 +5360,7 @@ const FootyTextScale = (function () {
       ? "Highlight &amp; filter cup ties with 90m Draw % &ge; 25% and balanced 26/27 xG/xGA"
       : "Highlight &amp; filter fixtures with Draw % &ge; 25% and balanced 26/27 xG/xGA";
     return (
-      `<label class="stat-kpi-card stat-kpi-toggle draw-toggle accent-amber" for="filter-draw-only" title="${titleTip}">` +
+      `<label class="stat-kpi-card stat-kpi-toggle draw-toggle accent-blue" for="filter-draw-only" title="${titleTip}">` +
       `<input type="checkbox" role="switch" id="filter-draw-only"${checked ? " checked" : ""}>` +
       `<span class="stat-kpi-label">Model Signal</span>` +
       `<span class="stat-kpi-toggle-row">` +
@@ -8720,7 +8720,9 @@ const FootyTextScale = (function () {
         ? renderStatKpiCard({
             label: "Feed Synced",
             value: updatedDate,
-            meta: isCup ? "Cup safeguard active" : "Latest fixtures snapshot",
+            meta: isCup
+              ? '<span class="kpi-live-dot" aria-hidden="true"></span>Cup safeguard active'
+              : "Latest fixtures snapshot",
             accent: "amber",
             compactValue: true,
           })
@@ -9746,18 +9748,18 @@ const FootyTextScale = (function () {
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill green" style="width:${Math.min(100, Math.max(5, accPct))}%"></div></div>` +
       `</div>` +
       // KPI 2: High Confidence Accuracy
-      `<div class="results-kpi-card accent-cyan">` +
+      `<div class="results-kpi-card accent-amber">` +
       `<div class="results-kpi-label">High-Confidence Picks (≥50%)</div>` +
       `<div class="results-kpi-val">${hcPct}%</div>` +
       `<div class="results-kpi-meta"><span class="kpi-count">${hcHits} ${hcHits === 1 ? "Hit" : "Hits"}</span> / ${hcMatches.length} Qualified</div>` +
-      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill cyan" style="width:${Math.min(100, Math.max(5, hcPct))}%"></div></div>` +
+      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill amber" style="width:${Math.min(100, Math.max(5, hcPct))}%"></div></div>` +
       `</div>` +
       // KPI 3: 10+ Corners Hit Rate
-      `<div class="results-kpi-card accent-amber">` +
+      `<div class="results-kpi-card accent-cyan">` +
       `<div class="results-kpi-label">10+ Corners Hit Rate</div>` +
       `<div class="results-kpi-val">${c10Pct}%</div>` +
       `<div class="results-kpi-meta"><span class="kpi-count">${c10Hits} ${c10Hits === 1 ? "Hit" : "Hits"}</span> / ${c10Picks.length} Qualified (≥50%)</div>` +
-      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill amber" style="width:${Math.min(100, Math.max(5, c10Pct))}%"></div></div>` +
+      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill cyan" style="width:${Math.min(100, Math.max(5, c10Pct))}%"></div></div>` +
       `</div>` +
       // KPI 4: 1st Half Goal Hit Rate
       `<div class="results-kpi-card accent-purple">` +
