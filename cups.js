@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-24T22:23:57Z",
+  "updated": "2026-12-25T02:18:51Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -3146,6 +3146,19 @@ var FOOTYCUPS = {
       "inj": {
         "h": 0,
         "a": 3
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 36.0,
+        "pd": 24.9,
+        "pa": 39.0,
+        "xhg": 1.48,
+        "xag": 1.52,
+        "o25": 56.8,
+        "btts": 57.9,
+        "c95": 50.4,
+        "score": "1-1",
+        "conf": 0.39
       }
     },
     {
