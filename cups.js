@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-25T02:18:51Z",
+  "updated": "2026-12-25T16:24:40Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -2730,6 +2730,75 @@ var FOOTYCUPS = {
       "div": "FRC",
       "league": "Coupe de France",
       "is_cup": true,
+      "date": "08/01/2027",
+      "time": "19:45",
+      "home": "Nimes",
+      "away": "Montpellier",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "Lower Tier (Hist)",
+      "away_tier_label": "Ligue 2",
+      "odds": null,
+      "event_id": 657461,
+      "round": 6,
+      "round_name": "Round of 32",
+      "venue": "Stade des Costieres",
+      "api_h2h": {
+        "n": 11,
+        "w": 3,
+        "d": 5,
+        "l": 3,
+        "m": [
+          [
+            "14/03/2021",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "04/10/2020",
+            0,
+            0,
+            1,
+            "W"
+          ],
+          [
+            "25/09/2019",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "03/02/2019",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "30/09/2018",
+            0,
+            3,
+            0,
+            "L"
+          ],
+          [
+            "10/04/2009",
+            1,
+            2,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 1.64
+      }
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
       "date": "09/01/2027",
       "time": "13:00",
       "home": "Aviron Bayonnais FC",
@@ -2923,24 +2992,6 @@ var FOOTYCUPS = {
       "is_cup": true,
       "date": "09/01/2027",
       "time": "13:00",
-      "home": "Lens",
-      "away": "Auxerre",
-      "home_tier": 1,
-      "away_tier": 1,
-      "home_tier_label": "Ligue 1",
-      "away_tier_label": "Ligue 1",
-      "odds": null,
-      "event_id": 657467,
-      "round": 6,
-      "round_name": "Round of 32",
-      "venue": "Stade Bollaert-Delelis"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "09/01/2027",
-      "time": "13:00",
       "home": "Les Ulis",
       "away": "Lorient",
       "home_tier": 4,
@@ -2969,75 +3020,6 @@ var FOOTYCUPS = {
       "round": 6,
       "round_name": "Round of 32",
       "venue": "Decathlon Arena - Stade Pierre Mauroy"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "09/01/2027",
-      "time": "13:00",
-      "home": "Nimes",
-      "away": "Montpellier",
-      "home_tier": 3,
-      "away_tier": 2,
-      "home_tier_label": "Lower Tier (Hist)",
-      "away_tier_label": "Ligue 2",
-      "odds": null,
-      "event_id": 657461,
-      "round": 6,
-      "round_name": "Round of 32",
-      "venue": "Stade des Costieres",
-      "api_h2h": {
-        "n": 11,
-        "w": 3,
-        "d": 5,
-        "l": 3,
-        "m": [
-          [
-            "14/03/2021",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "04/10/2020",
-            0,
-            0,
-            1,
-            "W"
-          ],
-          [
-            "25/09/2019",
-            0,
-            1,
-            0,
-            "L"
-          ],
-          [
-            "03/02/2019",
-            1,
-            1,
-            1,
-            "D"
-          ],
-          [
-            "30/09/2018",
-            0,
-            3,
-            0,
-            "L"
-          ],
-          [
-            "10/04/2009",
-            1,
-            2,
-            1,
-            "W"
-          ]
-        ],
-        "ag": 1.64
-      }
     },
     {
       "div": "FRC",
@@ -3081,23 +3063,6 @@ var FOOTYCUPS = {
       "is_cup": true,
       "date": "09/01/2027",
       "time": "13:00",
-      "home": "St Pryvé St Hilaire FC",
-      "away": "Sochaux",
-      "home_tier": 4,
-      "away_tier": 2,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Ligue 2",
-      "odds": null,
-      "event_id": 657454,
-      "round": 6,
-      "round_name": "Round of 32"
-    },
-    {
-      "div": "FRC",
-      "league": "Coupe de France",
-      "is_cup": true,
-      "date": "09/01/2027",
-      "time": "13:00",
       "home": "Strasbourg",
       "away": "Le Havre",
       "home_tier": 1,
@@ -3124,6 +3089,59 @@ var FOOTYCUPS = {
       "away_tier_label": "Ligue 1",
       "odds": null,
       "event_id": 657462,
+      "round": 6,
+      "round_name": "Round of 32"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "09/01/2027",
+      "time": "17:00",
+      "home": "Lens",
+      "away": "Auxerre",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Ligue 1",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 657467,
+      "round": 6,
+      "round_name": "Round of 32",
+      "venue": "Stade Bollaert-Delelis"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "10/01/2027",
+      "time": "14:00",
+      "home": "Lorient",
+      "away": "Les Ulis",
+      "home_tier": 1,
+      "away_tier": 4,
+      "home_tier_label": "Ligue 1",
+      "away_tier_label": "Lower Tier",
+      "odds": null,
+      "event_id": 657565,
+      "round": 6,
+      "round_name": "Round of 32",
+      "venue": "Stade Yves Allainmat-Le Moustoir"
+    },
+    {
+      "div": "FRC",
+      "league": "Coupe de France",
+      "is_cup": true,
+      "date": "10/01/2027",
+      "time": "14:00",
+      "home": "St Pryvé St Hilaire FC",
+      "away": "Sochaux",
+      "home_tier": 4,
+      "away_tier": 2,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Ligue 2",
+      "odds": null,
+      "event_id": 657454,
       "round": 6,
       "round_name": "Round of 32"
     },
@@ -37324,14 +37342,18 @@ var FOOTYCUPS = {
       "home_tier_label": "Super Lig",
       "away_tier_label": "Super Lig",
       "fthg": 0,
-      "ftag": 1,
-      "ftr": "A",
+      "ftag": 0,
+      "ftr": "D",
       "hthg": 0,
       "htag": 0,
       "hc": 0,
       "ac": 0,
       "tc": 0,
-      "round_name": "Round 5"
+      "round_name": "Round 5",
+      "et": {
+        "h": 0,
+        "a": 1
+      }
     },
     {
       "event_id": 656676,
