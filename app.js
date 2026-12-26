@@ -5367,29 +5367,30 @@ const FootyTextScale = (function () {
         : opts && opts.checked
           ? "today"
           : "all";
+    const allCount =
+      opts && typeof opts.allCount === "number" ? opts.allCount : null;
     const todayCount =
       opts && typeof opts.todayCount === "number" ? opts.todayCount : null;
     const next3Count =
       opts && typeof opts.next3Count === "number" ? opts.next3Count : null;
     const accent = isCoupon ? "blue" : "purple";
     const extraCls =
-      (isCoupon ? " coupon-toggle" : "") +
-      (mode !== "all" ? " is-active" : "");
+      (isCoupon ? " coupon-toggle" : "") + (mode !== "all" ? " is-active" : "");
     const statusTxt =
       mode === "today"
         ? "Today Only"
         : mode === "3d"
           ? "Next 3 Days"
-          : "All Upcoming";
+          : "All Upcoming Fixtures";
     let countMeta = "Filter upcoming slate";
     if (mode === "today" && todayCount !== null) {
-      countMeta = `<span class="kpi-count">${todayCount}</span> ${todayCount === 1 ? "match" : "matches"} today`;
+      countMeta = `<span class="kpi-count">${todayCount.toLocaleString()}</span> Matches`;
     } else if (mode === "3d" && next3Count !== null) {
-      countMeta = `<span class="kpi-count">${next3Count}</span> ${next3Count === 1 ? "match" : "matches"} in 3d`;
-    } else if (todayCount !== null && next3Count !== null) {
-      countMeta = `<span class="kpi-count">${todayCount}</span> today &middot; <span class="kpi-count">${next3Count}</span> in 3d`;
+      countMeta = `<span class="kpi-count">${next3Count.toLocaleString()}</span> Matches`;
+    } else if (allCount !== null) {
+      countMeta = `<span class="kpi-count">${allCount.toLocaleString()}</span> Matches`;
     } else if (todayCount !== null) {
-      countMeta = `<span class="kpi-count">${todayCount}</span> ${todayCount === 1 ? "match" : "matches"} today`;
+      countMeta = `<span class="kpi-count">${todayCount.toLocaleString()}</span> Matches`;
     }
     return (
       `<div class="stat-kpi-card stat-kpi-toggle stat-kpi-date-filter accent-${accent}${extraCls}" title="Filter matches by date window (All, Today, or Next 3 Days)">` +
@@ -8380,6 +8381,7 @@ const FootyTextScale = (function () {
       renderTodayToggleKpiCard({
         isCoupon: true,
         mode: fDateWindow,
+        allCount: cache.items.length,
         todayCount: couponTodayCount,
         next3Count: couponNext3Count,
       });
@@ -8823,6 +8825,7 @@ const FootyTextScale = (function () {
       renderTodayToggleKpiCard({
         isCoupon: false,
         mode: fDateWindow,
+        allCount: activePool.length,
         todayCount: todayMatchCount,
         next3Count: next3MatchCount,
       }) +
