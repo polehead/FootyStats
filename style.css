@@ -18490,7 +18490,8 @@ html[data-theme="light"],
 
 .stat-kpi-toggle:has(input:checked),
 .stat-kpi-toggle.coupon-toggle:has(input:checked),
-.stat-kpi-toggle.draw-toggle:has(input:checked) {
+.stat-kpi-toggle.draw-toggle:has(input:checked),
+.stat-kpi-date-filter.is-active {
   border-color: var(--kpi-accent);
   background:
     radial-gradient(
@@ -18503,6 +18504,94 @@ html[data-theme="light"],
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 0 18px -4px color-mix(in srgb, var(--kpi-accent) 48%, transparent),
     0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+.stat-kpi-date-filter {
+  cursor: default;
+}
+
+.stat-kpi-date-filter.is-active .stat-kpi-toggle-state {
+  color: var(--kpi-val-color);
+}
+
+.kpi-seg-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(7, 11, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  width: 100%;
+}
+
+.kpi-seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9aa7bd;
+  font-family: var(--font-metrics);
+  font-size: max(0.7rem, var(--fs-floor));
+  font-weight: 700;
+  padding: 5px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.kpi-seg-btn:hover {
+  color: #f3f7fc;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.kpi-seg-btn.is-active {
+  background: color-mix(in srgb, var(--kpi-accent) 22%, #0e1628);
+  border-color: color-mix(in srgb, var(--kpi-accent) 60%, transparent);
+  color: #ffffff;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--kpi-accent) 32%, transparent);
+}
+
+.kpi-seg-btn:focus-visible {
+  outline: 2px solid var(--kpi-accent);
+  outline-offset: 1px;
+}
+
+:root[data-theme="light"] .kpi-seg-group {
+  background: #f3f1eb;
+  border-color: #d8d4c8;
+}
+
+:root[data-theme="light"] .kpi-seg-btn {
+  color: #5c5a52;
+}
+
+:root[data-theme="light"] .kpi-seg-btn:hover {
+  color: #14130f;
+  background: rgba(20, 19, 15, 0.05);
+}
+
+:root[data-theme="light"] .kpi-seg-btn.is-active {
+  background: var(--kpi-accent);
+  border-color: var(--kpi-accent);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .stat-kpi-date-filter.is-active {
+  border-color: var(--kpi-accent);
+  background:
+    radial-gradient(
+      125% 95% at 0 0,
+      color-mix(in srgb, var(--kpi-accent) 14%, transparent),
+      transparent 68%
+    ),
+    #ffffff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--kpi-accent) 18%, transparent);
 }
 
 /* Cup safeguard glowing green live dot (Cup Fixtures page only) */

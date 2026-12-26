@@ -776,8 +776,38 @@ const FootyTextScale = (function () {
   let fHtAway = null; // null = any, number = exact HT away goals
   let fFtHome = null; // null = any, number = exact FT home goals
   let fFtAway = null; // null = any, number = exact FT away goals
-  let fTodayOnly = false; // filter fixtures to today only
+  let fTodayOnly = false; // legacy boolean synced with fDateWindow === "today"
+  let fDateWindow = "all"; // "all" | "today" | "3d" (today + next 3 days)
   let fDrawOnly = false; // filter fixtures to strong draw / draw watch potential
+
+  function formatLocalDDMMYYYY(d) {
+    return (
+      String(d.getDate()).padStart(2, "0") +
+      "/" +
+      String(d.getMonth() + 1).padStart(2, "0") +
+      "/" +
+      d.getFullYear()
+    );
+  }
+
+  function getFixtureDateWindowSet(daysAhead, refDate) {
+    const base = refDate ? new Date(refDate) : new Date();
+    base.setHours(0, 0, 0, 0);
+    const set = new Set();
+    for (let i = 0; i <= daysAhead; i++) {
+      const d = new Date(base);
+      d.setDate(base.getDate() + i);
+      set.add(formatLocalDDMMYYYY(d));
+    }
+    return set;
+  }
+
+  function matchesFixtureDateWindow(dateStr, mode, refDate) {
+    if (!mode || mode === "all") return true;
+    const days = mode === "today" ? 0 : mode === "3d" ? 3 : null;
+    if (days === null) return true;
+    return getFixtureDateWindowSet(days, refDate).has(String(dateStr || ""));
+  }
   let todayGroupBy = (function () {
     try {
       const saved = localStorage.getItem("footystats_today_group_by");
@@ -4579,6 +4609,7 @@ const FootyTextScale = (function () {
       fFtHome = null;
       fFtAway = null;
       fTodayOnly = false;
+      fDateWindow = "all";
       fDrawOnly = false;
       analyticsSort = "pct";
       analyticsQualOnly = false;
@@ -5330,27 +5361,61 @@ const FootyTextScale = (function () {
 
   function renderTodayToggleKpiCard(opts) {
     const isCoupon = Boolean(opts && opts.isCoupon);
-    const checked = Boolean(opts && opts.checked);
+    const mode =
+      opts && (opts.mode === "today" || opts.mode === "3d")
+        ? opts.mode
+        : opts && opts.checked
+          ? "today"
+          : "all";
     const todayCount =
       opts && typeof opts.todayCount === "number" ? opts.todayCount : null;
+    const next3Count =
+      opts && typeof opts.next3Count === "number" ? opts.next3Count : null;
     const accent = isCoupon ? "blue" : "purple";
-    const extraCls = isCoupon ? " coupon-toggle" : "";
-    const statusTxt = checked ? "Active \u00b7 Today" : "All Upcoming";
-    const countMeta =
-      todayCount !== null
-        ? `<span class="kpi-count">${todayCount}</span> ${todayCount === 1 ? "match" : "matches"} today`
-        : "Filter by today\u2019s slate";
+    const extraCls =
+      (isCoupon ? " coupon-toggle" : "") +
+      (mode !== "all" ? " is-active" : "");
+    const statusTxt =
+      mode === "today"
+        ? "Today Only"
+        : mode === "3d"
+          ? "Next 3 Days"
+          : "All Upcoming";
+    let countMeta = "Filter upcoming slate";
+    if (mode === "today" && todayCount !== null) {
+      countMeta = `<span class="kpi-count">${todayCount}</span> ${todayCount === 1 ? "match" : "matches"} today`;
+    } else if (mode === "3d" && next3Count !== null) {
+      countMeta = `<span class="kpi-count">${next3Count}</span> ${next3Count === 1 ? "match" : "matches"} in 3d`;
+    } else if (todayCount !== null && next3Count !== null) {
+      countMeta = `<span class="kpi-count">${todayCount}</span> today &middot; <span class="kpi-count">${next3Count}</span> in 3d`;
+    } else if (todayCount !== null) {
+      countMeta = `<span class="kpi-count">${todayCount}</span> ${todayCount === 1 ? "match" : "matches"} today`;
+    }
     return (
-      `<label class="stat-kpi-card stat-kpi-toggle accent-${accent}${extraCls}" for="filter-today-only" title="Show only today&#39;s matches">` +
-      `<input type="checkbox" role="switch" id="filter-today-only"${checked ? " checked" : ""}>` +
+      `<div class="stat-kpi-card stat-kpi-toggle stat-kpi-date-filter accent-${accent}${extraCls}" title="Filter matches by date window (All, Today, or Next 3 Days)">` +
       `<span class="stat-kpi-label">Match Filter</span>` +
-      `<span class="stat-kpi-toggle-row">` +
-      `<span class="today-toggle-track" aria-hidden="true"></span>` +
-      `<span class="stat-kpi-toggle-title">Today Only</span>` +
-      `</span>` +
+      `<div class="kpi-seg-group" role="group" aria-label="Match date filter">` +
+      `<button type="button" class="kpi-seg-btn${mode === "all" ? " is-active" : ""}" data-date-window="all" aria-pressed="${mode === "all" ? "true" : "false"}">All</button>` +
+      `<button type="button" class="kpi-seg-btn${mode === "today" ? " is-active" : ""}" data-date-window="today" aria-pressed="${mode === "today" ? "true" : "false"}">Today</button>` +
+      `<button type="button" class="kpi-seg-btn${mode === "3d" ? " is-active" : ""}" data-date-window="3d" aria-pressed="${mode === "3d" ? "true" : "false"}">3 Days</button>` +
+      `</div>` +
       `<span class="stat-kpi-meta"><span class="stat-kpi-toggle-state">${esc(statusTxt)}</span> &middot; ${countMeta}</span>` +
-      `</label>`
+      `</div>`
     );
+  }
+
+  function bindDateWindowKpiEvents() {
+    document
+      .querySelectorAll(".kpi-seg-btn[data-date-window]")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("data-date-window") || "all";
+          if (next === fDateWindow) return;
+          fDateWindow = next;
+          fTodayOnly = fDateWindow === "today";
+          render();
+        });
+      });
   }
 
   function renderDrawToggleKpiCard(opts) {
@@ -7848,11 +7913,12 @@ const FootyTextScale = (function () {
   }
 
   function renderCouponStandoutsInnerHtml(cache) {
-    var baseItems = fTodayOnly
-      ? cache.items.filter(function (it) {
-          return it.isToday;
-        })
-      : cache.items;
+    var baseItems =
+      fDateWindow !== "all"
+        ? cache.items.filter(function (it) {
+            return matchesFixtureDateWindow(it.fix.date, fDateWindow);
+          })
+        : cache.items;
 
     var compList = Array.from(
       new Set(
@@ -8265,6 +8331,9 @@ const FootyTextScale = (function () {
     var couponTodayCount = cache.items.filter(function (it) {
       return it.isToday;
     }).length;
+    var couponNext3Count = cache.items.filter(function (it) {
+      return matchesFixtureDateWindow(it.fix.date, "3d");
+    }).length;
     var metrics = computeCouponAccumulator();
     var legsCount = COUPON_SLIP.length;
 
@@ -8310,17 +8379,12 @@ const FootyTextScale = (function () {
       }) +
       renderTodayToggleKpiCard({
         isCoupon: true,
-        checked: fTodayOnly,
+        mode: fDateWindow,
         todayCount: couponTodayCount,
+        next3Count: couponNext3Count,
       });
 
-    var cb = document.getElementById("filter-today-only");
-    if (cb) {
-      cb.addEventListener("change", function () {
-        fTodayOnly = cb.checked;
-        render();
-      });
-    }
+    bindDateWindowKpiEvents();
 
     $main.innerHTML =
       '<div class="coupon-container">' +
@@ -8598,12 +8662,19 @@ const FootyTextScale = (function () {
       return true;
     });
 
+    const next3Set = getFixtureDateWindowSet(3, _now);
+    const matchesWin = (fix) =>
+      fDateWindow === "all"
+        ? true
+        : fDateWindow === "today"
+          ? fix.date === _todayStr
+          : next3Set.has(fix.date);
+
     let drawStrongCount = 0;
     let drawTotalCount = 0;
     if (drawSigByFix) {
-      const scopeForCounts = fTodayOnly
-        ? baseFiltered.filter((fix) => fix.date === _todayStr)
-        : baseFiltered;
+      const scopeForCounts =
+        fDateWindow !== "all" ? baseFiltered.filter(matchesWin) : baseFiltered;
       scopeForCounts.forEach((fix) => {
         const sig = drawSigByFix.get(fix);
         if (sig) {
@@ -8620,8 +8691,15 @@ const FootyTextScale = (function () {
 
     const todayList = activePool.filter((fix) => fix.date === _todayStr);
     const todayMatchCount = todayList.length;
+    const next3List = activePool.filter((fix) => next3Set.has(fix.date));
+    const next3MatchCount = next3List.length;
 
-    const filtered = fTodayOnly ? todayList : activePool;
+    const filtered =
+      fDateWindow === "today"
+        ? todayList
+        : fDateWindow === "3d"
+          ? next3List
+          : activePool;
 
     // For Upcoming Fixtures (non-cup), show the grouped Today's Fixtures panel
     // at top while always keeping complete league sections in view below—even
@@ -8641,7 +8719,7 @@ const FootyTextScale = (function () {
         if (!lgName) return;
         allFeedLeaguesSet.add(lgName);
         if (fDrawOnly && drawSigByFix && !drawSigByFix.has(fix)) return;
-        if (fTodayOnly && fix.date !== _todayStr) return;
+        if (!matchesWin(fix)) return;
         leagueCountsMap[lgName] = (leagueCountsMap[lgName] || 0) + 1;
         allLeaguesFilteredTotal++;
       });
@@ -8654,7 +8732,7 @@ const FootyTextScale = (function () {
         allLeaguesFilteredTotal,
         fLeague,
         filtered.length,
-        fTodayOnly,
+        fDateWindow !== "all",
         fDrawOnly,
       );
     }
@@ -8666,7 +8744,7 @@ const FootyTextScale = (function () {
     if (isCup) {
       rawFixtures.forEach((fix) => {
         if (fDrawOnly && drawSigByFix && !drawSigByFix.has(fix)) return;
-        if (fTodayOnly && fix.date !== _todayStr) return;
+        if (!matchesWin(fix)) return;
         const k = fix.league || "";
         if (!k) return;
         cupUpcomingCounts[k] = (cupUpcomingCounts[k] || 0) + 1;
@@ -8724,9 +8802,12 @@ const FootyTextScale = (function () {
       renderStatKpiCard({
         label: isCup ? "Upcoming Cup Ties" : "Upcoming Fixtures",
         value: filtered.length.toLocaleString(),
-        meta: fTodayOnly
-          ? "Filtered to today"
-          : `${baseFiltered.length.toLocaleString()} total in feed`,
+        meta:
+          fDateWindow === "today"
+            ? "Filtered to today"
+            : fDateWindow === "3d"
+              ? "Filtered to next 3 days"
+              : `${baseFiltered.length.toLocaleString()} total in feed`,
         accent: "green",
       }) +
       (syncBadgeHtml
@@ -8741,8 +8822,9 @@ const FootyTextScale = (function () {
         : "") +
       renderTodayToggleKpiCard({
         isCoupon: false,
-        checked: fTodayOnly,
+        mode: fDateWindow,
         todayCount: todayMatchCount,
+        next3Count: next3MatchCount,
       }) +
       renderDrawToggleKpiCard({
         checked: fDrawOnly,
@@ -8751,14 +8833,8 @@ const FootyTextScale = (function () {
         isCup: isCup,
       });
 
-    // Re-bind the Today Only & Draw Potential checkboxes after each render
-    const $todayCb = document.getElementById("filter-today-only");
-    if ($todayCb) {
-      $todayCb.addEventListener("change", () => {
-        fTodayOnly = $todayCb.checked;
-        render();
-      });
-    }
+    // Re-bind the Match Filter segmented buttons & Draw Potential checkbox after each render
+    bindDateWindowKpiEvents();
     const $drawCb = document.getElementById("filter-draw-only");
     if ($drawCb) {
       $drawCb.addEventListener("change", () => {
@@ -8842,9 +8918,11 @@ const FootyTextScale = (function () {
         fixturesLeagueBarHtml +
         (fDrawOnly
           ? `<div class="empty-state"><h2>No draw potential matches</h2><p>No ${isCup ? "cup ties" : "fixtures"} match the Draw Potential criteria (${isCup ? "90m " : ""}Draw % &ge; 25% with similar 26/27 xG &amp; xGA) in the current filters.</p>${resetLeagueBtnHtml}</div>`
-          : fTodayOnly
+          : fDateWindow === "today"
             ? `<div class="empty-state"><h2>No fixtures today</h2><p>There are no matches scheduled for today in the current filters.</p>${resetLeagueBtnHtml}</div>`
-            : `<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the competition filter.</p>${resetLeagueBtnHtml}</div>`);
+            : fDateWindow === "3d"
+              ? `<div class="empty-state"><h2>No fixtures in the next 3 days</h2><p>There are no matches scheduled within the next 3 days in the current filters.</p>${resetLeagueBtnHtml}</div>`
+              : `<div class="empty-state"><h2>No fixtures match filters</h2><p>Try resetting the competition filter.</p>${resetLeagueBtnHtml}</div>`);
       bindFixturesLeagueBarEvents();
       if (isCup) bindCupSubNavEvents();
       return;
@@ -8864,9 +8942,12 @@ const FootyTextScale = (function () {
         renderTodayFixturesSection(todayList, todayDateLabel, isMobile),
       );
       if (leaguesOrder.length > 0) {
-        const dividerLabel = fTodayOnly
-          ? "Today&rsquo;s Fixtures by League"
-          : "All League Fixtures";
+        const dividerLabel =
+          fDateWindow === "today"
+            ? "Today&rsquo;s Fixtures by League"
+            : fDateWindow === "3d"
+              ? "Next 3 Days by League"
+              : "All League Fixtures";
         parts.push(
           `<div class="upcoming-section-divider">` +
             `<h2 class="upcoming-divider-title">${dividerLabel}</h2>` +
