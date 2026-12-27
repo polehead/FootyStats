@@ -2217,9 +2217,7 @@ const FootyTextScale = (function () {
 
   // Fixture injury tooltip: headcount + key starters out + fresh suspensions (Stage 3 weighted context)
   function injTooltip(inj, side, count) {
-    var parts = [
-      count + " unavailable player" + (count === 1 ? "" : "s"),
-    ];
+    var parts = [count + " unavailable player" + (count === 1 ? "" : "s")];
     var key = inj && inj["ko_" + side];
     if (key && key.length) parts.push("Key starters out: " + key.join(", "));
     var susp = inj && inj[side + "s"];
@@ -3350,7 +3348,7 @@ const FootyTextScale = (function () {
           btts: fix.btts,
           derby: fix.derby,
           inj: fix.inj,
-        fmt: fix.fmt,
+          fmt: fix.fmt,
           isCup: isCup,
         });
         var htGoalPct =
@@ -10004,7 +10002,7 @@ const FootyTextScale = (function () {
       `<button type="button" class="results-outcome-tab hit${rFilter === "hits" ? " active" : ""}" data-rfilter="hits">✓ Hits (${hitsCount})</button>` +
       `<button type="button" class="results-outcome-tab miss${rFilter === "misses" ? " active" : ""}" data-rfilter="misses">✕ Misses (${totalEval - hitsCount})</button>` +
       `<button type="button" class="results-outcome-tab high-conf${rFilter === "high_conf" ? " active" : ""}" data-rfilter="high_conf">★ High Conf (${hcMatches.length})</button>` +
-      `<button type="button" class="results-outcome-tab draw-sig${rFilter === "draw_signals" ? " active" : ""}" data-rfilter="draw_signals" title="Self-learned Draw Specialist signals (≥${DRAW_PICK_THRESH}% draw probability &amp; balanced matchup)">⚖ Draw Signals (${drawTabMeta})</button>`;
+      `<button type="button" class="results-outcome-tab draw-sig${rFilter === "draw_signals" ? " active" : ""}" data-rfilter="draw_signals" title="Self-learned Draw Specialist signals (≥${DRAW_PICK_THRESH}% draw probability &amp; balanced matchup)">Draw (${drawTabMeta})</button>`;
 
     // Match Cards HTML
     let cardsHtml = "";
@@ -11079,7 +11077,7 @@ const FootyTextScale = (function () {
       btts: fix.btts,
       derby: fix.derby,
       inj: fix.inj,
-        fmt: fix.fmt,
+      fmt: fix.fmt,
       isCup: isCup,
       homeTier: fix.home_tier,
       awayTier: fix.away_tier,
