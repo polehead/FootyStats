@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-26T19:56:49Z",
+  "updated": "2026-12-27T01:18:48Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -3264,7 +3264,11 @@ var FOOTYCUPS = {
       "event_id": 656544,
       "round": 5,
       "round_name": "Round 5",
-      "venue": "Estádio Cidade de Barcelos"
+      "venue": "Estádio Cidade de Barcelos",
+      "inj": {
+        "h": 0,
+        "a": 4
+      }
     },
     {
       "div": "PTL",
