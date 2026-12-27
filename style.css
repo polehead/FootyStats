@@ -18742,6 +18742,20 @@ html[data-theme="light"],
   }
 }
 
+.results-outcome-tab.draw-sig.active {
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #f6e076;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.16);
+}
+
+:root[data-theme="light"] .results-outcome-tab.draw-sig.active {
+  background: #fef3c7;
+  border-color: rgba(180, 83, 9, 0.35);
+  color: #92400e;
+  box-shadow: none;
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    25. Accessibility & Compatibility — Reduced Motion Support
    ═══════════════════════════════════════════════════════════════════ */

@@ -1238,7 +1238,58 @@ def extract_live_attack_stats(event: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+STYLE_STAT_KEYS = ("hposs", "aposs", "hsh", "ash", "hsib", "asib", "hcr", "acr")
+MAX_STYLE_BACKFILL_PER_RUN = 700
+
+
+def extract_style_stats(event: dict[str, Any]) -> dict[str, Any]:
+    """Extract play-style inputs (possession, total shots, shots inside box, crosses attempted) from BSD v2 /stats/."""
+    stats = event.get("live_stats") or event.get("statistics") or event.get("stats")
+    if not isinstance(stats, dict):
+        return {}
+    out: dict[str, Any] = {}
+    for prefix in ("h", "a"):
+        bucket = stats.get("home" if prefix == "h" else "away")
+        if not isinstance(bucket, dict):
+            continue
+        for src, dst in (("ball_possession", "poss"), ("total_shots", "sh"), ("shots_inside_box", "sib")):
+            val = bucket.get(src)
+            try:
+                if val is not None and float(val) >= 0:
+                    out[f"{prefix}{dst}"] = int(round(float(val)))
+            except (TypeError, ValueError):
+                pass
+        crosses = bucket.get("crosses")
+        tot = crosses.get("total") if isinstance(crosses, dict) else crosses
+        try:
+            if tot is not None and float(tot) >= 0:
+                out[f"{prefix}cr"] = int(round(float(tot)))
+        except (TypeError, ValueError):
+            pass
+    return out
+
+
+def extract_coach_profiles(event: dict[str, Any]) -> dict[str, Any] | None:
+    """Compact BSD home/away coach tactical snapshot (point-in-time at fetch; used only forward-looking)."""
+    out: dict[str, Any] = {}
+    for side in ("home", "away"):
+        c = event.get(f"{side}_coach")
+        if not isinstance(c, dict) or c.get("id") is None:
+            continue
+        out[side[0]] = {
+            "id": c.get("id"),
+            "tp": c.get("tactical_profile"),
+            "fm": c.get("preferred_formation"),
+            "pr": c.get("pressing_intensity"),
+            "dl": c.get("defensive_line"),
+            "st": list(c.get("top_styles") or [])[:3],
+        }
+    return out or None
+
+
 _PRESERVE_CACHED_KEYS = (
+    *STYLE_STAT_KEYS,
+    "style_checked",
     "home_corners",
     "away_corners",
     "actual_home_xg",
@@ -1316,6 +1367,7 @@ def enrich_finished_events_with_v2_stats(
 ) -> tuple[int, int, int]:
     """Fetch BSD v2 /events/{id}/stats/ (and optional closing /odds/) for finished events missing stats."""
     stats_targets: list[str] = []
+    style_backfill: list[str] = []
     odds_targets: list[str] = []
 
     for eid in candidate_eids:
@@ -1332,6 +1384,12 @@ def enrich_finished_events_with_v2_stats(
         # or if a recent match hasn't been checked yet for v2 xG/attack stats.
         if (missing_cnr and (not checked or is_recent)) or (is_recent and not checked and missing_xg):
             stats_targets.append(eid)
+        elif (
+            not ev.get("style_checked")
+            and ev.get("hsh") is None
+            and len(style_backfill) < MAX_STYLE_BACKFILL_PER_RUN
+        ):
+            style_backfill.append(eid)
 
         if (
             fetch_odds
@@ -1341,6 +1399,7 @@ def enrich_finished_events_with_v2_stats(
         ):
             odds_targets.append(eid)
 
+    stats_targets.extend(style_backfill)
     if not stats_targets and not odds_targets:
         return 0, 0, 0
 
@@ -1387,6 +1446,10 @@ def enrich_finished_events_with_v2_stats(
             atk = extract_live_attack_stats(payload)
             if atk:
                 ev.update(atk)
+            style = extract_style_stats(payload)
+            if style:
+                ev.update(style)
+            ev["style_checked"] = 1
             ev["stats_checked"] = 1
             if (hc is not None and ac is not None) or hxg is not None or atk:
                 ev["stats_v2"] = 1
@@ -1527,6 +1590,14 @@ def enrich_upcoming_events_v2(
                     ev["unavailable_players"] = unavail
                     if extract_injury_counts(ev):
                         n_inj += 1
+                lu = data.get("lineups") if isinstance(data.get("lineups"), dict) else {}
+                fmt = {
+                    s[0]: lu[s].get("formation")
+                    for s in ("home", "away")
+                    if isinstance(lu.get(s), dict) and lu[s].get("formation")
+                }
+                if fmt:
+                    ev["formations"] = fmt
             elif sub == "metadata":
                 ff = data.get("funfacts")
                 if isinstance(ff, list) and ff:
@@ -1540,8 +1611,89 @@ def enrich_upcoming_events_v2(
     return n_odds, n_inj, n_meta
 
 
-def extract_injury_counts(event: dict[str, Any]) -> dict[str, int] | None:
-    """Count injured/doubtful players per side from BSD unavailable_players."""
+BSD_SQUAD_IMPORTANCE_FILE = "squad_importance.json"
+SQUAD_TTL_DAYS = 7
+POSITION_IMPACT = {"G": 1.25, "D": 0.95, "M": 1.0, "F": 1.1}
+
+
+def squad_importance_from_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """Compact per-player importance (0..1 starter share from apps_365d) + position for one team squad."""
+    players = [p for p in (payload.get("players") or []) if isinstance(p, dict) and p.get("id") is not None]
+    max_apps = max([int(p.get("apps_365d") or 0) for p in players] + [1])
+    out: dict[str, list[Any]] = {}
+    for p in players:
+        imp = min(1.0, int(p.get("apps_365d") or 0) / max_apps)
+        out[str(p["id"])] = [str(p.get("position") or "M")[:1], round(imp, 2)]
+    return out
+
+
+def _near_team_ids(events: list[dict[str, Any]], near_cutoff_iso: str) -> set[int]:
+    ids: set[int] = set()
+    for ev in events:
+        if str(ev.get("event_date") or "")[:10] > near_cutoff_iso:
+            continue
+        for k in ("home_team_id", "away_team_id"):
+            try:
+                if ev.get(k) is not None:
+                    ids.add(int(ev[k]))
+            except (TypeError, ValueError):
+                pass
+    return ids
+
+
+def load_or_fetch_squad_importance(
+    api_key: str,
+    base_dir: Path,
+    team_ids: set[int],
+    max_workers: int = 6,
+) -> dict[str, dict[str, list[Any]]]:
+    """Weekly-TTL cache of squad importance for teams with upcoming fixtures (bsd_cache/squad_importance.json)."""
+    cache_dir = base_dir / BSD_CACHE_DIR
+    cache_dir.mkdir(exist_ok=True)
+    path = cache_dir / BSD_SQUAD_IMPORTANCE_FILE
+    raw: dict[str, Any] = {}
+    if path.exists():
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            raw = {}
+    teams: dict[str, Any] = raw.get("teams") or {}
+    now = dt.datetime.now(dt.timezone.utc)
+    stale: list[int] = []
+    for tid in team_ids:
+        entry = teams.get(str(tid))
+        fresh = False
+        if isinstance(entry, dict) and entry.get("fetched"):
+            try:
+                age = now - dt.datetime.fromisoformat(str(entry["fetched"]))
+                fresh = age < dt.timedelta(days=SQUAD_TTL_DAYS)
+            except ValueError:
+                fresh = False
+        if not fresh:
+            stale.append(tid)
+
+    def _fetch(tid: int) -> tuple[int, dict[str, Any] | None]:
+        try:
+            data = fetch_json(f"{BASE_URL}/api/v2/teams/{tid}/squad/", api_key)
+            return tid, data if isinstance(data, dict) else None
+        except Exception:
+            return tid, None
+
+    if stale:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as pool:
+            for tid, data in pool.map(_fetch, stale):
+                if data:
+                    teams[str(tid)] = {"fetched": now.isoformat(), "p": squad_importance_from_payload(data)}
+        path.write_text(json.dumps({"teams": teams}, separators=(",", ":")), encoding="utf-8")
+    return {k: v.get("p") or {} for k, v in teams.items() if isinstance(v, dict)}
+
+
+def extract_injury_counts(
+    event: dict[str, Any],
+    squads: dict[str, dict[str, list[Any]]] | None = None,
+) -> dict[str, Any] | None:
+    """Missing-player summary: flat counts (h, a; backwards compatible) + importance-weighted impact (hw, aw),
+    fresh suspensions (hs, as) and top missing starters (ko_h, ko_a) when squad importance is cached."""
     unavail = event.get("unavailable_players")
     if not isinstance(unavail, dict):
         return None
@@ -1549,7 +1701,30 @@ def extract_injury_counts(event: dict[str, Any]) -> dict[str, int] | None:
     a_list = unavail.get("away") if isinstance(unavail.get("away"), list) else []
     if not h_list and not a_list:
         return None
-    return {"h": len(h_list), "a": len(a_list)}
+    out: dict[str, Any] = {"h": len(h_list), "a": len(a_list)}
+    for side, lst, tid_key in (("h", h_list, "home_team_id"), ("a", a_list, "away_team_id")):
+        squad = (squads or {}).get(str(event.get(tid_key))) if squads else None
+        weighted = 0.0
+        susp = 0
+        key_out: list[str] = []
+        for pl in lst:
+            if not isinstance(pl, dict):
+                continue
+            if pl.get("status") == "suspended":
+                susp += 1
+            rec = squad.get(str(pl.get("id"))) if squad else None
+            if rec:
+                weighted += rec[1] * POSITION_IMPACT.get(rec[0], 1.0)
+                if rec[1] >= 0.6:
+                    key_out.append(str(pl.get("short_name") or pl.get("name") or ""))
+            else:
+                weighted += 0.35
+        out[f"{side}w"] = round(weighted, 2)
+        if susp:
+            out[f"{side}s"] = susp
+        if key_out:
+            out[f"ko_{side}"] = key_out[:3]
+    return out
 
 
 def slim_bsd_event(ev: dict[str, Any]) -> dict[str, Any]:
@@ -1586,6 +1761,10 @@ def slim_bsd_event(ev: dict[str, Any]) -> dict[str, Any]:
     if ev.get("is_local_derby"):
         slim["derby"] = 1
     slim.update(atk)
+    slim.update(extract_style_stats(ev))
+    coaches = extract_coach_profiles(ev)
+    if coaches:
+        slim["coaches"] = coaches
     return slim
 
 
@@ -1837,7 +2016,7 @@ def run_export_results(
                     meta_entry["hxg"] = round(float(ev["actual_home_xg"]), 2)
                 if ev.get("actual_away_xg") is not None:
                     meta_entry["axg"] = round(float(ev["actual_away_xg"]), 2)
-                for k_extra in ("hsot", "asot", "hbc", "abc", "hxgot", "axgot", "derby"):
+                for k_extra in ("hsot", "asot", "hbc", "abc", "hxgot", "axgot", "derby", *STYLE_STAT_KEYS):
                     if ev.get(k_extra) is not None:
                         meta_entry[k_extra] = ev[k_extra]
                 for src_k, dst_k in (
@@ -2116,6 +2295,8 @@ def update_prediction_ledger_upcoming(base_dir: Path, fixtures: list[dict[str, A
             entry["ai_pred"] = f["ai_pred"]
         if f.get("inj"):
             entry["inj"] = f["inj"]
+        if f.get("fmt"):
+            entry["fmt"] = f["fmt"]
         if f.get("api_h2h"):
             entry["api_h2h"] = f["api_h2h"]
         # Archive odds strictly for CLV / Value Edge post-match auditing (never model inputs)
@@ -2400,6 +2581,7 @@ def run_export_fixtures(
         predicted_ids=set(preds_map.keys()),
     )
     venue_names = load_or_fetch_venue_names(api_key, base_dir, venue_ids)
+    squads = load_or_fetch_squad_importance(api_key, base_dir, _near_team_ids(upcoming_events, near_cutoff_iso))
     print(
         f"  BSD v2 fixture enrichment ({len(upcoming_events)} events): "
         f"odds={n_odds_enr}, injuries={n_inj_enr}, metadata={n_meta_enr}, venues={len(venue_names)}"
@@ -2469,7 +2651,7 @@ def run_export_fixtures(
         )
 
         ai_pred = preds_map.get(int(ev_id)) if ev_id is not None else None
-        inj_counts = extract_injury_counts(ev)
+        inj_counts = extract_injury_counts(ev, squads)
         is_derby = bool(ev.get("is_local_derby"))
 
         fx_obj: dict[str, Any] = {
@@ -2494,6 +2676,8 @@ def run_export_fixtures(
             fx_obj["derby"] = True
         if inj_counts:
             fx_obj["inj"] = inj_counts
+        if ev.get("formations"):
+            fx_obj["fmt"] = ev["formations"]
         if funfacts:
             fx_obj["funfacts"] = funfacts
             n_ff += 1
@@ -2886,6 +3070,9 @@ def run_export_cups(
         predicted_ids=set(preds_map.keys()),
     )
     cup_venue_names = load_or_fetch_venue_names(api_key, base_dir, cup_venue_ids)
+    squads = load_or_fetch_squad_importance(
+        api_key, base_dir, _near_team_ids([ev for _, _, ev in raw_cup_upcoming], near_cutoff_iso)
+    )
 
     cup_fixtures: list[dict[str, Any]] = []
     n_ai_pred = 0
@@ -2951,7 +3138,7 @@ def run_export_cups(
         )
 
         ai_pred = preds_map.get(int(ev_id)) if ev_id is not None else None
-        inj_counts = extract_injury_counts(ev)
+        inj_counts = extract_injury_counts(ev, squads)
         is_derby = bool(ev.get("is_local_derby"))
         round_name = str(ev.get("round_name") or "").strip()
 
@@ -2986,6 +3173,8 @@ def run_export_cups(
             fx_obj["derby"] = True
         if inj_counts:
             fx_obj["inj"] = inj_counts
+        if ev.get("formations"):
+            fx_obj["fmt"] = ev["formations"]
         if funfacts:
             fx_obj["funfacts"] = funfacts
             n_ff += 1

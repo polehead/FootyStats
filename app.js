@@ -2215,23 +2215,77 @@ const FootyTextScale = (function () {
     );
   }
 
+  // Fixture injury tooltip: headcount + key starters out + fresh suspensions (Stage 3 weighted context)
+  function injTooltip(inj, side, count) {
+    var parts = [
+      count + " unavailable player" + (count === 1 ? "" : "s"),
+    ];
+    var key = inj && inj["ko_" + side];
+    if (key && key.length) parts.push("Key starters out: " + key.join(", "));
+    var susp = inj && inj[side + "s"];
+    if (susp) parts.push(susp + " suspended");
+    return parts.join(" \u00b7 ");
+  }
+
   // ── Draw Potential Signal (Model Draw % + 26/27 xG & xGA Parity) ──
-  function computeDrawSignal(probH, probD, probA, hXgRec, aXgRec, edgeD) {
-    if (!hXgRec || !aXgRec || hXgRec.n < 3 || aXgRec.n < 3) return null;
-    if (probD < 25) return null;
-    var hXg = hXgRec.f / hXgRec.n;
-    var hXgA = hXgRec.a / hXgRec.n;
-    var aXg = aXgRec.f / aXgRec.n;
-    var aXgA = aXgRec.a / aXgRec.n;
+  const DRAW_PICK_THRESH = 31;
+
+  function computeDrawSignal(
+    probH,
+    probD,
+    probA,
+    hXgRec,
+    aXgRec,
+    edgeD,
+    probDrawSpec,
+    fallbackLam,
+    fallbackMu,
+  ) {
+    var effDraw =
+      probDrawSpec != null && Number.isFinite(probDrawSpec)
+        ? probDrawSpec
+        : probD;
+    var balanceGap = Math.abs(probH - probA);
+    var hasXgSample = Boolean(
+      hXgRec && aXgRec && hXgRec.n >= 3 && aXgRec.n >= 3,
+    );
+    var hXg = hasXgSample
+      ? hXgRec.f / hXgRec.n
+      : fallbackLam != null
+        ? fallbackLam
+        : 1.3;
+    var hXgA = hasXgSample
+      ? hXgRec.a / hXgRec.n
+      : fallbackMu != null
+        ? fallbackMu
+        : 1.2;
+    var aXg = hasXgSample
+      ? aXgRec.f / aXgRec.n
+      : fallbackMu != null
+        ? fallbackMu
+        : 1.2;
+    var aXgA = hasXgSample
+      ? aXgRec.a / aXgRec.n
+      : fallbackLam != null
+        ? fallbackLam
+        : 1.3;
     var xgDiff = Math.abs(hXg - aXg);
     var xgaDiff = Math.abs(hXgA - aXgA);
-    if (xgDiff > 0.35 || xgaDiff > 0.35) return null;
-    var balanceGap = Math.abs(probH - probA);
-    var isStrong = probD >= 27 && balanceGap <= 15;
+    var balancedXg = hasXgSample && xgDiff <= 0.35 && xgaDiff <= 0.35;
+
+    // Self-learned Draw Specialist qualification OR balanced 26/27 xG parity
+    var qualifiesSpec = effDraw >= DRAW_PICK_THRESH && balanceGap <= 15;
+    var qualifiesXg = balancedXg && effDraw >= 25.5 && balanceGap <= 17;
+    if (!qualifiesSpec && !qualifiesXg) return null;
+
+    var isStrong =
+      (effDraw >= 33 && balanceGap <= 11) ||
+      (balancedXg && effDraw >= 27.5 && balanceGap <= 14);
     return {
       level: isStrong ? "strong" : "watch",
       label: isStrong ? "Strong Draw" : "Draw Watch",
       probD: probD,
+      probDrawSpec: Math.round(effDraw * 10) / 10,
       hXg: Math.round(hXg * 100) / 100,
       hXgA: Math.round(hXgA * 100) / 100,
       aXg: Math.round(aXg * 100) / 100,
@@ -2585,6 +2639,7 @@ const FootyTextScale = (function () {
       pD = t2p[1];
       pA = t2p[2];
     }
+    var pDrawT2 = applyLogitBias(pD, lp.drawBias || 0);
 
     // Tier 3 calibrated GBDT + LogReg meta-model blend (strictly odds-independent, champion-validated wML)
     var usedSelfLearning = false;
@@ -3051,6 +3106,20 @@ const FootyTextScale = (function () {
     var fairD = pD > 0 ? (1 / pD).toFixed(2) : "—";
     var fairA = pA > 0 ? (1 / pA).toFixed(2) : "—";
 
+    // ── Ledger-calibrated context residual (Stage 3): importance-weighted missing players ──
+    var ctxP = ML && ML.contextParams ? ML.contextParams : null;
+    if (ctxP && ctxP.injK && ctx.inj && pH > 0.001 && pA > 0.001) {
+      var impactOf = function (side) {
+        var w = ctx.inj[side + "w"];
+        return w != null ? Number(w) : Number(ctx.inj[side] || 0) * 0.45;
+      };
+      var lrShift = ctxP.injK * (impactOf("a") - impactOf("h"));
+      var lrHA = Math.log(pH / pA) + lrShift;
+      var shareH = 1 / (1 + Math.exp(-lrHA));
+      pH = (pH + pA) * shareH;
+      pA = pH / shareH - pH;
+    }
+
     // Calculate pure Value Edge strictly vs bookmaker market odds
     var edgeH = null,
       edgeD = null,
@@ -3065,6 +3134,30 @@ const FootyTextScale = (function () {
       edgeD = Math.round((pD - mktD) * 1000) / 10;
       edgeA = Math.round((pA - mktA) * 1000) / 10;
     }
+
+    // ── Calibrated Self-Learning Draw Specialist (6th Market: Tier 2 drawBias + Tier 3 Stalemate Stack) ──
+    var pDrawSpec = pDrawT2;
+    var mdParams = mkCfg.draw && mkCfg.draw.params ? mkCfg.draw.params : null;
+    if (
+      mlVec &&
+      mlVec.length > 8 &&
+      mlVec[8] != null &&
+      mdParams &&
+      mdParams.wML > 0
+    ) {
+      var wDr = mdParams.wML;
+      pDrawSpec = applyLogitBias(
+        (1 - wDr) * pDrawT2 + wDr * (mlVec[8] / 1000),
+        mdParams.bias || 0,
+      );
+    }
+    if (ctxP && ctxP.fmtDrawK && ctx.fmt) {
+      var hasBack5 =
+        String(ctx.fmt.h || "").indexOf("5-") === 0 ||
+        String(ctx.fmt.a || "").indexOf("5-") === 0;
+      if (hasBack5) pDrawSpec = applyLogitBias(pDrawSpec, ctxP.fmtDrawK);
+    }
+    var probDrawSpecVal = Math.round(pDrawSpec * 1000) / 10;
 
     var probHVal = Math.round(pH * 1000) / 10;
     var probDVal = Math.round(pD * 1000) / 10;
@@ -3082,12 +3175,16 @@ const FootyTextScale = (function () {
       hXgRec,
       aXgRec,
       edgeD,
+      probDrawSpecVal,
+      lambda,
+      mu,
     );
 
     return {
       probH: probHVal,
       probD: probDVal,
       probA: probAVal,
+      probDrawSpec: probDrawSpecVal,
       drawSignal: drawSignal,
       fairOddsH: fairH,
       fairOddsD: fairD,
@@ -3253,6 +3350,7 @@ const FootyTextScale = (function () {
           btts: fix.btts,
           derby: fix.derby,
           inj: fix.inj,
+        fmt: fix.fmt,
           isCup: isCup,
         });
         var htGoalPct =
@@ -8643,6 +8741,7 @@ const FootyTextScale = (function () {
         btts: fix.btts,
         derby: fix.derby,
         inj: fix.inj,
+        fmt: fix.fmt,
         isCup: isCup,
         homeTier: fix.home_tier,
         awayTier: fix.away_tier,
@@ -9666,6 +9765,13 @@ const FootyTextScale = (function () {
       const bttsPick = bttsProb >= BTTS_PICK_THRESH;
       const actualBtts = (m[M.FTHG] || 0) >= 1 && (m[M.FTAG] || 0) >= 1;
 
+      const drawSpecProb =
+        pred.probDrawSpec != null ? pred.probDrawSpec : pred.probD;
+      const drawSignalPick =
+        drawSpecProb >= DRAW_PICK_THRESH &&
+        Math.abs(pred.probH - pred.probA) <= 15;
+      const actualDraw = actualFTR === "D";
+
       let actualLabel = "Draw";
       if (actualFTR === "H") actualLabel = "Home Win";
       else if (actualFTR === "A") actualLabel = "Away Win";
@@ -9705,6 +9811,9 @@ const FootyTextScale = (function () {
         bttsProb,
         bttsPick,
         actualBtts,
+        drawSpecProb,
+        drawSignalPick,
+        actualDraw,
       };
     });
 
@@ -9826,11 +9935,18 @@ const FootyTextScale = (function () {
       ? ((bttsHits / bttsPicks.length) * 100).toFixed(1)
       : "0.0";
 
+    const drawSignalPicks = evaluatedAll.filter((x) => x.drawSignalPick);
+    const drawSignalHits = drawSignalPicks.filter((x) => x.actualDraw).length;
+    const drawSignalPct = drawSignalPicks.length
+      ? ((drawSignalHits / drawSignalPicks.length) * 100).toFixed(1)
+      : "0.0";
+
     // 5. Outcome filtering for display feed (already sorted newest first)
     const displayMatches = evaluatedAll.filter((x) => {
       if (rFilter === "hits") return x.isHit;
       if (rFilter === "misses") return !x.isHit;
       if (rFilter === "high_conf") return x.isHighConf;
+      if (rFilter === "draw_signals") return x.drawSignalPick;
       return true; // "all"
     });
 
@@ -9880,11 +9996,15 @@ const FootyTextScale = (function () {
       `</div>`;
 
     // Outcome Tabs HTML
+    const drawTabMeta = drawSignalPicks.length
+      ? `${drawSignalHits}/${drawSignalPicks.length} · ${drawSignalPct}%`
+      : "0";
     const outcomeTabsHtml =
       `<button type="button" class="results-outcome-tab${rFilter === "all" ? " active" : ""}" data-rfilter="all">All (${totalEval})</button>` +
       `<button type="button" class="results-outcome-tab hit${rFilter === "hits" ? " active" : ""}" data-rfilter="hits">✓ Hits (${hitsCount})</button>` +
       `<button type="button" class="results-outcome-tab miss${rFilter === "misses" ? " active" : ""}" data-rfilter="misses">✕ Misses (${totalEval - hitsCount})</button>` +
-      `<button type="button" class="results-outcome-tab high-conf${rFilter === "high_conf" ? " active" : ""}" data-rfilter="high_conf">★ High Conf (${hcMatches.length})</button>`;
+      `<button type="button" class="results-outcome-tab high-conf${rFilter === "high_conf" ? " active" : ""}" data-rfilter="high_conf">★ High Conf (${hcMatches.length})</button>` +
+      `<button type="button" class="results-outcome-tab draw-sig${rFilter === "draw_signals" ? " active" : ""}" data-rfilter="draw_signals" title="Self-learned Draw Specialist signals (≥${DRAW_PICK_THRESH}% draw probability &amp; balanced matchup)">⚖ Draw Signals (${drawTabMeta})</button>`;
 
     // Match Cards HTML
     let cardsHtml = "";
@@ -9976,6 +10096,7 @@ const FootyTextScale = (function () {
 
       const marketOrder = [
         { key: "1x2", label: "1X2 Outright" },
+        { key: "draw", label: "Draw Specialist" },
         { key: "ht05", label: "1H Over 0.5" },
         { key: "ht15", label: "1H Over 1.5" },
         { key: "btts", label: "BTTS Yes" },
@@ -10931,9 +11052,7 @@ const FootyTextScale = (function () {
     var homeInjHtml =
       injH > 0
         ? '<span class="fixture-inj-tag" title="' +
-          injH +
-          " unavailable player" +
-          (injH === 1 ? "" : "s") +
+          esc(injTooltip(fix.inj, "h", injH)) +
           '">' +
           injH +
           " out</span>"
@@ -10941,9 +11060,7 @@ const FootyTextScale = (function () {
     var awayInjHtml =
       injA > 0
         ? '<span class="fixture-inj-tag" title="' +
-          injA +
-          " unavailable player" +
-          (injA === 1 ? "" : "s") +
+          esc(injTooltip(fix.inj, "a", injA)) +
           '">' +
           injA +
           " out</span>"
@@ -10962,6 +11079,7 @@ const FootyTextScale = (function () {
       btts: fix.btts,
       derby: fix.derby,
       inj: fix.inj,
+        fmt: fix.fmt,
       isCup: isCup,
       homeTier: fix.home_tier,
       awayTier: fix.away_tier,

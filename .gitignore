@@ -9,4 +9,5 @@ FootyStats.code-workspace
 test.html
 __pycache__
 .venv
+docs
 download_logos.py

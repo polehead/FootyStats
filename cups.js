@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-27T15:58:08Z",
+  "updated": "2026-12-27T21:14:43Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -3163,7 +3163,18 @@ var FOOTYCUPS = {
       "round_name": "Round 5",
       "inj": {
         "h": 0,
-        "a": 3
+        "a": 3,
+        "hw": 0.0,
+        "aw": 2.14,
+        "ko_a": [
+          "A. Marcus",
+          "J. Encada",
+          "M. Scholze"
+        ]
+      },
+      "fmt": {
+        "h": "3-5-2",
+        "a": "4-2-3-1"
       },
       "ai_pred": {
         "res": "A",
@@ -3196,6 +3207,10 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round 5",
       "venue": "Estádio de São Luís",
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-3-3"
+      },
       "api_h2h": {
         "n": 6,
         "w": 2,
@@ -3267,7 +3282,16 @@ var FOOTYCUPS = {
       "venue": "Estádio Cidade de Barcelos",
       "inj": {
         "h": 0,
-        "a": 4
+        "a": 4,
+        "hw": 0.0,
+        "aw": 1.37,
+        "ko_a": [
+          "G. Lagerbielke"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
       }
     },
     {
@@ -35934,8 +35958,8 @@ var FOOTYCUPS = {
       "hthg": 1,
       "htag": 0,
       "hc": 5,
-      "ac": 4,
-      "tc": 9
+      "ac": 5,
+      "tc": 10
     },
     {
       "event_id": 601345,
@@ -36038,9 +36062,9 @@ var FOOTYCUPS = {
       "ftr": "A",
       "hthg": 0,
       "htag": 1,
-      "hc": 2,
+      "hc": 3,
       "ac": 8,
-      "tc": 10
+      "tc": 11
     },
     {
       "event_id": 601363,
@@ -36863,8 +36887,8 @@ var FOOTYCUPS = {
       "hthg": 2,
       "htag": 1,
       "hc": 5,
-      "ac": 5,
-      "tc": 10,
+      "ac": 6,
+      "tc": 11,
       "round_name": "Round of 64",
       "pen": {
         "h": 4,
