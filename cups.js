@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-27T21:14:43Z",
+  "updated": "2026-12-28T01:59:38Z",
   "competitions": [
     "Champions League",
     "Europa League",
