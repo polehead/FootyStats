@@ -6102,8 +6102,8 @@ dialog::backdrop {
 }
 
 .coupon-standouts-league-wrap {
-  flex: 0 1 240px;
-  min-inline-size: 180px;
+  flex: 0 1 270px;
+  min-inline-size: 200px;
 }
 
 .coupon-standouts-league-select {
@@ -6111,16 +6111,34 @@ dialog::backdrop {
   -moz-appearance: none;
   appearance: none;
   inline-size: 100%;
-  min-block-size: 38px;
+  min-block-size: 40px;
   padding: 7px 12px;
   border-radius: 8px;
-  background: rgba(7, 10, 18, 0.9);
-  border: 1px solid rgba(0, 180, 255, 0.3);
+  background: var(--bg-input);
+  border: 1px solid var(--border-neon);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: max(0.8rem, var(--fs-floor));
+  font-size: max(0.84rem, var(--fs-floor));
   font-weight: 600;
   cursor: pointer;
+}
+
+.coupon-standouts-league-select:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  outline: none;
+}
+
+:root[data-theme="light"] .coupon-standouts-league-select {
+  background-color: #ffffff;
+  border-color: #d8d4c8;
+  color: #14130f;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .coupon-standouts-league-select:focus {
+  border-color: #14130f;
+  box-shadow: none;
 }
 
 .coupon-standouts-league-select option {

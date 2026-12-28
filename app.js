@@ -8481,26 +8481,94 @@ const FootyTextScale = (function () {
         .join("") +
       "</div>";
 
+    // Group Hot Picks competitions by country (domestic) + Cup Competitions, with crests
+    var hpByCountry = new Map();
+    var hpCups = [];
+    compList.forEach(function (lg) {
+      if (FIXTURE_LEAGUE_META[lg]) {
+        var meta = getFixtureLeagueMeta(lg);
+        var key = meta.country || "Other";
+        if (!hpByCountry.has(key)) {
+          hpByCountry.set(key, {
+            country: key,
+            countryRank: meta.countryRank != null ? meta.countryRank : 99,
+            leagues: [],
+          });
+        }
+        hpByCountry.get(key).leagues.push({
+          name: lg,
+          tier: meta.tier != null ? meta.tier : 99,
+          rank: meta.rank != null ? meta.rank : 99,
+        });
+      } else {
+        hpCups.push({ name: lg, order: getCupCompMeta(lg).order });
+      }
+    });
+    var hpGroupsHtml = Array.from(hpByCountry.values())
+      .sort(function (a, b) {
+        return a.countryRank - b.countryRank || a.country.localeCompare(b.country);
+      })
+      .map(function (grp) {
+        grp.leagues.sort(function (a, b) {
+          return a.tier - b.tier || a.rank - b.rank || a.name.localeCompare(b.name);
+        });
+        return (
+          '<optgroup label="' +
+          esc(grp.country) +
+          '">' +
+          grp.leagues
+            .map(function (x) {
+              return (
+                '<option value="' +
+                esc(x.name) +
+                '"' +
+                (couponStandoutLeague === x.name ? " selected" : "") +
+                ">" +
+                buildLeagueOptionInnerHtml(x.name, false) +
+                "</option>"
+              );
+            })
+            .join("") +
+          "</optgroup>"
+        );
+      })
+      .join("");
+    if (hpCups.length) {
+      hpCups.sort(function (a, b) {
+        return a.order - b.order || a.name.localeCompare(b.name);
+      });
+      hpGroupsHtml +=
+        '<optgroup label="Cup Competitions">' +
+        hpCups
+          .map(function (x) {
+            return (
+              '<option value="' +
+              esc(x.name) +
+              '"' +
+              (couponStandoutLeague === x.name ? " selected" : "") +
+              ">" +
+              buildLeagueOptionInnerHtml(x.name, false) +
+              "</option>"
+            );
+          })
+          .join("") +
+        "</optgroup>";
+    }
+
     var leagueFilterHtml =
       '<div class="coupon-standouts-league-wrap">' +
       '<label class="sr-only" for="coupon-standouts-league">Filter standouts by competition</label>' +
-      '<select id="coupon-standouts-league" class="coupon-standouts-league-select" name="coupon-standouts-league">' +
-      '<option value="">All Competitions (' +
-      compList.length +
-      ")</option>" +
-      compList
-        .map(function (lg) {
-          return (
-            '<option value="' +
-            esc(lg) +
-            '"' +
-            (couponStandoutLeague === lg ? " selected" : "") +
-            ">" +
-            esc(lg) +
-            "</option>"
-          );
-        })
-        .join("") +
+      '<select id="coupon-standouts-league" class="coupon-standouts-league-select league-rich-select" name="coupon-standouts-league">' +
+      '<button type="button"><selectedcontent></selectedcontent></button>' +
+      '<option value=""' +
+      (!couponStandoutLeague ? " selected" : "") +
+      ">" +
+      buildLeagueOptionInnerHtml(
+        "All Competitions (" + compList.length + ")",
+        true,
+      ) +
+      "</option>" +
+      hpGroupsHtml +
       "</select>" +
       "</div>";
 
