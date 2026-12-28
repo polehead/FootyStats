@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-28T01:59:38Z",
+  "updated": "2026-12-28T19:55:06Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -3176,18 +3176,19 @@ var FOOTYCUPS = {
         "h": "3-5-2",
         "a": "4-2-3-1"
       },
+      "ai_preview": "**New Year's Eve cup clash shapes up as a cagey affair** — Felgueiras bring form and home advantage, but Estrela's inconsistency makes this a toss-up. 🎯\n\nFelgueiras have been solid at home with 2W 3D in their last five, though that defensive resolve faces a test against a Estrela team that's all over the place: a 4-0 thrashing, a draw, then a Porto shocker. Neither side screams dominance, so expect a tight one.\n\nKey storylines:\n\n- **Felgueiras' home fortress** vs Estrela's shaky away record — the hosts will back themselves here\n- **Estrela missing key players** including A. Marcus, J. Encada and M. Scholze — depth will be stretched\n- **Low-event cup football** — both teams likely to prioritize solidity over flair on a holiday fixture\n\nExpected lineups:\n\n- **Felgueiras**: F. Scheibig, B. Ouacharaf, R. Rampa, F. Cruz, B. Jetour, F. França, R. Ribeiro, L. Duarte, T. Leite\n- **CF Estrela Amadora**: L. Linck, Luan Patrick, S. Leković, B. Schappo, L. Zvonarek, I. Stoica, L. Antonetti, K. Jansson, H. Poniewas, R. M. Muteba\n\nPrediction:\n\n**1-1 draw.** Both sides will soak up pressure and nick chances on the break — classic cup stalemate energy. 🏆",
       "ai_pred": {
-        "res": "A",
-        "ph": 35.7,
+        "res": "H",
+        "ph": 37.6,
         "pd": 25.5,
-        "pa": 38.8,
-        "xhg": 1.48,
-        "xag": 1.52,
+        "pa": 36.9,
+        "xhg": 1.51,
+        "xag": 1.49,
         "o25": 56.8,
-        "btts": 58.0,
-        "c95": 49.7,
+        "btts": 58.1,
+        "c95": 49.5,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.38
       }
     },
     {
@@ -3208,8 +3209,21 @@ var FOOTYCUPS = {
       "round_name": "Round 5",
       "venue": "Estádio de São Luís",
       "fmt": {
-        "h": "4-3-3",
+        "h": "4-2-3-1",
         "a": "4-3-3"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 27.4,
+        "pd": 24.5,
+        "pa": 48.1,
+        "xhg": 1.32,
+        "xag": 1.73,
+        "o25": 57.7,
+        "btts": 57.9,
+        "c95": 55.9,
+        "score": "1-1",
+        "conf": 0.48
       },
       "api_h2h": {
         "n": 6,
@@ -3292,6 +3306,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-2-3-1",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 25.2,
+        "pd": 25.6,
+        "pa": 49.2,
+        "xhg": 1.18,
+        "xag": 1.64,
+        "o25": 53.0,
+        "btts": 54.7,
+        "c95": 44.4,
+        "score": "1-1",
+        "conf": 0.49
       }
     },
     {
@@ -3329,6 +3356,275 @@ var FOOTYCUPS = {
       "round": 28,
       "round_name": "Semifinals",
       "venue": "Estádio José Alvalade"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "15:00",
+      "home": "Amedspor",
+      "away": "Samsunspor",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 661336,
+      "round": 5,
+      "round_name": "Round of 16",
+      "api_h2h": {
+        "n": 1,
+        "w": 1,
+        "d": 0,
+        "l": 0,
+        "m": [
+          [
+            "24/10/2026",
+            0,
+            1,
+            2,
+            "W"
+          ]
+        ],
+        "ag": 3.0
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "15:00",
+      "home": "Corum",
+      "away": "Trabzonspor",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 661334,
+      "round": 5,
+      "round_name": "Round of 16",
+      "api_h2h": {
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "06/12/2026",
+            0,
+            3,
+            0,
+            "L"
+          ]
+        ],
+        "ag": 3.0
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "15:00",
+      "home": "Fenerbahce",
+      "away": "Kocaelispor",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 661332,
+      "round": 5,
+      "round_name": "Round of 16",
+      "venue": "Chobani Stadium",
+      "api_h2h": {
+        "n": 43,
+        "w": 22,
+        "d": 14,
+        "l": 7,
+        "m": [
+          [
+            "21/11/2026",
+            0,
+            2,
+            2,
+            "D"
+          ],
+          [
+            "02/02/2026",
+            0,
+            0,
+            2,
+            "W"
+          ],
+          [
+            "23/08/2025",
+            1,
+            3,
+            1,
+            "W"
+          ],
+          [
+            "13/03/2009",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "18/10/2008",
+            0,
+            2,
+            3,
+            "W"
+          ],
+          [
+            "09/05/2003",
+            1,
+            1,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 2.63
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "15:00",
+      "home": "Gaziantep",
+      "away": "Galatasaray",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 661331,
+      "round": 5,
+      "round_name": "Round of 16",
+      "venue": "Gaziantep Stadium"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "15:00",
+      "home": "Genclerbirligi",
+      "away": "Buyuksehyr",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 661335,
+      "round": 5,
+      "round_name": "Round of 16",
+      "venue": "Eryaman Stadyumu"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "15:00",
+      "home": "Kasimpasa",
+      "away": "Besiktas",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 661333,
+      "round": 5,
+      "round_name": "Round of 16",
+      "venue": "Recep Tayyip Erdogan Stadium"
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "15:00",
+      "home": "Konyaspor",
+      "away": "Erzurumspor",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 661338,
+      "round": 5,
+      "round_name": "Round of 16",
+      "venue": "Medas Konya Büyüksehir Belediyesi Stadium",
+      "api_h2h": {
+        "n": 5,
+        "w": 4,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "05/09/2026",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "04/04/2021",
+            0,
+            1,
+            2,
+            "W"
+          ],
+          [
+            "05/12/2020",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "19/01/2019",
+            0,
+            1,
+            2,
+            "W"
+          ],
+          [
+            "12/08/2018",
+            1,
+            3,
+            2,
+            "W"
+          ]
+        ],
+        "ag": 2.8
+      }
+    },
+    {
+      "div": "TRC",
+      "league": "Ziraat Turkiye Kupasi",
+      "is_cup": true,
+      "date": "12/01/2027",
+      "time": "15:00",
+      "home": "Rizespor",
+      "away": "Alanyaspor",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Super Lig",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 661337,
+      "round": 5,
+      "round_name": "Round of 16",
+      "venue": "Çaykur Didi Stadyumu"
     }
   ],
   "results": [
