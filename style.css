@@ -2750,6 +2750,10 @@ dialog::backdrop {
   gap: 8px;
 }
 
+.fixture-meters-grid > .fixture-meter-cell:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .fixture-meter-cell {
   display: flex;
   flex-direction: column;
@@ -7311,7 +7315,7 @@ dialog::backdrop {
 /* KPI Grid (6 balanced cards: 3x2 desktop/tablet, 2x3 mobile) */
 .results-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 16px;
 }
@@ -8441,6 +8445,8 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .res-sub-badge.hit {
@@ -8615,7 +8621,7 @@ dialog::backdrop {
 /* Responsive Breakpoints & Touch Targets for Results View */
 @media (min-width: 681px) and (max-width: 1120px) {
   .results-kpi-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

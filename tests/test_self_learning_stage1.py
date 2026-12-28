@@ -192,7 +192,7 @@ class TestSelfLearningStage1(unittest.TestCase):
             })
 
         lg_params = tm.fit_league_parameters(rows + norm_rows)
-        _, _, _, _, _, pdraw = tm.compute_tier2_predictions(rows, lg_params)
+        _, _, _, _, _, pdraw, _ = tm.compute_tier2_predictions(rows, lg_params)
         # Empirical draw rate in rows is 33.3% (shrunk slightly toward ~27% prior -> ~30-32%).
         # Double-counting baseDraw + unadapted drawBias used to inflate mean pdraw above 34.5%!
         self.assertLessEqual(
@@ -257,6 +257,51 @@ class TestSelfLearningStage3Context(unittest.TestCase):
         k = tm.fit_context_params(big_l, big_o)["injK"]
         self.assertGreater(k, 0.05)
         self.assertLessEqual(k, tm.CONTEXT_K_BOUND)
+
+
+class TestSelfLearningO25Market(unittest.TestCase):
+    def test_dixon_coles_o25_probabilities_and_monotonicity(self):
+        p_low = tm.dixon_coles_o25(0.8, 0.7, -0.10)
+        p_mid = tm.dixon_coles_o25(1.4, 1.2, -0.10)
+        p_high = tm.dixon_coles_o25(2.1, 1.8, -0.10)
+        self.assertGreater(p_low, 0.05)
+        self.assertLess(p_low, p_mid)
+        self.assertLess(p_mid, p_high)
+        self.assertLess(p_high, 0.98)
+
+    def test_o25_feature_vector_league_and_cup_parity(self):
+        data = {
+            "l": ["Test League 25/26", "Test League 26/27"],
+            "t": ["Alpha", "Beta"],
+            "m": [
+                ["01/03/2026", 0, 1, 2, 1, "H", 1, 0, 6, 4, 0, 0, 0, 1, 0],
+                ["15/08/2026", 0, 1, 3, 1, "H", 2, 0, 7, 3, 0, 0, 0, 1, 1],
+                ["22/08/2026", 1, 0, 0, 1, "A", 0, 1, 4, 5, 0, 0, 0, 0, 1],
+            ],
+            "bsd2627": {},
+        }
+        upcoming = [{"league": "Test League", "date": "29/08/2026", "home": "Alpha", "away": "Beta"}]
+        samples, up_samples, state_ctx = tm.extract_all_features(data, upcoming, {})
+        s2627 = [s for s in samples if s["is_2627"]]
+        self.assertEqual(len(s2627), 2)
+        self.assertIn("x_o25", s2627[0])
+        self.assertIn("p_o25_param", s2627[0])
+        self.assertEqual(s2627[0]["y_o25"], 1)
+        self.assertEqual(s2627[1]["y_o25"], 0)
+        self.assertFalse(np.any(np.isnan(s2627[1]["x_o25"])))
+
+        cup_fix = {
+            "league": "FA Cup",
+            "date": "30/08/2026",
+            "home": "NonLeagueTown",
+            "away": "Alpha",
+            "home_tier": 5,
+            "away_tier": 1,
+        }
+        cup_s = tm.build_cup_sample(cup_fix, state_ctx, {}, {"FA Cup": {"domestic_tiers": ["Test League"]}})
+        self.assertEqual(len(s2627[1]["x_o25"]), len(cup_s["x_o25"]))
+        self.assertFalse(np.any(np.isnan(cup_s["x_o25"])))
+        self.assertEqual(len(up_samples), 1)
 
 
 if __name__ == "__main__":

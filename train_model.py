@@ -59,6 +59,7 @@ SEASON_2627 = "26/27"
 EPS = 1e-6
 BTTS_QUAL_THRESH = 0.58
 DRAW_QUAL_THRESH = 0.31
+O25_QUAL_THRESH = 0.58
 
 
 # ── Utilities & Math Helpers ───────────────────────────────────────
@@ -231,6 +232,85 @@ def dixon_coles_btts(lam: float, mu: float, rho: float = -0.10) -> float:
         return 0.52
     p_yes = ((1.0 - p_h0) * (1.0 - p_a0) + d11) / z
     return max(0.02, min(0.97, p_yes))
+
+
+def dixon_coles_o25(lam: float, mu: float, rho: float = -0.10) -> float:
+    """Exact closed-form Dixon-Coles P(H + A >= 3) (Over 2.5 Goals) with zero grid truncation."""
+    lam = max(0.25, min(4.2, lam))
+    mu = max(0.25, min(4.2, mu))
+    p_h0 = math.exp(-lam)
+    p_a0 = math.exp(-mu)
+    p_h1 = lam * p_h0
+    p_a1 = mu * p_a0
+    p_h2 = 0.5 * (lam ** 2) * p_h0
+    p_a2 = 0.5 * (mu ** 2) * p_a0
+    t00 = max(0.01, 1.0 - lam * mu * rho)
+    t01 = max(0.01, 1.0 + lam * rho)
+    t10 = max(0.01, 1.0 + mu * rho)
+    t11 = max(0.01, 1.0 - rho)
+    c00 = p_h0 * p_a0 * t00
+    c01 = p_h0 * p_a1 * t01
+    c10 = p_h1 * p_a0 * t10
+    c11 = p_h1 * p_a1 * t11
+    c20 = p_h2 * p_a0
+    c02 = p_h0 * p_a2
+    z = 1.0 + (c00 - p_h0 * p_a0) + (c01 - p_h0 * p_a1) + (c10 - p_h1 * p_a0) + (c11 - p_h1 * p_a1)
+    if z <= 0.0:
+        return 0.54
+    p_under = (c00 + c01 + c10 + c11 + c20 + c02) / z
+    return max(0.02, min(0.97, 1.0 - p_under))
+
+
+def build_o25_feature_vec(
+    *,
+    lam: float,
+    mu: float,
+    p_o25_dc: float,
+    p_btts_dc: float,
+    lam_1h: float,
+    h_att_eff: float,
+    h_def: float,
+    a_att_eff: float,
+    a_def: float,
+    h_o25_5: float,
+    a_o25_5: float,
+    h_o25_10: float,
+    a_o25_10: float,
+    h_o25_venue: float,
+    a_o25_venue: float,
+    h_obsf5: float,
+    h_obsa5: float,
+    a_obsf5: float,
+    a_obsa5: float,
+    h_gf5: float,
+    h_ga5: float,
+    a_gf5: float,
+    a_ga5: float,
+    lg_o25_r: float,
+    lg_o25_cur_r: float,
+    h2h_o25_r: float,
+    d_elo: float,
+    dc_d: float,
+    season_prog: float,
+    is_derby: bool,
+    min_rest: float,
+    style_vec: list[float],
+) -> list[float]:
+    """Canonical strictly odds-free Over 2.5 Goals feature vector shared by league and cup pipelines."""
+    tot_xg = lam + mu
+    xg_gap = abs(lam - mu)
+    return [
+        p_o25_dc, p_btts_dc, lam, mu, tot_xg, xg_gap, lam * mu, lam_1h,
+        h_att_eff + a_att_eff, h_def + a_def, h_att_eff * a_def + a_att_eff * h_def,
+        h_o25_5, a_o25_5, 0.5 * (h_o25_5 + a_o25_5),
+        h_o25_10, a_o25_10, 0.5 * (h_o25_10 + a_o25_10),
+        h_o25_venue, a_o25_venue, 0.5 * (h_o25_venue + a_o25_venue),
+        h_obsf5 + a_obsf5, h_obsa5 + a_obsa5,
+        h_gf5 + a_gf5, h_ga5 + a_ga5,
+        lg_o25_r, lg_o25_cur_r, h2h_o25_r,
+        abs(d_elo) / 100.0, dc_d, season_prog, 1.0 if is_derby else 0.0, min_rest,
+        *style_vec,
+    ]
 
 
 def build_btts_feature_vec(
@@ -679,6 +759,7 @@ def extract_all_features(
                 "cur_hgf1": 0,
                 "cur_hga1": 0,
                 "cur_h_btts": 0,
+                "cur_h_o25": 0,
                 "cur_h_draw": 0,
                 "cur_h_sc": 0,
                 "cur_h_cc": 0,
@@ -686,6 +767,7 @@ def extract_all_features(
                 "cur_agf1": 0,
                 "cur_aga1": 0,
                 "cur_a_btts": 0,
+                "cur_a_o25": 0,
                 "cur_a_draw": 0,
                 "cur_a_sc": 0,
                 "cur_a_cc": 0,
@@ -702,6 +784,7 @@ def extract_all_features(
                 "r_obs_f": collections.deque(maxlen=10),
                 "r_obs_a": collections.deque(maxlen=10),
                 "r_btts": collections.deque(maxlen=10),
+                "r_o25": collections.deque(maxlen=10),
                 "r_draw": collections.deque(maxlen=10),
                 "r_sc": collections.deque(maxlen=10),
                 "r_cc": collections.deque(maxlen=10),
@@ -747,8 +830,10 @@ def extract_all_features(
                 "draws": 0,
                 "a_wins": 0,
                 "btts": 0,
+                "o25": 0,
                 "cur_wb": 0,
                 "cur_btts": 0,
+                "cur_o25": 0,
                 "cur_draws": 0,
                 "w1": 0,
                 "hg1": 0.0,
@@ -789,6 +874,7 @@ def extract_all_features(
             st["cur_hgf1"] = 0
             st["cur_hga1"] = 0
             st["cur_h_btts"] = 0
+            st["cur_h_o25"] = 0
             st["cur_h_draw"] = 0
             st["cur_h_sc"] = 0
             st["cur_h_cc"] = 0
@@ -796,6 +882,7 @@ def extract_all_features(
             st["cur_agf1"] = 0
             st["cur_aga1"] = 0
             st["cur_a_btts"] = 0
+            st["cur_a_o25"] = 0
             st["cur_a_draw"] = 0
             st["cur_a_sc"] = 0
             st["cur_a_cc"] = 0
@@ -1075,6 +1162,12 @@ def extract_all_features(
             if (is_2627 and lt["cur_wb"] > 0)
             else lg_btts_r
         )
+        lg_o25_r = (lt["o25"] + 30.0 * 0.54) / (lt["w"] + 30.0)
+        lg_o25_cur_r = (
+            (lt["cur_o25"] + 40.0 * lg_o25_r) / (lt["cur_wb"] + 40.0)
+            if (is_2627 and lt["cur_wb"] > 0)
+            else lg_o25_r
+        )
 
         # BTTS physics (exact Dixon-Coles), scoring/clean-sheet identity & dual-source H2H
         p_btts_param = dixon_coles_btts(lam, mu, rho)
@@ -1170,6 +1263,44 @@ def extract_all_features(
         )
 
         style_vec = build_style_vec(ht, at)
+        p_o25_param = dixon_coles_o25(lam, mu, rho)
+        h_o25_5 = mean_last(ht["r_o25"], 5, lg_o25_r)
+        a_o25_5 = mean_last(at["r_o25"], 5, lg_o25_r)
+        h_o25_10 = mean_last(ht["r_o25"], 10, lg_o25_r)
+        a_o25_10 = mean_last(at["r_o25"], 10, lg_o25_r)
+        h_o25_venue = (ht["cur_h_o25"] + 6.0 * lg_o25_r) / (h_chn_b + 6.0) if h_chn_b > 0 else lg_o25_r
+        a_o25_venue = (at["cur_a_o25"] + 6.0 * lg_o25_r) / (a_can_b + 6.0) if a_can_b > 0 else lg_o25_r
+        ov25 = hv.get("o25", 0.0) if hv else 0.0
+        o25_all = hp.get("o25", 0.0) if hp else 0.0
+        o25_rev = max(0.0, o25_all - ov25)
+        h2h_o_eff_n = nv * 1.2 + n_rev * 0.6
+        h2h_o_hits = ov25 * 1.2 + o25_rev * 0.6
+        if api_h2h:
+            seen_db_o = set(h2h_dates_by_pair.get(pk) or ())
+            for ar in (api_h2h.get("m") or []):
+                if not isinstance(ar, list) or len(ar) < 4:
+                    continue
+                ad = str(ar[0] or "")
+                if ad and ad in seen_db_o:
+                    continue
+                w_api = 0.75 if ar[1] == 1 else 0.45
+                if (float(ar[2] or 0) + float(ar[3] or 0)) >= 3.0:
+                    h2h_o_hits += w_api
+                h2h_o_eff_n += w_api
+                if ad:
+                    seen_db_o.add(ad)
+        h2h_o25_r = (h2h_o_hits + 8.0 * lg_o25_r) / (h2h_o_eff_n + 8.0) if h2h_o_eff_n > 0 else lg_o25_r
+        x_o25_vec = build_o25_feature_vec(
+            lam=lam, mu=mu, p_o25_dc=p_o25_param, p_btts_dc=p_btts_param, lam_1h=lam_1h,
+            h_att_eff=ht["att"], h_def=ht["def"], a_att_eff=at["att"], a_def=at["def"],
+            h_o25_5=h_o25_5, a_o25_5=a_o25_5, h_o25_10=h_o25_10, a_o25_10=a_o25_10,
+            h_o25_venue=h_o25_venue, a_o25_venue=a_o25_venue,
+            h_obsf5=h_obsf5, h_obsa5=h_obsa5, a_obsf5=a_obsf5, a_obsa5=a_obsa5,
+            h_gf5=h_gf5, h_ga5=h_ga5, a_gf5=a_gf5, a_ga5=a_ga5,
+            lg_o25_r=lg_o25_r, lg_o25_cur_r=lg_o25_cur_r, h2h_o25_r=h2h_o25_r,
+            d_elo=d_elo, dc_d=dc_d, season_prog=season_prog,
+            is_derby=is_derby, min_rest=min(h_rest, a_rest), style_vec=style_vec,
+        )
         return {
             "bl": bl,
             "season": season,
@@ -1214,6 +1345,7 @@ def extract_all_features(
             "legacy_c10": legacy_c10,
             # BTTS & Draw physics & baselines
             "p_btts_param": p_btts_param,
+            "p_o25_param": p_o25_param,
             "legacy_btts": legacy_btts,
             "p_draw_param": base_p_d,
             "h_rank_pct": h_rank_pct,
@@ -1260,6 +1392,7 @@ def extract_all_features(
                 h_rest - a_rest,
             ],
             "x_btts": x_btts_vec,
+            "x_o25": x_o25_vec,
             "x_draw": [*x_draw_vec, *style_vec[:2], style_vec[3]],
         }
 
@@ -1307,12 +1440,14 @@ def extract_all_features(
         sample["match_key"] = match_key
         sample["is_2627"] = is_2627
         is_btts = 1 if (fthg >= 1 and ftag >= 1) else 0
+        is_o25 = 1 if (fthg + ftag) >= 3 else 0
         sample["y_1x2"] = 0 if ftr == "H" else (1 if ftr == "D" else 2)
         sample["y_draw"] = 1 if ftr == "D" else 0
         sample["y_ht05"] = 1 if ht_tot >= 1 else 0
         sample["y_ht15"] = 1 if ht_tot >= 2 else 0
         sample["y_c10"] = c10
         sample["y_btts"] = is_btts
+        sample["y_o25"] = is_o25
         sample["has_corners"] = has_corners
         sample["weight"] = season_recency_weight(season)
         sample["fthg"] = fthg
@@ -1424,6 +1559,8 @@ def extract_all_features(
         ht["cur_hga1"] += htag
         if is_btts:
             ht["cur_h_btts"] += 1
+        if is_o25:
+            ht["cur_h_o25"] += 1
         if ftr == "D":
             ht["cur_h_draw"] += 1
         if fthg >= 1:
@@ -1442,6 +1579,8 @@ def extract_all_features(
         at["cur_aga1"] += hthg
         if is_btts:
             at["cur_a_btts"] += 1
+        if is_o25:
+            at["cur_a_o25"] += 1
         if ftr == "D":
             at["cur_a_draw"] += 1
         if ftag >= 1:
@@ -1469,6 +1608,7 @@ def extract_all_features(
         ht["r_obs_f"].append(obs_h)
         ht["r_obs_a"].append(obs_a)
         ht["r_btts"].append(is_btts)
+        ht["r_o25"].append(is_o25)
         ht["r_draw"].append(is_draw_int)
         ht["r_sc"].append(1 if fthg >= 1 else 0)
         ht["r_cc"].append(1 if ftag >= 1 else 0)
@@ -1485,6 +1625,7 @@ def extract_all_features(
         at["r_obs_f"].append(obs_a)
         at["r_obs_a"].append(obs_h)
         at["r_btts"].append(is_btts)
+        at["r_o25"].append(is_o25)
         at["r_draw"].append(is_draw_int)
         at["r_sc"].append(1 if ftag >= 1 else 0)
         at["r_cc"].append(1 if fthg >= 1 else 0)
@@ -1543,10 +1684,14 @@ def extract_all_features(
             lt["a_wins"] += 1
         if is_btts:
             lt["btts"] += 1
+        if is_o25:
+            lt["o25"] += 1
         if is_2627:
             lt["cur_wb"] += 1
             if is_btts:
                 lt["cur_btts"] += 1
+            if is_o25:
+                lt["cur_o25"] += 1
             if ftr == "D":
                 lt["cur_draws"] += 1
         lt["w1"] += 1
@@ -1572,7 +1717,7 @@ def extract_all_features(
         # H2H accumulators
         vk = f"{home}|{away}"
         pk = pair_key(home, away)
-        hv = h2h_venue.setdefault(vk, {"n": 0.0, "hw": 0.0, "dr": 0.0, "aw": 0.0, "g1": 0.0, "ht05": 0.0, "btts": 0.0, "nc": 0.0, "tc": 0.0, "c10": 0.0})
+        hv = h2h_venue.setdefault(vk, {"n": 0.0, "hw": 0.0, "dr": 0.0, "aw": 0.0, "g1": 0.0, "ht05": 0.0, "btts": 0.0, "o25": 0.0, "nc": 0.0, "tc": 0.0, "c10": 0.0})
         hv["n"] += 1.0
         if ftr == "H":
             hv["hw"] += 1.0
@@ -1585,17 +1730,21 @@ def extract_all_features(
             hv["ht05"] += 1.0
         if is_btts:
             hv["btts"] += 1.0
+        if is_o25:
+            hv["o25"] = hv.get("o25", 0.0) + 1.0
         if has_corners:
             hv["nc"] += 1.0
             hv["tc"] += tc
             if c10:
                 hv["c10"] += 1.0
 
-        hp = h2h_pair.setdefault(pk, {"n": 0.0, "g1": 0.0, "btts": 0.0, "nc": 0.0, "tc": 0.0})
+        hp = h2h_pair.setdefault(pk, {"n": 0.0, "g1": 0.0, "btts": 0.0, "o25": 0.0, "nc": 0.0, "tc": 0.0})
         hp["n"] += 1.0
         hp["g1"] += ht_tot
         if is_btts:
             hp["btts"] += 1.0
+        if is_o25:
+            hp["o25"] = hp.get("o25", 0.0) + 1.0
         if has_corners:
             hp["nc"] += 1.0
             hp["tc"] += tc
@@ -1804,11 +1953,11 @@ def build_cup_sample(
                 "g1": 0.0, "gft": 0.0, "n": 0, "last_date": None,
                 "cur_season": "", "cur_n": 0, "cur_pts": 0, "cur_gf": 0, "cur_ga": 0,
                 "cur_gf1": 0, "cur_ga1": 0, "cur_hn": 0, "cur_hgf1": 0, "cur_hga1": 0,
-                "cur_h_btts": 0, "cur_h_draw": 0, "cur_h_sc": 0, "cur_h_cc": 0,
+                "cur_h_btts": 0, "cur_h_o25": 0, "cur_h_draw": 0, "cur_h_sc": 0, "cur_h_cc": 0,
                 "cur_an": 0, "cur_agf1": 0, "cur_aga1": 0,
-                "cur_a_btts": 0, "cur_a_draw": 0, "cur_a_sc": 0, "cur_a_cc": 0,
+                "cur_a_btts": 0, "cur_a_o25": 0, "cur_a_draw": 0, "cur_a_sc": 0, "cur_a_cc": 0,
                 "cur_cn": 0, "cur_cf": 0, "cur_ca": 0, "cur_chn": 0, "cur_chc": 0, "cur_can": 0, "cur_cac": 0,
-                "r_gf": [], "r_ga": [], "r_obs_f": [], "r_obs_a": [], "r_btts": [], "r_draw": [], "r_sc": [], "r_cc": [],
+                "r_gf": [], "r_ga": [], "r_obs_f": [], "r_obs_a": [], "r_btts": [], "r_o25": [], "r_draw": [], "r_sc": [], "r_cc": [],
                 "r_pts": [], "r_xgd": [], "r_sos_pts": [], "r_sos_xgd": [],
                 "r_h_pts": [], "r_h_gd": [], "r_a_pts": [], "r_a_gd": [],
                 "r_ht": [], "r_tc": [], "r_c10": [],
@@ -2104,6 +2253,12 @@ def build_cup_sample(
         if (lt and lt["cur_wb"] > 0)
         else lg_btts_r
     )
+    lg_o25_r = (lt.get("o25", 0.0) + 30.0 * 0.54) / (lt["w"] + 30.0) if lt else 0.54
+    lg_o25_cur_r = (
+        (lt.get("cur_o25", 0.0) + 40.0 * lg_o25_r) / (lt["cur_wb"] + 40.0)
+        if (lt and lt.get("cur_wb", 0) > 0)
+        else lg_o25_r
+    )
 
     p_btts_param = dixon_coles_btts(lam, mu, rho)
     p_hs_prior = 1.0 - math.exp(-base_h)
@@ -2196,6 +2351,45 @@ def build_cup_sample(
 
     # Cup knockout variance softening (prevents overconfident 95% locks in single-leg cups)
     style_vec_cup = build_style_vec(ht, at)
+    p_o25_param = dixon_coles_o25(lam, mu, rho)
+    h_o25_5 = _mean_last(ht.get("r_o25"), 5, lg_o25_r)
+    a_o25_5 = _mean_last(at.get("r_o25"), 5, lg_o25_r)
+    h_o25_10 = _mean_last(ht.get("r_o25"), 10, lg_o25_r)
+    a_o25_10 = _mean_last(at.get("r_o25"), 10, lg_o25_r)
+    h_o25_venue = (ht.get("cur_h_o25", 0) + 6.0 * lg_o25_r) / (h_chn_b + 6.0) if h_chn_b > 0 else lg_o25_r
+    a_o25_venue = (at.get("cur_a_o25", 0) + 6.0 * lg_o25_r) / (a_can_b + 6.0) if a_can_b > 0 else lg_o25_r
+    ov25 = hv.get("o25", 0.0) if hv else 0.0
+    o25_all = hp.get("o25", 0.0) if hp else 0.0
+    o25_rev = max(0.0, o25_all - ov25)
+    h2h_o_eff_n = nv * 1.2 + n_rev * 0.6
+    h2h_o_hits = ov25 * 1.2 + o25_rev * 0.6
+    if api_h2h:
+        seen_db_o = set(h2h_dates_by_pair.get(pk) or ())
+        for ar in (api_h2h.get("m") or []):
+            if not isinstance(ar, list) or len(ar) < 4:
+                continue
+            ad = str(ar[0] or "")
+            if ad and ad in seen_db_o:
+                continue
+            w_api = 0.75 if ar[1] == 1 else 0.45
+            if (float(ar[2] or 0) + float(ar[3] or 0)) >= 3.0:
+                h2h_o_hits += w_api
+            h2h_o_eff_n += w_api
+            if ad:
+                seen_db_o.add(ad)
+    h2h_o25_r = (h2h_o_hits + 8.0 * lg_o25_r) / (h2h_o_eff_n + 8.0) if h2h_o_eff_n > 0 else lg_o25_r
+    x_o25_cup = build_o25_feature_vec(
+        lam=lam, mu=mu, p_o25_dc=p_o25_param, p_btts_dc=p_btts_param, lam_1h=lam_1h,
+        h_att_eff=ht["att"] * home_tier_mult, h_def=ht["def"],
+        a_att_eff=at["att"] * away_tier_mult, a_def=at["def"],
+        h_o25_5=h_o25_5, a_o25_5=a_o25_5, h_o25_10=h_o25_10, a_o25_10=a_o25_10,
+        h_o25_venue=h_o25_venue, a_o25_venue=a_o25_venue,
+        h_obsf5=h_obsf5, h_obsa5=h_obsa5, a_obsf5=a_obsf5, a_obsa5=a_obsa5,
+        h_gf5=h_gf5, h_ga5=h_ga5, a_gf5=a_gf5, a_ga5=a_ga5,
+        lg_o25_r=lg_o25_r, lg_o25_cur_r=lg_o25_cur_r, h2h_o25_r=h2h_o25_r,
+        d_elo=d_elo, dc_d=dc_d, season_prog=season_prog,
+        is_derby=is_derby, min_rest=min(h_rest, a_rest), style_vec=style_vec_cup,
+    )
     soft_p = np.array([[base_p_h, base_p_d, base_p_a]], dtype=np.float64)
     if apply_safeguard:
         fav_inj = inj_a if h_tier > a_tier else (inj_h if a_tier > h_tier else max(inj_h, inj_a))
@@ -2255,6 +2449,7 @@ def build_cup_sample(
         "p_ht15_param": p_ht15_param,
         "p_c10_param": p_c10_param,
         "p_btts_param": p_btts_param,
+        "p_o25_param": p_o25_param,
         "p_draw_param": float(soft_p[0, 1]),
         "upset_score": upset_score,
         "giant_killer": bool(dog_cup.get("giant_killer")),
@@ -2298,6 +2493,7 @@ def build_cup_sample(
             h_rest - a_rest,
         ],
         "x_btts": x_btts_cup,
+        "x_o25": x_o25_cup,
         "x_draw": [*x_draw_cup, *style_vec_cup[:2], style_vec_cup[3]],
     }
 
@@ -2402,14 +2598,16 @@ def fit_league_parameters(
                 "temp1X2": temp_1x2,
             }
         }
-        t2_lg_1x2, _, _, _, _, _ = compute_tier2_predictions(rows, tmp_lp)
+        t2_lg_1x2, _, _, _, _, _, t2_lg_o25 = compute_tier2_predictions(rows, tmp_lp)
         y_draw_arr = np.array([r["y_draw"] for r in rows], dtype=np.float64)
+        y_o25_arr = np.array([r.get("y_o25", 0) for r in rows], dtype=np.float64)
 
         ht05_bias = fit_logit_shift("p_ht05_param", "y_ht05")
         ht15_bias = fit_logit_shift("p_ht15_param", "y_ht15")
         c10_bias = fit_logit_shift("p_c10_param", "y_c10", "has_corners")
         btts_bias = fit_logit_shift("p_btts_param", "y_btts")
         draw_bias = fit_logit_shift_arr(t2_lg_1x2[:, 1], y_draw_arr, w_arr)
+        o25_bias = fit_logit_shift_arr(t2_lg_o25, y_o25_arr, w_arr) if any("y_o25" in r for r in rows) else 0.0
 
         out[bl] = {
             "homeEloAdv": home_elo_adv,
@@ -2422,6 +2620,7 @@ def fit_league_parameters(
             "c10Bias": c10_bias,
             "bttsBias": btts_bias,
             "drawBias": draw_bias,
+            "o25Bias": o25_bias,
         }
     return out
 
@@ -2429,7 +2628,7 @@ def fit_league_parameters(
 def compute_tier2_predictions(
     rows: list[dict[str, Any]],
     lg_params: dict[str, dict[str, float]],
-) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Evaluate Tier 2 per-league adapted parametric physics predictions."""
     n = len(rows)
     p1x2 = np.zeros((n, 3), dtype=np.float64)
@@ -2438,6 +2637,7 @@ def compute_tier2_predictions(
     pc10 = np.zeros(n, dtype=np.float64)
     pbtts = np.zeros(n, dtype=np.float64)
     pdraw = np.zeros(n, dtype=np.float64)
+    po25 = np.zeros(n, dtype=np.float64)
 
     for i, r in enumerate(rows):
         lp = lg_params.get(r["bl"], {})
@@ -2473,8 +2673,10 @@ def compute_tier2_predictions(
         p_btts_t2 = dixon_coles_btts(r["lam"], r["mu"], rho)
         pbtts[i] = apply_logit_cal(np.array([p_btts_t2]), 1.0, lp.get("bttsBias", 0.0))[0]
         pdraw[i] = apply_logit_cal(np.array([p1x2[i, 1]]), 1.0, lp.get("drawBias", 0.0))[0]
+        p_o25_t2 = dixon_coles_o25(r["lam"], r["mu"], rho)
+        po25[i] = apply_logit_cal(np.array([p_o25_t2]), 1.0, lp.get("o25Bias", 0.0))[0]
 
-    return p1x2, pht05, pht15, pc10, pbtts, pdraw
+    return p1x2, pht05, pht15, pc10, pbtts, pdraw, po25
 
 
 # ── Tier 3: Stacked Calibrated GBDT + LogReg Meta-Models ──────────
@@ -2663,6 +2865,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
     oof_t2_c10 = np.zeros(n_eval, dtype=np.float64)
     oof_t2_btts = np.zeros(n_eval, dtype=np.float64)
     oof_t2_draw = np.zeros(n_eval, dtype=np.float64)
+    oof_t2_o25 = np.zeros(n_eval, dtype=np.float64)
 
     oof_ml_1x2 = np.zeros((n_eval, 3), dtype=np.float64)
     oof_ml_ht05 = np.zeros(n_eval, dtype=np.float64)
@@ -2670,6 +2873,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
     oof_ml_c10 = np.zeros(n_eval, dtype=np.float64)
     oof_ml_btts = np.zeros(n_eval, dtype=np.float64)
     oof_ml_draw = np.zeros(n_eval, dtype=np.float64)
+    oof_ml_o25 = np.zeros(n_eval, dtype=np.float64)
 
     print(f"Running {N_FOLDS}-fold strictly expanding temporal walk-forward training on 26/27...")
     for f_idx in range(N_FOLDS):
@@ -2681,13 +2885,14 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
 
         # Tier 2 fitted ONLY on strictly prior matches
         fold_lg_params = fit_league_parameters(train_rows)
-        t2_1x2, t2_ht05, t2_ht15, t2_c10, t2_btts, t2_draw = compute_tier2_predictions(val_rows, fold_lg_params)
+        t2_1x2, t2_ht05, t2_ht15, t2_c10, t2_btts, t2_draw, t2_o25 = compute_tier2_predictions(val_rows, fold_lg_params)
         oof_t2_1x2[lo:hi] = t2_1x2
         oof_t2_ht05[lo:hi] = t2_ht05
         oof_t2_ht15[lo:hi] = t2_ht15
         oof_t2_c10[lo:hi] = t2_c10
         oof_t2_btts[lo:hi] = t2_btts
         oof_t2_draw[lo:hi] = t2_draw
+        oof_t2_o25[lo:hi] = t2_o25
 
         # Tier 3 stacked GBDT + LogReg fitted ONLY on strictly prior matches
         X1_tr = np.array([r["x_1x2"] for r in train_rows], dtype=np.float64)
@@ -2720,6 +2925,11 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         Xd_va = np.array([r["x_draw"] for r in val_rows], dtype=np.float64)
         oof_ml_draw[lo:hi] = fit_predict_stack_binary(Xd_tr, yd_tr, w_tr, Xd_va)
 
+        Xo_tr = np.array([r["x_o25"] for r in train_rows], dtype=np.float64)
+        yo_tr = np.array([r["y_o25"] for r in train_rows], dtype=np.int32)
+        Xo_va = np.array([r["x_o25"] for r in val_rows], dtype=np.float64)
+        oof_ml_o25[lo:hi] = fit_predict_stack_binary(Xo_tr, yo_tr, w_tr, Xo_va)
+
     # Targets & Baselines (static v2 physics / legacy flat formulas)
     y_1x2 = np.array([r["y_1x2"] for r in eval_samples], dtype=np.int32)
     y_ht05 = np.array([r["y_ht05"] for r in eval_samples], dtype=np.int32)
@@ -2728,6 +2938,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
     y_c10 = np.array([r["y_c10"] for r in eval_samples], dtype=np.int32)
     y_btts = np.array([r["y_btts"] for r in eval_samples], dtype=np.int32)
     y_draw = np.array([r["y_draw"] for r in eval_samples], dtype=np.int32)
+    y_o25 = np.array([r["y_o25"] for r in eval_samples], dtype=np.int32)
 
     base_1x2 = np.array([[r["base_p_h"], r["base_p_d"], r["base_p_a"]] for r in eval_samples], dtype=np.float64)
     base_ht05 = np.array([r["legacy_ht05"] for r in eval_samples], dtype=np.float64)
@@ -2735,6 +2946,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
     base_c10 = np.array([r["legacy_c10"] for r in eval_samples], dtype=np.float64)
     base_btts = np.array([r["p_btts_param"] for r in eval_samples], dtype=np.float64)
     base_draw_arr = np.array([r["p_draw_param"] for r in eval_samples], dtype=np.float64)
+    base_o25 = np.array([r["p_o25_param"] for r in eval_samples], dtype=np.float64)
     legacy_btts_arr = np.array([r["legacy_btts"] for r in eval_samples], dtype=np.float64)
 
     # Optimize Challenger blend weights on first half of 26/27 OOF, evaluate cleanly on ALL 26/27 OOF
@@ -2748,6 +2960,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
     wdraw_ml, _, bdraw = find_optimal_blend_binary(
         oof_t2_draw[:split_mid], oof_ml_draw[:split_mid], y_draw[:split_mid], max_w=0.40
     )
+    wo25_ml, _, bo25 = find_optimal_blend_binary(oof_t2_o25[:split_mid], oof_ml_o25[:split_mid], y_o25[:split_mid])
 
     # Apply learned blends across full chronological 26/27 OOF
     chal_1x2 = apply_temp_multiclass((1.0 - w1_ml) * oof_t2_1x2 + w1_ml * oof_ml_1x2, t1_cal)
@@ -2756,6 +2969,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
     chal_c10 = apply_logit_cal((1.0 - wc10_ml) * oof_t2_c10 + wc10_ml * oof_ml_c10, 1.0, bc10)
     chal_btts = apply_logit_cal((1.0 - wbtts_ml) * oof_t2_btts + wbtts_ml * oof_ml_btts, 1.0, bbtts)
     chal_draw = apply_logit_cal((1.0 - wdraw_ml) * oof_t2_draw + wdraw_ml * oof_ml_draw, 1.0, bdraw)
+    chal_o25 = apply_logit_cal((1.0 - wo25_ml) * oof_t2_o25 + wo25_ml * oof_ml_o25, 1.0, bo25)
 
     # Compute Metrics: Baseline vs Challenger
     m_base = {
@@ -2765,6 +2979,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         "c10": binary_metrics(base_c10[c_mask], y_c10[c_mask], 0.50),
         "btts": binary_metrics(base_btts, y_btts, BTTS_QUAL_THRESH),
         "draw": binary_metrics(base_draw_arr, y_draw, DRAW_QUAL_THRESH),
+        "o25": binary_metrics(base_o25, y_o25, O25_QUAL_THRESH),
     }
     m_chal = {
         "1x2": multiclass_metrics(chal_1x2, y_1x2),
@@ -2773,6 +2988,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         "c10": binary_metrics(chal_c10[c_mask], y_c10[c_mask], 0.50),
         "btts": binary_metrics(chal_btts, y_btts, BTTS_QUAL_THRESH),
         "draw": binary_metrics(chal_draw, y_draw, DRAW_QUAL_THRESH),
+        "o25": binary_metrics(chal_o25, y_o25, O25_QUAL_THRESH),
     }
     m_btts_legacy = binary_metrics(legacy_btts_arr, y_btts, BTTS_QUAL_THRESH)
 
@@ -2786,7 +3002,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         prev_m = prev_markets.get(mk)
         if not champion or not prev_m or not prev_m.get("params") or not champ_oof_map:
             return None, m_chal[mk], m_base[mk]
-        req_len = 9 if mk == "draw" else 7
+        req_len = 10 if mk == "o25" else (9 if mk == "draw" else 7)
         ov_idx = [
             idx
             for idx, r in enumerate(eval_samples)
@@ -2817,12 +3033,12 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
                 multiclass_metrics(base_1x2[ov], y_1x2[ov]),
             )
 
-        vec_pos = {"ht05": 3, "ht15": 4, "c10": 5, "btts": 6, "draw": 8}[mk]
-        thresh = {"ht05": 0.65, "ht15": 0.45, "c10": 0.50, "btts": BTTS_QUAL_THRESH, "draw": DRAW_QUAL_THRESH}[mk]
-        t2_map = {"ht05": oof_t2_ht05, "ht15": oof_t2_ht15, "c10": oof_t2_c10, "btts": oof_t2_btts, "draw": oof_t2_draw}[mk]
-        chal_map = {"ht05": chal_ht05, "ht15": chal_ht15, "c10": chal_c10, "btts": chal_btts, "draw": chal_draw}[mk]
-        base_map = {"ht05": base_ht05, "ht15": base_ht15, "c10": base_c10, "btts": base_btts, "draw": base_draw_arr}[mk]
-        y_map = {"ht05": y_ht05, "ht15": y_ht15, "c10": y_c10, "btts": y_btts, "draw": y_draw}[mk]
+        vec_pos = {"ht05": 3, "ht15": 4, "c10": 5, "btts": 6, "draw": 8, "o25": 9}[mk]
+        thresh = {"ht05": 0.65, "ht15": 0.45, "c10": 0.50, "btts": BTTS_QUAL_THRESH, "draw": DRAW_QUAL_THRESH, "o25": O25_QUAL_THRESH}[mk]
+        t2_map = {"ht05": oof_t2_ht05, "ht15": oof_t2_ht15, "c10": oof_t2_c10, "btts": oof_t2_btts, "draw": oof_t2_draw, "o25": oof_t2_o25}[mk]
+        chal_map = {"ht05": chal_ht05, "ht15": chal_ht15, "c10": chal_c10, "btts": chal_btts, "draw": chal_draw, "o25": chal_o25}[mk]
+        base_map = {"ht05": base_ht05, "ht15": base_ht15, "c10": base_c10, "btts": base_btts, "draw": base_draw_arr, "o25": base_o25}[mk]
+        y_map = {"ht05": y_ht05, "ht15": y_ht15, "c10": y_c10, "btts": y_btts, "draw": y_draw, "o25": y_o25}[mk]
 
         c_ml_b = np.array([champ_oof_map[eval_samples[k]["match_key"]][vec_pos] / 1000.0 for k in ov_idx], dtype=np.float64)
         c_pred_b = apply_logit_cal((1.0 - w_prev) * t2_map[ov] + w_prev * c_ml_b, 1.0, float(p_cfg.get("bias") or 0.0))
@@ -2841,9 +3057,10 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         "c10": {"wML": wc10_ml, "bias": bc10},
         "btts": {"wML": wbtts_ml, "bias": bbtts},
         "draw": {"wML": wdraw_ml, "bias": bdraw},
+        "o25": {"wML": wo25_ml, "bias": bo25},
     }
 
-    ALL_MARKETS = ("1x2", "ht05", "ht15", "c10", "btts", "draw")
+    ALL_MARKETS = ("1x2", "ht05", "ht15", "c10", "btts", "draw", "o25")
     print("\n=== STRICT ZERO-LOOKAHEAD 26/27 WALK-FORWARD BENCHMARK ===")
     for mk in ALL_MARKETS:
         bm = m_base[mk]
@@ -2885,6 +3102,13 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         f"  [DRAW ref] Actual={m_chal['draw']['actual']:.1f}% MeanP={m_chal['draw']['mean_p']:.1f}% "
         f">={int(round(DRAW_QUAL_THRESH * 100))}% Hit={m_chal['draw']['q_hit']:.1f}% ({m_chal['draw']['q_n']})"
     )
+    u25_mask = (1.0 - chal_o25) >= O25_QUAL_THRESH
+    u25_hit = float(np.mean(1 - y_o25[u25_mask]) * 100.0) if np.any(u25_mask) else 0.0
+    print(
+        f"  [O2.5 ref] Actual={m_chal['o25']['actual']:.1f}% MeanP={m_chal['o25']['mean_p']:.1f}% "
+        f">={int(round(O25_QUAL_THRESH * 100))}% Hit={m_chal['o25']['q_hit']:.1f}% ({m_chal['o25']['q_n']}) | "
+        f"U2.5>={int(round(O25_QUAL_THRESH * 100))}% Hit={u25_hit:.1f}% ({int(np.sum(u25_mask))})"
+    )
 
     # ── Fit Final Full-History Models (19/20 - Today) for Upcoming Fixtures ──
     print("\nFitting full-history Tier 2 + Tier 3 models for upcoming fixtures...")
@@ -2908,6 +3132,9 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
 
     Xd_all = np.array([r["x_draw"] for r in all_samples], dtype=np.float64)
     yd_all = np.array([r["y_draw"] for r in all_samples], dtype=np.int32)
+
+    Xo_all = np.array([r["x_o25"] for r in all_samples], dtype=np.float64)
+    yo_all = np.array([r["y_o25"] for r in all_samples], dtype=np.int32)
 
     # Build cup-aware upcoming & completed backtest samples (strictly separate from domestic corpus)
     full_cup_form = compute_cup_form_map(cup_results)
@@ -2936,6 +3163,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
             obj["y_ht15"] = 1 if ht_tot >= 2 else 0
             obj["y_c10"] = 1 if tc >= 10 else 0
             obj["y_btts"] = 1 if (cr_fthg >= 1 and cr_ftag >= 1) else 0
+            obj["y_o25"] = 1 if (cr_fthg + cr_ftag) >= 3 else 0
             obj["has_corners"] = tc > 0
         cup_res_safe_samples.append(s_safe)
         cup_res_raw_samples.append(s_raw)
@@ -2952,6 +3180,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         Xc_b = np.array([r["x_c10"] for r in batch_rows], dtype=np.float64)
         Xb_b = np.array([r["x_btts"] for r in batch_rows], dtype=np.float64)
         Xd_b = np.array([r["x_draw"] for r in batch_rows], dtype=np.float64)
+        Xo_b = np.array([r["x_o25"] for r in batch_rows], dtype=np.float64)
 
         b_ml_1x2 = fit_predict_stack_multiclass(X1_all, y1_all, w_all, X1_b)
         b_ml_ht05 = fit_predict_stack_binary(Xh_all, yh05_all, w_all, Xh_b)
@@ -2959,14 +3188,15 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         b_ml_c10 = fit_predict_stack_binary(Xc_all, yc_all, wc_all, Xc_b)
         b_ml_btts = fit_predict_stack_binary(Xb_all, yb_all, w_all, Xb_b)
         b_ml_draw = fit_predict_stack_binary(Xd_all, yd_all, w_all, Xd_b)
+        b_ml_o25 = fit_predict_stack_binary(Xo_all, yo_all, w_all, Xo_b)
 
         n_dom = len(upcoming_samples)
         n_cup_up = len(cup_up_samples)
 
         for i in range(n_dom):
             r = upcoming_samples[i]
-            # Compact integer tenths-of-percent (9-element v4 vector):
-            # [mlH, mlD, mlA, mlHt05, mlHt15, mlC10, mlBtts, lamC_x10, mlDraw]
+            # Compact integer tenths-of-percent (10-element v4 vector):
+            # [mlH, mlD, mlA, mlHt05, mlHt15, mlC10, mlBtts, lamC_x10, mlDraw, mlO25]
             upcoming_out[r["fix_key"]] = [
                 int(round(b_ml_1x2[i, 0] * 1000)),
                 int(round(b_ml_1x2[i, 1] * 1000)),
@@ -2977,6 +3207,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
                 int(round(b_ml_btts[i] * 1000)),
                 int(round(r["lam_corners"] * 10)),
                 int(round(b_ml_draw[i] * 1000)),
+                int(round(b_ml_o25[i] * 1000)),
             ]
 
         for j in range(n_cup_up):
@@ -2992,6 +3223,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
                 int(round(b_ml_btts[idx_b] * 1000)),
                 int(round(r["lam_corners"] * 10)),
                 int(round(b_ml_draw[idx_b] * 1000)),
+                int(round(b_ml_o25[idx_b] * 1000)),
             ]
 
         if cup_res_safe_samples:
@@ -3001,6 +3233,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
             y_c_ht15 = np.array([r["y_ht15"] for r in cup_res_safe_samples], dtype=np.int32)
             y_c_btts = np.array([r["y_btts"] for r in cup_res_safe_samples], dtype=np.int32)
             y_c_draw = np.array([r["y_draw"] for r in cup_res_safe_samples], dtype=np.int32)
+            y_c_o25 = np.array([r["y_o25"] for r in cup_res_safe_samples], dtype=np.int32)
 
             p_raw_1x2 = np.array([r["p_1x2"] for r in cup_res_raw_samples], dtype=np.float64)
             p_raw_ht05 = np.array([r["p_ht05_param"] for r in cup_res_raw_samples], dtype=np.float64)
@@ -3043,6 +3276,13 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
                 1.0,
                 float(md_p.get("bias") or 0.0),
             )
+            mo_p = final_market_cfg["o25"]["params"]
+            wo_c = float(mo_p.get("wML") or 0.0)
+            p_safe_o25 = apply_logit_cal(
+                (1.0 - wo_c) * np.array([r["p_o25_param"] for r in cup_res_safe_samples]) + wo_c * b_ml_o25[off_res:],
+                1.0,
+                float(mo_p.get("bias") or 0.0),
+            )
 
             m_cup_raw_1x2 = multiclass_metrics(p_raw_1x2, y_c_1x2)
             m_cup_safe_1x2 = multiclass_metrics(p_safe_blend, y_c_1x2)
@@ -3052,6 +3292,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
             m_cup_raw_btts = binary_metrics(p_raw_btts, y_c_btts, BTTS_QUAL_THRESH)
             m_cup_safe_btts = binary_metrics(p_safe_btts, y_c_btts, BTTS_QUAL_THRESH)
             m_cup_safe_draw = binary_metrics(p_safe_draw, y_c_draw, DRAW_QUAL_THRESH)
+            m_cup_safe_o25 = binary_metrics(p_safe_o25, y_c_o25, O25_QUAL_THRESH)
 
             # Cross-tier subset metrics (where domestic vs lower-tier safeguard really shines)
             ct_idx = [idx for idx, r in enumerate(cup_res_safe_samples) if r["home_tier"] != r["away_tier"]]
@@ -3070,6 +3311,7 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
                 "ht15": {"cupAware": m_cup_safe_ht15},
                 "btts": {"raw": m_cup_raw_btts, "cupAware": m_cup_safe_btts},
                 "draw": {"cupAware": m_cup_safe_draw},
+                "o25": {"cupAware": m_cup_safe_o25},
             }
 
             print("\n=== DOMESTIC CUPS 26/27 COMPLETED BACKTEST (RAW LEAGUE vs CUP-AWARE SAFEGUARD) ===")
@@ -3098,6 +3340,10 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
                 f"  [DRAW SPEC] Cup-Aware LL={m_cup_safe_draw['ll']:.4f} "
                 f"(Actual {m_cup_safe_draw['actual']:.1f}%, MeanP {m_cup_safe_draw['mean_p']:.1f}%, >={int(round(DRAW_QUAL_THRESH * 100))}% Hit {m_cup_safe_draw['q_hit']:.1f}% [{m_cup_safe_draw['q_n']}])"
             )
+            print(
+                f"  [OVER 2.5 ] Cup-Aware LL={m_cup_safe_o25['ll']:.4f} "
+                f"(Actual {m_cup_safe_o25['actual']:.1f}%, MeanP {m_cup_safe_o25['mean_p']:.1f}%, >={int(round(O25_QUAL_THRESH * 100))}% Hit {m_cup_safe_o25['q_hit']:.1f}% [{m_cup_safe_o25['q_n']}])"
+            )
 
     # Compact causal OOF Tier 3 ML predictions for completed 26/27 Results verification
     # If a market kept the previous Champion's params & OOF, preserve its previous OOF entries on overlapping matches
@@ -3116,7 +3362,8 @@ def run_training(base_dir: Path, force_promote: bool = False) -> int:
         v6 = int(round(oof_ml_btts[i] * 1000)) if (promoted_flags["btts"] or not prev_vec or len(prev_vec) < 7) else int(prev_vec[6])
         v7 = int(round(r["lam_corners"] * 10))
         v8 = int(round(oof_ml_draw[i] * 1000)) if (promoted_flags["draw"] or not prev_vec or len(prev_vec) < 9) else int(prev_vec[8])
-        oof_out[mk_key] = [v0, v1, v2, v3, v4, v5, v6, v7, v8]
+        v9 = int(round(oof_ml_o25[i] * 1000)) if (promoted_flags["o25"] or not prev_vec or len(prev_vec) < 10) else int(prev_vec[9])
+        oof_out[mk_key] = [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9]
 
     prev_gen = int((champion or {}).get("generation") or 0)
     any_promoted = any(promoted_flags.values())

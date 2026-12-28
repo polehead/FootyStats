@@ -2295,8 +2295,9 @@ const FootyTextScale = (function () {
     };
   }
 
-  // Unified BTTS Yes qualifying & high-signal threshold (aligned with train_model.py BTTS_QUAL_THRESH)
+  // Unified BTTS Yes & Over 2.5 Goals qualifying thresholds (aligned with train_model.py)
   const BTTS_PICK_THRESH = 58;
+  const O25_PICK_THRESH = 58;
 
   // Exact closed-form Dixon-Coles P(H >= 1 and A >= 1), matching train_model.py
   function dixonColesBtts(lam, mu, rho) {
@@ -2319,6 +2320,38 @@ const FootyTextScale = (function () {
     if (z <= 0) return 0.52;
     var pYes = ((1 - pH0) * (1 - pA0) + d11) / z;
     return Math.max(0.02, Math.min(0.97, pYes));
+  }
+
+  // Exact closed-form Dixon-Coles P(H + A >= 3) (Over 2.5 Goals), matching train_model.py
+  function dixonColesO25(lam, mu, rho) {
+    lam = Math.max(0.25, Math.min(4.2, lam));
+    mu = Math.max(0.25, Math.min(4.2, mu));
+    rho = rho != null ? rho : -0.1;
+    var pH0 = Math.exp(-lam);
+    var pA0 = Math.exp(-mu);
+    var pH1 = lam * pH0;
+    var pA1 = mu * pA0;
+    var pH2 = 0.5 * lam * lam * pH0;
+    var pA2 = 0.5 * mu * mu * pA0;
+    var t00 = Math.max(0.01, 1 - lam * mu * rho);
+    var t01 = Math.max(0.01, 1 + lam * rho);
+    var t10 = Math.max(0.01, 1 + mu * rho);
+    var t11 = Math.max(0.01, 1 - rho);
+    var c00 = pH0 * pA0 * t00;
+    var c01 = pH0 * pA1 * t01;
+    var c10 = pH1 * pA0 * t10;
+    var c11 = pH1 * pA1 * t11;
+    var c20 = pH2 * pA0;
+    var c02 = pH0 * pA2;
+    var z =
+      1 +
+      (c00 - pH0 * pA0) +
+      (c01 - pH0 * pA1) +
+      (c10 - pH1 * pA0) +
+      (c11 - pH1 * pA1);
+    if (z <= 0) return 0.54;
+    var pUnder = (c00 + c01 + c10 + c11 + c20 + c02) / z;
+    return Math.max(0.02, Math.min(0.97, 1 - pUnder));
   }
 
   // ── Predictive Model: Tier 1 (Online Hedge + Physics) + Tier 2 (Per-League Learned) + Tier 3 (Calibrated GBDT+LogReg) ──
@@ -3099,6 +3132,41 @@ const FootyTextScale = (function () {
       edgeBttsNo = Math.round((1 - pBtts - mktBNo) * 1000) / 10;
     }
 
+    // ── Calibrated Self-Learning Over/Under 2.5 Goals (7th Market: Dixon-Coles + Per-League o25Bias + Tier 3 ML) ──
+    var pO25 = applyLogitBias(
+      dixonColesO25(lambda, mu, rho),
+      lp.o25Bias || 0,
+    );
+    var mo25Params = mkCfg.o25 && mkCfg.o25.params ? mkCfg.o25.params : null;
+    if (
+      mlVec &&
+      mlVec.length > 9 &&
+      mlVec[9] != null &&
+      mo25Params &&
+      mo25Params.wML > 0
+    ) {
+      var wo25 = mo25Params.wML;
+      pO25 = applyLogitBias(
+        (1 - wo25) * pO25 + wo25 * (mlVec[9] / 1000),
+        mo25Params.bias || 0,
+      );
+    }
+    var probO25Val = Math.round(pO25 * 1000) / 10;
+    var probU25Val = Math.round((100 - probO25Val) * 10) / 10;
+    var fairO25 = pO25 > 0 ? (1 / pO25).toFixed(2) : "—";
+    var fairU25 = pO25 < 1 ? (1 / (1 - pO25)).toFixed(2) : "—";
+
+    var edgeO25 = null,
+      edgeU25 = null;
+    var ouOdds = ctx.ou;
+    if (ouOdds && ouOdds.o25 > 1 && ouOdds.u25 > 1) {
+      var oOver = 1 / ouOdds.o25 + 1 / ouOdds.u25;
+      var mktO25 = 1 / ouOdds.o25 / oOver;
+      var mktU25 = 1 / ouOdds.u25 / oOver;
+      edgeO25 = Math.round((pO25 - mktO25) * 1000) / 10;
+      edgeU25 = Math.round((1 - pO25 - mktU25) * 1000) / 10;
+    }
+
     // Fair decimal odds under the hood (displayed via decimalToFractional)
     var fairH = pH > 0 ? (1 / pH).toFixed(2) : "—";
     var fairD = pD > 0 ? (1 / pD).toFixed(2) : "—";
@@ -3160,6 +3228,26 @@ const FootyTextScale = (function () {
     var probHVal = Math.round(pH * 1000) / 10;
     var probDVal = Math.round(pD * 1000) / 10;
     var probAVal = Math.round(pA * 1000) / 10;
+
+    // ── Double Chance (1X / X2) & Draw No Bet (DNB) derived from calibrated 1X2 ──
+    var p1X = Math.min(0.98, Math.max(0.02, pH + pD));
+    var pX2 = Math.min(0.98, Math.max(0.02, pD + pA));
+    var prob1XVal = Math.round(p1X * 1000) / 10;
+    var probX2Val = Math.round(pX2 * 1000) / 10;
+    var dcPickVal = p1X >= pX2 ? "1X" : "X2";
+    var dcProbVal = p1X >= pX2 ? prob1XVal : probX2Val;
+    var fair1X = (1 / p1X).toFixed(2);
+    var fairX2 = (1 / pX2).toFixed(2);
+
+    var dnbDenom = pH + pA > 0.001 ? pH + pA : 1;
+    var pDnbH = Math.min(0.98, Math.max(0.02, pH / dnbDenom));
+    var pDnbA = Math.min(0.98, Math.max(0.02, pA / dnbDenom));
+    var probDnbHVal = Math.round(pDnbH * 1000) / 10;
+    var probDnbAVal = Math.round(pDnbA * 1000) / 10;
+    var dnbPickVal = pDnbH >= pDnbA ? "DNB1" : "DNB2";
+    var dnbProbVal = pDnbH >= pDnbA ? probDnbHVal : probDnbAVal;
+    var fairDnbH = (1 / pDnbH).toFixed(2);
+    var fairDnbA = (1 / pDnbA).toFixed(2);
     var hXgRec = snap
       ? { n: snap.hXgN || 0, f: snap.hXgF || 0, a: snap.hXgA || 0 }
       : { n: ht.curXgN || 0, f: ht.curXgF || 0, a: ht.curXgA || 0 };
@@ -3206,6 +3294,24 @@ const FootyTextScale = (function () {
       fairOddsBttsNo: fairBttsNo,
       edgeBttsYes: edgeBttsYes,
       edgeBttsNo: edgeBttsNo,
+      probO25: probO25Val,
+      probU25: probU25Val,
+      fairOddsO25: fairO25,
+      fairOddsU25: fairU25,
+      edgeO25: edgeO25,
+      edgeU25: edgeU25,
+      prob1X: prob1XVal,
+      probX2: probX2Val,
+      dcPick: dcPickVal,
+      dcProb: dcProbVal,
+      fairOdds1X: fair1X,
+      fairOddsX2: fairX2,
+      probDnbH: probDnbHVal,
+      probDnbA: probDnbAVal,
+      dnbPick: dnbPickVal,
+      dnbProb: dnbProbVal,
+      fairOddsDnbH: fairDnbH,
+      fairOddsDnbA: fairDnbA,
       htO15Meta: {
         localH2H: h2hLocalN,
         apiH2H: h2hApiN,
@@ -3306,6 +3412,54 @@ const FootyTextScale = (function () {
           market: "Corners",
           tone: "cyan",
         };
+      case "O25":
+        return {
+          code: "O2.5",
+          short: "Over 2.5",
+          full: "Over 2.5 Goals",
+          market: "Goals O/U",
+          tone: "green",
+        };
+      case "U25":
+        return {
+          code: "U2.5",
+          short: "Under 2.5",
+          full: "Under 2.5 Goals",
+          market: "Goals O/U",
+          tone: "amber",
+        };
+      case "1X":
+        return {
+          code: "1X",
+          short: "Home / Draw",
+          full: "Double Chance: Home or Draw (1X)",
+          market: "Double Chance",
+          tone: "blue",
+        };
+      case "X2":
+        return {
+          code: "X2",
+          short: "Away / Draw",
+          full: "Double Chance: Away or Draw (X2)",
+          market: "Double Chance",
+          tone: "blue",
+        };
+      case "DNB1":
+        return {
+          code: "DNB 1",
+          short: "Home DNB",
+          full: "Draw No Bet: Home",
+          market: "Draw No Bet",
+          tone: "blue",
+        };
+      case "DNB2":
+        return {
+          code: "DNB 2",
+          short: "Away DNB",
+          full: "Draw No Bet: Away",
+          market: "Draw No Bet",
+          tone: "blue",
+        };
       default:
         return {
           code: p,
@@ -3346,6 +3500,7 @@ const FootyTextScale = (function () {
           aiPred: fix.ai_pred,
           apiH2H: fix.api_h2h,
           btts: fix.btts,
+          ou: fix.ou,
           derby: fix.derby,
           inj: fix.inj,
           fmt: fix.fmt,
@@ -3358,6 +3513,8 @@ const FootyTextScale = (function () {
         var htO15Pct =
           pred.probHtO15 != null ? Math.round(pred.probHtO15) : null;
         var bttsPct = pred.probBtts != null ? Math.round(pred.probBtts) : null;
+        var o25Pct = pred.probO25 != null ? Math.round(pred.probO25) : null;
+        var u25Pct = pred.probU25 != null ? Math.round(pred.probU25) : null;
         var c10Pct =
           pred.probC10 != null
             ? Math.round(pred.probC10)
@@ -3371,6 +3528,8 @@ const FootyTextScale = (function () {
           htGoalPct: htGoalPct,
           htO15Pct: htO15Pct,
           bttsPct: bttsPct,
+          o25Pct: o25Pct,
+          u25Pct: u25Pct,
           c10Pct: c10Pct,
           isToday: fix.date === todayStr,
         };
@@ -3433,6 +3592,32 @@ const FootyTextScale = (function () {
     } else if (pick === "C10") {
       prob = item.c10Pct != null ? item.c10Pct : 50;
       fairOdds = prob > 0 ? +(100 / prob).toFixed(2) : null;
+    } else if (pick === "O25") {
+      prob = pred.probO25 != null ? pred.probO25 : 54;
+      odds = fix.ou && fix.ou.o25 > 1 ? fix.ou.o25 : null;
+      fairOdds =
+        pred.fairOddsO25 || (prob > 0 ? +(100 / prob).toFixed(2) : null);
+      edge = pred.edgeO25 != null ? pred.edgeO25 : null;
+    } else if (pick === "U25") {
+      prob = pred.probU25 != null ? pred.probU25 : 46;
+      odds = fix.ou && fix.ou.u25 > 1 ? fix.ou.u25 : null;
+      fairOdds =
+        pred.fairOddsU25 || (prob > 0 ? +(100 / prob).toFixed(2) : null);
+      edge = pred.edgeU25 != null ? pred.edgeU25 : null;
+    } else if (pick === "1X") {
+      prob = pred.prob1X != null ? pred.prob1X : 68;
+      fairOdds = pred.fairOdds1X || (prob > 0 ? +(100 / prob).toFixed(2) : null);
+    } else if (pick === "X2") {
+      prob = pred.probX2 != null ? pred.probX2 : 55;
+      fairOdds = pred.fairOddsX2 || (prob > 0 ? +(100 / prob).toFixed(2) : null);
+    } else if (pick === "DNB1") {
+      prob = pred.probDnbH != null ? pred.probDnbH : 55;
+      fairOdds =
+        pred.fairOddsDnbH || (prob > 0 ? +(100 / prob).toFixed(2) : null);
+    } else if (pick === "DNB2") {
+      prob = pred.probDnbA != null ? pred.probDnbA : 45;
+      fairOdds =
+        pred.fairOddsDnbA || (prob > 0 ? +(100 / prob).toFixed(2) : null);
     }
 
     return {
@@ -7639,6 +7824,8 @@ const FootyTextScale = (function () {
       all: [],
       value: [],
       confidence: [],
+      o25: [],
+      safe: [],
       btts: [],
       ht: [],
       corners: [],
@@ -7745,6 +7932,87 @@ const FootyTextScale = (function () {
         });
       }
 
+      // 2b. Over / Under 2.5 Goals (self-learned O2.5 >= 60% or U2.5 >= 58%)
+      if (pred.probO25 != null && pred.probO25 >= 60) {
+        var o25Leg = buildCouponLegFromItem(item, "O25");
+        var oEdge =
+          pred.edgeO25 != null && pred.edgeO25 > 0 ? pred.edgeO25 : 0;
+        buckets.o25.push({
+          cat: "o25",
+          badge: "OVER 2.5",
+          tone: "green",
+          item: item,
+          leg: o25Leg,
+          score: pred.probO25 + oEdge * 1.8,
+          highlight:
+            "Over 2.5 " +
+            pred.probO25.toFixed(1) +
+            "% · Exp Goals " +
+            (pred.lambda + pred.mu).toFixed(2),
+        });
+      } else if (pred.probU25 != null && pred.probU25 >= 58) {
+        var u25Leg = buildCouponLegFromItem(item, "U25");
+        var uEdge =
+          pred.edgeU25 != null && pred.edgeU25 > 0 ? pred.edgeU25 : 0;
+        buckets.o25.push({
+          cat: "o25",
+          badge: "UNDER 2.5",
+          tone: "amber",
+          item: item,
+          leg: u25Leg,
+          score: pred.probU25 + uEdge * 1.8,
+          highlight:
+            "Under 2.5 " +
+            pred.probU25.toFixed(1) +
+            "% · Exp Goals " +
+            (pred.lambda + pred.mu).toFixed(2),
+        });
+      }
+
+      // 2c. Safe Picks: Double Chance (1X/X2 >= 78%) & Draw No Bet (DNB >= 72%)
+      if (pred.dcProb != null && pred.dcProb >= 78) {
+        var dcLeg = buildCouponLegFromItem(item, pred.dcPick);
+        var dnbNote =
+          pred.dnbProb != null && pred.dnbProb >= 70
+            ? " · " +
+              (pred.dnbPick === "DNB1" ? "Home" : "Away") +
+              " DNB " +
+              pred.dnbProb.toFixed(0) +
+              "%"
+            : "";
+        buckets.safe.push({
+          cat: "safe",
+          badge: "SAFE " + pred.dcPick,
+          tone: "blue",
+          item: item,
+          leg: dcLeg,
+          score: pred.dcProb + (pred.dnbProb ? (pred.dnbProb - 50) * 0.25 : 0),
+          highlight:
+            "Double Chance " +
+            pred.dcPick +
+            " " +
+            pred.dcProb.toFixed(1) +
+            "%" +
+            dnbNote,
+        });
+      } else if (pred.dnbProb != null && pred.dnbProb >= 72) {
+        var dnbLeg = buildCouponLegFromItem(item, pred.dnbPick);
+        buckets.safe.push({
+          cat: "safe",
+          badge: pred.dnbPick === "DNB1" ? "HOME DNB" : "AWAY DNB",
+          tone: "blue",
+          item: item,
+          leg: dnbLeg,
+          score: pred.dnbProb,
+          highlight:
+            "Draw No Bet " +
+            pred.dnbProb.toFixed(1) +
+            "% · Draw " +
+            pred.probD +
+            "% (void)",
+        });
+      }
+
       // 3. First-Half Goals (1H O1.5 >= 42% or 1H Goal >= 74%)
       if (
         (item.htO15Pct != null && item.htO15Pct >= 42) ||
@@ -7821,7 +8089,7 @@ const FootyTextScale = (function () {
       }
     });
 
-    ["value", "confidence", "btts", "ht", "corners", "draw"].forEach(
+    ["value", "confidence", "o25", "safe", "btts", "ht", "corners", "draw"].forEach(
       function (key) {
         buckets[key].sort(function (a, b) {
           return b.score - a.score;
@@ -7834,6 +8102,8 @@ const FootyTextScale = (function () {
     var interleaveOrder = [
       "value",
       "confidence",
+      "o25",
+      "safe",
       "btts",
       "ht",
       "corners",
@@ -8046,6 +8316,8 @@ const FootyTextScale = (function () {
       { id: "all", label: "All Standouts" },
       { id: "value", label: "Top Value 1X2" },
       { id: "confidence", label: "High Confidence" },
+      { id: "o25", label: "O/U 2.5 Goals" },
+      { id: "safe", label: "Safe (DC / DNB)" },
       { id: "btts", label: "BTTS " + BTTS_PICK_THRESH + "%+" },
       { id: "ht", label: "1H Goals" },
       { id: "corners", label: "10+ Corners" },
@@ -9763,6 +10035,18 @@ const FootyTextScale = (function () {
       const bttsPick = bttsProb >= BTTS_PICK_THRESH;
       const actualBtts = (m[M.FTHG] || 0) >= 1 && (m[M.FTAG] || 0) >= 1;
 
+      const o25Prob = pred.probO25 != null ? pred.probO25 : 0;
+      const o25Pick = o25Prob >= O25_PICK_THRESH;
+      const actualO25 = (m[M.FTHG] || 0) + (m[M.FTAG] || 0) >= 3;
+
+      const dcProb = pred.dcProb != null ? pred.dcProb : 0;
+      const dcPick = pred.dcPick || "1X";
+      const dcQual = dcProb >= 75;
+      const actualDcHit =
+        dcPick === "1X"
+          ? actualFTR === "H" || actualFTR === "D"
+          : actualFTR === "A" || actualFTR === "D";
+
       const drawSpecProb =
         pred.probDrawSpec != null ? pred.probDrawSpec : pred.probD;
       const drawSignalPick =
@@ -9809,6 +10093,13 @@ const FootyTextScale = (function () {
         bttsProb,
         bttsPick,
         actualBtts,
+        o25Prob,
+        o25Pick,
+        actualO25,
+        dcProb,
+        dcPick,
+        dcQual,
+        actualDcHit,
         drawSpecProb,
         drawSignalPick,
         actualDraw,
@@ -9933,6 +10224,18 @@ const FootyTextScale = (function () {
       ? ((bttsHits / bttsPicks.length) * 100).toFixed(1)
       : "0.0";
 
+    const o25Picks = evaluatedAll.filter((x) => x.o25Pick);
+    const o25Hits = o25Picks.filter((x) => x.actualO25).length;
+    const o25Pct = o25Picks.length
+      ? ((o25Hits / o25Picks.length) * 100).toFixed(1)
+      : "0.0";
+
+    const dcPicks = evaluatedAll.filter((x) => x.dcQual);
+    const dcHits = dcPicks.filter((x) => x.actualDcHit).length;
+    const dcPct = dcPicks.length
+      ? ((dcHits / dcPicks.length) * 100).toFixed(1)
+      : "0.0";
+
     const drawSignalPicks = evaluatedAll.filter((x) => x.drawSignalPick);
     const drawSignalHits = drawSignalPicks.filter((x) => x.actualDraw).length;
     const drawSignalPct = drawSignalPicks.length
@@ -9991,6 +10294,20 @@ const FootyTextScale = (function () {
       `<div class="results-kpi-val">${bttsPicks.length ? bttsPct + "%" : "—"}</div>` +
       `<div class="results-kpi-meta"><span class="kpi-count">${bttsHits} ${bttsHits === 1 ? "Hit" : "Hits"}</span> / ${bttsPicks.length} Qualified (≥${BTTS_PICK_THRESH}%)</div>` +
       `<div class="results-kpi-bar"><div class="results-kpi-bar-fill blue" style="width:${bttsPicks.length ? Math.min(100, Math.max(5, Number(bttsPct))) : 0}%"></div></div>` +
+      `</div>` +
+      // KPI 7: Over 2.5 Goals Hit Rate
+      `<div class="results-kpi-card accent-green" title="Zero-lookahead Over 2.5 Goals hit rate on ≥${O25_PICK_THRESH}% self-learning model picks">` +
+      `<div class="results-kpi-label">Over 2.5 Goals</div>` +
+      `<div class="results-kpi-val">${o25Picks.length ? o25Pct + "%" : "—"}</div>` +
+      `<div class="results-kpi-meta"><span class="kpi-count">${o25Hits} ${o25Hits === 1 ? "Hit" : "Hits"}</span> / ${o25Picks.length} Qualified (≥${O25_PICK_THRESH}%)</div>` +
+      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill green" style="width:${o25Picks.length ? Math.min(100, Math.max(5, Number(o25Pct))) : 0}%"></div></div>` +
+      `</div>` +
+      // KPI 8: Double Chance (1X/X2) Hit Rate
+      `<div class="results-kpi-card accent-cyan" title="Zero-lookahead Double Chance (1X / X2) hit rate on ≥75% calibrated 1X2 model picks">` +
+      `<div class="results-kpi-label">Double Chance (1X / X2)</div>` +
+      `<div class="results-kpi-val">${dcPicks.length ? dcPct + "%" : "—"}</div>` +
+      `<div class="results-kpi-meta"><span class="kpi-count">${dcHits} ${dcHits === 1 ? "Hit" : "Hits"}</span> / ${dcPicks.length} Qualified (≥75%)</div>` +
+      `<div class="results-kpi-bar"><div class="results-kpi-bar-fill cyan" style="width:${dcPicks.length ? Math.min(100, Math.max(5, Number(dcPct))) : 0}%"></div></div>` +
       `</div>`;
 
     // Outcome Tabs HTML
@@ -10094,6 +10411,7 @@ const FootyTextScale = (function () {
 
       const marketOrder = [
         { key: "1x2", label: "1X2 Outright" },
+        { key: "o25", label: "Over 2.5 Goals" },
         { key: "draw", label: "Draw Specialist" },
         { key: "ht05", label: "1H Over 0.5" },
         { key: "ht15", label: "1H Over 1.5" },
@@ -10360,9 +10678,18 @@ const FootyTextScale = (function () {
     const actualBttsText = res.actualBtts ? "Yes" : "No";
     const bttsPickBadge = res.bttsPick
       ? res.actualBtts
-        ? `<span class="res-sub-badge hit" title="BTTS Yes pick hit (${res.bttsProb}% model)">✓ BTTS</span>`
-        : `<span class="res-sub-badge miss" title="BTTS Yes pick miss (${res.bttsProb}% model)">✕ BTTS</span>`
+        ? `<span class="res-sub-badge hit" title="BTTS Yes pick hit (${res.bttsProb}% model)">✓</span>`
+        : `<span class="res-sub-badge miss" title="BTTS Yes pick miss (${res.bttsProb}% model)">✕</span>`
       : `<span class="res-sub-badge info" title="Model BTTS Yes ${res.bttsProb}%">${bttsDisp}%</span>`;
+
+    const totFtGoals = (res.fthg || 0) + (res.ftag || 0);
+    const o25Disp = Math.round(res.o25Prob != null ? res.o25Prob : 0);
+    const actualO25Text = res.actualO25 ? "Yes" : "No";
+    const o25PickBadge = res.o25Pick
+      ? res.actualO25
+        ? `<span class="res-sub-badge hit" title="Over 2.5 Goals pick hit (${res.o25Prob}% model, ${totFtGoals} goals)">✓</span>`
+        : `<span class="res-sub-badge miss" title="Over 2.5 Goals pick miss (${res.o25Prob}% model, ${totFtGoals} goals)">✕</span>`
+      : `<span class="res-sub-badge info" title="Model Over 2.5 Goals ${res.o25Prob}%">${o25Disp}%</span>`;
 
     return (
       `<article class="result-match-card ${verdictClass}${deferredCls}">` +
@@ -10446,6 +10773,9 @@ const FootyTextScale = (function () {
       `</div>` +
       `<div class="result-sub-item" title="Both Teams to Score: Model ${res.bttsProb}% Yes · Actual ${actualBttsText} (${res.fthg}-${res.ftag})">` +
       `<span class="sub-dim">BTTS</span><span class="result-sub-val"><strong>${actualBttsText}</strong>${bttsPickBadge}</span>` +
+      `</div>` +
+      `<div class="result-sub-item" title="Over 2.5 Goals: Model ${res.o25Prob}% · Actual ${actualO25Text} (${totFtGoals} goal${totFtGoals === 1 ? "" : "s"})">` +
+      `<span class="sub-dim">O2.5</span><span class="result-sub-val"><strong>${actualO25Text}</strong>${o25PickBadge}</span>` +
       `</div>` +
       `</div>` +
       `</div>` +
@@ -11075,6 +11405,7 @@ const FootyTextScale = (function () {
       aiPred: fix.ai_pred,
       apiH2H: fix.api_h2h,
       btts: fix.btts,
+      ou: fix.ou,
       derby: fix.derby,
       inj: fix.inj,
       fmt: fix.fmt,
@@ -11403,6 +11734,45 @@ const FootyTextScale = (function () {
         "</div>";
     }
 
+    if (outrightPred.probO25 != null) {
+      var o25PctM = Math.round(outrightPred.probO25);
+      var o25Color =
+        o25PctM >= O25_PICK_THRESH
+          ? "var(--neon-green)"
+          : o25PctM >= 46
+            ? "var(--neon-yellow)"
+            : "var(--neon-red)";
+      var o25Title =
+        "Over 2.5 Goals: " +
+        outrightPred.probO25.toFixed(1) +
+        "% (Under 2.5: " +
+        (outrightPred.probU25 != null
+          ? outrightPred.probU25.toFixed(1) + "%"
+          : "—") +
+        ") \u00b7 Exp Goals: " +
+        (outrightPred.lambda + outrightPred.mu).toFixed(2) +
+        " \u00b7 Fair O2.5: " +
+        decimalToFractional(outrightPred.fairOddsO25);
+      meterCellsHtml +=
+        '<div class="fixture-meter-cell" title="' +
+        esc(o25Title) +
+        '">' +
+        '<div class="fixture-meter-top">' +
+        '<span class="fixture-meter-label">Over 2.5</span>' +
+        '<span class="fixture-meter-pct" style="color:' +
+        o25Color +
+        '">' +
+        o25PctM +
+        "%</span>" +
+        "</div>" +
+        '<div class="fixture-meter-track"><div class="fixture-meter-fill" style="width:' +
+        o25PctM +
+        "%;background:" +
+        o25Color +
+        '"></div></div>' +
+        "</div>";
+    }
+
     if (c10Pct !== null) {
       var c10Color =
         c10Pct >= 60
@@ -11487,9 +11857,53 @@ const FootyTextScale = (function () {
         ouStr.push(
           "U2.5 <strong>" + esc(decimalToFractional(fix.ou.u25)) + "</strong>",
         );
+      var ouEdgeHtml = "";
+      var eO25 = outrightPred.edgeO25;
+      var eU25 = outrightPred.edgeU25;
+      if (eO25 != null && eU25 != null) {
+        if (eO25 >= 3.0 && eO25 >= eU25) {
+          ouEdgeHtml =
+            ' <span class="fixture-sec-edge" title="Model Over 2.5 value edge vs overround-stripped bookmaker odds">+' +
+            eO25.toFixed(1) +
+            "% O</span>";
+        } else if (eU25 >= 3.0 && eU25 > eO25) {
+          ouEdgeHtml =
+            ' <span class="fixture-sec-edge" title="Model Under 2.5 value edge vs overround-stripped bookmaker odds">+' +
+            eU25.toFixed(1) +
+            "% U</span>";
+        }
+      }
       secChips.push(
-        '<span class="fixture-sec-chip" title="Over / Under 2.5 Goals odds (fractional)">' +
+        '<span class="fixture-sec-chip" title="Over / Under 2.5 Goals odds (fractional) &amp; model value edge">' +
           ouStr.join(" / ") +
+          ouEdgeHtml +
+          "</span>",
+      );
+    }
+    if (
+      (outrightPred.dcProb != null && outrightPred.dcProb >= 75) ||
+      (outrightPred.dnbProb != null && outrightPred.dnbProb >= 70)
+    ) {
+      var safeParts = [];
+      if (outrightPred.dcProb != null && outrightPred.dcProb >= 75) {
+        safeParts.push(
+          esc(outrightPred.dcPick) +
+            " <strong>" +
+            Math.round(outrightPred.dcProb) +
+            "%</strong>",
+        );
+      }
+      if (outrightPred.dnbProb != null && outrightPred.dnbProb >= 70) {
+        safeParts.push(
+          (outrightPred.dnbPick === "DNB1" ? "DNB 1" : "DNB 2") +
+            " <strong>" +
+            Math.round(outrightPred.dnbProb) +
+            "%</strong>",
+        );
+      }
+      secChips.push(
+        '<span class="fixture-sec-chip" title="Calibrated Double Chance (1X/X2) &amp; Draw No Bet (DNB) safe probability">' +
+          safeParts.join(" · ") +
           "</span>",
       );
     }
