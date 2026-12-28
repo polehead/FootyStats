@@ -741,6 +741,207 @@ body::before {
   color: var(--text-primary);
 }
 
+.field-select optgroup {
+  background: var(--bg-card);
+  color: var(--neon-cyan);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* Customizable Rich League Select (Crests + Country Optgroups, progressive enhancement) */
+@supports (appearance: base-select) {
+  select.league-rich-select,
+  select.league-rich-select::picker(select) {
+    appearance: base-select;
+  }
+
+  select.league-rich-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background-image: none;
+    line-height: 1.25;
+  }
+
+  select.league-rich-select > button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  select.league-rich-select selectedcontent {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  select.league-rich-select::picker-icon {
+    color: var(--neon-cyan);
+    font-size: 0.72rem;
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+  }
+
+  select.league-rich-select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  select.league-rich-select::picker(select) {
+    width: anchor-size(width);
+    min-width: 220px;
+    max-height: min(380px, 60dvh);
+    overflow-y: auto;
+    position-visibility: anchors-visible;
+    margin-top: 6px;
+    padding: 6px;
+    background: #0d1322;
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
+    color: var(--text-primary);
+  }
+
+  select.league-rich-select optgroup {
+    background: transparent;
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  select.league-rich-select optgroup:first-of-type {
+    margin-top: 4px;
+  }
+
+  select.league-rich-select optgroup::label {
+    display: block;
+    padding: 4px 8px 3px;
+    font-family: var(--font-metrics);
+    font-size: max(0.6rem, var(--fs-floor));
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+  }
+
+  select.league-rich-select option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+  }
+
+  select.league-rich-select option:hover,
+  select.league-rich-select option:focus-visible {
+    background: rgba(0, 240, 255, 0.1);
+  }
+
+  select.league-rich-select option:checked {
+    background: rgba(0, 240, 255, 0.16);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  select.league-rich-select option::checkmark {
+    order: 2;
+    margin-left: auto;
+    color: var(--neon-cyan);
+    font-weight: 700;
+  }
+
+  .league-opt-crest {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+
+  :root:not([data-theme="light"]) img.league-opt-crest {
+    padding: 2px;
+    background: radial-gradient(
+      circle,
+      rgba(241, 245, 249, 0.94) 0%,
+      rgba(203, 213, 225, 0.84) 100%
+    );
+    box-shadow:
+      0 0 0 1px rgba(148, 163, 184, 0.45),
+      0 0 8px rgba(0, 240, 255, 0.18);
+  }
+
+  .league-opt-globe {
+    width: 18px;
+    height: 18px;
+    color: var(--neon-cyan);
+    opacity: 0.9;
+  }
+
+  .league-opt-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :root[data-theme="light"] select.league-rich-select::picker-icon,
+  :root[data-theme="light"] select.league-rich-select .league-opt-globe {
+    color: #14130f;
+  }
+
+  :root[data-theme="light"] select.league-rich-select::picker(select) {
+    background: #ffffff;
+    border-color: #d8d4c8;
+    box-shadow: 0 12px 28px rgba(20, 19, 15, 0.14);
+    color: #14130f;
+  }
+
+  :root[data-theme="light"] select.league-rich-select optgroup {
+    border-top-color: rgba(20, 19, 15, 0.08);
+  }
+
+  :root[data-theme="light"] select.league-rich-select optgroup::label {
+    color: #6b675c;
+  }
+
+  :root[data-theme="light"] select.league-rich-select option {
+    color: #14130f;
+  }
+
+  :root[data-theme="light"] select.league-rich-select option:hover,
+  :root[data-theme="light"] select.league-rich-select option:focus-visible {
+    background: #f3f0e7;
+  }
+
+  :root[data-theme="light"] select.league-rich-select option:checked {
+    background: #e9f2ee;
+    color: #0e4a35;
+    font-weight: 700;
+  }
+
+  :root[data-theme="light"] select.league-rich-select option::checkmark {
+    color: #0e4a35;
+  }
+}
+
 .btn-reset {
   font-family: var(--font-metrics);
   font-size: max(0.65rem, var(--fs-floor));
@@ -10346,11 +10547,24 @@ dialog::backdrop {
 }
 
 .fixtures-league-opt-crest {
-  inline-size: 18px;
-  block-size: 18px;
+  inline-size: 22px;
+  block-size: 22px;
   object-fit: contain;
   flex-shrink: 0;
-  border-radius: 3px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+:root:not([data-theme="light"]) img.fixtures-league-opt-crest {
+  padding: 2px;
+  background: radial-gradient(
+    circle,
+    rgba(241, 245, 249, 0.94) 0%,
+    rgba(203, 213, 225, 0.84) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(148, 163, 184, 0.45),
+    0 0 8px rgba(0, 240, 255, 0.18);
 }
 
 .fixtures-league-opt-globe {
@@ -10444,6 +10658,7 @@ dialog::backdrop {
     max-inline-size: min(calc(100dvw - 24px), 420px);
     max-block-size: min(65dvh, 430px);
     overflow-y: auto;
+    position-visibility: anchors-visible;
     scrollbar-width: thin;
     box-shadow:
       0 18px 42px rgba(0, 0, 0, 0.56),

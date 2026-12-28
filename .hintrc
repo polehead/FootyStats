@@ -15,6 +15,15 @@
           "button[popovertarget]"
         ]
       }
+    ],
+    "compat-api/css": [
+      "default",
+      {
+        "ignore": [
+          "width: anchor-size(width)",
+          "position-visibility"
+        ]
+      }
     ]
   }
 }

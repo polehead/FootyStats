@@ -4305,6 +4305,31 @@ const FootyTextScale = (function () {
     return { group, shortCode, tone, order };
   }
 
+  function buildLeagueOptionInnerHtml(name, isAllOpt) {
+    if (isAllOpt) {
+      return (
+        '<svg class="league-opt-crest league-opt-globe" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="12" cy="12" r="9.5"></circle>' +
+        '<path d="M2.5 12h19M12 2.5a14 14 0 0 1 0 19M12 2.5a14 14 0 0 0 0 19"></path>' +
+        "</svg>" +
+        '<span class="league-opt-name">' +
+        esc(name) +
+        "</span>"
+      );
+    }
+    const base = String(name || "")
+      .replace(/\s+\d{2}\/\d{2}$/, "")
+      .trim();
+    const logoUrl =
+      typeof LEAGUE_LOGOS !== "undefined" && LEAGUE_LOGOS
+        ? LEAGUE_LOGOS[base]
+        : null;
+    const iconHtml = logoUrl
+      ? `<img class="league-opt-crest" src="${esc(logoUrl)}" alt="" width="18" height="18" decoding="async" aria-hidden="true" onerror="this.style.visibility='hidden'">`
+      : '<svg class="league-opt-crest league-opt-globe" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle></svg>';
+    return iconHtml + '<span class="league-opt-name">' + esc(name) + "</span>";
+  }
+
   function syncLeagueDropdown(forCups) {
     const wantCups = Boolean(forCups);
     if ($lg.options.length > 1 && cupLeagueOptionsActive === wantCups) return;
@@ -4314,17 +4339,88 @@ const FootyTextScale = (function () {
         ? C.competitions
         : []
       : BASE_LEAGUES;
-    $lg.innerHTML = "";
-    const allOpt = document.createElement("option");
-    allOpt.value = "";
-    allOpt.textContent = wantCups ? "All Cup Competitions" : "All Leagues";
-    $lg.appendChild(allOpt);
-    list.forEach((name) => {
-      const o = document.createElement("option");
-      o.value = name;
-      o.textContent = name;
-      $lg.appendChild(o);
-    });
+
+    let html =
+      '<button type="button"><selectedcontent></selectedcontent></button>' +
+      '<option value="">' +
+      buildLeagueOptionInnerHtml(
+        wantCups ? "All Cup Competitions" : "All Leagues",
+        true,
+      ) +
+      "</option>";
+
+    if (wantCups) {
+      const euro = [];
+      const dom = [];
+      list.forEach((name) => {
+        const meta = getCupCompMeta(name);
+        (meta.group === "europe" ? euro : dom).push({ name, order: meta.order });
+      });
+      euro.sort((a, b) => a.order - b.order);
+      dom.sort((a, b) => a.order - b.order);
+      if (euro.length) {
+        html +=
+          '<optgroup label="European Competitions">' +
+          euro
+            .map(
+              (x) =>
+                `<option value="${esc(x.name)}">${buildLeagueOptionInnerHtml(x.name, false)}</option>`,
+            )
+            .join("") +
+          "</optgroup>";
+      }
+      if (dom.length) {
+        html +=
+          '<optgroup label="Domestic Cups">' +
+          dom
+            .map(
+              (x) =>
+                `<option value="${esc(x.name)}">${buildLeagueOptionInnerHtml(x.name, false)}</option>`,
+            )
+            .join("") +
+          "</optgroup>";
+      }
+    } else {
+      // Group domestic leagues by country (ordered by countryRank, then division tier/rank)
+      const byCountry = new Map();
+      list.forEach((name) => {
+        const meta = getFixtureLeagueMeta(name);
+        const key = meta.country || "Other";
+        if (!byCountry.has(key)) {
+          byCountry.set(key, {
+            country: key,
+            countryRank: meta.countryRank != null ? meta.countryRank : 99,
+            leagues: [],
+          });
+        }
+        byCountry.get(key).leagues.push({
+          name,
+          tier: meta.tier != null ? meta.tier : 99,
+          rank: meta.rank != null ? meta.rank : 99,
+        });
+      });
+      const sortedGroups = Array.from(byCountry.values()).sort(
+        (a, b) =>
+          a.countryRank - b.countryRank || a.country.localeCompare(b.country),
+      );
+      sortedGroups.forEach((grp) => {
+        grp.leagues.sort(
+          (a, b) =>
+            a.tier - b.tier || a.rank - b.rank || a.name.localeCompare(b.name),
+        );
+        html +=
+          `<optgroup label="${esc(grp.country)}">` +
+          grp.leagues
+            .map(
+              (x) =>
+                `<option value="${esc(x.name)}">${buildLeagueOptionInnerHtml(x.name, false)}</option>`,
+            )
+            .join("") +
+          "</optgroup>";
+      });
+    }
+
+    $lg.innerHTML = html;
     const lbl = document.querySelector('label[for="filter-league"]');
     if (lbl) lbl.textContent = wantCups ? "Cup Competition" : "League";
   }
@@ -4877,6 +4973,37 @@ const FootyTextScale = (function () {
       fLeague = $lg.value;
       render();
     });
+
+    // Dismiss any open customizable <select> picker when the main page scrolls
+    // (scrolling inside the picker list itself does not trigger window scroll;
+    // ::picker(select) is a native popover="auto" in Chromium, so a transient auto-popover triggers native light-dismiss)
+    let lastSelectScrollY = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      () => {
+        const curY = window.scrollY;
+        if (Math.abs(curY - lastSelectScrollY) < 4) return;
+        lastSelectScrollY = curY;
+        let hasOpenSelect = false;
+        document.querySelectorAll("select").forEach((sel) => {
+          try {
+            if (sel.matches(":open")) hasOpenSelect = true;
+          } catch (_) {}
+        });
+        if (!hasOpenSelect) return;
+        try {
+          const dismissEl = document.createElement("div");
+          dismissEl.popover = "auto";
+          dismissEl.style.cssText =
+            "position:fixed;width:0;height:0;margin:0;padding:0;border:0;opacity:0;pointer-events:none;background:transparent;";
+          document.body.appendChild(dismissEl);
+          dismissEl.showPopover();
+          dismissEl.hidePopover();
+          dismissEl.remove();
+        } catch (_) {}
+      },
+      { passive: true },
+    );
     $reset.addEventListener("click", () => {
       $team.value = "";
       $opp.value = "";
