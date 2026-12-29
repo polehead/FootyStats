@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-28T19:55:06Z",
+  "updated": "2026-12-29T04:10:47Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -2343,6 +2343,21 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round of 16",
       "venue": "Estadio Cerro del Espino",
+      "inj": {
+        "h": 0,
+        "a": 4,
+        "hw": 0.0,
+        "aw": 3.04,
+        "ko_a": [
+          "A. Lookman",
+          "A. Sørloth",
+          "A. Baena"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-4-2"
+      },
       "api_h2h": {
         "n": 1,
         "w": 0,
@@ -2727,6 +2742,24 @@ var FOOTYCUPS = {
       "venue": "San Siro/Giuseppe Meazza"
     },
     {
+      "div": "ITC",
+      "league": "Coppa Italia",
+      "is_cup": true,
+      "date": "26/01/2027",
+      "time": "20:00",
+      "home": "Atalanta",
+      "away": "Udinese",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "Serie A",
+      "odds": null,
+      "event_id": 602299,
+      "round": 5,
+      "round_name": "Round of 16",
+      "venue": "New Balance Arena"
+    },
+    {
       "div": "FRC",
       "league": "Coupe de France",
       "is_cup": true,
@@ -3039,7 +3072,7 @@ var FOOTYCUPS = {
       "event_id": 657459,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Stade Guy Piriou"
+      "venue": "Stade du Roudourou"
     },
     {
       "div": "FRC",
@@ -3179,11 +3212,11 @@ var FOOTYCUPS = {
       "ai_preview": "**New Year's Eve cup clash shapes up as a cagey affair** — Felgueiras bring form and home advantage, but Estrela's inconsistency makes this a toss-up. 🎯\n\nFelgueiras have been solid at home with 2W 3D in their last five, though that defensive resolve faces a test against a Estrela team that's all over the place: a 4-0 thrashing, a draw, then a Porto shocker. Neither side screams dominance, so expect a tight one.\n\nKey storylines:\n\n- **Felgueiras' home fortress** vs Estrela's shaky away record — the hosts will back themselves here\n- **Estrela missing key players** including A. Marcus, J. Encada and M. Scholze — depth will be stretched\n- **Low-event cup football** — both teams likely to prioritize solidity over flair on a holiday fixture\n\nExpected lineups:\n\n- **Felgueiras**: F. Scheibig, B. Ouacharaf, R. Rampa, F. Cruz, B. Jetour, F. França, R. Ribeiro, L. Duarte, T. Leite\n- **CF Estrela Amadora**: L. Linck, Luan Patrick, S. Leković, B. Schappo, L. Zvonarek, I. Stoica, L. Antonetti, K. Jansson, H. Poniewas, R. M. Muteba\n\nPrediction:\n\n**1-1 draw.** Both sides will soak up pressure and nick chances on the break — classic cup stalemate energy. 🏆",
       "ai_pred": {
         "res": "H",
-        "ph": 37.6,
+        "ph": 38.0,
         "pd": 25.5,
-        "pa": 36.9,
-        "xhg": 1.51,
-        "xag": 1.49,
+        "pa": 36.5,
+        "xhg": 1.52,
+        "xag": 1.48,
         "o25": 56.8,
         "btts": 58.1,
         "c95": 49.5,
@@ -3309,16 +3342,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 25.2,
-        "pd": 25.6,
-        "pa": 49.2,
-        "xhg": 1.18,
-        "xag": 1.64,
+        "ph": 24.4,
+        "pd": 25.4,
+        "pa": 50.2,
+        "xhg": 1.16,
+        "xag": 1.66,
         "o25": 53.0,
-        "btts": 54.7,
-        "c95": 44.4,
+        "btts": 54.5,
+        "c95": 44.6,
         "score": "1-1",
-        "conf": 0.49
+        "conf": 0.5
       }
     },
     {
@@ -3337,7 +3370,20 @@ var FOOTYCUPS = {
       "event_id": 649788,
       "round": 28,
       "round_name": "Semifinals",
-      "venue": "Estádio do Dragão"
+      "venue": "Estádio do Dragão",
+      "inj": {
+        "h": 1,
+        "a": 2,
+        "hw": 0.23,
+        "aw": 1.13,
+        "ko_a": [
+          "L. Barreiro"
+        ]
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "PTL",

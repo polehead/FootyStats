@@ -1,6 +1,6 @@
 var FOOTYFIXTURES = {
   "source": "bsd",
-  "updated": "2026-12-28T19:54:49Z",
+  "updated": "2026-12-29T04:10:29Z",
   "leagues": [
     "Bundesliga",
     "Championship",
@@ -241,6 +241,54 @@ var FOOTYFIXTURES = {
       }
     },
     {
+      "div": "D1",
+      "league": "Bundesliga",
+      "date": "12/01/2027",
+      "time": "17:30",
+      "home": "RB Leipzig",
+      "away": "Stuttgart",
+      "odds": null,
+      "event_id": 213809,
+      "round": 16,
+      "venue": "Red Bull Arena"
+    },
+    {
+      "div": "D1",
+      "league": "Bundesliga",
+      "date": "12/01/2027",
+      "time": "19:30",
+      "home": "Augsburg",
+      "away": "M'gladbach",
+      "odds": null,
+      "event_id": 213806,
+      "round": 16,
+      "venue": "WWK ARENA"
+    },
+    {
+      "div": "D1",
+      "league": "Bundesliga",
+      "date": "12/01/2027",
+      "time": "19:30",
+      "home": "FC Koln",
+      "away": "Dortmund",
+      "odds": null,
+      "event_id": 213803,
+      "round": 16,
+      "venue": "RheinEnergieStadion"
+    },
+    {
+      "div": "D1",
+      "league": "Bundesliga",
+      "date": "12/01/2027",
+      "time": "19:30",
+      "home": "Mainz",
+      "away": "Hoffenheim",
+      "odds": null,
+      "event_id": 213805,
+      "round": 16,
+      "venue": "MEWA Arena"
+    },
+    {
       "div": "E1",
       "league": "Championship",
       "date": "29/12/2026",
@@ -248,23 +296,23 @@ var FOOTYFIXTURES = {
       "home": "Wrexham",
       "away": "Blackburn",
       "odds": {
-        "h": 1.76,
-        "d": 3.53,
-        "a": 4.48
+        "h": 1.77,
+        "d": 3.52,
+        "a": 4.51
       },
       "event_id": 214261,
       "round": 24,
       "btts": {
-        "yes": 1.86,
+        "yes": 1.87,
         "no": 1.83
       },
       "ou": {
-        "o15": 1.3,
-        "u15": 3.12,
-        "o25": 1.96,
+        "o15": 1.31,
+        "u15": 3.18,
+        "o25": 1.97,
         "u25": 1.75,
-        "o35": 3.35,
-        "u35": 1.26
+        "o35": 3.43,
+        "u35": 1.27
       },
       "venue": "Racecourse Ground",
       "inj": {
@@ -296,12 +344,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 52.8,
-        "pd": 26.4,
-        "pa": 20.8,
+        "pd": 26.5,
+        "pa": 20.7,
         "xhg": 1.63,
         "xag": 1.02,
-        "o25": 47.4,
-        "btts": 49.9,
+        "o25": 47.2,
+        "btts": 49.6,
         "c95": 52.2,
         "score": "1-1",
         "conf": 0.53
@@ -353,22 +401,22 @@ var FOOTYFIXTURES = {
       "away": "Stoke",
       "odds": {
         "h": 3.02,
-        "d": 3.28,
-        "a": 2.28
+        "d": 3.29,
+        "a": 2.29
       },
       "event_id": 214251,
       "round": 24,
       "btts": {
-        "yes": 1.77,
-        "no": 1.92
+        "yes": 1.78,
+        "no": 1.93
       },
       "ou": {
         "o15": 1.31,
-        "u15": 3.1,
+        "u15": 3.11,
         "o25": 2.01,
-        "u25": 1.72,
-        "o35": 3.48,
-        "u35": 1.25
+        "u25": 1.73,
+        "o35": 3.49,
+        "u35": 1.26
       },
       "venue": "Ashton Gate",
       "inj": {
@@ -402,8 +450,8 @@ var FOOTYFIXTURES = {
         "pa": 40.8,
         "xhg": 1.36,
         "xag": 1.23,
-        "o25": 46.3,
-        "btts": 51.9,
+        "o25": 46.4,
+        "btts": 52.0,
         "c95": 55.6,
         "score": "1-1",
         "conf": 0.41
@@ -417,22 +465,22 @@ var FOOTYFIXTURES = {
       "home": "Burnley",
       "away": "Lincoln",
       "odds": {
-        "h": 2.21,
+        "h": 2.19,
         "d": 3.32,
-        "a": 3.1
+        "a": 3.17
       },
       "event_id": 214252,
       "round": 24,
       "btts": {
-        "yes": 1.68,
-        "no": 2.05
+        "yes": 1.69,
+        "no": 2.04
       },
       "ou": {
-        "o15": 1.25,
-        "u15": 3.43,
-        "o25": 1.85,
+        "o15": 1.27,
+        "u15": 3.45,
+        "o25": 1.86,
         "u25": 1.86,
-        "o35": 3.05,
+        "o35": 3.14,
         "u35": 1.31
       },
       "venue": "Turf Moor",
@@ -461,16 +509,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Burnley's rebuild hits the Boxing Day blues, but Lincoln's here to spoil the party.** Both sides are stuck in neutral — Burnley winless in five, Lincoln drawing half their games. This could get messy. ⚽\n\nBurnley's injury list is getting silly (five out), which explains the recent slump. Lincoln, meanwhile, has quietly nicked two wins against them already, so there's real danger here for the hosts despite home advantage.\n\nKey storylines:\n\n- **Burnley** need to snap a five-game drought at Turf Moor, but depth issues mean creativity might suffer\n- **Z. Amdouni** will carry the attacking load with key players sidelined; Lincoln's defense hasn't been tested much recently\n- **C. Ogbene** leads a Lincoln attack that's prone to stalemates — this feels like a low-scoring affair both sides might settle for\n\nExpected lineups:\n\n- **Burnley**: M. Weiss, L. Pires, A. Ahmedhodžić, B. Humphreys, I. Júlio, L. Ramazani, J. Cullen, A. Hountondji, J. Laurent, M. Edwards, Z. Amdouni\n- **Lincoln City**: G. Wickens, A. Reach, S. Bradley, R. Towler, A. Coubiș, B. House, R. Hackett-Fairchild, F. Draper, V. Ivan, C. Ogbene, E. Wheatley\n\nPrediction:\n\n**Burnley 1–1 Lincoln City.** Neither side looks sharp enough to break through convincingly; a draw feels like the fairest outcome here.",
       "ai_pred": {
         "res": "H",
-        "ph": 42.1,
-        "pd": 28.0,
-        "pa": 29.9,
+        "ph": 42.5,
+        "pd": 28.1,
+        "pa": 29.4,
         "xhg": 1.27,
         "xag": 1.49,
-        "o25": 50.2,
-        "btts": 55.0,
+        "o25": 50.1,
+        "btts": 54.7,
         "c95": 50.2,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.43
       },
       "api_h2h": {
         "n": 2,
@@ -504,22 +552,22 @@ var FOOTYFIXTURES = {
       "home": "Derby",
       "away": "Sheffield United",
       "odds": {
-        "h": 3.19,
-        "d": 3.3,
-        "a": 2.17
+        "h": 3.25,
+        "d": 3.31,
+        "a": 2.16
       },
       "event_id": 214253,
       "round": 24,
       "btts": {
-        "yes": 1.73,
+        "yes": 1.74,
         "no": 1.97
       },
       "ou": {
         "o15": 1.28,
-        "u15": 3.25,
+        "u15": 3.27,
         "o25": 1.93,
         "u25": 1.78,
-        "o35": 3.26,
+        "o35": 3.28,
         "u35": 1.28
       },
       "venue": "Pride Park Stadium",
@@ -550,14 +598,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Derby and Sheffield United are both running on fumes defensively** — five injuries apiece, and you're looking at a midweek bash where neither side is exactly firing on all cylinders. 🔥\n\nDerby have been solid lately with two wins and three draws, while the Blades picked up a 3-0 demolition of Burnley but then got hammered 0-2 by West Brom. Head-to-head tells the story: Sheffield United have the edge over the last 20 meetings, but these two know how to cancel each other out.\n\nKey storylines:\n\n- **Derby's injury wall** keeps piling up — Forsyth, Ozoh, Murkin all out — so Duffy and Robinson will need to be ironclad at the back\n- **Sheffield United's midfield** leans on Arblaster and Choudhury to control tempo against a compact Derby shape\n- **Bamford and Agyemang** up front will be the focal points; both defenses are stretched thin\n\nExpected lineups:\n\n- **Derby County**: Zetterström, Sanderson, Robinson, Nyambe, Duffy, Ward, Clark, Mowatt, Travis, Morris, Agyemang\n- **Sheffield United**: Cooper, Tanganga, Kitching, Phillips, Norrington-Davies, Peck, Brereton Díaz, Choudhury, Arblaster, Ayew, Bamford\n\nPrediction:\n\n**1-1 draw**. Both teams bleeding players, neither sharp enough to break through — classic East Midlands stalemate.",
       "ai_pred": {
         "res": "A",
-        "ph": 29.2,
+        "ph": 28.7,
         "pd": 28.2,
-        "pa": 42.6,
+        "pa": 43.2,
         "xhg": 1.27,
         "xag": 1.41,
         "o25": 48.1,
-        "btts": 53.3,
-        "c95": 52.2,
+        "btts": 53.1,
+        "c95": 52.3,
         "score": "1-1",
         "conf": 0.43
       }
@@ -570,22 +618,22 @@ var FOOTYFIXTURES = {
       "home": "Middlesbrough",
       "away": "Bolton",
       "odds": {
-        "h": 1.35,
-        "d": 5.21,
-        "a": 7.08
+        "h": 1.36,
+        "d": 5.19,
+        "a": 7.06
       },
       "event_id": 214254,
       "round": 24,
       "btts": {
-        "yes": 1.63,
-        "no": 2.15
+        "yes": 1.64,
+        "no": 2.14
       },
       "ou": {
-        "o15": 1.1,
-        "u15": 5.38,
-        "o25": 1.39,
-        "u25": 2.65,
-        "o35": 2.02,
+        "o15": 1.11,
+        "u15": 5.61,
+        "o25": 1.41,
+        "u25": 2.7,
+        "o35": 2.05,
         "u35": 1.7
       },
       "venue": "Riverside",
@@ -610,13 +658,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Middlesbrough host Bolton on Boxing Day evening with the hosts looking to bounce back from a loss to Sheffield United — but the visitors are in a **seriously hot streak** right now.** 🔥\n\nBoro have wobbled lately (1W in their last 3), while Bolton just stormed through four wins in five. That said, Boro's home record and their historical edge should matter here — this feels like a classic trap game where form meets fixture weight.\n\nKey storylines:\n\n- **Middlesbrough's injury pile** has grown messy with five players sidelined, forcing rotation across defense and midfield\n- **Bolton's momentum** has been relentless in recent weeks, though they'll be without suspended midfielder Larrazabal\n- **Home advantage at the Riverside** cuts both ways — Boro need a win to steady the ship, but Bolton's confidence won't be rattled\n\nExpected lineups:\n\n- **Middlesbrough**: Vítek, Malanda, Brittain, Phillips, Borges, Berhalter, Morris, Conway, Cozier-Duberry, Joseph, Strelec\n- **Bolton Wanderers**: Bazunu, Conway, Forino, Famewo, Brunt, Stephenson, I. Junior, Bair, Simons, Rodrigues, Sheehan\n\nPrediction:\n\n**1-1 draw**. Both teams have the quality to nick a goal, but Boro's defensive strain and Bolton's resolute setup should cancel each other out. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 69.0,
-        "pd": 17.8,
+        "ph": 68.7,
+        "pd": 18.0,
         "pa": 13.2,
         "xhg": 1.9,
         "xag": 1.09,
-        "o25": 65.1,
-        "btts": 56.7,
+        "o25": 65.2,
+        "btts": 56.5,
         "c95": 54.4,
         "score": "1-1",
         "conf": 0.69
@@ -681,22 +729,22 @@ var FOOTYFIXTURES = {
       "home": "Millwall",
       "away": "Portsmouth",
       "odds": {
-        "h": 2.04,
-        "d": 3.31,
-        "a": 3.53
+        "h": 2.01,
+        "d": 3.33,
+        "a": 3.65
       },
       "event_id": 214255,
       "round": 24,
       "btts": {
-        "yes": 1.81,
+        "yes": 1.83,
         "no": 1.87
       },
       "ou": {
         "o15": 1.32,
-        "u15": 3.1,
-        "o25": 2.01,
+        "u15": 3.09,
+        "o25": 2.02,
         "u25": 1.72,
-        "o35": 3.52,
+        "o35": 3.54,
         "u35": 1.26
       },
       "venue": "The Den",
@@ -727,13 +775,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Millwall's looking to keep the heat on at The Den, while Portsmouth arrive in proper free-fall.** The Lions are buzzing on the back of two wins and three draws — zero losses in five — but Pompey have dropped three of their last four and need to find some steel fast. 🔴\n\nMillwall's form speaks volumes, though they're missing some key bodies through injury. Portsmouth's defensive wall is shaky with **five players sidelined**, which could spell trouble on the road against a team that's genuinely hard to break down at home.\n\nKey storylines:\n\n- **Millwall's unbeaten run** continues to build momentum — back-to-back W's and D's are exactly what you want going into the winter stretch\n- **Portsmouth's depth crisis** means fringe players and makeshift lineups, never ideal when facing a side that feeds on discomfort\n- **The Den is a fortress** — Millwall's home record is built on grit, and Pompey haven't won away often enough this season to fancy their chances\n\nExpected lineups:\n\n- **Millwall**: L. Jensen, Z. Sturge, J. Cooper, C. Taylor, J. Osei-Tutu, C. Neghli, M. Sykes, L. Dykes\n- **Portsmouth**: D. Bielica, T. Devlin, R. Poole, Z. Swanson, M. Dia, O. Bailey, E. Adams, T. Shade\n\nPrediction:\n\n**1-1 draw** — both sides leave with something, though Millwall have the edge.",
       "ai_pred": {
         "res": "H",
-        "ph": 45.6,
-        "pd": 28.1,
-        "pa": 26.3,
+        "ph": 46.4,
+        "pd": 28.0,
+        "pa": 25.6,
         "xhg": 1.56,
         "xag": 1.04,
-        "o25": 46.4,
-        "btts": 51.0,
+        "o25": 46.1,
+        "btts": 50.6,
         "c95": 56.9,
         "score": "1-1",
         "conf": 0.46
@@ -747,19 +795,19 @@ var FOOTYFIXTURES = {
       "home": "Norwich",
       "away": "Charlton",
       "odds": {
-        "h": 1.48,
-        "d": 4.43,
-        "a": 5.72
+        "h": 1.49,
+        "d": 4.44,
+        "a": 5.69
       },
       "event_id": 214256,
       "round": 24,
       "btts": {
-        "yes": 1.65,
+        "yes": 1.66,
         "no": 2.1
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.62,
+        "u15": 4.66,
         "o25": 1.54,
         "u25": 2.33,
         "o35": 2.33,
@@ -793,13 +841,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Norwich's draw streak meets Charlton's uptick** — the Canaries have been annoyingly held to draws lately, but the Addicks are quietly picking up wins. 🔄\n\nNorwich's been pulled back four times in their last five (only one win), while Charlton's found some rhythm with two victories. Norwich's injury list is brutal though, missing multiple attackers and their creative hub. Carrow Road should still favor the hosts, but expect a cagey affair.\n\nKey storylines:\n\n- **Norwich's attack depleted** — without Ahmed, Slimane, and Kvistgaarden, the Canaries lack their usual firepower up front\n- **Charlton punching above weight** — the visitors' recent form (2W-2D) suggests they won't roll over despite Norwich's league position\n- **Stalemate pattern** — Norwich's last four games have ended level; can they break the cycle or slide into another 1-1?\n\nExpected lineups:\n\n- **Norwich City**: Grimshaw, Darling, Stacey, Chrisene, Córdoba, Musaba, Brooks, Makama, Wright, Crnac, Field\n- **Charlton Athletic**: Okonkwo, Koumetio, Mesík, Bell, Jones, Coventry, Grant, Campbell, Carey, Godden, Kelman\n\nPrediction:\n\n**1-1 draw** — both sides leave with a point; Norwich's draw curse persists despite the home advantage.",
       "ai_pred": {
         "res": "H",
-        "ph": 62.8,
+        "ph": 62.6,
         "pd": 21.0,
-        "pa": 16.2,
+        "pa": 16.4,
         "xhg": 1.75,
         "xag": 1.11,
         "o25": 59.9,
-        "btts": 55.6,
+        "btts": 55.7,
         "c95": 51.5,
         "score": "1-1",
         "conf": 0.63
@@ -864,23 +912,23 @@ var FOOTYFIXTURES = {
       "home": "Swansea",
       "away": "QPR",
       "odds": {
-        "h": 2.15,
-        "d": 3.49,
-        "a": 3.08
+        "h": 2.07,
+        "d": 3.54,
+        "a": 3.23
       },
       "event_id": 214258,
       "round": 24,
       "btts": {
-        "yes": 1.56,
-        "no": 2.26
+        "yes": 1.57,
+        "no": 2.25
       },
       "ou": {
-        "o15": 1.19,
-        "u15": 3.91,
-        "o25": 1.68,
-        "u25": 2.06,
-        "o35": 2.58,
-        "u35": 1.41
+        "o15": 1.2,
+        "u15": 4.05,
+        "o25": 1.67,
+        "u25": 2.07,
+        "o35": 2.62,
+        "u35": 1.42
       },
       "venue": "Swansea.com Stadium",
       "inj": {
@@ -906,16 +954,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Swansea's form is creeping upward, but QPR's injury list reads like a war crime** — the visitors are absolutely decimated in defence, and that could be the difference on Boxing Day's rescheduled fixture. 🔥\n\nSwansea have wobbled between solid and inconsistent (1W-3D in their last five), while Rangers are properly struggling with just one win in five and three losses to show for it. The H2H is dead even over 30 games, but Swansea at home with QPR's backline in tatters? That's the angle.\n\nKey storylines:\n\n- **Swansea's attack** will probe relentlessly against a **Queens Park Rangers** side missing five defenders including key players like **J. Clarke-Salter** and **A. S. Mbengue**\n- **Ž. Vipotnik** and **R. Stewart** lead a Swansea front three looking to capitalise on defensive chaos\n- Rangers' **G. Kamara** and **N. Madsen** midfield pairing has to do heavy lifting both ways with the rearguard crippled\n\nExpected lineups:\n\n- **Swansea City**: L. Vigouroux, B. Cabango, J. Tymon, S. Welsh, F. Lissah, J. Eom, M. Widell, S. Eustaquio, Ž. Vipotnik, R. Stewart\n- **Queens Park Rangers**: P. Charles, R. Edwards, K. Adamson, L. Morrison, B. Kemper, G. Kamara, N. Madsen, I. Chair, H. Vale\n\nPrediction:\n\n**1-1 draw** — Swansea edge it territorially but Rangers' grit holds firm despite the injury carnage.",
       "ai_pred": {
         "res": "H",
-        "ph": 42.2,
-        "pd": 26.7,
-        "pa": 31.1,
+        "ph": 44.9,
+        "pd": 26.3,
+        "pa": 28.8,
         "xhg": 1.58,
         "xag": 1.17,
-        "o25": 54.8,
-        "btts": 58.6,
+        "o25": 55.1,
+        "btts": 58.4,
         "c95": 51.7,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.45
       }
     },
     {
@@ -926,23 +974,23 @@ var FOOTYFIXTURES = {
       "home": "Watford",
       "away": "Wolves",
       "odds": {
-        "h": 5.76,
-        "d": 4.27,
-        "a": 1.5
+        "h": 5.42,
+        "d": 4.22,
+        "a": 1.54
       },
       "event_id": 214259,
       "round": 24,
       "btts": {
-        "yes": 1.78,
-        "no": 1.93
+        "yes": 1.74,
+        "no": 1.98
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.04,
+        "u15": 4.12,
         "o25": 1.64,
-        "u25": 2.12,
-        "o35": 2.57,
-        "u35": 1.42
+        "u25": 2.14,
+        "o35": 2.56,
+        "u35": 1.44
       },
       "venue": "Vicarage Road",
       "inj": {
@@ -970,16 +1018,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Wolves roll into Vicarage Road with the edge in recent form**, but this Boxing Day grudge match shapes up as a proper scrap in the Championship trenches. 🔥\n\nWatford have wobbled lately—mixed 5-game returns and injury headaches all down the spine. Wolves, meanwhile, hit their stride with back-to-back wins, though a dip to Norwich shows they're not invincible. The head-to-head tells the real story: **Wolves own this fixture**, sitting 8-4 up over the last 14.\n\nKey storylines:\n\n- **Wolves' firepower vs Watford's thin backline** — with J. Ngakia, J. Zemura, and M. Bola out, the Hornets are stretched; H. Bueno and M. Mané have been dangerous on the wing\n- **Can Watford's midfield engine hold up?** — E. Kayembe and H. Kyprianou will be tested hard by André and T. Gomes\n- **K. Trippier's distribution** could unlock Wolves' attacks down the right, where Watford are vulnerable\n\nExpected lineups:\n\n- **Watford**: F. Ravaglia, M. Pollock, O. Traore, B. Mlačić, K. K. Biakolo, E. Kayembe, H. Kyprianou, I. Bravo, E. Bove, K. Baah, M. Doumbia\n- **Wolverhampton**: J. Sá, K. Trippier, L. Krejčí, Y. Mosquera, T. Gomes, André, F. López, A. Armstrong, H. Bueno, M. Mané, R. Saïd\n\nPrediction:\n\n**1-1 draw** — expect a cagey affair with both sides canceling each other out in a stalemate.",
       "ai_pred": {
         "res": "A",
-        "ph": 16.2,
-        "pd": 21.8,
-        "pa": 62.0,
+        "ph": 17.2,
+        "pd": 22.1,
+        "pa": 60.6,
         "xhg": 1.25,
         "xag": 1.38,
-        "o25": 56.0,
-        "btts": 52.1,
-        "c95": 50.7,
+        "o25": 56.2,
+        "btts": 53.2,
+        "c95": 50.8,
         "score": "1-1",
-        "conf": 0.62
+        "conf": 0.61
       }
     },
     {
@@ -990,22 +1038,22 @@ var FOOTYFIXTURES = {
       "home": "West Brom",
       "away": "Preston",
       "odds": {
-        "h": 1.36,
-        "d": 4.7,
-        "a": 7.91
+        "h": 1.4,
+        "d": 4.57,
+        "a": 7.35
       },
       "event_id": 214260,
       "round": 24,
       "btts": {
-        "yes": 2.04,
-        "no": 1.68
+        "yes": 1.99,
+        "no": 1.73
       },
       "ou": {
-        "o15": 1.22,
-        "u15": 3.74,
-        "o25": 1.73,
+        "o15": 1.23,
+        "u15": 3.77,
+        "o25": 1.74,
         "u25": 1.99,
-        "o35": 2.77,
+        "o35": 2.87,
         "u35": 1.37
       },
       "venue": "The Hawthorns",
@@ -1035,16 +1083,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**West Brom at home looking to keep their Boxing Day groove alive** — Preston are struggling hard, and the Hawthorns could be a rough spot for a side stuck in a rut. 🔴⚪\n\nAlbion have won 2 of their last 5 and carved out some solid results, while Preston are winless in 5 with three draws and two losses. That's a **massive gulf** in momentum heading into Tuesday night.\n\nKey storylines:\n\n- **West Bromwich's home advantage** feels decisive here — they've dominated this matchup historically (12 wins in 19 H2H clashes) and the Hawthorns should suit them fine\n- **Preston's injury pile-up** is brutal with five players out, forcing a reshuffled backline that could struggle against an in-form attack\n- **Albion's attack needs spark** — they've kept clean sheets but haven't been prolific lately; expect them to press home the pressure\n\nExpected lineups:\n\n- **West Bromwich Albion**: O'Leary, Styles, Mepham, Campbell, Phillips, Molumby, Morgan, Myhre, Whitwell, Heggebø, Bany\n- **Preston North End**: Nicholls, Vukčević, Offiah, Hughes, Gibson, Thompson, Devine, Small, Burgzorg, Mills, Moran\n\nPrediction:\n\n**West Bromwich Albion 1-0 Preston North End**\n\nAlbion's form and home record should be enough to edge out a struggling Preston side missing too many bodies to put up a real fight.",
       "ai_pred": {
         "res": "H",
-        "ph": 68.5,
-        "pd": 19.7,
-        "pa": 11.8,
+        "ph": 66.8,
+        "pd": 20.5,
+        "pa": 12.7,
         "xhg": 1.89,
-        "xag": 0.89,
-        "o25": 53.8,
-        "btts": 45.9,
+        "xag": 0.9,
+        "o25": 53.3,
+        "btts": 46.9,
         "c95": 58.6,
         "score": "1-0",
-        "conf": 0.68
+        "conf": 0.67
       }
     },
     {
@@ -1056,22 +1104,22 @@ var FOOTYFIXTURES = {
       "away": "Cardiff",
       "odds": {
         "h": 1.81,
-        "d": 3.96,
-        "a": 3.66
+        "d": 4.03,
+        "a": 3.62
       },
       "event_id": 214250,
       "round": 24,
       "btts": {
-        "yes": 1.41,
-        "no": 2.66
+        "yes": 1.38,
+        "no": 2.82
       },
       "ou": {
-        "o15": 1.11,
-        "u15": 5.37,
-        "o25": 1.43,
-        "u25": 2.59,
-        "o35": 2.05,
-        "u35": 1.68
+        "o15": 1.1,
+        "u15": 6.04,
+        "o25": 1.39,
+        "u25": 2.81,
+        "o35": 1.94,
+        "u35": 1.78
       },
       "venue": "St. Andrew's @ Knighthead Park",
       "inj": {
@@ -1087,16 +1135,21 @@ var FOOTYFIXTURES = {
         "h": "4-2-3-1",
         "a": "4-1-4-1"
       },
+      "funfacts": [
+        "Birmingham's home record this season: 4-5-2.",
+        "Cardiff's away record this season: 1-3-7.",
+        "August Priske is Birmingham's top scorer with 9 goals. Jack Moylan has scored 16 times for Cardiff."
+      ],
       "ai_preview": "**Birmingham's hosting a Cardiff side that's red-hot right now, but the Blues have momentum too** — expect a tighter affair than the recent scorelines suggest. 🔵\n\nBirmingham bounced back with wins over Blackburn and Portsmouth, though they got torn up at home by West Ham. Cardiff have demolished Bristol City and Southampton lately, but stumbled at Millwall last time. This one's shaping up to be a proper dogfight.\n\nKey storylines:\n\n- **M. Ducksch and L. Vázquez** spearhead Birmingham's attack against a Cardiff defence missing multiple defenders to injury\n- **Cardiff's firepower vs. Birmingham's defensive shuffles** — the visitors' win streak collides with home-side disruption on the flanks\n- **Head-to-head history favours Cardiff**, who've won 13 of the last 26, but form says different things\n\nExpected lineups:\n\n- **Birmingham City**: J. Beadle, C. Klarer, A. Cochrane, P. Neumann, B. Osayi-Samuel, J. Stansfield, L. Millar, A. Priske, T. Iwata, L. Vázquez, M. Ducksch\n- **Cardiff City**: N. Trott, K. Bielik, J. Bagan, C. Scanlon, R. Kpakio, J. Moylan, R. Colwill, C. Ashford, C. Willock, A. Robertson, Y. Salech\n\nPrediction:\n\n**1-1 draw**. Both sides have enough quality to nick a goal here, but injuries on Cardiff's end and Blues' home-field edge balance out Cardiff's current run. Classic Boxing Day chaos.",
       "ai_pred": {
         "res": "H",
         "ph": 51.3,
-        "pd": 23.4,
-        "pa": 25.3,
+        "pd": 23.0,
+        "pa": 25.7,
         "xhg": 1.8,
         "xag": 1.31,
-        "o25": 64.0,
-        "btts": 64.4,
+        "o25": 66.5,
+        "btts": 66.3,
         "c95": 56.5,
         "score": "1-1",
         "conf": 0.51
@@ -1110,21 +1163,21 @@ var FOOTYFIXTURES = {
       "home": "Southampton",
       "away": "West Ham",
       "odds": {
-        "h": 2.56,
-        "d": 3.66,
-        "a": 2.4
+        "h": 2.53,
+        "d": 3.67,
+        "a": 2.45
       },
       "event_id": 214257,
       "round": 24,
       "btts": {
-        "yes": 1.45,
-        "no": 2.52
+        "yes": 1.46,
+        "no": 2.55
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.75,
+        "u15": 4.79,
         "o25": 1.53,
-        "u25": 2.34,
+        "u25": 2.35,
         "o35": 2.29,
         "u35": 1.55
       },
@@ -1146,16 +1199,21 @@ var FOOTYFIXTURES = {
         "h": "4-2-3-1",
         "a": "4-1-4-1"
       },
+      "funfacts": [
+        "Southampton's home record this season: 9-2-0.",
+        "West Ham's away record this season: 4-5-2.",
+        "Cyle Larin is Southampton's top scorer with 11 goals. Konstantinos Mavropanos has scored 8 times for West Ham."
+      ],
       "ai_preview": "**Southampton host West Ham in a Boxing Day showdown that screams tight and testy** — both teams are grinding through mid-table life, and neither's been exactly electric lately. 🔥\n\nSouthampton are stumbling (1W in their last five), while West Ham have found a bit of form with two wins in their last three. The visitors' injury list is absolutely brutal, though — five players out including key defenders and attackers — which levels the pitch considerably at St. Mary's.\n\nKey storylines:\n\n- **West Ham's thin squad** faces a real test with so many bodies missing; Mukasa and Engels will carry huge midfield load\n- **Southampton's home form** can't be overlooked even if the recent results sting; Dobbin and Mubama need to click\n- **Neither team's been clinical** — both under-performing their underlying chances recently\n\nExpected lineups:\n\n- **Southampton**: D. Peretz, R. Manning, K. Schlotterbeck, N. Wood, J. Ward-Prowse, F. Azaz, C. Larin, K. Matsuki, L. Dobbin, D. Mubama\n- **West Ham United**: M. Hermansen, K. Mavropanos, Morato, O. Scarles, D. Mukasa, A. Engels, T. Souček, S. Magassa, M. Kanté, J. Piroe\n\nPrediction:\n\n**1-1 draw** — West Ham's injury crisis keeps them honest despite recent wins; Southampton's desperate for points but won't break through a stubborn Hammers side.",
       "ai_pred": {
         "res": "A",
-        "ph": 36.2,
+        "ph": 36.7,
         "pd": 25.3,
-        "pa": 38.5,
+        "pa": 38.0,
         "xhg": 1.72,
         "xag": 1.33,
-        "o25": 60.3,
-        "btts": 62.9,
+        "o25": 60.4,
+        "btts": 63.0,
         "c95": 58.9,
         "score": "1-1",
         "conf": 0.38
@@ -1169,9 +1227,9 @@ var FOOTYFIXTURES = {
       "home": "Millwall",
       "away": "Wolves",
       "odds": {
-        "h": 4.03,
+        "h": 4.04,
         "d": 3.65,
-        "a": 1.77
+        "a": 1.78
       },
       "event_id": 214267,
       "round": 25,
@@ -1210,7 +1268,7 @@ var FOOTYFIXTURES = {
         "res": "A",
         "ph": 22.9,
         "pd": 25.3,
-        "pa": 51.8,
+        "pa": 51.9,
         "xhg": 1.42,
         "xag": 1.15,
         "o25": 52.7,
@@ -1281,7 +1339,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.74,
         "d": 3.47,
-        "a": 4.54
+        "a": 4.55
       },
       "event_id": 214262,
       "round": 25,
@@ -1291,7 +1349,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.32,
-        "u15": 3.05,
+        "u15": 3.06,
         "o25": 1.99,
         "u25": 1.72,
         "o35": 3.49,
@@ -1318,8 +1376,8 @@ var FOOTYFIXTURES = {
         "pd": 26.6,
         "pa": 20.3,
         "xhg": 1.7,
-        "xag": 1.0,
-        "o25": 46.8,
+        "xag": 1.01,
+        "o25": 46.6,
         "btts": 48.4,
         "c95": 51.6,
         "score": "1-1",
@@ -1385,15 +1443,15 @@ var FOOTYFIXTURES = {
       "home": "Bristol City",
       "away": "West Ham",
       "odds": {
-        "h": 4.74,
-        "d": 3.83,
+        "h": 4.75,
+        "d": 3.84,
         "a": 1.64
       },
       "event_id": 214263,
       "round": 25,
       "btts": {
         "yes": 1.74,
-        "no": 1.93
+        "no": 1.95
       },
       "ou": {
         "o15": 1.21,
@@ -1424,12 +1482,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 19.5,
-        "pd": 24.2,
-        "pa": 56.3,
+        "pd": 24.1,
+        "pa": 56.4,
         "xhg": 1.33,
         "xag": 1.5,
         "o25": 53.8,
-        "btts": 52.9,
+        "btts": 53.0,
         "c95": 58.1,
         "score": "1-1",
         "conf": 0.56
@@ -1535,12 +1593,12 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 43.5,
-        "pd": 27.5,
-        "pa": 29.1,
+        "ph": 43.4,
+        "pd": 27.6,
+        "pa": 29.0,
         "xhg": 1.44,
         "xag": 1.2,
-        "o25": 49.6,
+        "o25": 49.5,
         "btts": 53.9,
         "c95": 54.5,
         "score": "1-1",
@@ -1557,7 +1615,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.21,
         "d": 6.27,
-        "a": 10.67
+        "a": 10.68
       },
       "event_id": 214266,
       "round": 25,
@@ -1589,14 +1647,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 76.6,
+        "ph": 76.5,
         "pd": 14.8,
         "pa": 8.7,
         "xhg": 2.06,
         "xag": 0.84,
-        "o25": 64.5,
+        "o25": 64.9,
         "btts": 49.3,
-        "c95": 59.3,
+        "c95": 59.4,
         "score": "2-0",
         "conf": 0.77
       }
@@ -1609,23 +1667,23 @@ var FOOTYFIXTURES = {
       "home": "Norwich",
       "away": "Lincoln",
       "odds": {
-        "h": 1.55,
-        "d": 4.08,
-        "a": 5.16
+        "h": 1.54,
+        "d": 4.07,
+        "a": 5.22
       },
       "event_id": 214268,
       "round": 25,
       "btts": {
-        "yes": 1.68,
-        "no": 2.03
+        "yes": 1.67,
+        "no": 2.04
       },
       "ou": {
         "o15": 1.17,
-        "u15": 3.82,
+        "u15": 4.13,
         "o25": 1.6,
-        "u25": 2.15,
-        "o35": 2.44,
-        "u35": 1.42
+        "u25": 2.18,
+        "o35": 2.47,
+        "u35": 1.45
       },
       "venue": "Carrow Road",
       "inj": {
@@ -1650,16 +1708,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 59.5,
+        "ph": 59.8,
         "pd": 22.6,
-        "pa": 17.9,
+        "pa": 17.6,
         "xhg": 1.61,
         "xag": 1.31,
-        "o25": 57.1,
-        "btts": 54.5,
+        "o25": 57.6,
+        "btts": 55.1,
         "c95": 49.9,
         "score": "1-1",
-        "conf": 0.59
+        "conf": 0.6
       },
       "api_h2h": {
         "n": 1,
@@ -1686,22 +1744,22 @@ var FOOTYFIXTURES = {
       "home": "Southampton",
       "away": "Cardiff",
       "odds": {
-        "h": 1.71,
-        "d": 4.15,
-        "a": 3.85
+        "h": 1.73,
+        "d": 4.13,
+        "a": 3.8
       },
       "event_id": 214269,
       "round": 25,
       "btts": {
         "yes": 1.34,
-        "no": 2.92
+        "no": 2.93
       },
       "ou": {
         "o15": 1.07,
         "u15": 6.59,
         "o25": 1.3,
-        "u25": 3.12,
-        "o35": 1.77,
+        "u25": 3.13,
+        "o35": 1.78,
         "u35": 1.91
       },
       "venue": "St. Mary's Stadium",
@@ -1724,16 +1782,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 53.8,
-        "pd": 22.2,
-        "pa": 24.0,
+        "ph": 53.4,
+        "pd": 22.4,
+        "pa": 24.3,
         "xhg": 1.85,
         "xag": 1.38,
-        "o25": 70.1,
-        "btts": 67.1,
+        "o25": 70.2,
+        "btts": 67.8,
         "c95": 61.3,
         "score": "1-1",
-        "conf": 0.54
+        "conf": 0.53
       },
       "api_h2h": {
         "n": 12,
@@ -1807,10 +1865,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.65,
+        "u15": 3.67,
         "o25": 1.73,
         "u25": 1.96,
-        "o35": 2.76,
+        "o35": 2.77,
         "u35": 1.36
       },
       "venue": "Swansea.com Stadium",
@@ -1840,7 +1898,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.61,
         "xag": 1.1,
         "o25": 53.0,
-        "btts": 52.0,
+        "btts": 52.4,
         "c95": 53.1,
         "score": "1-1",
         "conf": 0.57
@@ -1861,7 +1919,7 @@ var FOOTYFIXTURES = {
       "event_id": 214271,
       "round": 25,
       "btts": {
-        "yes": 1.62,
+        "yes": 1.63,
         "no": 2.06
       },
       "ou": {
@@ -1869,7 +1927,7 @@ var FOOTYFIXTURES = {
         "u15": 3.68,
         "o25": 1.75,
         "u25": 1.96,
-        "o35": 2.85,
+        "o35": 2.86,
         "u35": 1.36
       },
       "venue": "Vicarage Road",
@@ -1898,10 +1956,10 @@ var FOOTYFIXTURES = {
         "pd": 26.5,
         "pa": 46.1,
         "xhg": 1.37,
-        "xag": 1.34,
-        "o25": 53.0,
+        "xag": 1.33,
+        "o25": 52.7,
         "btts": 55.8,
-        "c95": 51.4,
+        "c95": 51.3,
         "score": "1-1",
         "conf": 0.46
       }
@@ -1916,7 +1974,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.83,
         "d": 3.34,
-        "a": 4.2
+        "a": 4.23
       },
       "event_id": 214272,
       "round": 25,
@@ -1926,11 +1984,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.38,
-        "u15": 2.72,
+        "u15": 2.73,
         "o25": 2.16,
         "u25": 1.61,
-        "o35": 3.95,
-        "u35": 1.19
+        "o35": 3.97,
+        "u35": 1.2
       },
       "venue": "The Hawthorns",
       "inj": {
@@ -1954,14 +2012,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 50.4,
-        "pd": 27.6,
-        "pa": 22.0,
+        "ph": 50.5,
+        "pd": 27.7,
+        "pa": 21.8,
         "xhg": 1.68,
         "xag": 0.95,
-        "o25": 43.1,
+        "o25": 43.0,
         "btts": 46.5,
-        "c95": 53.8,
+        "c95": 53.7,
         "score": "1-1",
         "conf": 0.5
       }
@@ -1981,8 +2039,8 @@ var FOOTYFIXTURES = {
       "event_id": 214273,
       "round": 25,
       "btts": {
-        "yes": 1.78,
-        "no": 1.83
+        "yes": 1.8,
+        "no": 1.85
       },
       "ou": {
         "o15": 1.28,
@@ -2017,7 +2075,7 @@ var FOOTYFIXTURES = {
         "pa": 21.9,
         "xhg": 1.63,
         "xag": 1.24,
-        "o25": 49.3,
+        "o25": 49.2,
         "btts": 51.2,
         "c95": 50.6,
         "score": "1-1",
@@ -2062,9 +2120,9 @@ var FOOTYFIXTURES = {
       "home": "Burnley",
       "away": "Sheffield United",
       "odds": {
-        "h": 2.62,
-        "d": 3.32,
-        "a": 2.42
+        "h": 2.63,
+        "d": 3.33,
+        "a": 2.43
       },
       "event_id": 214264,
       "round": 25,
@@ -2074,7 +2132,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.25,
-        "u15": 3.5,
+        "u15": 3.49,
         "o25": 1.8,
         "u25": 1.89,
         "o35": 2.97,
@@ -2101,13 +2159,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 35.1,
+        "ph": 35.0,
         "pd": 27.4,
-        "pa": 37.5,
+        "pa": 37.6,
         "xhg": 1.24,
         "xag": 1.52,
         "o25": 51.4,
-        "btts": 55.0,
+        "btts": 55.5,
         "c95": 51.0,
         "score": "1-1",
         "conf": 0.38
@@ -2570,34 +2628,53 @@ var FOOTYFIXTURES = {
       "home": "Vallecano",
       "away": "Ath Madrid",
       "odds": {
-        "h": 4.46,
+        "h": 4.45,
         "d": 3.87,
         "a": 1.72
       },
       "event_id": 215694,
       "round": 18,
       "btts": {
-        "yes": 1.67,
+        "yes": 1.66,
         "no": 2.08
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.94,
+        "u15": 3.96,
         "o25": 1.69,
-        "u25": 2.06,
+        "u25": 2.07,
         "o35": 2.67,
         "u35": 1.41
       },
       "venue": "Estadio de Vallecas",
+      "inj": {
+        "h": 4,
+        "a": 4,
+        "hw": 2.65,
+        "ko_h": [
+          "Alemão",
+          "F. Lejeune"
+        ],
+        "aw": 3.04,
+        "ko_a": [
+          "A. Lookman",
+          "A. Sørloth",
+          "A. Baena"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-4-2"
+      },
       "ai_pred": {
         "res": "A",
         "ph": 21.1,
         "pd": 24.3,
         "pa": 54.6,
         "xhg": 1.37,
-        "xag": 1.62,
-        "o25": 55.0,
-        "btts": 55.7,
+        "xag": 1.63,
+        "o25": 55.1,
+        "btts": 55.8,
         "c95": 55.3,
         "score": "1-1",
         "conf": 0.55
@@ -2613,7 +2690,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 2.52,
         "d": 3.31,
-        "a": 2.72
+        "a": 2.71
       },
       "event_id": 215692,
       "round": 18,
@@ -2630,15 +2707,33 @@ var FOOTYFIXTURES = {
         "u35": 1.31
       },
       "venue": "Ciudad de Valencia",
+      "inj": {
+        "h": 4,
+        "a": 3,
+        "hw": 2.47,
+        "hs": 1,
+        "ko_h": [
+          "J. Toljan",
+          "M. Sánchez"
+        ],
+        "aw": 1.36,
+        "ko_a": [
+          "J. Vázquez"
+        ]
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-4-2"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 37.2,
-        "pd": 28.4,
-        "pa": 34.4,
+        "pd": 28.3,
+        "pa": 34.5,
         "xhg": 1.48,
         "xag": 1.38,
-        "o25": 49.6,
-        "btts": 54.6,
+        "o25": 49.5,
+        "btts": 54.7,
         "c95": 48.8,
         "score": "1-1",
         "conf": 0.37
@@ -2658,20 +2753,44 @@ var FOOTYFIXTURES = {
       },
       "event_id": 215698,
       "round": 18,
+      "btts": {
+        "yes": 1.63,
+        "no": 2.17
+      },
       "ou": {
-        "o25": 1.65,
-        "u25": 2.2
+        "o15": 1.21,
+        "u15": 4.09,
+        "o25": 1.64,
+        "u25": 2.2,
+        "o35": 2.56,
+        "u35": 1.5
       },
       "venue": "Reale Arena",
+      "inj": {
+        "h": 2,
+        "a": 4,
+        "hw": 0.49,
+        "aw": 2.46,
+        "as": 2,
+        "ko_a": [
+          "A. Bretones",
+          "E. Boyomo",
+          "J. Moncayola"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 56.7,
+        "ph": 56.6,
         "pd": 23.3,
-        "pa": 20.0,
+        "pa": 20.1,
         "xhg": 1.85,
         "xag": 1.31,
-        "o25": 57.2,
-        "btts": 58.9,
+        "o25": 57.4,
+        "btts": 57.3,
         "c95": 53.8,
         "score": "1-1",
         "conf": 0.57
@@ -2685,14 +2804,14 @@ var FOOTYFIXTURES = {
       "home": "Espanol",
       "away": "Barcelona",
       "odds": {
-        "h": 11.81,
-        "d": 7.33,
+        "h": 11.82,
+        "d": 7.36,
         "a": 1.19
       },
       "event_id": 215691,
       "round": 18,
       "btts": {
-        "yes": 1.69,
+        "yes": 1.7,
         "no": 2.02
       },
       "ou": {
@@ -2700,19 +2819,37 @@ var FOOTYFIXTURES = {
         "u15": 7.26,
         "o25": 1.28,
         "u25": 3.43,
-        "o35": 1.72,
+        "o35": 1.73,
         "u35": 2.02
       },
       "venue": "RCDE Stadium",
+      "inj": {
+        "h": 3,
+        "a": 6,
+        "hw": 1.52,
+        "ko_h": [
+          "E. Expósito"
+        ],
+        "aw": 2.79,
+        "as": 1,
+        "ko_a": [
+          "G. Martín",
+          "L. Yamal"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-3-3"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 8.2,
-        "pd": 12.9,
-        "pa": 78.9,
+        "ph": 8.0,
+        "pd": 12.8,
+        "pa": 79.2,
         "xhg": 1.07,
         "xag": 2.19,
-        "o25": 72.2,
-        "btts": 54.6,
+        "o25": 72.3,
+        "btts": 54.5,
         "c95": 54.5,
         "score": "1-2",
         "conf": 0.79
@@ -2738,22 +2875,22 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.24,
+        "u15": 4.29,
         "o25": 1.58,
         "u25": 2.25,
-        "o35": 2.39,
+        "o35": 2.42,
         "u35": 1.5
       },
       "venue": "Estadio de la Ceramica",
       "ai_pred": {
         "res": "H",
-        "ph": 48.9,
-        "pd": 24.9,
+        "ph": 49.0,
+        "pd": 24.8,
         "pa": 26.2,
         "xhg": 1.88,
         "xag": 1.24,
-        "o25": 58.7,
-        "btts": 59.3,
+        "o25": 58.8,
+        "btts": 59.4,
         "c95": 47.6,
         "score": "1-1",
         "conf": 0.49
@@ -2768,33 +2905,33 @@ var FOOTYFIXTURES = {
       "away": "Getafe",
       "odds": {
         "h": 1.09,
-        "d": 10.61,
-        "a": 20.5
+        "d": 10.51,
+        "a": 20.49
       },
       "event_id": 215696,
       "round": 18,
       "btts": {
-        "yes": 2.23,
-        "no": 1.55
+        "yes": 2.27,
+        "no": 1.56
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.72,
+        "u15": 6.67,
         "o25": 1.31,
-        "u25": 3.2,
+        "u25": 3.19,
         "o35": 1.82,
-        "u35": 1.92
+        "u35": 1.91
       },
       "venue": "Bernabéu",
       "ai_pred": {
         "res": "H",
-        "ph": 86.4,
+        "ph": 86.5,
         "pd": 8.9,
         "pa": 4.6,
         "xhg": 2.38,
         "xag": 0.75,
         "o25": 70.4,
-        "btts": 42.1,
+        "btts": 41.5,
         "c95": 54.9,
         "score": "2-0",
         "conf": 0.86
@@ -2821,21 +2958,21 @@ var FOOTYFIXTURES = {
       "ou": {
         "o15": 1.2,
         "u15": 4.03,
-        "o25": 1.7,
+        "o25": 1.69,
         "u25": 2.06,
-        "o35": 2.65,
+        "o35": 2.64,
         "u35": 1.41
       },
       "venue": "La Rosaleda",
       "ai_pred": {
         "res": "H",
-        "ph": 37.1,
-        "pd": 26.9,
-        "pa": 36.1,
+        "ph": 37.3,
+        "pd": 26.7,
+        "pa": 36.0,
         "xhg": 1.73,
         "xag": 1.3,
-        "o25": 54.8,
-        "btts": 58.5,
+        "o25": 55.1,
+        "btts": 59.0,
         "c95": 46.3,
         "score": "1-1",
         "conf": 0.37
@@ -2849,7 +2986,7 @@ var FOOTYFIXTURES = {
       "home": "Santander",
       "away": "Ath Bilbao",
       "odds": {
-        "h": 4.05,
+        "h": 4.06,
         "d": 4.11,
         "a": 1.73
       },
@@ -2857,25 +2994,25 @@ var FOOTYFIXTURES = {
       "round": 18,
       "btts": {
         "yes": 1.46,
-        "no": 2.48
+        "no": 2.49
       },
       "ou": {
         "o15": 1.13,
-        "u15": 5.3,
+        "u15": 5.28,
         "o25": 1.45,
         "u25": 2.6,
-        "o35": 2.14,
+        "o35": 2.13,
         "u35": 1.65
       },
       "venue": "El Sardinero",
       "ai_pred": {
         "res": "A",
         "ph": 23.1,
-        "pd": 22.9,
-        "pa": 54.0,
+        "pd": 22.8,
+        "pa": 54.1,
         "xhg": 1.56,
         "xag": 1.69,
-        "o25": 64.0,
+        "o25": 64.1,
         "btts": 62.8,
         "c95": 58.5,
         "score": "1-1",
@@ -2942,33 +3079,33 @@ var FOOTYFIXTURES = {
       "away": "La Coruna",
       "odds": {
         "h": 1.87,
-        "d": 3.51,
-        "a": 4.07
+        "d": 3.52,
+        "a": 4.06
       },
       "event_id": 215690,
       "round": 18,
       "btts": {
-        "yes": 1.81,
-        "no": 1.83
+        "yes": 1.82,
+        "no": 1.86
       },
       "ou": {
         "o15": 1.3,
-        "u15": 3.21,
+        "u15": 3.19,
         "o25": 1.98,
         "u25": 1.77,
-        "o35": 3.37,
+        "o35": 3.35,
         "u35": 1.27
       },
       "venue": "Estadio Abanca Balaídos",
       "ai_pred": {
         "res": "H",
-        "ph": 50.3,
+        "ph": 50.2,
         "pd": 26.7,
-        "pa": 23.0,
+        "pa": 23.1,
         "xhg": 1.56,
         "xag": 1.29,
-        "o25": 47.4,
-        "btts": 50.8,
+        "o25": 47.5,
+        "btts": 51.1,
         "c95": 48.9,
         "score": "1-1",
         "conf": 0.5
@@ -3035,17 +3172,36 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.67,
         "d": 3.99,
-        "a": 4.54
+        "a": 4.52
       },
       "event_id": 215695,
       "round": 18,
-      "ou": {
-        "o25": 1.66,
-        "u25": 2.16,
-        "o35": 2.48,
-        "u35": 1.64
+      "btts": {
+        "yes": 1.59,
+        "no": 2.09
       },
-      "venue": "Estadio de la Cartuja"
+      "ou": {
+        "o15": 1.16,
+        "u15": 4.15,
+        "o25": 1.62,
+        "u25": 2.17,
+        "o35": 2.39,
+        "u35": 1.48
+      },
+      "venue": "Estadio de la Cartuja",
+      "ai_pred": {
+        "res": "H",
+        "ph": 55.9,
+        "pd": 23.4,
+        "pa": 20.7,
+        "xhg": 1.65,
+        "xag": 1.27,
+        "o25": 57.1,
+        "btts": 56.8,
+        "c95": 49.8,
+        "score": "1-1",
+        "conf": 0.56
+      }
     },
     {
       "div": "SP1",
@@ -3330,32 +3486,46 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.63,
         "d": 3.83,
-        "a": 4.65
+        "a": 4.64
       },
       "event_id": 214978,
       "round": 20,
       "btts": {
         "yes": 1.66,
-        "no": 2.02
+        "no": 2.03
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.94,
+        "u15": 3.93,
         "o25": 1.66,
         "u25": 2.06,
         "o35": 2.62,
         "u35": 1.41
       },
       "venue": "Ipurua Municipal Stadium",
+      "inj": {
+        "h": 0,
+        "a": 3,
+        "hw": 0.0,
+        "aw": 1.4,
+        "as": 2,
+        "ko_a": [
+          "A. Fraga"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-4-2"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 56.3,
-        "pd": 24.0,
-        "pa": 19.7,
+        "pd": 23.9,
+        "pa": 19.8,
         "xhg": 1.92,
         "xag": 0.91,
-        "o25": 55.4,
-        "btts": 54.0,
+        "o25": 55.3,
+        "btts": 54.6,
         "c95": 48.5,
         "score": "1-0",
         "conf": 0.56
@@ -3370,8 +3540,8 @@ var FOOTYFIXTURES = {
       "away": "Sabadell",
       "odds": {
         "h": 1.83,
-        "d": 3.37,
-        "a": 4.0
+        "d": 3.36,
+        "a": 3.99
       },
       "event_id": 214979,
       "round": 20,
@@ -3380,19 +3550,34 @@ var FOOTYFIXTURES = {
         "no": 1.75
       },
       "ou": {
-        "o15": 1.33,
+        "o15": 1.34,
         "u15": 2.88,
-        "o25": 2.05,
+        "o25": 2.06,
         "u25": 1.65,
-        "o35": 3.6,
+        "o35": 3.63,
         "u35": 1.22
       },
       "venue": "Estadi Montilivi",
+      "inj": {
+        "h": 5,
+        "a": 2,
+        "hw": 3.1,
+        "hs": 2,
+        "ko_h": [
+          "F. Beltrán",
+          "P. Gazzaniga"
+        ],
+        "aw": 0.73
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "4-4-2"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 49.9,
-        "pd": 27.3,
-        "pa": 22.8,
+        "pd": 27.2,
+        "pa": 22.9,
         "xhg": 1.31,
         "xag": 0.92,
         "o25": 44.2,
@@ -3463,32 +3648,52 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.85,
         "d": 3.35,
-        "a": 3.89
+        "a": 3.88
       },
       "event_id": 214985,
       "round": 20,
       "btts": {
-        "yes": 1.84,
+        "yes": 1.83,
         "no": 1.82
       },
       "ou": {
         "o15": 1.3,
-        "u15": 3.09,
+        "u15": 3.11,
         "o25": 1.97,
         "u25": 1.71,
-        "o35": 3.39,
-        "u35": 1.25
+        "o35": 3.37,
+        "u35": 1.26
       },
       "venue": "José Zorrilla",
+      "inj": {
+        "h": 1,
+        "a": 5,
+        "hw": 0.85,
+        "hs": 1,
+        "ko_h": [
+          "I. Alejo"
+        ],
+        "aw": 3.53,
+        "as": 3,
+        "ko_a": [
+          "Á. Lizancos",
+          "D. González",
+          "G. Sierra"
+        ]
+      },
+      "fmt": {
+        "h": "4-1-3-2",
+        "a": "4-4-2"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 49.1,
+        "ph": 49.3,
         "pd": 27.2,
-        "pa": 23.7,
+        "pa": 23.5,
         "xhg": 1.45,
         "xag": 1.18,
         "o25": 46.6,
-        "btts": 49.9,
+        "btts": 50.1,
         "c95": 47.5,
         "score": "1-1",
         "conf": 0.49
@@ -3502,9 +3707,9 @@ var FOOTYFIXTURES = {
       "home": "Granada",
       "away": "Almeria",
       "odds": {
-        "h": 2.47,
-        "d": 3.21,
-        "a": 2.63
+        "h": 2.48,
+        "d": 3.22,
+        "a": 2.64
       },
       "event_id": 214980,
       "round": 20,
@@ -3514,22 +3719,38 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.26,
-        "u15": 3.3,
+        "u15": 3.31,
         "o25": 1.86,
         "u25": 1.82,
         "o35": 3.1,
         "u35": 1.3
       },
       "venue": "Estadio Nuevo Los Carmenes",
+      "inj": {
+        "h": 2,
+        "a": 3,
+        "hw": 1.32,
+        "ko_h": [
+          "S. Rodelas"
+        ],
+        "aw": 1.48,
+        "ko_a": [
+          "D. Chirino"
+        ]
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 37.0,
-        "pd": 28.5,
-        "pa": 34.5,
+        "pd": 28.4,
+        "pa": 34.6,
         "xhg": 1.56,
         "xag": 1.33,
         "o25": 49.7,
-        "btts": 54.6,
+        "btts": 54.7,
         "c95": 47.0,
         "score": "1-1",
         "conf": 0.37
@@ -3543,34 +3764,34 @@ var FOOTYFIXTURES = {
       "home": "Cordoba",
       "away": "Andorra",
       "odds": {
-        "h": 1.73,
-        "d": 3.82,
-        "a": 3.75
+        "h": 1.74,
+        "d": 3.81,
+        "a": 3.76
       },
       "event_id": 214977,
       "round": 20,
       "btts": {
         "yes": 1.45,
-        "no": 2.32
+        "no": 2.39
       },
       "ou": {
         "o15": 1.13,
-        "u15": 4.91,
+        "u15": 4.92,
         "o25": 1.46,
-        "u25": 2.45,
+        "u25": 2.46,
         "o35": 2.14,
         "u35": 1.6
       },
       "venue": "Estadio Nuevo Arcángel",
       "ai_pred": {
         "res": "H",
-        "ph": 52.3,
-        "pd": 23.6,
+        "ph": 52.1,
+        "pd": 23.8,
         "pa": 24.1,
         "xhg": 1.98,
         "xag": 1.31,
-        "o25": 61.8,
-        "btts": 61.2,
+        "o25": 62.7,
+        "btts": 61.9,
         "c95": 52.9,
         "score": "1-1",
         "conf": 0.52
@@ -3607,8 +3828,8 @@ var FOOTYFIXTURES = {
       "home": "Cadiz",
       "away": "Albacete",
       "odds": {
-        "h": 2.47,
-        "d": 3.23,
+        "h": 2.46,
+        "d": 3.24,
         "a": 2.61
       },
       "event_id": 214976,
@@ -3619,22 +3840,22 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.51,
-        "o25": 1.8,
+        "u15": 3.52,
+        "o25": 1.79,
         "u25": 1.88,
-        "o35": 2.96,
+        "o35": 2.92,
         "u35": 1.33
       },
       "venue": "JP Financial Estadio",
       "ai_pred": {
         "res": "H",
         "ph": 37.0,
-        "pd": 28.2,
+        "pd": 28.1,
         "pa": 34.9,
         "xhg": 1.54,
         "xag": 1.38,
-        "o25": 51.3,
-        "btts": 56.2,
+        "o25": 51.4,
+        "btts": 56.5,
         "c95": 54.9,
         "score": "1-1",
         "conf": 0.37
@@ -3648,29 +3869,29 @@ var FOOTYFIXTURES = {
       "home": "Las Palmas",
       "away": "Tenerife",
       "odds": {
-        "h": 2.06,
-        "d": 3.14,
+        "h": 2.05,
+        "d": 3.16,
         "a": 3.39
       },
       "event_id": 214981,
       "round": 20,
       "ou": {
-        "o25": 2.03,
-        "u25": 1.69
+        "o25": 2.02,
+        "u25": 1.7
       },
       "venue": "Gran Canaria",
       "ai_pred": {
         "res": "H",
-        "ph": 44.5,
-        "pd": 28.7,
-        "pa": 26.7,
+        "ph": 44.4,
+        "pd": 28.8,
+        "pa": 26.8,
         "xhg": 1.48,
         "xag": 1.11,
-        "o25": 45.6,
+        "o25": 45.8,
         "btts": 51.6,
         "c95": 44.8,
         "score": "1-1",
-        "conf": 0.45
+        "conf": 0.44
       }
     },
     {
@@ -3681,37 +3902,37 @@ var FOOTYFIXTURES = {
       "home": "Oviedo",
       "away": "Castellon",
       "odds": {
-        "h": 3.72,
+        "h": 3.73,
         "d": 3.38,
         "a": 1.88
       },
       "event_id": 214984,
       "round": 20,
       "btts": {
-        "yes": 1.71,
-        "no": 1.85
+        "yes": 1.72,
+        "no": 1.89
       },
       "ou": {
-        "o15": 1.25,
-        "u15": 3.13,
-        "o25": 1.84,
+        "o15": 1.26,
+        "u15": 3.31,
+        "o25": 1.86,
         "u25": 1.81,
-        "o35": 2.99,
-        "u35": 1.27
+        "o35": 3.13,
+        "u35": 1.29
       },
       "venue": "Carlos Tartiere",
       "ai_pred": {
         "res": "A",
-        "ph": 24.7,
+        "ph": 24.5,
         "pd": 27.0,
-        "pa": 48.3,
+        "pa": 48.5,
         "xhg": 1.03,
         "xag": 1.66,
-        "o25": 49.5,
-        "btts": 52.1,
+        "o25": 49.4,
+        "btts": 52.3,
         "c95": 50.9,
         "score": "1-1",
-        "conf": 0.48
+        "conf": 0.49
       }
     },
     {
@@ -3722,34 +3943,34 @@ var FOOTYFIXTURES = {
       "home": "Mallorca",
       "away": "Sp Gijon",
       "odds": {
-        "h": 1.72,
-        "d": 3.48,
-        "a": 4.4
+        "h": 1.71,
+        "d": 3.46,
+        "a": 4.38
       },
       "event_id": 214983,
       "round": 20,
       "btts": {
-        "yes": 1.93,
-        "no": 1.67
+        "yes": 1.95,
+        "no": 1.72
       },
       "ou": {
         "o15": 1.32,
-        "u15": 2.73,
-        "o25": 2.02,
-        "u25": 1.66,
-        "o35": 3.46,
+        "u15": 2.72,
+        "o25": 2.01,
+        "u25": 1.65,
+        "o35": 3.44,
         "u35": 1.2
       },
       "venue": "Estadi de Son Moix",
       "ai_pred": {
         "res": "H",
-        "ph": 53.0,
-        "pd": 26.3,
+        "ph": 53.1,
+        "pd": 26.2,
         "pa": 20.7,
         "xhg": 1.28,
         "xag": 1.06,
-        "o25": 45.2,
-        "btts": 46.4,
+        "o25": 44.9,
+        "btts": 46.8,
         "c95": 50.7,
         "score": "1-1",
         "conf": 0.53
@@ -3814,25 +4035,38 @@ var FOOTYFIXTURES = {
       "home": "Leganes",
       "away": "Celta B",
       "odds": {
-        "h": 1.69,
-        "d": 3.59,
-        "a": 4.3
+        "h": 1.67,
+        "d": 3.63,
+        "a": 4.44
       },
       "event_id": 214982,
       "round": 20,
       "btts": {
         "yes": 1.72,
-        "no": 1.96
+        "no": 1.95
       },
       "ou": {
-        "o15": 1.22,
-        "u15": 3.54,
+        "o15": 1.23,
+        "u15": 3.63,
         "o25": 1.76,
-        "u25": 1.91,
-        "o35": 2.8,
-        "u35": 1.34
+        "u25": 1.94,
+        "o35": 2.88,
+        "u35": 1.35
       },
-      "venue": "Estadio Municipal de Butarque"
+      "venue": "Estadio Municipal de Butarque",
+      "ai_pred": {
+        "res": "H",
+        "ph": 54.4,
+        "pd": 25.0,
+        "pa": 20.6,
+        "xhg": 1.75,
+        "xag": 1.22,
+        "o25": 52.6,
+        "btts": 53.6,
+        "c95": 51.3,
+        "score": "1-1",
+        "conf": 0.54
+      }
     },
     {
       "div": "SP2",
@@ -3842,17 +4076,38 @@ var FOOTYFIXTURES = {
       "home": "Eldense",
       "away": "Ceuta",
       "odds": {
-        "h": 1.67,
-        "d": 3.6,
+        "h": 1.68,
+        "d": 3.59,
         "a": 4.44
       },
       "event_id": 214975,
       "round": 20,
-      "ou": {
-        "o25": 1.83,
-        "u25": 1.9
+      "btts": {
+        "yes": 1.81,
+        "no": 1.87
       },
-      "venue": "Estadio Pepico Amat"
+      "ou": {
+        "o15": 1.24,
+        "u15": 3.25,
+        "o25": 1.8,
+        "u25": 1.87,
+        "o35": 2.89,
+        "u35": 1.3
+      },
+      "venue": "Estadio Pepico Amat",
+      "ai_pred": {
+        "res": "H",
+        "ph": 54.2,
+        "pd": 25.4,
+        "pa": 20.5,
+        "xhg": 1.9,
+        "xag": 0.99,
+        "o25": 51.1,
+        "btts": 51.0,
+        "c95": 50.0,
+        "score": "1-1",
+        "conf": 0.54
+      }
     },
     {
       "div": "SP2",
@@ -4045,21 +4300,21 @@ var FOOTYFIXTURES = {
       "home": "AFC Wimbledon",
       "away": "Luton",
       "odds": {
-        "h": 5.13,
-        "d": 4.3,
-        "a": 1.52
+        "h": 5.23,
+        "d": 4.36,
+        "a": 1.51
       },
       "event_id": 224298,
       "round": 22,
       "btts": {
-        "yes": 1.67,
-        "no": 2.04
+        "yes": 1.68,
+        "no": 2.05
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.47,
+        "u15": 4.48,
         "o25": 1.57,
-        "u25": 2.24,
+        "u25": 2.26,
         "o35": 2.44,
         "u35": 1.49
       },
@@ -4076,12 +4331,12 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Luton's on a tear, but Wimbledon's got nothing to lose** — the visitors roll in heavy favorites, yet Boxing Day chaos could make this messier than the scoreline suggests. 🔴\n\nWimbledon are limping through League One (1W in five), while Luton have won three of their last four and absolutely dismantled Bromley 5-0 just days ago. That said, the head-to-head tells a story: Luton edge it 5-4, but draws keep cropping up in this fixture.\n\nKey storylines:\n\n- **Luton's attacking depth** — after that demolition of Bromley, they're the form team, but Wimbledon's five-man defense could frustrate\n- **Wimbledon's creative output** — O. Harrison and M. Hippolyte need to spark something in midfield or this gets ugly fast\n- **N. Wells vs J. Bursik** — Luton's striker faces a keeper who's seen four goals in one game recently\n\nExpected lineups:\n\n- **AFC Wimbledon**: J. Bursik, S. Seddon, I. Ogundere, F. Simmonds, A. Yiadom, H. Cornick, O. Harrison, M. Hippolyte, A. Smith, A. Sasu, J. Stockley\n- **Luton Town**: J. Keeley, I. Jones, T. Mengi, K. Naismith, G. Johnston, J. Clark, J. Richards, L. Walsh, D. Gore, J. Donley, N. Wells\n\nPrediction:\n\n**1-1 draw** — Luton dominate but can't finish; Wimbledon nick a point on the counter and nick some hope.",
       "ai_pred": {
         "res": "A",
-        "ph": 18.1,
-        "pd": 21.4,
-        "pa": 60.6,
+        "ph": 17.7,
+        "pd": 21.2,
+        "pa": 61.2,
         "xhg": 1.11,
         "xag": 1.65,
-        "o25": 58.4,
+        "o25": 58.6,
         "btts": 54.8,
         "c95": 56.6,
         "score": "1-1",
@@ -4147,23 +4402,23 @@ var FOOTYFIXTURES = {
       "home": "Barnsley",
       "away": "Burton",
       "odds": {
-        "h": 1.71,
-        "d": 4.0,
-        "a": 4.04
+        "h": 1.7,
+        "d": 4.05,
+        "a": 4.11
       },
       "event_id": 224299,
       "round": 22,
       "btts": {
         "yes": 1.51,
-        "no": 2.36
+        "no": 2.37
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.85,
-        "o25": 1.5,
-        "u25": 2.39,
-        "o35": 2.26,
-        "u35": 1.56
+        "u15": 4.94,
+        "o25": 1.49,
+        "u25": 2.43,
+        "o35": 2.24,
+        "u35": 1.58
       },
       "venue": "Oakwell Ground",
       "fmt": {
@@ -4178,16 +4433,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Barnsley host Burton in a Boxing Day slugfest** where the head-to-head record screams dominance — but recent form says don't get cocky. 🔴\n\nBoth sides are limping in with identical records (1W–2D–2L), though the Reds have shown more bite with that 3-1 romp over Mansfield. Burton's up-and-down stretch includes a damp 2-5 hammering at home to Reading, so defensive solidity is a question mark either way.\n\nKey storylines:\n\n- **Barnsley's attack** looking sharper after the Mansfield win, but **T. Noslin** and co. need to stay clinical — Burton's backline can leak goals\n- **Burton's visiting record** is decent (1-0 at Blackpool), but they'll struggle to contain the home press for 90 minutes\n- **C. McGeehan** and **V. Yoganathan** orchestrating Barnsley's midfield tempo will be the key to breaking down Burton's compact 3-4-2-1\n\nExpected lineups:\n\n- **Barnsley**: C. Slicker, S. Gale, J. Okedina, J. Shepherd, A. Kay, C. McGeehan, V. Yoganathan, B. Toure, P. Kelly, T. Noslin, R. Brownlie\n- **Burton Albion**: C. Addai, S. Krubally, J. Sraha, J. Lewis, E. Adeile, K. Chauke, W. Collar, C. Webster, G. Arubi, C. Vickers, M. O'Mahony\n\nPrediction:\n\n**1-1 draw**. Both teams have the edge in patches but neither finishes clinically enough to steal all three. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 54.0,
-        "pd": 23.1,
-        "pa": 22.9,
+        "ph": 54.5,
+        "pd": 22.9,
+        "pa": 22.6,
         "xhg": 1.68,
         "xag": 1.35,
-        "o25": 61.2,
-        "btts": 60.7,
-        "c95": 60.8,
+        "o25": 61.7,
+        "btts": 60.8,
+        "c95": 60.9,
         "score": "1-1",
-        "conf": 0.54
+        "conf": 0.55
       }
     },
     {
@@ -4198,22 +4453,22 @@ var FOOTYFIXTURES = {
       "home": "Blackpool",
       "away": "Bradford",
       "odds": {
-        "h": 3.54,
+        "h": 3.56,
         "d": 3.43,
         "a": 1.98
       },
       "event_id": 224300,
       "round": 22,
       "btts": {
-        "yes": 1.73,
+        "yes": 1.75,
         "no": 1.96
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.38,
-        "o25": 1.87,
-        "u25": 1.84,
-        "o35": 3.17,
+        "u15": 3.39,
+        "o25": 1.88,
+        "u25": 1.83,
+        "o35": 3.18,
         "u35": 1.3
       },
       "venue": "Bloomfield Road",
@@ -4238,13 +4493,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Blackpool's trying to right the ship, but Bradford are on a roll** — this is a classic mid-table scrap where form matters more than fancy footwork. 🏟️\n\nBlackpool have wobbled hard (1W in five), while Bradford keep grinding out wins despite injuries piling up. The Bantams also hold a slight edge in head-to-head history, so momentum's definitely on their side.\n\nKey storylines:\n\n- **Bradford City's depth under pressure**: Missing four players (B. Pointon, K. Morgan, R. Welch, T. Wright) but still winning — if they stay compact, they can nick this\n- **Blackpool's attack needs a spark**: J. Yates and D. Charles have to find the net; this side's been toothless away and at home lately\n- **Midfield battle**: J. Brown anchors Blackpool's shape, but **C. Connolly and I. Touray** control the tempo for Bradford\n\nExpected lineups:\n\n- **Blackpool**: B. Peacock-Farrell, Z. Ashworth, O. Casey, A. Lyons, J. Williams, J. Brown, A. Morgan, L. Clarkson, J. Yates, D. Charles\n- **Bradford City**: J. McCracken, M. Gillesphey, M. Pennington, A. Baldwin, G. Pratt, C. Connolly, I. Touray, J. Neufville, S. Humphrys, K. Jackson\n\nPrediction:\n\n**1-1 draw**. Bradford edge it on form and fitness, but Blackpool's defensive solidity keeps them honest — classic stalemate energy for a Boxing Day evening. ⚽",
       "ai_pred": {
         "res": "A",
-        "ph": 26.2,
-        "pd": 27.0,
-        "pa": 46.8,
-        "xhg": 1.11,
+        "ph": 26.1,
+        "pd": 27.1,
+        "pa": 46.9,
+        "xhg": 1.1,
         "xag": 1.35,
-        "o25": 49.3,
-        "btts": 52.9,
+        "o25": 49.1,
+        "btts": 52.5,
         "c95": 61.8,
         "score": "1-1",
         "conf": 0.47
@@ -4309,21 +4564,21 @@ var FOOTYFIXTURES = {
       "home": "Bromley",
       "away": "Oxford",
       "odds": {
-        "h": 4.4,
-        "d": 3.8,
+        "h": 4.42,
+        "d": 3.81,
         "a": 1.69
       },
       "event_id": 224301,
       "round": 22,
       "btts": {
-        "yes": 1.66,
+        "yes": 1.67,
         "no": 2.06
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.96,
+        "u15": 3.98,
         "o25": 1.68,
-        "u25": 2.06,
+        "u25": 2.07,
         "o35": 2.68,
         "u35": 1.41
       },
@@ -4340,14 +4595,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Bromley's in freefall, Oxford's flaky — this is a coin flip wrapped in Boxing Day chaos.** 🎭 The hosts are winless in five and got absolutely battered 5-0 by Luton, while Oxford have dropped points like confetti despite winning two of their last five. Both teams feel fragile right now.\n\nBromley need to stop the bleeding and get some clean sheet action, but their recent form is genuinely alarming. Oxford have quality but keep slipping up against beatable sides — classic mid-table murk.\n\nKey storylines:\n\n- **Bromley's backline** (G. Smith, M. Ifill, K. Grant, R. Taylor) has to tighten up or face another mauling\n- **Oxford's midfield** led by K. Andrews and T. Goodrham will likely control possession but need clinical finishing\n- **E. Archer** and **J. J. McKiernan** are Bromley's creative hopes in a desperate attack\n\nExpected lineups:\n\n- **Bromley**: G. Smith, M. Ifill, K. Grant, R. Taylor, T. Watson, G. Saville, M. Pinnock, E. Archer\n- **Oxford United**: J. Cumming, C. Brown, C. Brannagan, M. Helik, S. Long, K. Andrews, T. Goodrham, S. Dembélé\n\nPrediction:\n\n**1-1 draw.** Both teams look equally shaky — Oxford should edge it on paper, but Bromley at home might just nick a point and call it a win. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 21.1,
-        "pd": 24.4,
-        "pa": 54.5,
+        "ph": 20.9,
+        "pd": 24.3,
+        "pa": 54.8,
         "xhg": 1.39,
         "xag": 1.32,
-        "o25": 54.8,
-        "btts": 55.2,
-        "c95": 58.4,
+        "o25": 54.9,
+        "btts": 55.1,
+        "c95": 58.3,
         "score": "1-1",
         "conf": 0.55
       }
@@ -4360,22 +4615,22 @@ var FOOTYFIXTURES = {
       "home": "Cambridge",
       "away": "Doncaster",
       "odds": {
-        "h": 2.03,
-        "d": 3.34,
+        "h": 2.04,
+        "d": 3.35,
         "a": 3.46
       },
       "event_id": 224302,
       "round": 22,
       "btts": {
-        "yes": 1.75,
-        "no": 1.94
+        "yes": 1.76,
+        "no": 1.95
       },
       "ou": {
         "o15": 1.29,
-        "u15": 3.2,
+        "u15": 3.24,
         "o25": 1.92,
-        "u25": 1.78,
-        "o35": 3.27,
+        "u25": 1.79,
+        "o35": 3.28,
         "u35": 1.28
       },
       "venue": "Cledara Abbey Stadium",
@@ -4391,16 +4646,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Cambridge's hot streak collides with Doncaster's perfect run** — this is a proper Boxing Day showdown between form and momentum. 🔥\n\nCambridge have won three of their last five and look sharp at home, but Doncaster are absolutely flying with four wins in five and a fortress mentality on the road. The H2H heavily favors the visitors, though, so expect this one to be tight.\n\nKey storylines:\n\n- **G. Ahadme and B. Knight** will need to click for Cambridge's attack to break down a Doncaster side that's conceded just once in four outings\n- **W. Keane** leads Doncaster's threat up front and has been clinical in their recent run\n- **P. Bauer and L. Bennett** anchoring Cambridge's back line will face constant pressure from Doncaster's high-press rhythm\n\nExpected lineups:\n\n- **Cambridge United**: J. Eastwood, L. Bennett, C. Heffernan, C. Perry, P. Bauer, G. Hoddle, D. Ball, S. McLoughlin, B. Knight, L. Appéré, G. Ahadme\n- **Doncaster Rovers**: T. Simkin, J. Senior, S. Grehan, M. Pearson, T. Nixon, O. Bailey, R. Gotts, H. Adelakun, H. Clifton, A. May, W. Keane\n\nPrediction:\n\n**1-1 draw** — both teams are too dangerous to be caught off guard, but neither quite edges it. This has classic stalemate energy written all over it.",
       "ai_pred": {
         "res": "H",
-        "ph": 45.6,
+        "ph": 45.5,
         "pd": 27.7,
-        "pa": 26.7,
+        "pa": 26.8,
         "xhg": 1.49,
         "xag": 1.1,
         "o25": 48.2,
         "btts": 52.5,
         "c95": 58.3,
         "score": "1-1",
-        "conf": 0.46
+        "conf": 0.45
       },
       "api_h2h": {
         "n": 5,
@@ -4455,23 +4710,23 @@ var FOOTYFIXTURES = {
       "home": "Leyton Orient",
       "away": "Leicester",
       "odds": {
-        "h": 3.62,
-        "d": 3.71,
-        "a": 1.87
+        "h": 3.63,
+        "d": 3.74,
+        "a": 1.86
       },
       "event_id": 224303,
       "round": 22,
       "btts": {
         "yes": 1.5,
-        "no": 2.38
+        "no": 2.4
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.33,
-        "o25": 1.53,
-        "u25": 2.3,
-        "o35": 2.28,
-        "u35": 1.52
+        "u15": 4.67,
+        "o25": 1.54,
+        "u25": 2.32,
+        "o35": 2.32,
+        "u35": 1.53
       },
       "venue": "Matchroom Stadium",
       "fmt": {
@@ -4487,12 +4742,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 25.5,
-        "pd": 24.9,
-        "pa": 49.6,
+        "pd": 24.8,
+        "pa": 49.8,
         "xhg": 1.52,
         "xag": 1.37,
         "o25": 59.8,
-        "btts": 60.9,
+        "btts": 61.1,
         "c95": 55.5,
         "score": "1-1",
         "conf": 0.5
@@ -4529,22 +4784,22 @@ var FOOTYFIXTURES = {
       "home": "Plymouth",
       "away": "Milton Keynes Dons",
       "odds": {
-        "h": 2.27,
+        "h": 2.28,
         "d": 3.58,
-        "a": 2.78
+        "a": 2.79
       },
       "event_id": 224304,
       "round": 22,
       "btts": {
-        "yes": 1.52,
-        "no": 2.31
+        "yes": 1.53,
+        "no": 2.33
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.23,
-        "o25": 1.61,
+        "u15": 4.26,
+        "o25": 1.62,
         "u25": 2.17,
-        "o35": 2.49,
+        "o35": 2.51,
         "u35": 1.46
       },
       "venue": "Home Park",
@@ -4560,12 +4815,12 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Plymouth's looking to bounce back at Home Park, but MK Dons are bringing some serious heat with three wins in five.** 🔥 This Boxing Day fixture is set up as a proper scrap between a choppy Pilgrims side and a Dons team that's found their groove.\n\nPlymouth showed grit with that 2-0 win over Oxford but sandwiched it between draws and a loss—classic mid-table wobble. MK Dons, meanwhile, have momentum on their side with three wins, though that 0-2 spanking from Stockport reminds us they can be caught cold. The head-to-head favors Plymouth heavy (6-3), but form says don't sleep on the visitors.\n\nKey storylines:\n\n- **H. White and W. Evans** need to justify their attacking responsibilities for Plymouth against a decent MK back line anchored by **M. Ekpiteta**\n- **R. Wintle** orchestrating midfield chaos for the Dons while Plymouth's **M. Boateng** and **R. Curtis** battle for tempo control\n- MK's **S. Nombe and C. Paterson** pose a constant counter-threat to a Plymouth defense riding on confidence rather than consistency\n\nExpected lineups:\n\n- **Plymouth Argyle**: M. Cooper, J. Mackenzie, A. Mitchell, W. Harding, J. Edwards, M. Boateng, R. Curtis, B. Ibrahim, H. White, W. Evans, O. Oseni\n- **Milton Keynes Dons**: W. Dennis, J. Sanders, C. Goode, M. Ekpiteta, R. Barnett, R. Wintle, A. Gilbey, D. Crowley, A. Collins, S. Nombe, C. Paterson\n\nPrediction:\n\n**1-1 draw** — both sides have enough to hurt each other, neither quite clinical enough to nick it. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 40.9,
+        "ph": 40.8,
         "pd": 25.9,
-        "pa": 33.2,
+        "pa": 33.3,
         "xhg": 1.48,
-        "xag": 1.57,
-        "o25": 57.4,
+        "xag": 1.58,
+        "o25": 57.3,
         "btts": 60.2,
         "c95": 56.8,
         "score": "1-1",
@@ -4581,22 +4836,22 @@ var FOOTYFIXTURES = {
       "away": "Mansfield",
       "odds": {
         "h": 2.07,
-        "d": 3.61,
-        "a": 3.12
+        "d": 3.62,
+        "a": 3.13
       },
       "event_id": 224305,
       "round": 22,
       "btts": {
         "yes": 1.53,
-        "no": 2.37
+        "no": 2.35
       },
       "ou": {
-        "o15": 1.19,
-        "u15": 4.25,
+        "o15": 1.18,
+        "u15": 4.36,
         "o25": 1.59,
         "u25": 2.22,
-        "o35": 2.52,
-        "u35": 1.47
+        "o35": 2.47,
+        "u35": 1.48
       },
       "venue": "Hillsborough Stadium",
       "derby": true,
@@ -4618,7 +4873,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.26,
         "xag": 1.5,
         "o25": 57.9,
-        "btts": 60.2,
+        "btts": 60.0,
         "c95": 53.3,
         "score": "1-1",
         "conf": 0.45
@@ -4662,22 +4917,22 @@ var FOOTYFIXTURES = {
       "home": "Stockport",
       "away": "Huddersfield",
       "odds": {
-        "h": 2.04,
+        "h": 2.06,
         "d": 3.51,
-        "a": 3.25
+        "a": 3.26
       },
       "event_id": 224306,
       "round": 22,
       "btts": {
-        "yes": 1.57,
-        "no": 2.23
+        "yes": 1.58,
+        "no": 2.22
       },
       "ou": {
         "o15": 1.2,
         "u15": 4.0,
-        "o25": 1.66,
+        "o25": 1.68,
         "u25": 2.07,
-        "o35": 2.6,
+        "o35": 2.64,
         "u35": 1.42
       },
       "venue": "Edgeley Park",
@@ -4694,13 +4949,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Stockport's on a roll, but Huddersfield's the red-hot favourite here.** Two in-form sides collide on Boxing Day with massively different vibes — one's a local steamroller, the other's a slick promotion-chasing machine. 🔥\n\nStockport have rattled off back-to-back 2-0 wins and look genuinely dangerous at home. Huddersfield, though, are absolutely flying — **4 wins in their last 5** and that barnstorming 4-3 away at Barnsley shows they can outgun anyone. The H2H is dead even (3-3-3), so expect chaos.\n\nKey storylines:\n\n- **Stockport's attacking tempo** — with Diamond, Wood, and Wootton in support, they'll fancy pressing early and hard\n- **Huddersfield's creeping machine** — Fletcher leading the line and Collins orchestrating midfield makes them scary on the break\n- **Neither defense is watertight** — Stockport conceded to Stevenage, Huddersfield shipped three to Barnsley; both could leak goals\n\nExpected lineups:\n\n- **Stockport County**: O. Whatmuff, E. O'Connell, E. Pye, K. Gordon, M. Jobe, J. Dacres-Cogley, E. Ennis, L. Bate, J. Diamond, H. Wood, K. Wootton\n- **Huddersfield Town**: M. Young, S. Roughan, J. Low, R. Balker, I. Bronkhorst, A. Collins, C. Humphreys, B. Mumba, D. S. Fernandes, J. Taylor, A. Fletcher\n\nPrediction:\n\n**1-1**. Stockport get a grip early, Huddersfield sneak an away equalizer — both too stubborn to lose, neither quite sharp enough to win.",
       "ai_pred": {
         "res": "H",
-        "ph": 45.2,
-        "pd": 26.3,
+        "ph": 45.1,
+        "pd": 26.5,
         "pa": 28.5,
         "xhg": 1.65,
         "xag": 1.18,
-        "o25": 55.4,
-        "btts": 58.3,
+        "o25": 55.1,
+        "btts": 58.1,
         "c95": 52.8,
         "score": "1-1",
         "conf": 0.45
@@ -4714,7 +4969,7 @@ var FOOTYFIXTURES = {
       "home": "Wigan",
       "away": "Notts County",
       "odds": {
-        "h": 2.92,
+        "h": 2.94,
         "d": 3.31,
         "a": 2.28
       },
@@ -4729,7 +4984,7 @@ var FOOTYFIXTURES = {
         "u15": 3.15,
         "o25": 1.98,
         "u25": 1.73,
-        "o35": 3.47,
+        "o35": 3.46,
         "u35": 1.26
       },
       "venue": "The Brick Community Stadium",
@@ -4745,16 +5000,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Notts County are on an absolute tear** — five straight wins, zero losses — but Wigan at home have enough poise to make this scrappy. This screams tight, cagey Boxing Day footy. 🏈\n\nWigan have wobbled (a 0-2 shellacking at Doncaster last time out), but they're 2W-2D at home in this run and know the drill. Notts County, though? They're the in-form juggernaut, rattling off wins against Cambridge, Leyton Orient, and a 4-1 demolition of Peterborough. The xG edge (1.4 to 1.1) favors the visitors too.\n\nKey storylines:\n\n- **Notts County's relentless streak** vs a Wigan side hungry to avoid back-to-back home wobbles\n- **C. Roberts and C. Grant** leading County's attack against a Wigan backline that's tightened up after the Doncaster leak\n- **Head-to-head balance** — the last four meetings favour Wigan 2-1 with a draw, so there's history to flip\n\nExpected lineups:\n\n- **Wigan Athletic**: J. Whitworth, J. Carragher, F. Burns, C. Barrett, B. Burrowes, Weir, R. Trevitt, C. Saydee, S. Hogan, A. Higgins\n- **Notts County**: J. Belshaw, L. Ness, J. Bedeau, R. McDonald, I. Samuels-Smith, R. Finneran, S. Robertson, D. Lipsiuc, L. Smyth, C. Grant, C. Roberts\n\nPrediction:\n\n**1-1 draw**. County edge it on form and firepower, but Wigan's home comfort keeps it level.",
       "ai_pred": {
         "res": "A",
-        "ph": 31.6,
+        "ph": 31.5,
         "pd": 28.0,
-        "pa": 40.5,
+        "pa": 40.6,
         "xhg": 1.13,
         "xag": 1.39,
         "o25": 46.6,
         "btts": 51.9,
         "c95": 51.5,
         "score": "1-1",
-        "conf": 0.4
+        "conf": 0.41
       },
       "api_h2h": {
         "n": 4,
@@ -4802,22 +5057,22 @@ var FOOTYFIXTURES = {
       "home": "Wycombe",
       "away": "Stevenage",
       "odds": {
-        "h": 1.87,
+        "h": 1.88,
         "d": 3.5,
-        "a": 3.85
+        "a": 3.84
       },
       "event_id": 224308,
       "round": 22,
       "btts": {
         "yes": 1.74,
-        "no": 1.95
+        "no": 1.96
       },
       "ou": {
         "o15": 1.26,
-        "u15": 3.31,
-        "o25": 1.85,
+        "u15": 3.37,
+        "o25": 1.86,
         "u25": 1.84,
-        "o35": 3.0,
+        "o35": 3.05,
         "u35": 1.31
       },
       "venue": "Adams Park",
@@ -4833,13 +5088,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Wycombe host a struggling Stevenage side on Boxing Day evening — the Chairboys are heavy favorites here**, but Stevenage's stubborn defending (just one goal conceded in their last two) means this could be cagier than the form line suggests. 🏟️\n\nWycombe have won just one of their last five and haven't been clinical at home, while Stevenage are winless in five and leaking chances defensively. Neither side is firing on all cylinders right now, which could make this a scrappy, low-scoring affair.\n\nKey storylines:\n\n- **D. Ings leads the Wycombe attack** against a Stevenage backline that's tightened up recently — the clinical finisher will be key to breaking the deadlock.\n- **J. Magennis and O. Sanderson** form Stevenage's dangerous double act in attack; they'll need to exploit Wycombe's shaky recent form to nick something on the road.\n- **C. Taylor and A. Hagelskjær** anchor the Wycombe defense against a side that's been creative in midfield (M. Smith, D. Phillips).\n\nExpected lineups:\n\n- **Wycombe Wanderers**: C. Hazard, C. Taylor, D. Harvie, A. Hagelskjær, J. Grimmer, J. Scowen, A. Morley, F. Onyedinma, M. Mothersille, D. Ings\n- **Stevenage**: T. Setford, S. Earley, T. Vancooten, C. Piergianni, L. James-Wildin, M. Smith, D. Phillips, L. Thompson, J. Magennis, O. Sanderson\n\nPrediction:\n\n**1-1 draw** — Wycombe edge it slightly, but Stevenage's resilience should earn them a point. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 49.5,
+        "ph": 49.3,
         "pd": 26.5,
-        "pa": 24.1,
+        "pa": 24.2,
         "xhg": 1.46,
         "xag": 0.99,
-        "o25": 49.6,
-        "btts": 52.5,
+        "o25": 49.5,
+        "btts": 52.6,
         "c95": 52.7,
         "score": "1-1",
         "conf": 0.49
@@ -4853,21 +5108,21 @@ var FOOTYFIXTURES = {
       "home": "Reading",
       "away": "Peterborough",
       "odds": {
-        "h": 1.49,
-        "d": 4.44,
-        "a": 5.31
+        "h": 1.5,
+        "d": 4.47,
+        "a": 5.33
       },
       "event_id": 224309,
       "round": 22,
       "btts": {
-        "yes": 1.54,
-        "no": 2.27
+        "yes": 1.55,
+        "no": 2.29
       },
       "ou": {
         "o15": 1.12,
-        "u15": 5.17,
-        "o25": 1.45,
-        "u25": 2.54,
+        "u15": 5.24,
+        "o25": 1.44,
+        "u25": 2.56,
         "o35": 2.11,
         "u35": 1.64
       },
@@ -4876,16 +5131,21 @@ var FOOTYFIXTURES = {
         "h": "4-2-3-1",
         "a": "4-2-3-1"
       },
+      "funfacts": [
+        "A year ago, Peterborough were number 16 in the table with 25 points. Now they are number 21 with 16 points.",
+        "A year ago, Reading were number 14 in the table with 25 points. Now they are number 6 with 31 points.",
+        "Reading have a winning streak of 4 matches."
+      ],
       "ai_preview": "**Reading are on a tear and Peterborough look vulnerable** — the Royals have won four of their last five with some seriously impressive scorelines, while Peterborough are stuck in neutral with just one win in five. 🔥\n\nReading's attacking rhythm has been relentless, putting up 5-2 and 3-0 blowouts recently. Peterborough have been leaky (four goals conceded to Notts County), and the head-to-head leans Reading's way too — 7 wins to 5 across 15 meetings.\n\nKey storylines:\n\n- **Reading's midfield engine** — L. Wing and K. Lisbie will dictate pace against a Peterborough side struggling to find consistency\n- **Can Peterborough's front line find any spark?** H. Jones and D. Ormerod need to click or this becomes a rout\n- **Defense under pressure** — T. O'Connor and S. Hughes have to hold the line or Reading's J. Marriott and D. Kyerewaa will punish them\n\nExpected lineups:\n\n- **Reading**: J. Pereira, H. Roberts, B. Ward, C. Masterson, P. O'Connor, L. Wing, K. Lisbie, J. Brown, D. Kyerewaa, U. Godwin-Malife, J. Marriott\n- **Peterborough United**: A. Bass, L. Mendonça, S. Hughes, T. O'Connor, H. Mills, B. Shofowoke, H. Ashfield, H. Leonard, H. Jones, D. Frith, D. Ormerod\n\nPrediction:\n\n**Reading 2-1 Peterborough United.** The Royals' form is too sharp; Peterborough will grab a late one but won't have enough.",
       "ai_pred": {
         "res": "H",
-        "ph": 61.9,
+        "ph": 61.8,
         "pd": 20.8,
         "pa": 17.4,
         "xhg": 2.05,
         "xag": 1.09,
-        "o25": 63.4,
-        "btts": 59.2,
+        "o25": 63.8,
+        "btts": 59.3,
         "c95": 50.7,
         "score": "1-1",
         "conf": 0.62
@@ -4950,22 +5210,22 @@ var FOOTYFIXTURES = {
       "home": "AFC Wimbledon",
       "away": "Peterborough",
       "odds": {
-        "h": 2.82,
-        "d": 3.43,
-        "a": 2.26
+        "h": 2.81,
+        "d": 3.45,
+        "a": 2.27
       },
       "event_id": 224310,
       "round": 23,
       "btts": {
         "yes": 1.59,
-        "no": 2.11
+        "no": 2.14
       },
       "ou": {
-        "o15": 1.22,
-        "u15": 3.51,
+        "o15": 1.21,
+        "u15": 3.48,
         "o25": 1.71,
-        "u25": 1.99,
-        "o35": 2.68,
+        "u25": 1.98,
+        "o35": 2.67,
         "u35": 1.35
       },
       "venue": "Cherry Red Records Stadium",
@@ -4975,14 +5235,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 32.5,
+        "ph": 32.8,
         "pd": 26.7,
-        "pa": 40.8,
+        "pa": 40.6,
         "xhg": 1.4,
         "xag": 1.37,
-        "o25": 53.7,
-        "btts": 56.8,
-        "c95": 53.9,
+        "o25": 53.6,
+        "btts": 57.1,
+        "c95": 54.0,
         "score": "1-1",
         "conf": 0.41
       },
@@ -5053,16 +5313,16 @@ var FOOTYFIXTURES = {
       "event_id": 224311,
       "round": 23,
       "btts": {
-        "yes": 1.57,
-        "no": 2.2
+        "yes": 1.56,
+        "no": 2.19
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.76,
-        "o25": 1.69,
-        "u25": 2.04,
-        "o35": 2.64,
-        "u35": 1.39
+        "u15": 3.73,
+        "o25": 1.68,
+        "u25": 2.03,
+        "o35": 2.63,
+        "u35": 1.38
       },
       "venue": "Oakwell Ground",
       "fmt": {
@@ -5071,16 +5331,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 35.1,
-        "pd": 26.3,
-        "pa": 38.6,
+        "ph": 35.0,
+        "pd": 26.7,
+        "pa": 38.4,
         "xhg": 1.31,
         "xag": 1.66,
-        "o25": 54.9,
-        "btts": 58.2,
-        "c95": 59.9,
+        "o25": 54.8,
+        "btts": 58.3,
+        "c95": 59.8,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.38
       },
       "api_h2h": {
         "n": 3,
@@ -5129,14 +5389,14 @@ var FOOTYFIXTURES = {
       "round": 23,
       "btts": {
         "yes": 1.57,
-        "no": 2.16
+        "no": 2.17
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.84,
+        "u15": 3.82,
         "o25": 1.68,
-        "u25": 2.06,
-        "o35": 2.7,
+        "u25": 2.05,
+        "o35": 2.69,
         "u35": 1.39
       },
       "venue": "Bloomfield Road",
@@ -5146,14 +5406,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 37.2,
+        "ph": 37.1,
         "pd": 26.3,
         "pa": 36.6,
         "xhg": 1.43,
         "xag": 1.3,
-        "o25": 54.9,
+        "o25": 54.8,
         "btts": 57.6,
-        "c95": 59.4,
+        "c95": 59.5,
         "score": "1-1",
         "conf": 0.37
       }
@@ -5167,18 +5427,18 @@ var FOOTYFIXTURES = {
       "away": "Stevenage",
       "odds": {
         "h": 3.36,
-        "d": 3.23,
+        "d": 3.22,
         "a": 2.08
       },
       "event_id": 224313,
       "round": 23,
       "btts": {
-        "yes": 1.81,
-        "no": 1.84
+        "yes": 1.8,
+        "no": 1.83
       },
       "ou": {
         "o15": 1.33,
-        "u15": 3.01,
+        "u15": 2.99,
         "o25": 2.04,
         "u25": 1.68,
         "o35": 3.59,
@@ -5191,12 +5451,12 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 27.4,
+        "ph": 27.3,
         "pd": 28.5,
         "pa": 44.1,
-        "xhg": 1.29,
+        "xhg": 1.28,
         "xag": 1.12,
-        "o25": 45.2,
+        "o25": 45.1,
         "btts": 50.3,
         "c95": 50.6,
         "score": "1-1",
@@ -5223,11 +5483,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.62,
+        "u15": 3.61,
         "o25": 1.74,
-        "u25": 1.96,
-        "o35": 2.79,
-        "u35": 1.36
+        "u25": 1.95,
+        "o35": 2.78,
+        "u35": 1.35
       },
       "venue": "Matchroom Stadium",
       "fmt": {
@@ -5242,8 +5502,8 @@ var FOOTYFIXTURES = {
         "xhg": 1.5,
         "xag": 1.19,
         "o25": 52.7,
-        "btts": 56.3,
-        "c95": 57.9,
+        "btts": 56.6,
+        "c95": 57.8,
         "score": "1-1",
         "conf": 0.39
       },
@@ -5302,21 +5562,21 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.85,
         "d": 3.67,
-        "a": 3.63
+        "a": 3.62
       },
       "event_id": 224315,
       "round": 23,
       "btts": {
         "yes": 1.57,
-        "no": 2.19
+        "no": 2.18
       },
       "ou": {
         "o15": 1.17,
-        "u15": 3.9,
+        "u15": 3.94,
         "o25": 1.62,
-        "u25": 2.12,
-        "o35": 2.5,
-        "u35": 1.41
+        "u25": 2.13,
+        "o35": 2.49,
+        "u35": 1.42
       },
       "venue": "Select Car Leasing Stadium",
       "fmt": {
@@ -5326,13 +5586,13 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 49.6,
-        "pd": 25.1,
-        "pa": 25.2,
-        "xhg": 1.64,
+        "pd": 25.0,
+        "pa": 25.4,
+        "xhg": 1.63,
         "xag": 1.35,
         "o25": 56.8,
-        "btts": 58.2,
-        "c95": 50.4,
+        "btts": 58.1,
+        "c95": 50.3,
         "score": "1-1",
         "conf": 0.5
       },
@@ -5403,16 +5663,16 @@ var FOOTYFIXTURES = {
       "event_id": 224316,
       "round": 23,
       "btts": {
-        "yes": 1.59,
+        "yes": 1.6,
         "no": 2.12
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.63,
-        "o25": 1.67,
-        "u25": 2.05,
-        "o35": 2.59,
-        "u35": 1.38
+        "u15": 3.89,
+        "o25": 1.68,
+        "u25": 2.04,
+        "o35": 2.66,
+        "u35": 1.39
       },
       "venue": "Hillsborough Stadium",
       "fmt": {
@@ -5423,11 +5683,11 @@ var FOOTYFIXTURES = {
         "res": "A",
         "ph": 28.7,
         "pd": 25.5,
-        "pa": 45.7,
+        "pa": 45.8,
         "xhg": 1.14,
         "xag": 1.71,
-        "o25": 55.0,
-        "btts": 56.9,
+        "o25": 54.8,
+        "btts": 56.8,
         "c95": 55.2,
         "score": "1-1",
         "conf": 0.46
@@ -5453,11 +5713,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.28,
-        "u15": 3.23,
+        "u15": 3.21,
         "o25": 1.92,
-        "u25": 1.78,
-        "o35": 3.3,
-        "u35": 1.28
+        "u25": 1.77,
+        "o35": 3.29,
+        "u35": 1.27
       },
       "venue": "The Brick Community Stadium",
       "inj": {
@@ -5480,8 +5740,8 @@ var FOOTYFIXTURES = {
         "pa": 41.8,
         "xhg": 1.05,
         "xag": 1.24,
-        "o25": 47.7,
-        "btts": 52.4,
+        "o25": 47.6,
+        "btts": 52.3,
         "c95": 56.6,
         "score": "1-1",
         "conf": 0.42
@@ -5546,7 +5806,7 @@ var FOOTYFIXTURES = {
       "home": "Wycombe",
       "away": "Leicester",
       "odds": {
-        "h": 3.0,
+        "h": 3.01,
         "d": 3.52,
         "a": 2.12
       },
@@ -5558,11 +5818,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.45,
-        "o25": 1.57,
-        "u25": 2.23,
-        "o35": 2.33,
-        "u35": 1.52
+        "u15": 4.48,
+        "o25": 1.56,
+        "u25": 2.24,
+        "o35": 2.34,
+        "u35": 1.51
       },
       "venue": "Adams Park",
       "fmt": {
@@ -5571,13 +5831,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 30.7,
+        "ph": 30.5,
         "pd": 26.1,
-        "pa": 43.3,
+        "pa": 43.4,
         "xhg": 1.6,
         "xag": 1.34,
-        "o25": 58.6,
-        "btts": 61.3,
+        "o25": 58.8,
+        "btts": 61.9,
         "c95": 57.4,
         "score": "1-1",
         "conf": 0.43
@@ -5618,6 +5878,10 @@ var FOOTYFIXTURES = {
         "u25": 1.84
       },
       "venue": "Cledara Abbey Stadium",
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "3-1-4-2"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 41.3,
@@ -5625,8 +5889,8 @@ var FOOTYFIXTURES = {
         "pa": 30.8,
         "xhg": 1.43,
         "xag": 1.17,
-        "o25": 49.9,
-        "btts": 52.2,
+        "o25": 49.6,
+        "btts": 52.1,
         "c95": 53.4,
         "score": "1-1",
         "conf": 0.41
@@ -5648,26 +5912,30 @@ var FOOTYFIXTURES = {
       "round": 23,
       "btts": {
         "yes": 1.51,
-        "no": 2.26
+        "no": 2.25
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.2,
-        "o25": 1.6,
-        "u25": 2.17,
-        "o35": 2.46,
-        "u35": 1.47
+        "u15": 4.21,
+        "o25": 1.61,
+        "u25": 2.16,
+        "o35": 2.51,
+        "u35": 1.45
       },
       "venue": "Home Park",
+      "fmt": {
+        "h": "4-4-2",
+        "a": "4-1-4-1"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 30.6,
-        "pd": 26.2,
-        "pa": 43.2,
+        "ph": 30.8,
+        "pd": 26.3,
+        "pa": 43.0,
         "xhg": 1.49,
         "xag": 1.57,
-        "o25": 57.5,
-        "btts": 59.8,
+        "o25": 57.3,
+        "btts": 59.7,
         "c95": 60.1,
         "score": "1-1",
         "conf": 0.43
@@ -5681,15 +5949,15 @@ var FOOTYFIXTURES = {
       "home": "Stockport",
       "away": "Burton",
       "odds": {
-        "h": 1.22,
-        "d": 5.75,
-        "a": 9.8
+        "h": 1.23,
+        "d": 5.73,
+        "a": 9.84
       },
       "event_id": 224321,
       "round": 23,
       "btts": {
-        "yes": 1.84,
-        "no": 1.81
+        "yes": 1.85,
+        "no": 1.82
       },
       "ou": {
         "o15": 1.12,
@@ -5700,15 +5968,19 @@ var FOOTYFIXTURES = {
         "u35": 1.66
       },
       "venue": "Edgeley Park",
+      "fmt": {
+        "h": "3-4-3",
+        "a": "3-4-2-1"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 74.7,
-        "pd": 15.9,
-        "pa": 9.4,
+        "pd": 16.0,
+        "pa": 9.3,
         "xhg": 1.97,
         "xag": 0.91,
-        "o25": 63.9,
-        "btts": 49.3,
+        "o25": 63.8,
+        "btts": 49.8,
         "c95": 54.1,
         "score": "2-0",
         "conf": 0.75
@@ -5900,8 +6172,8 @@ var FOOTYFIXTURES = {
       "away": "Rotherham",
       "odds": {
         "h": 1.97,
-        "d": 3.4,
-        "a": 3.52
+        "d": 3.42,
+        "a": 3.53
       },
       "event_id": 224799,
       "round": 22,
@@ -5911,11 +6183,11 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.47,
+        "u15": 3.48,
         "o25": 1.87,
         "u25": 1.85,
-        "o35": 3.18,
-        "u35": 1.32
+        "o35": 3.17,
+        "u35": 1.31
       },
       "venue": "The Crown Ground",
       "fmt": {
@@ -5930,14 +6202,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Boxing Day hangover clash — Accrington hosting a Rotherham side in total freefall** 🔴\n\nAccrington are streaky but climbing, with wins over Chesterfield and Bristol Rovers offsetting that Tranmere hammering. Rotherham, meanwhile, are spiraling: one win in five and losses to Port Vale and Walsall suggest real trouble in the ranks.\n\nKey storylines:\n\n- **Accrington's form at home** has them favored here, but consistency remains their enemy after that 3-0 drubbing away\n- **Rotherham's defensive woes** (conceding 2 and 3 in recent outings) leave them vulnerable to **C. Caton** and the attacking press\n- Head-to-head tells the story: Rotherham own this fixture historically, but that edge means nothing if the form doesn't follow\n\nExpected lineups:\n\n- **Accrington Stanley**: L. Moulden, D. Love, F. Rawson, D. Matthews, T. Moore, C. Grant, S. Mols, A. Borland, C. Warren, C. Caton, T. Walton\n- **Rotherham United**: T. Cann, K. Ngwenya, D. Iorfa, S. Aljofree, J. Rafferty, J. Austerfield, J. Fitzgerald, D. Hall, K. Spence, G. Sebine, T. Bradshaw\n\nPrediction:\n\n**1-1 draw**. Accrington have the home lean and slightly better xG, but Rotherham's unpredictability and historical edge in this fixture suggests neither side runs away with it.",
       "ai_pred": {
         "res": "H",
-        "ph": 46.8,
-        "pd": 27.1,
+        "ph": 46.9,
+        "pd": 27.0,
         "pa": 26.2,
         "xhg": 1.71,
         "xag": 1.09,
         "o25": 49.9,
         "btts": 53.7,
-        "c95": 46.6,
+        "c95": 46.5,
         "score": "1-1",
         "conf": 0.47
       }
@@ -5950,9 +6222,9 @@ var FOOTYFIXTURES = {
       "home": "Colchester",
       "away": "Crawley Town",
       "odds": {
-        "h": 1.84,
-        "d": 3.55,
-        "a": 3.81
+        "h": 1.85,
+        "d": 3.56,
+        "a": 3.79
       },
       "event_id": 224800,
       "round": 22,
@@ -5961,12 +6233,12 @@ var FOOTYFIXTURES = {
         "no": 2.03
       },
       "ou": {
-        "o15": 1.23,
+        "o15": 1.24,
         "u15": 3.71,
         "o25": 1.78,
         "u25": 1.94,
-        "o35": 2.91,
-        "u35": 1.36
+        "o35": 2.93,
+        "u35": 1.35
       },
       "venue": "Jobserve Community Stadium",
       "fmt": {
@@ -5981,13 +6253,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Colchester host Crawley on Boxing Day evening in a classic League Two coin flip** — both teams treading water, neither convincing anyone they're promotion-bound. 🏆\n\nColchester's form is rotten (1W-4L in their last five), but they've at least found the net against Port Vale at home. Crawley are marginally steadier with draws peppered through their recent run, though that hammering at York City is still fresh. The head-to-head is **absolutely even** — 10 wins apiece in 25 meetings, so expect another stalemate energy.\n\nKey storylines:\n\n- **Colchester's attack needs O. Thorn and A. Akande** to finally click and convert one of those half-chances; they've misfired badly lately\n- **Crawley's V. Mannone** will be busy in goal given the low xG environment, but Colchester's home crowd pressure could prove decisive\n- Defensive solidity (K. Vincent-Young for Colchester, B. Heneghan for Crawley) will decide a tight midfield battle\n\nExpected lineups:\n\n- **Colchester United**: T. Lo-Tutala, E. Iandolo, J. Tucker, K. Vincent-Young, S. Raggett, M. Sesay, H. Anderson, K. Connolly, J. Payne, O. Thorn, A. Akande\n- **Crawley Town**: V. Mannone, C. Barker, B. Heneghan, P. Farquharson, J. Flint, J. Arthurs, K. Jennings, A. Benarous\n\nPrediction:\n\n**1-1 draw** — both teams too blunt to break through, home advantage negated by Colchester's shaky form. Slight edge to the hosts, but don't bank on it.",
       "ai_pred": {
         "res": "H",
-        "ph": 49.9,
+        "ph": 49.8,
         "pd": 25.9,
-        "pa": 24.2,
+        "pa": 24.3,
         "xhg": 1.56,
-        "xag": 0.97,
-        "o25": 52.0,
-        "btts": 54.1,
+        "xag": 0.98,
+        "o25": 51.8,
+        "btts": 54.0,
         "c95": 53.0,
         "score": "1-1",
         "conf": 0.5
@@ -6001,23 +6273,23 @@ var FOOTYFIXTURES = {
       "home": "Crewe",
       "away": "Tranmere",
       "odds": {
-        "h": 2.45,
-        "d": 3.49,
-        "a": 2.56
+        "h": 2.46,
+        "d": 3.5,
+        "a": 2.57
       },
       "event_id": 224801,
       "round": 22,
       "btts": {
-        "yes": 1.61,
-        "no": 2.18
+        "yes": 1.59,
+        "no": 2.22
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.85,
-        "o25": 1.73,
-        "u25": 2.0,
-        "o35": 2.82,
-        "u35": 1.38
+        "u15": 3.87,
+        "o25": 1.72,
+        "u25": 2.01,
+        "o35": 2.78,
+        "u35": 1.39
       },
       "venue": "Alexandra Stadium",
       "fmt": {
@@ -6032,13 +6304,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Crewe Alexandra host Tranmere on Boxing Day's midweek grind, and form tells two very different stories.** One team's firing on all cylinders; the other's treading water. 🔥\n\nCrewe are **2W-2D-1L** in their last five but got battered 4-2 at Cheltenham last time out. Tranmere? **4W-1D** — absolutely rolling it. The visitors come in as the sharper unit, though Crewe hold the historical edge (8-6 in their favor over 16 meetings).\n\nKey storylines:\n\n- **Tranmere's ruthless streak** up front — they've buried three past York and three past Accrington; expect their attack to test Crewe's back line early\n- **Crewe's redemption arc at home** after that Cheltenham thrashing; they need to tighten up defensively and lean on **J. March** and **C. McNeill** to spark something\n- **W. Vaulks and T. Conlon** holding the Tranmere midfield could be the difference if they dictate tempo\n\nExpected lineups:\n\n- **Crewe Alexandra**: I. Lawlor, J. Stephenson, L. Billington, R. Hutchinson, S. Dancey, M. Holíček, J. White, C. McNeill, O. Lunt, J. March, A. Thibaut\n- **Tranmere Rovers**: L. McGee, B. Faulkner, J. Slater, G. Nevett, J. Senior, W. Vaulks, T. Conlon, D. Jones, T. Ince, C. Whitaker, J. Ironside\n\nPrediction:\n\n**1-1 draw.** Tranmere's form makes them the slight edge, but Crewe scrap hard at home and snatch a point. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 37.9,
-        "pd": 26.5,
-        "pa": 35.7,
+        "ph": 37.6,
+        "pd": 26.4,
+        "pa": 36.0,
         "xhg": 1.66,
-        "xag": 1.22,
-        "o25": 53.5,
-        "btts": 57.3,
+        "xag": 1.23,
+        "o25": 53.9,
+        "btts": 58.0,
         "c95": 51.8,
         "score": "1-1",
         "conf": 0.38
@@ -6052,23 +6324,23 @@ var FOOTYFIXTURES = {
       "home": "Gillingham",
       "away": "Barnet",
       "odds": {
-        "h": 3.26,
-        "d": 3.52,
-        "a": 2.02
+        "h": 3.31,
+        "d": 3.55,
+        "a": 2.0
       },
       "event_id": 224802,
       "round": 22,
       "btts": {
-        "yes": 1.63,
-        "no": 2.13
+        "yes": 1.64,
+        "no": 2.12
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.74,
+        "u15": 3.78,
         "o25": 1.75,
         "u25": 1.99,
-        "o35": 2.88,
-        "u35": 1.36
+        "o35": 2.85,
+        "u35": 1.37
       },
       "venue": "Priestfield Stadium",
       "fmt": {
@@ -6083,13 +6355,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Barnet rolls into Gillingham on a perfect run, and they're the pick here** — four wins in five has them looking genuinely sharp, while the hosts have wobbled just enough to hand the edge away. 🔥\n\nGillingham's resurgence (3W-1D-1L) keeps them in the mix, but Barnet's recent form is next level. The head-to-head is tight as they come — Barnet slight edge in the last decade — and expected goals favors the visitors too.\n\nKey storylines:\n\n- **Barnet's attack** riding high with four wins in their last five, led by the likes of **J. Maskell** and **K. Tshimanga** finding the net regularly\n- **Gillingham's midfield battle**: **C. McManus** and **J. Brophy** need to control tempo and limit Barnet's pace on the break\n- **O. Wright** (Gillingham keeper) will face a sterner test than recent outings given Barnet's conversion rate\n\nExpected lineups:\n\n- **Gillingham**: O. Wright, O. Beckles, A. Smith, L. Dobbs, J. Daley, C. McManus, J. Brophy, N. Freeman\n- **Barnet**: M. Cox, A. Senior, Z. Williams, N. Tavares, K. Smith, B. Comley, C. Lakin, T. Knowles\n\nPrediction:\n\n**1-1 draw** — both sides leave points on the table, but Barnet's momentum edges it in the underlying pattern.",
       "ai_pred": {
         "res": "A",
-        "ph": 28.3,
-        "pd": 26.2,
-        "pa": 45.5,
+        "ph": 27.9,
+        "pd": 26.0,
+        "pa": 46.1,
         "xhg": 1.15,
         "xag": 1.67,
         "o25": 53.2,
-        "btts": 56.4,
+        "btts": 56.2,
         "c95": 53.6,
         "score": "1-1",
         "conf": 0.46
@@ -6154,23 +6426,23 @@ var FOOTYFIXTURES = {
       "home": "Grimsby",
       "away": "Oldham",
       "odds": {
-        "h": 1.69,
-        "d": 3.82,
-        "a": 4.34
+        "h": 1.68,
+        "d": 3.83,
+        "a": 4.4
       },
       "event_id": 224803,
       "round": 22,
       "btts": {
-        "yes": 1.68,
-        "no": 2.05
+        "yes": 1.69,
+        "no": 2.04
       },
       "ou": {
         "o15": 1.21,
-        "u15": 3.91,
+        "u15": 3.93,
         "o25": 1.7,
-        "u25": 2.02,
-        "o35": 2.71,
-        "u35": 1.38
+        "u25": 2.03,
+        "o35": 2.73,
+        "u35": 1.39
       },
       "venue": "Blundell Park",
       "fmt": {
@@ -6185,16 +6457,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Grimsby and Oldham are trading blows in a classic League Two dogfight** — both teams landed identical 2W-2D-1L form lines and have split the head-to-head honours over eight games. ⚽\n\nGrimsby's kept things tight with back-to-back draws, while Oldham just hammered York 5-1 at home before going silent at Newport. Both defenses look shaky on these numbers, so expect a scrappy midweek tussle.\n\nKey storylines:\n\n- **Oldham's firepower vs Grimsby's draws** — Oldham showed they can explode offensively (5-1 smash), but Grimsby's last two were 1-1 stalemates; who blinks first?\n- **C. Pym and M. Hudson** between the sticks will need to stay sharp; both sides leak goals in bunches\n- **Midfield control** hinges on G. D. Turi and T. Pett setting the tempo in a congested middle third\n\nExpected lineups:\n\n- **Grimsby Town**: C. Pym, H. Rodgers, C. McJannett, M. Kacurri, J. Foulkes, G. D. Turi, S. Finch, C. Gardner, J. Walker, I. Morgan, J. A.\n- **Oldham Athletic**: M. Hudson, G. Scott-Morriss, J. Robson, M. Monthe, D. Daniels, T. Pett, O. Norburn, M. Fondop, K. Appiah-Forson, F. Fawunmi, C. Kavanagh\n\nPrediction:\n\n**1-1 draw**. Neither side has quite enough edge in this matchup; expect a point apiece and plenty of frustration. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 54.3,
-        "pd": 24.2,
-        "pa": 21.5,
+        "ph": 54.9,
+        "pd": 24.1,
+        "pa": 21.0,
         "xhg": 1.64,
         "xag": 1.16,
-        "o25": 54.2,
-        "btts": 55.0,
+        "o25": 54.3,
+        "btts": 54.7,
         "c95": 57.9,
         "score": "1-1",
-        "conf": 0.54
+        "conf": 0.55
       }
     },
     {
@@ -6206,8 +6478,8 @@ var FOOTYFIXTURES = {
       "away": "Shrewsbury",
       "odds": {
         "h": 1.94,
-        "d": 3.37,
-        "a": 3.67
+        "d": 3.39,
+        "a": 3.69
       },
       "event_id": 224804,
       "round": 22,
@@ -6216,11 +6488,11 @@ var FOOTYFIXTURES = {
         "no": 1.88
       },
       "ou": {
-        "o15": 1.32,
-        "u15": 3.14,
-        "o25": 1.99,
+        "o15": 1.31,
+        "u15": 3.17,
+        "o25": 1.98,
         "u25": 1.74,
-        "o35": 3.51,
+        "o35": 3.48,
         "u35": 1.26
       },
       "venue": "Rodney Parade",
@@ -6236,16 +6508,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Newport's form is immaculate, but Shrewsbury's unpredictability could spoil the Boxing Day buzz.** Two teams heading in opposite directions collide on the road back after Christmas, and there's plenty to unpack here. 🎄\n\nNewport are barely putting a foot wrong with 2W 3D in their last five, while Shrewsbury have wobbled — 2W 3L in the same stretch. That said, the Shrews own the recent h2h with 3 wins in their last 5 head-to-heads, so form doesn't always tell the story.\n\nKey storylines:\n\n- **Newport's defensive solidity** has been key to their run; keeping clean sheets or tight scorelines is their bread and butter\n- **Shrewsbury's volatility** — they can nick a goal (beat Walsall 2-1) but equally implode defensively (lost 2-3 to Port Vale at home)\n- **K. Etete and C. Doidge** up front for Newport will need space in midfield, but Shrewsbury's three-back setup under **J. Turner-Cooke** could compress things nicely\n\nExpected lineups:\n\n- **Newport County**: J. Wright, T. Davies, L. Jenkins, K. Cameron, C. Norman, Y. Bamba, C. Brennan, K. Etete, H. Biggins, J. Crole, C. Doidge\n- **Shrewsbury Town**: W. Brook, J. Ruffels, S. Stubbs, W. Boyle, L. Hoole, T. Sang, K. Berkoe, J. Turner-Cooke, K. Brown, G. Lloyd, J. Davison\n\nPrediction:\n\n**1-1 draw.** Newport have the edge in consistency, but Shrewsbury's unpredictable bite keeps this cagey. Classic Boxing Day stalemate. ⚪",
       "ai_pred": {
         "res": "H",
-        "ph": 47.1,
-        "pd": 27.5,
-        "pa": 25.4,
+        "ph": 47.7,
+        "pd": 27.3,
+        "pa": 25.1,
         "xhg": 1.83,
         "xag": 1.11,
-        "o25": 47.1,
+        "o25": 47.3,
         "btts": 51.2,
         "c95": 43.7,
         "score": "1-1",
-        "conf": 0.47
+        "conf": 0.48
       },
       "api_h2h": {
         "n": 5,
@@ -6301,21 +6573,21 @@ var FOOTYFIXTURES = {
       "away": "Cheltenham",
       "odds": {
         "h": 1.96,
-        "d": 3.42,
+        "d": 3.43,
         "a": 3.54
       },
       "event_id": 224805,
       "round": 22,
       "btts": {
         "yes": 1.71,
-        "no": 1.99
+        "no": 2.0
       },
       "ou": {
         "o15": 1.26,
-        "u15": 3.48,
-        "o25": 1.85,
-        "u25": 1.86,
-        "o35": 3.11,
+        "u15": 3.5,
+        "o25": 1.84,
+        "u25": 1.87,
+        "o35": 3.08,
         "u35": 1.32
       },
       "venue": "PTS Academy Stadium",
@@ -6331,13 +6603,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Stuck in the Boxing Day malaise**, both sides are stumbling — Northampton winless in five, Cheltenham barely hanging on. This screams a scrappy, low-energy midweek slog. 🏟️\n\nNorthampton have been shredded defensively (three losses in four), while Cheltenham just scraped past Crewe 4-2 but look fragile on the road. Neither outfit has momentum, which usually means a stalemate.\n\nKey storylines:\n\n- **Northampton's backline** under siege — J. Powell, J. Guthrie, and E. Moore need to tighten up fast or risk another battering\n- **Cheltenham's attack** riding the high from the Crewe win; K. Otchere and A. Weimann could exploit any slack in the home shape\n- **Head-to-head deadlock** — these two have split honours evenly (9-9) in their last 24, hinting at another cagey affair\n\nExpected lineups:\n\n- **Northampton Town**: Z. Jeacock, J. Powell, J. Guthrie, E. Moore, O. Dale, L. Evans, C. Lemonheigh-Evans, E. List, M. Warhurst\n- **Cheltenham Town**: W. Stanway, P. Sweeney, R. Cundy, J. Tomkinson, C. McCann, J. Shipley, S. McWilliams, A. Weimann, K. Otchere\n\nPrediction:\n\n**1-1 draw**. Both sides are too frazzled to press for a win, and the form line screams mutual caution. 📋",
       "ai_pred": {
         "res": "H",
-        "ph": 47.2,
+        "ph": 47.1,
         "pd": 26.9,
-        "pa": 25.9,
+        "pa": 26.1,
         "xhg": 1.33,
         "xag": 1.35,
-        "o25": 50.1,
-        "btts": 53.8,
+        "o25": 50.4,
+        "btts": 53.9,
         "c95": 52.1,
         "score": "1-1",
         "conf": 0.47
@@ -6358,16 +6630,16 @@ var FOOTYFIXTURES = {
       "event_id": 224806,
       "round": 22,
       "btts": {
-        "yes": 1.86,
-        "no": 1.84
+        "yes": 1.87,
+        "no": 1.83
       },
       "ou": {
-        "o15": 1.31,
-        "u15": 3.18,
+        "o15": 1.3,
+        "u15": 3.22,
         "o25": 1.95,
         "u25": 1.77,
-        "o35": 3.49,
-        "u35": 1.26
+        "o35": 3.42,
+        "u35": 1.27
       },
       "venue": "Vale Park",
       "fmt": {
@@ -6382,16 +6654,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Port Vale host Bristol Rovers in a Boxing Day hangover clash** — Vale are building some real momentum while Rovers are stuck in a rut, but expect a cagey affair. 🏟️\n\nVale have won two of their last five and shown they can grind out results on the road. Rovers, meanwhile, haven't tasted victory in their last five and are leaking goals (four losses in that stretch). This one's got \"midweek stalemate\" written all over it.\n\nKey storylines:\n\n- **Port Vale's form vs Bristol Rovers' drought** — Vale ride confidence into this one, but Rovers' defensive fragility has been brutal lately\n- **Vale's attack led by O. Hernández and K. Dempsey** — these two will be tasked with breaking down a Rovers side that's been porous at the back\n- **Bristol Rovers need a spark** — B. Young and the back line can't afford another meltdown if they want any shot at climbing out of this funk\n\nExpected lineups:\n\n- **Port Vale**: M. Maroši, C. Humphreys, J. Lawrence-Gabriel, C. Hall, L. Gordon, G. Byers, J. Headley, O. Hernández\n- **Bristol Rovers**: B. Young, A. Kilgour, R. Smallwood, C. Kelly, T. Leigh, C. Mola, K. Gough, E. Harrison\n\nPrediction:\n\n**1-1 draw** — Vale have the edge but Rovers' desperation could snag a point on the road.",
       "ai_pred": {
         "res": "H",
-        "ph": 52.6,
+        "ph": 52.4,
         "pd": 26.3,
-        "pa": 21.1,
+        "pa": 21.3,
         "xhg": 1.59,
         "xag": 1.03,
         "o25": 47.6,
-        "btts": 49.9,
+        "btts": 49.6,
         "c95": 46.4,
         "score": "1-1",
-        "conf": 0.53
+        "conf": 0.52
       }
     },
     {
@@ -6402,21 +6674,21 @@ var FOOTYFIXTURES = {
       "home": "Rochdale",
       "away": "Salford",
       "odds": {
-        "h": 3.42,
-        "d": 3.78,
-        "a": 1.89
+        "h": 3.41,
+        "d": 3.8,
+        "a": 1.9
       },
       "event_id": 224807,
       "round": 22,
       "btts": {
         "yes": 1.54,
-        "no": 2.31
+        "no": 2.32
       },
       "ou": {
         "o15": 1.16,
         "u15": 4.49,
         "o25": 1.58,
-        "u25": 2.25,
+        "u25": 2.24,
         "o35": 2.44,
         "u35": 1.49
       },
@@ -6433,14 +6705,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**A Bank Holiday scrap in League Two** — Rochdale's flying high after back-to-back wins, but Salford's grind-it-out form makes this a proper coin flip. 🏟️\n\nRochdale are clicking with 3 wins in their last 5, but Salford have shown real grit in a congested mid-table battle, stringing together draws and clutch finishes. Neither side wants to drop points on Boxing Day's tail-end, so expect a tight, cagey affair.\n\nKey storylines:\n\n- **Rochdale's attack** vs a **Salford backline** that's been stubborn but not airtight — T. Adebayo-Rowling's movement could be the difference\n- **Salford's counter threat**: M. Langstaff and B. Woodburn have shown they can steal goals on the break\n- **Head-to-head form** is totally split (1-1-1-1 in the last four) — no edge, so it comes down to who controls midfield with **J. Allen** and **T. Allen** likely key\n\nExpected lineups:\n\n- **Rochdale**: S. Waller, D. Brown, K. Wilson, E. Ebanks-Landell, B. A. Bilongo, C. Tasker, J. Allen, H. Gilmour, L. Hanannt, T. Adebayo-Rowling, I. Henderson\n- **Salford City**: W. Norris, L. Garbutt, W. Aimson, D. Scarr, T. Allen, B. Sarpong-Wiredu, A. Odoh, E. Bonds, M. Langstaff, B. Woodburn, D. Udoh\n\nPrediction:\n\n**1-1 draw**. Both sides have enough craft to create chances but enough caution to cancel each other out — classic Boxing Day stalemate energy. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 27.0,
-        "pd": 24.4,
+        "ph": 27.1,
+        "pd": 24.3,
         "pa": 48.6,
         "xhg": 1.55,
         "xag": 1.27,
         "o25": 58.3,
-        "btts": 59.3,
-        "c95": 51.7,
+        "btts": 59.6,
+        "c95": 51.6,
         "score": "1-1",
         "conf": 0.49
       }
@@ -6453,23 +6725,23 @@ var FOOTYFIXTURES = {
       "home": "Swindon",
       "away": "Exeter",
       "odds": {
-        "h": 2.53,
-        "d": 3.22,
-        "a": 2.64
+        "h": 2.54,
+        "d": 3.23,
+        "a": 2.65
       },
       "event_id": 224808,
       "round": 22,
       "btts": {
-        "yes": 1.7,
-        "no": 2.02
+        "yes": 1.71,
+        "no": 2.01
       },
       "ou": {
-        "o15": 1.27,
-        "u15": 3.4,
-        "o25": 1.91,
-        "u25": 1.81,
-        "o35": 3.21,
-        "u35": 1.3
+        "o15": 1.28,
+        "u15": 3.35,
+        "o25": 1.92,
+        "u25": 1.8,
+        "o35": 3.27,
+        "u35": 1.29
       },
       "venue": "County Ground",
       "fmt": {
@@ -6487,10 +6759,10 @@ var FOOTYFIXTURES = {
         "ph": 36.4,
         "pd": 28.6,
         "pa": 34.9,
-        "xhg": 1.41,
+        "xhg": 1.42,
         "xag": 1.11,
-        "o25": 48.6,
-        "btts": 54.1,
+        "o25": 48.3,
+        "btts": 53.7,
         "c95": 55.0,
         "score": "1-1",
         "conf": 0.36
@@ -6504,22 +6776,22 @@ var FOOTYFIXTURES = {
       "home": "Walsall",
       "away": "Chesterfield",
       "odds": {
-        "h": 2.5,
-        "d": 3.54,
-        "a": 2.46
+        "h": 2.51,
+        "d": 3.55,
+        "a": 2.47
       },
       "event_id": 224809,
       "round": 22,
       "btts": {
-        "yes": 1.51,
+        "yes": 1.5,
         "no": 2.41
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.45,
+        "u15": 4.38,
         "o25": 1.6,
-        "u25": 2.21,
-        "o35": 2.43,
+        "u25": 2.2,
+        "o35": 2.45,
         "u35": 1.48
       },
       "venue": "Bescot Stadium",
@@ -6536,13 +6808,13 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 36.7,
-        "pd": 25.9,
+        "pd": 26.0,
         "pa": 37.3,
         "xhg": 1.44,
         "xag": 1.31,
         "o25": 57.6,
-        "btts": 60.8,
-        "c95": 53.6,
+        "btts": 61.0,
+        "c95": 53.5,
         "score": "1-1",
         "conf": 0.37
       }
@@ -6555,9 +6827,9 @@ var FOOTYFIXTURES = {
       "home": "York",
       "away": "Fleetwood Town",
       "odds": {
-        "h": 2.0,
+        "h": 2.02,
         "d": 3.46,
-        "a": 3.35
+        "a": 3.32
       },
       "event_id": 224810,
       "round": 22,
@@ -6567,7 +6839,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.79,
+        "u15": 3.8,
         "o25": 1.74,
         "u25": 1.99,
         "o35": 2.84,
@@ -6585,14 +6857,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**York City host Fleetwood in a midweek League Two clash where recent form is sending mixed signals** — the hosts have thrashed Crawley but got hammered by Oldham, while Fleetwood just took a 4-0 spanking from Everton. 🔥\n\nYork's attack can pop off on their day (see that 4-1 rout), but Fleetwood's head-to-head edge over the last decade gives them confidence. The visitors' solidity in defence and set-piece discipline could be the foil here.\n\nKey storylines:\n\n- **J. Malcolm** will need to lead the York press and capitalize early; Fleetwood's backline is compact but vulnerable to tempo shifts\n- **R. Bennett** anchors Fleetwood's back three and has been their rock — keeping Malcolm quiet is crucial\n- **H. Boateng** controlling midfield could unlock space for **A. Read** and the wide outlets\n\nExpected lineups:\n\n- **York City**: A. McNally, Z. Johnson, M. Kitching, Z. Medley, R. Fallowfield, H. Boateng, A. Read, J. Grey, O. Pearce, J. Stones, J. Malcolm\n- **Fleetwood Town**: J. Lynch, R. Bennett, S. Rooney, F. Potter, J. T. Batty, H. Neal, C. McLean, L. McCann, A. Loupalo-Bi, R. Coughlan, C. Evans\n\nPrediction:\n\n**1-1 draw** — both sides land their chances but neither can break through cleanly on the night. Tactical battle.",
       "ai_pred": {
         "res": "H",
-        "ph": 46.0,
+        "ph": 45.6,
         "pd": 26.6,
-        "pa": 27.4,
+        "pa": 27.8,
         "xhg": 1.92,
         "xag": 1.0,
         "o25": 53.4,
         "btts": 56.4,
-        "c95": 52.0,
+        "c95": 51.9,
         "score": "1-1",
         "conf": 0.46
       },
@@ -6656,9 +6928,9 @@ var FOOTYFIXTURES = {
       "home": "Accrington",
       "away": "Shrewsbury",
       "odds": {
-        "h": 1.96,
-        "d": 3.38,
-        "a": 3.48
+        "h": 1.95,
+        "d": 3.36,
+        "a": 3.44
       },
       "event_id": 224811,
       "round": 23,
@@ -6668,10 +6940,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.28,
-        "u15": 3.23,
+        "u15": 3.24,
         "o25": 1.92,
-        "u25": 1.78,
-        "o35": 3.22,
+        "u25": 1.79,
+        "o35": 3.24,
         "u35": 1.28
       },
       "venue": "The Crown Ground",
@@ -6681,14 +6953,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 46.6,
+        "ph": 46.7,
         "pd": 27.0,
         "pa": 26.4,
         "xhg": 1.74,
         "xag": 1.08,
-        "o25": 48.4,
+        "o25": 48.5,
         "btts": 52.6,
-        "c95": 47.1,
+        "c95": 47.0,
         "score": "1-1",
         "conf": 0.47
       }
@@ -6702,22 +6974,22 @@ var FOOTYFIXTURES = {
       "away": "Rotherham",
       "odds": {
         "h": 2.08,
-        "d": 3.4,
+        "d": 3.39,
         "a": 3.18
       },
       "event_id": 224812,
       "round": 23,
       "btts": {
         "yes": 1.69,
-        "no": 2.0
+        "no": 2.01
       },
       "ou": {
         "o15": 1.26,
-        "u15": 3.37,
+        "u15": 3.45,
         "o25": 1.82,
         "u25": 1.88,
         "o35": 3.08,
-        "u35": 1.3
+        "u35": 1.31
       },
       "venue": "Jobserve Community Stadium",
       "fmt": {
@@ -6729,11 +7001,11 @@ var FOOTYFIXTURES = {
         "ph": 44.1,
         "pd": 27.1,
         "pa": 28.8,
-        "xhg": 1.6,
+        "xhg": 1.59,
         "xag": 0.97,
         "o25": 50.6,
-        "btts": 53.8,
-        "c95": 46.0,
+        "btts": 53.9,
+        "c95": 45.9,
         "score": "1-1",
         "conf": 0.44
       },
@@ -6777,7 +7049,7 @@ var FOOTYFIXTURES = {
       "round": 23,
       "btts": {
         "yes": 1.71,
-        "no": 2.0
+        "no": 1.99
       },
       "ou": {
         "o15": 1.28,
@@ -6794,14 +7066,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 38.3,
-        "pd": 27.8,
+        "ph": 38.2,
+        "pd": 27.9,
         "pa": 33.9,
         "xhg": 1.43,
         "xag": 1.26,
-        "o25": 49.5,
+        "o25": 49.4,
         "btts": 53.9,
-        "c95": 50.3,
+        "c95": 50.2,
         "score": "1-1",
         "conf": 0.38
       }
@@ -6814,23 +7086,23 @@ var FOOTYFIXTURES = {
       "home": "Grimsby",
       "away": "Tranmere",
       "odds": {
-        "h": 1.79,
+        "h": 1.78,
         "d": 3.64,
-        "a": 3.84
+        "a": 3.89
       },
       "event_id": 224814,
       "round": 23,
       "btts": {
-        "yes": 1.6,
-        "no": 2.19
+        "yes": 1.61,
+        "no": 2.16
       },
       "ou": {
         "o15": 1.19,
         "u15": 4.1,
-        "o25": 1.67,
+        "o25": 1.66,
         "u25": 2.08,
-        "o35": 2.57,
-        "u35": 1.43
+        "o35": 2.6,
+        "u35": 1.42
       },
       "venue": "Blundell Park",
       "fmt": {
@@ -6839,13 +7111,13 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 51.0,
-        "pd": 25.2,
-        "pa": 23.8,
+        "ph": 51.4,
+        "pd": 25.1,
+        "pa": 23.5,
         "xhg": 1.9,
         "xag": 1.12,
-        "o25": 55.6,
-        "btts": 57.6,
+        "o25": 55.7,
+        "btts": 57.1,
         "c95": 59.9,
         "score": "1-1",
         "conf": 0.51
@@ -6871,10 +7143,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.24,
-        "u15": 3.64,
-        "o25": 1.77,
+        "u15": 3.65,
+        "o25": 1.78,
         "u25": 1.93,
-        "o35": 2.88,
+        "o35": 2.96,
         "u35": 1.35
       },
       "venue": "Rodney Parade",
@@ -6884,16 +7156,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 30.6,
-        "pd": 26.9,
-        "pa": 42.5,
+        "ph": 31.3,
+        "pd": 26.8,
+        "pa": 41.9,
         "xhg": 1.25,
-        "xag": 1.65,
-        "o25": 52.2,
-        "btts": 55.3,
+        "xag": 1.64,
+        "o25": 52.3,
+        "btts": 56.0,
         "c95": 49.9,
         "score": "1-1",
-        "conf": 0.43
+        "conf": 0.42
       },
       "api_h2h": {
         "n": 12,
@@ -6955,9 +7227,9 @@ var FOOTYFIXTURES = {
       "home": "Port Vale",
       "away": "Fleetwood Town",
       "odds": {
-        "h": 1.97,
+        "h": 1.98,
         "d": 3.27,
-        "a": 3.43
+        "a": 3.46
       },
       "event_id": 224816,
       "round": 23,
@@ -6967,10 +7239,10 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.33,
-        "u15": 3.0,
+        "u15": 3.01,
         "o25": 2.01,
         "u25": 1.71,
-        "o35": 3.58,
+        "o35": 3.57,
         "u35": 1.24
       },
       "venue": "Vale Park",
@@ -6982,11 +7254,11 @@ var FOOTYFIXTURES = {
         "res": "H",
         "ph": 45.9,
         "pd": 27.9,
-        "pa": 26.2,
+        "pa": 26.3,
         "xhg": 1.35,
         "xag": 1.15,
-        "o25": 46.2,
-        "btts": 50.2,
+        "o25": 46.0,
+        "btts": 50.3,
         "c95": 50.7,
         "score": "1-1",
         "conf": 0.46
@@ -7000,7 +7272,7 @@ var FOOTYFIXTURES = {
       "home": "Rochdale",
       "away": "Chesterfield",
       "odds": {
-        "h": 4.38,
+        "h": 4.39,
         "d": 3.88,
         "a": 1.65
       },
@@ -7024,16 +7296,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 21.0,
+        "ph": 20.9,
         "pd": 23.6,
-        "pa": 55.4,
+        "pa": 55.5,
         "xhg": 1.53,
         "xag": 1.4,
         "o25": 56.3,
-        "btts": 56.0,
+        "btts": 55.9,
         "c95": 47.9,
         "score": "1-1",
-        "conf": 0.55
+        "conf": 0.56
       },
       "api_h2h": {
         "n": 20,
@@ -7095,9 +7367,9 @@ var FOOTYFIXTURES = {
       "home": "Swindon",
       "away": "Crawley Town",
       "odds": {
-        "h": 1.9,
+        "h": 1.92,
         "d": 3.57,
-        "a": 3.27
+        "a": 3.31
       },
       "event_id": 224818,
       "round": 23,
@@ -7125,8 +7397,8 @@ var FOOTYFIXTURES = {
         "pa": 27.3,
         "xhg": 1.71,
         "xag": 1.08,
-        "o25": 55.8,
-        "btts": 57.5,
+        "o25": 55.7,
+        "btts": 57.6,
         "c95": 58.9,
         "score": "1-1",
         "conf": 0.47
@@ -7141,8 +7413,8 @@ var FOOTYFIXTURES = {
       "away": "Cheltenham",
       "odds": {
         "h": 1.6,
-        "d": 4.01,
-        "a": 4.66
+        "d": 4.0,
+        "a": 4.65
       },
       "event_id": 224819,
       "round": 23,
@@ -7151,12 +7423,12 @@ var FOOTYFIXTURES = {
         "no": 2.13
       },
       "ou": {
-        "o15": 1.17,
-        "u15": 4.42,
+        "o15": 1.16,
+        "u15": 4.47,
         "o25": 1.58,
-        "u25": 2.22,
-        "o35": 2.41,
-        "u35": 1.48
+        "u25": 2.23,
+        "o35": 2.42,
+        "u35": 1.49
       },
       "venue": "Bescot Stadium",
       "fmt": {
@@ -7165,14 +7437,14 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 57.4,
+        "ph": 57.3,
         "pd": 22.9,
         "pa": 19.7,
         "xhg": 1.89,
         "xag": 1.07,
-        "o25": 58.0,
-        "btts": 56.7,
-        "c95": 55.4,
+        "o25": 58.4,
+        "btts": 56.6,
+        "c95": 55.3,
         "score": "1-1",
         "conf": 0.57
       }
@@ -7186,7 +7458,7 @@ var FOOTYFIXTURES = {
       "away": "Salford",
       "odds": {
         "h": 2.17,
-        "d": 3.58,
+        "d": 3.6,
         "a": 2.82
       },
       "event_id": 224820,
@@ -7197,7 +7469,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.36,
+        "u15": 4.37,
         "o25": 1.59,
         "u25": 2.21,
         "o35": 2.45,
@@ -7209,8 +7481,8 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 42.0,
-        "pd": 25.5,
+        "ph": 42.1,
+        "pd": 25.4,
         "pa": 32.4,
         "xhg": 1.85,
         "xag": 1.13,
@@ -7229,7 +7501,7 @@ var FOOTYFIXTURES = {
       "home": "Gillingham",
       "away": "Exeter",
       "odds": {
-        "h": 2.16,
+        "h": 2.15,
         "d": 3.22,
         "a": 3.11
       },
@@ -7248,18 +7520,22 @@ var FOOTYFIXTURES = {
         "u35": 1.28
       },
       "venue": "Priestfield Stadium",
+      "fmt": {
+        "h": "3-4-3",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 42.7,
-        "pd": 28.4,
-        "pa": 28.9,
+        "ph": 42.4,
+        "pd": 28.3,
+        "pa": 29.3,
         "xhg": 1.34,
         "xag": 1.17,
         "o25": 47.4,
         "btts": 52.4,
         "c95": 50.2,
         "score": "1-1",
-        "conf": 0.43
+        "conf": 0.42
       },
       "api_h2h": {
         "n": 8,
@@ -7321,9 +7597,9 @@ var FOOTYFIXTURES = {
       "home": "Northampton",
       "away": "Bristol Rvs",
       "odds": {
-        "h": 2.52,
-        "d": 3.17,
-        "a": 2.52
+        "h": 2.48,
+        "d": 3.13,
+        "a": 2.49
       },
       "event_id": 224822,
       "round": 23,
@@ -7340,14 +7616,18 @@ var FOOTYFIXTURES = {
         "u35": 1.25
       },
       "venue": "PTS Academy Stadium",
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 36.3,
-        "pd": 28.5,
-        "pa": 35.2,
+        "ph": 35.8,
+        "pd": 28.4,
+        "pa": 35.8,
         "xhg": 1.25,
         "xag": 1.19,
-        "o25": 45.1,
+        "o25": 45.5,
         "btts": 51.1,
         "c95": 48.4,
         "score": "1-1",
@@ -7583,23 +7863,37 @@ var FOOTYFIXTURES = {
         "no": 2.24
       },
       "ou": {
-        "o15": 1.19,
-        "u15": 4.06,
+        "o15": 1.2,
+        "u15": 4.08,
         "o25": 1.67,
-        "u25": 2.09,
-        "o35": 2.6,
-        "u35": 1.42
+        "u25": 2.1,
+        "o35": 2.63,
+        "u35": 1.43
       },
       "venue": "Stade Francis-Le Ble",
+      "inj": {
+        "h": 2,
+        "a": 1,
+        "hw": 1.2,
+        "hs": 1,
+        "ko_h": [
+          "P. Mboup"
+        ],
+        "aw": 0.1
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "A",
         "ph": 36.1,
         "pd": 26.6,
-        "pa": 37.3,
+        "pa": 37.4,
         "xhg": 1.49,
         "xag": 1.56,
-        "o25": 55.7,
-        "btts": 59.4,
+        "o25": 55.8,
+        "btts": 59.2,
         "c95": 44.4,
         "score": "1-1",
         "conf": 0.37
@@ -7615,32 +7909,46 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.72,
         "d": 3.63,
-        "a": 4.69
+        "a": 4.7
       },
       "event_id": 210566,
       "round": 15,
       "btts": {
-        "yes": 1.87,
-        "no": 1.82
+        "yes": 1.88,
+        "no": 1.81
       },
       "ou": {
         "o15": 1.29,
         "u15": 3.2,
         "o25": 1.96,
-        "u25": 1.78,
-        "o35": 3.29,
+        "u25": 1.77,
+        "o35": 3.3,
         "u35": 1.28
       },
       "venue": "Stade Yves Allainmat-Le Moustoir",
+      "inj": {
+        "h": 2,
+        "a": 4,
+        "hw": 0.15,
+        "aw": 1.75,
+        "ko_a": [
+          "L. Sy",
+          "R. Faivre"
+        ]
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "3-4-2-1"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 54.4,
-        "pd": 25.7,
+        "pd": 25.8,
         "pa": 19.9,
         "xhg": 1.87,
         "xag": 0.94,
-        "o25": 48.1,
-        "btts": 49.8,
+        "o25": 47.7,
+        "btts": 49.3,
         "c95": 50.8,
         "score": "1-1",
         "conf": 0.54
@@ -7655,34 +7963,47 @@ var FOOTYFIXTURES = {
       "away": "Nice",
       "odds": {
         "h": 1.91,
-        "d": 3.67,
+        "d": 3.69,
         "a": 3.61
       },
       "event_id": 210563,
       "round": 15,
       "btts": {
         "yes": 1.58,
-        "no": 2.21
+        "no": 2.22
       },
       "ou": {
         "o15": 1.19,
-        "u15": 4.02,
-        "o25": 1.65,
-        "u25": 2.12,
-        "o35": 2.55,
-        "u35": 1.42
+        "u15": 4.06,
+        "o25": 1.64,
+        "u25": 2.14,
+        "o35": 2.56,
+        "u35": 1.44
       },
       "venue": "Stade Louis II",
+      "inj": {
+        "h": 3,
+        "a": 3,
+        "hw": 1.18,
+        "ko_h": [
+          "Vanderson"
+        ],
+        "aw": 0.53
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "3-4-2-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 48.7,
-        "pd": 25.6,
-        "pa": 25.7,
+        "ph": 48.9,
+        "pd": 25.3,
+        "pa": 25.9,
         "xhg": 2.04,
         "xag": 1.16,
-        "o25": 56.0,
-        "btts": 57.9,
-        "c95": 53.0,
+        "o25": 56.8,
+        "btts": 58.2,
+        "c95": 53.1,
         "score": "1-1",
         "conf": 0.49
       }
@@ -7702,27 +8023,40 @@ var FOOTYFIXTURES = {
       "event_id": 210570,
       "round": 15,
       "btts": {
-        "yes": 1.67,
-        "no": 1.97
+        "yes": 1.69,
+        "no": 2.02
       },
       "ou": {
-        "o15": 1.17,
-        "u15": 4.43,
+        "o15": 1.16,
+        "u15": 4.46,
         "o25": 1.57,
         "u25": 2.27,
         "o35": 2.41,
-        "u35": 1.51
+        "u35": 1.5
       },
       "venue": "Stadium de Toulouse",
+      "inj": {
+        "h": 1,
+        "a": 1,
+        "hw": 0.81,
+        "ko_h": [
+          "R. Nicolaisen"
+        ],
+        "aw": 0.19
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 62.7,
+        "ph": 62.8,
         "pd": 21.2,
         "pa": 16.1,
         "xhg": 1.92,
         "xag": 1.0,
         "o25": 58.9,
-        "btts": 54.0,
+        "btts": 54.5,
         "c95": 50.2,
         "score": "1-1",
         "conf": 0.63
@@ -7736,9 +8070,9 @@ var FOOTYFIXTURES = {
       "home": "Troyes",
       "away": "Rennes",
       "odds": {
-        "h": 3.47,
+        "h": 3.48,
         "d": 3.73,
-        "a": 1.94
+        "a": 1.95
       },
       "event_id": 210571,
       "round": 15,
@@ -7748,22 +8082,35 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.33,
-        "o25": 1.58,
+        "u15": 4.34,
+        "o25": 1.59,
         "u25": 2.25,
-        "o35": 2.35,
+        "o35": 2.39,
         "u35": 1.51
       },
       "venue": "Stade de l'Aube",
+      "inj": {
+        "h": 6,
+        "a": 1,
+        "hw": 3.01,
+        "ko_h": [
+          "R. Ripart"
+        ],
+        "aw": 0.13
+      },
+      "fmt": {
+        "h": "4-1-4-1",
+        "a": "4-3-3"
+      },
       "ai_pred": {
         "res": "A",
         "ph": 26.9,
-        "pd": 25.1,
+        "pd": 25.0,
         "pa": 48.1,
         "xhg": 1.83,
         "xag": 1.42,
         "o25": 58.8,
-        "btts": 60.3,
+        "btts": 60.5,
         "c95": 48.5,
         "score": "1-1",
         "conf": 0.48
@@ -7779,33 +8126,33 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 3.87,
         "d": 3.51,
-        "a": 1.89
+        "a": 1.9
       },
       "event_id": 210564,
       "round": 15,
       "btts": {
         "yes": 1.73,
-        "no": 1.97
+        "no": 1.98
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.48,
+        "u15": 3.47,
         "o25": 1.86,
         "u25": 1.87,
-        "o35": 3.1,
+        "o35": 3.11,
         "u35": 1.32
       },
       "venue": "Stade Marie-Marvingt",
       "ai_pred": {
         "res": "A",
-        "ph": 24.2,
-        "pd": 26.6,
+        "ph": 24.1,
+        "pd": 26.7,
         "pa": 49.2,
         "xhg": 1.57,
         "xag": 1.31,
-        "o25": 50.7,
-        "btts": 53.8,
-        "c95": 52.4,
+        "o25": 50.4,
+        "btts": 53.5,
+        "c95": 52.5,
         "score": "1-1",
         "conf": 0.49
       },
@@ -7870,8 +8217,8 @@ var FOOTYFIXTURES = {
       "away": "Strasbourg",
       "odds": {
         "h": 1.92,
-        "d": 3.49,
-        "a": 3.85
+        "d": 3.48,
+        "a": 3.84
       },
       "event_id": 210565,
       "round": 15,
@@ -7881,22 +8228,22 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.5,
+        "u15": 3.49,
         "o25": 1.85,
         "u25": 1.88,
-        "o35": 3.1,
+        "o35": 3.09,
         "u35": 1.33
       },
       "venue": "Decathlon Arena - Stade Pierre Mauroy",
       "ai_pred": {
         "res": "H",
-        "ph": 48.9,
-        "pd": 26.8,
-        "pa": 24.3,
+        "ph": 48.7,
+        "pd": 26.9,
+        "pa": 24.4,
         "xhg": 1.51,
-        "xag": 1.27,
-        "o25": 50.6,
-        "btts": 53.5,
+        "xag": 1.26,
+        "o25": 50.5,
+        "btts": 53.8,
         "c95": 45.2,
         "score": "1-1",
         "conf": 0.49
@@ -7912,7 +8259,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.33,
         "d": 5.16,
-        "a": 8.14
+        "a": 8.16
       },
       "event_id": 210567,
       "round": 15,
@@ -7922,22 +8269,22 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.79,
-        "o25": 1.52,
+        "u15": 4.78,
+        "o25": 1.51,
         "u25": 2.39,
         "o35": 2.28,
-        "u35": 1.57
+        "u35": 1.56
       },
       "venue": "Stade Jean Bouin",
       "ai_pred": {
         "res": "H",
-        "ph": 70.3,
+        "ph": 70.4,
         "pd": 18.1,
-        "pa": 11.6,
+        "pa": 11.5,
         "xhg": 1.96,
         "xag": 0.96,
-        "o25": 60.9,
-        "btts": 51.3,
+        "o25": 61.0,
+        "btts": 51.4,
         "c95": 46.8,
         "score": "1-1",
         "conf": 0.7
@@ -7951,34 +8298,34 @@ var FOOTYFIXTURES = {
       "home": "Lens",
       "away": "Paris SG",
       "odds": {
-        "h": 4.6,
-        "d": 4.37,
+        "h": 4.58,
+        "d": 4.38,
         "a": 1.6
       },
       "event_id": 210568,
       "round": 15,
       "btts": {
-        "yes": 1.45,
-        "no": 2.41
+        "yes": 1.46,
+        "no": 2.52
       },
       "ou": {
-        "o15": 1.1,
-        "u15": 5.28,
-        "o25": 1.39,
-        "u25": 2.65,
-        "o35": 2.03,
-        "u35": 1.71
+        "o15": 1.11,
+        "u15": 5.65,
+        "o25": 1.4,
+        "u25": 2.72,
+        "o35": 2.02,
+        "u35": 1.72
       },
       "venue": "Stade Bollaert-Delelis",
       "ai_pred": {
         "res": "A",
-        "ph": 20.5,
+        "ph": 20.4,
         "pd": 21.3,
-        "pa": 58.2,
+        "pa": 58.3,
         "xhg": 1.41,
         "xag": 1.89,
-        "o25": 65.3,
-        "btts": 62.5,
+        "o25": 65.8,
+        "btts": 63.1,
         "c95": 48.5,
         "score": "1-1",
         "conf": 0.58
@@ -7992,37 +8339,41 @@ var FOOTYFIXTURES = {
       "home": "Clermont",
       "away": "Pau FC",
       "odds": {
-        "h": 3.08,
-        "d": 3.17,
-        "a": 2.21
+        "h": 3.07,
+        "d": 3.18,
+        "a": 2.2
       },
       "event_id": 580606,
       "round": 16,
       "btts": {
-        "yes": 1.75,
-        "no": 1.92
+        "yes": 1.74,
+        "no": 1.91
       },
       "ou": {
         "o15": 1.29,
-        "u15": 3.06,
+        "u15": 3.08,
         "o25": 1.96,
-        "u25": 1.73,
-        "o35": 3.27,
-        "u35": 1.26
+        "u25": 1.72,
+        "o35": 3.31,
+        "u35": 1.25
       },
       "venue": "Stade Gabriel Montpied",
+      "fmt": {
+        "h": "4-1-4-1",
+        "a": "5-3-2"
+      },
       "ai_pred": {
         "res": "A",
         "ph": 29.8,
-        "pd": 28.9,
-        "pa": 41.3,
+        "pd": 28.7,
+        "pa": 41.5,
         "xhg": 1.61,
-        "xag": 1.41,
-        "o25": 47.4,
-        "btts": 53.0,
+        "xag": 1.4,
+        "o25": 47.3,
+        "btts": 52.9,
         "c95": 45.5,
         "score": "1-1",
-        "conf": 0.41
+        "conf": 0.42
       }
     },
     {
@@ -8034,33 +8385,37 @@ var FOOTYFIXTURES = {
       "away": "Nantes",
       "odds": {
         "h": 2.69,
-        "d": 3.29,
-        "a": 2.39
+        "d": 3.28,
+        "a": 2.38
       },
       "event_id": 580607,
       "round": 16,
       "btts": {
         "yes": 1.66,
-        "no": 2.03
+        "no": 2.02
       },
       "ou": {
         "o15": 1.26,
-        "u15": 3.36,
-        "o25": 1.84,
+        "u15": 3.35,
+        "o25": 1.83,
         "u25": 1.83,
-        "o35": 3.03,
+        "o35": 3.01,
         "u35": 1.31
       },
       "venue": "Stade Gaston Gerard",
+      "fmt": {
+        "h": "4-1-3-2",
+        "a": "3-4-1-2"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 34.1,
-        "pd": 27.9,
-        "pa": 38.0,
+        "ph": 33.9,
+        "pd": 27.8,
+        "pa": 38.3,
         "xhg": 1.6,
         "xag": 1.18,
-        "o25": 50.0,
-        "btts": 54.9,
+        "o25": 50.1,
+        "btts": 54.8,
         "c95": 45.1,
         "score": "1-1",
         "conf": 0.38
@@ -8074,37 +8429,41 @@ var FOOTYFIXTURES = {
       "home": "Dunkerque",
       "away": "Boulogne",
       "odds": {
-        "h": 2.31,
-        "d": 3.27,
-        "a": 2.81
+        "h": 2.29,
+        "d": 3.25,
+        "a": 2.82
       },
       "event_id": 580613,
       "round": 16,
       "btts": {
         "yes": 1.62,
-        "no": 2.04
+        "no": 2.05
       },
       "ou": {
-        "o15": 1.23,
-        "u15": 3.39,
+        "o15": 1.24,
+        "u15": 3.49,
         "o25": 1.79,
         "u25": 1.88,
-        "o35": 2.83,
+        "o35": 2.92,
         "u35": 1.32
       },
       "venue": "Stade Marcel Tribut",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "5-3-2"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 39.4,
-        "pd": 28.4,
-        "pa": 32.3,
+        "ph": 39.9,
+        "pd": 27.9,
+        "pa": 32.2,
         "xhg": 1.64,
         "xag": 1.2,
         "o25": 51.3,
         "btts": 55.7,
         "c95": 44.0,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.4
       },
       "api_h2h": {
         "n": 3,
@@ -8145,33 +8504,37 @@ var FOOTYFIXTURES = {
       "home": "Grenoble",
       "away": "Sochaux",
       "odds": {
-        "h": 2.41,
-        "d": 2.99,
+        "h": 2.39,
+        "d": 3.0,
         "a": 2.92
       },
       "event_id": 580608,
       "round": 16,
       "btts": {
         "yes": 1.92,
-        "no": 1.73
+        "no": 1.74
       },
       "ou": {
         "o15": 1.4,
-        "u15": 2.62,
-        "o25": 2.26,
-        "u25": 1.54,
-        "o35": 4.12,
-        "u35": 1.18
+        "u15": 2.61,
+        "o25": 2.24,
+        "u25": 1.55,
+        "o35": 4.11,
+        "u35": 1.17
       },
       "venue": "Stade des Alpes",
+      "fmt": {
+        "h": "4-4-2",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 37.9,
-        "pd": 30.7,
-        "pa": 31.4,
+        "ph": 38.2,
+        "pd": 30.5,
+        "pa": 31.3,
         "xhg": 1.27,
         "xag": 1.09,
-        "o25": 40.6,
+        "o25": 41.0,
         "btts": 47.4,
         "c95": 50.1,
         "score": "1-1",
@@ -8187,13 +8550,13 @@ var FOOTYFIXTURES = {
       "away": "Guingamp",
       "odds": {
         "h": 1.92,
-        "d": 3.43,
-        "a": 3.6
+        "d": 3.42,
+        "a": 3.56
       },
       "event_id": 580610,
       "round": 16,
       "btts": {
-        "yes": 1.62,
+        "yes": 1.61,
         "no": 2.03
       },
       "ou": {
@@ -8205,15 +8568,19 @@ var FOOTYFIXTURES = {
         "u35": 1.35
       },
       "venue": "Stade de la Mosson",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-4-2"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 47.9,
-        "pd": 27.0,
-        "pa": 25.1,
+        "ph": 47.6,
+        "pd": 26.7,
+        "pa": 25.6,
         "xhg": 1.56,
         "xag": 1.07,
         "o25": 52.5,
-        "btts": 55.1,
+        "btts": 55.4,
         "c95": 45.0,
         "score": "1-1",
         "conf": 0.48
@@ -8278,33 +8645,37 @@ var FOOTYFIXTURES = {
       "home": "Rodez",
       "away": "Red Star",
       "odds": {
-        "h": 2.48,
-        "d": 3.46,
-        "a": 2.47
+        "h": 2.46,
+        "d": 3.48,
+        "a": 2.48
       },
       "event_id": 580611,
       "round": 16,
       "btts": {
-        "yes": 1.47,
-        "no": 2.44
+        "yes": 1.46,
+        "no": 2.43
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.36,
-        "o25": 1.56,
+        "u15": 4.34,
+        "o25": 1.55,
         "u25": 2.23,
-        "o35": 2.35,
-        "u35": 1.49
+        "o35": 2.34,
+        "u35": 1.48
       },
       "venue": "Stade Paul Lignon",
+      "fmt": {
+        "h": "5-3-2",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
-        "res": "A",
-        "ph": 36.4,
-        "pd": 26.8,
+        "res": "H",
+        "ph": 37.0,
+        "pd": 26.2,
         "pa": 36.8,
         "xhg": 1.68,
         "xag": 1.41,
-        "o25": 58.7,
+        "o25": 59.0,
         "btts": 62.1,
         "c95": 49.1,
         "score": "1-1",
@@ -8319,17 +8690,38 @@ var FOOTYFIXTURES = {
       "home": "Annecy",
       "away": "St Etienne",
       "odds": {
-        "h": 4.54,
-        "d": 3.78,
+        "h": 4.58,
+        "d": 3.74,
         "a": 1.65
       },
       "event_id": 580605,
       "round": 16,
-      "ou": {
-        "o25": 1.67,
-        "u25": 2.09
+      "btts": {
+        "yes": 1.65,
+        "no": 2.05
       },
-      "venue": "Parc des Sports"
+      "ou": {
+        "o15": 1.19,
+        "u15": 3.97,
+        "o25": 1.66,
+        "u25": 2.05,
+        "o35": 2.62,
+        "u35": 1.4
+      },
+      "venue": "Parc des Sports",
+      "ai_pred": {
+        "res": "A",
+        "ph": 20.0,
+        "pd": 24.5,
+        "pa": 55.5,
+        "xhg": 1.41,
+        "xag": 1.68,
+        "o25": 55.4,
+        "btts": 55.8,
+        "c95": 48.6,
+        "score": "1-1",
+        "conf": 0.56
+      }
     },
     {
       "div": "F2",
@@ -8339,17 +8731,38 @@ var FOOTYFIXTURES = {
       "home": "Metz",
       "away": "Nancy",
       "odds": {
-        "h": 2.97,
-        "d": 3.27,
+        "h": 3.0,
+        "d": 3.29,
         "a": 2.16
       },
       "event_id": 657418,
       "round": 16,
+      "btts": {
+        "yes": 1.69,
+        "no": 2.0
+      },
       "ou": {
-        "o25": 1.84,
-        "u25": 1.87
+        "o15": 1.26,
+        "u15": 3.32,
+        "o25": 1.83,
+        "u25": 1.85,
+        "o35": 3.04,
+        "u35": 1.3
       },
       "venue": "Stade Saint Symphorien",
+      "ai_pred": {
+        "res": "A",
+        "ph": 30.3,
+        "pd": 27.6,
+        "pa": 42.1,
+        "xhg": 1.42,
+        "xag": 1.44,
+        "o25": 50.5,
+        "btts": 54.1,
+        "c95": 47.6,
+        "score": "1-1",
+        "conf": 0.42
+      },
       "api_h2h": {
         "n": 54,
         "w": 21,
@@ -8410,17 +8823,38 @@ var FOOTYFIXTURES = {
       "home": "Reims",
       "away": "Laval",
       "odds": {
-        "h": 1.63,
-        "d": 3.84,
-        "a": 4.47
+        "h": 1.71,
+        "d": 3.72,
+        "a": 4.12
       },
       "event_id": 657428,
       "round": 16,
+      "btts": {
+        "yes": 1.66,
+        "no": 2.05
+      },
       "ou": {
-        "o25": 1.65,
-        "u25": 2.09
+        "o15": 1.19,
+        "u15": 3.88,
+        "o25": 1.66,
+        "u25": 2.05,
+        "o35": 2.6,
+        "u35": 1.4
       },
       "venue": "Stade Auguste Delaune",
+      "ai_pred": {
+        "res": "H",
+        "ph": 53.3,
+        "pd": 24.5,
+        "pa": 22.1,
+        "xhg": 1.81,
+        "xag": 1.01,
+        "o25": 55.1,
+        "btts": 54.9,
+        "c95": 46.9,
+        "score": "1-1",
+        "conf": 0.53
+      },
       "api_h2h": {
         "n": 14,
         "w": 4,
@@ -8481,9 +8915,9 @@ var FOOTYFIXTURES = {
       "home": "Forest Green",
       "away": "Solihull",
       "odds": {
-        "h": 1.65,
-        "d": 4.17,
-        "a": 3.98
+        "h": 1.66,
+        "d": 4.12,
+        "a": 4.0
       },
       "event_id": 588398,
       "round": 25,
@@ -8493,9 +8927,9 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.12,
-        "u15": 5.41,
+        "u15": 5.43,
         "o25": 1.43,
-        "u25": 2.6,
+        "u25": 2.61,
         "o35": 2.09,
         "u35": 1.65
       },
@@ -8512,14 +8946,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Forest Green Rovers are absolutely rolling**, and Solihull Moors are walking into a New Lawn buzzsaw on Boxing Day vibes. FGR's last five reads like a cheat code — three wins, two draws, zero losses — while Moors have stumbled with two defeats in their recent run. 🔥\n\nFGR's recent form is genuinely scary; they just hammered Kidderminster 4-0 away and haven't lost in ages. Solihull did bag back-to-back wins (Tamworth and Worthing), but that loss to Halifax suggests inconsistency. The head-to-head record is damning for Moors — FGR 4, draws 2, Moors 0 in the last six. That's a mental edge.\n\nKey storylines:\n\n- **Forest Green's attacking machine** has found rhythm with W. Grigg and O. Ewing pulling strings in midfield\n- **Solihull's away record** will be tested; they've dropped points on the road recently, most notably the Halifax loss\n- **The New Lawn fortress** backs FGR's unbeaten run; expect home advantage to be properly felt\n\nExpected lineups:\n\n- **Forest Green Rovers**: F. Pagel, T. Pemberton, T. McIntyre, G. Kircough, K. Kelly, O. Ewing, W. Grigg, T. Campbell, D. Mellor, J. O. Osude\n- **Solihull Moors**: N. Ford, A. Whitmore, J. Mills, C. Dunkley, T. French, J. Andrews, J. Sbarra, M. Johnson, B. Wodskou, E. Kachunga, J. Wakeling\n\nPrediction:\n\n**Forest Green Rovers 2-1 Solihull Moors**. The hosts are too hot right now; lean FGR to extend their streak. 💚",
       "ai_pred": {
         "res": "H",
-        "ph": 55.2,
-        "pd": 21.9,
-        "pa": 22.9,
+        "ph": 55.0,
+        "pd": 22.2,
+        "pa": 22.8,
         "xhg": 2.16,
         "xag": 1.23,
-        "o25": 64.5,
+        "o25": 64.6,
         "btts": 62.3,
-        "c95": 58.2,
+        "c95": 57.7,
         "score": "2-1",
         "conf": 0.55
       }
@@ -8532,22 +8966,22 @@ var FOOTYFIXTURES = {
       "home": "Boston Utd",
       "away": "Harrogate",
       "odds": {
-        "h": 3.71,
-        "d": 3.55,
-        "a": 1.82
+        "h": 3.82,
+        "d": 3.59,
+        "a": 1.81
       },
       "event_id": 588390,
       "round": 25,
       "btts": {
-        "yes": 1.62,
-        "no": 2.14
+        "yes": 1.63,
+        "no": 2.13
       },
       "ou": {
-        "o15": 1.21,
+        "o15": 1.2,
         "u15": 3.94,
-        "o25": 1.7,
-        "u25": 2.02,
-        "o35": 2.7,
+        "o25": 1.69,
+        "u25": 2.03,
+        "o35": 2.69,
         "u35": 1.4
       },
       "venue": "York Street",
@@ -8563,16 +8997,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Boston's in freefall, but Harrogate aren't exactly clicking either** — this is a battle between two struggling National League sides with precious little momentum. 🔴\n\nBoston have dropped five straight, leaking goals for fun at both ends. Harrogate pulled a draw midweek but have wobbled too, sitting just above the chaos line themselves.\n\nKey storylines:\n\n- **Boston's defense** has crumbled; they've conceded 9 in their last three games and desperately need to tighten up around L. Chadwick in goal\n- **Harrogate's L. Hutchinson** will face plenty of chances if Boston's backline stays porous, but the visitors' own structure under S. Dreyer has been shaky\n- Both teams are desperate for a win, but neither looks sharp enough to grab one — this could be a **low-energy, scrappy 1-1 stalemate**\n\nExpected lineups:\n\n- **Boston United**: L. Chadwick, G. Gent, J. Rooney, G. Holohan, J. Grimes, J. Holmes, K. Aboh, O. Bostock\n- **Harrogate Town**: L. Hutchinson, A. Baptiste, L. Cass, S. Dreyer, E. Taylor, G. Thomson, M. Williams, E. Bristow\n\nPrediction:\n\n**1-1 draw**. Neither outfit has enough poise to break through; expect a scrappy, cautious affair where both teams settle for a point. 📌",
       "ai_pred": {
         "res": "A",
-        "ph": 24.8,
-        "pd": 25.8,
-        "pa": 49.4,
+        "ph": 23.9,
+        "pd": 25.5,
+        "pa": 50.6,
         "xhg": 1.61,
         "xag": 1.53,
-        "o25": 54.6,
-        "btts": 57.2,
-        "c95": 55.5,
+        "o25": 54.8,
+        "btts": 57.0,
+        "c95": 55.7,
         "score": "1-1",
-        "conf": 0.49
+        "conf": 0.51
       }
     },
     {
@@ -8583,9 +9017,9 @@ var FOOTYFIXTURES = {
       "home": "Wealdstone",
       "away": "Eastleigh",
       "odds": {
-        "h": 1.72,
-        "d": 3.78,
-        "a": 3.93
+        "h": 1.71,
+        "d": 3.83,
+        "a": 3.97
       },
       "event_id": 588399,
       "round": 25,
@@ -8595,7 +9029,7 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.37,
+        "u15": 4.35,
         "o25": 1.59,
         "u25": 2.21,
         "o35": 2.48,
@@ -8614,13 +9048,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Wealdstone's draw machine meets Eastleigh's boom-bust form** — this is a classic Boxing Day hangover clash where neither side wants to lose, but both might just settle for a point. 🏟️\n\nWealdstone have drawn three of their last five and sit as slight favorites at home, though Eastleigh's recent wins show they can turn it on. The visitors' 2-4 collapse at Woking is a reminder they're a bit fragile on the road, but **Eastleigh don't roll over easy** — they took down Worthing and Hornchurch with clean sheets lately.\n\nKey storylines:\n\n- **Wealdstone's solid base**: Baptiste, Clarke, and McAvoy form a defensive spine that's kept them glued to draws; expect them to frustrate Eastleigh early.\n- **Eastleigh's midfield engine**: Cousins and Pierre will hunt space, with **M. Dickov** the creative spark trying to unlock the Stones' shape.\n- **Set-piece edge**: Both teams pack decent headers; corners could be the differentiator on a tight night.\n\nExpected lineups:\n\n- **Wealdstone**: D. Baptiste, A. F. Clarke, C. McAvoy, J. Newton, A. Henry, J. Wells-Morrison, T. Newton, F. Okenabirhie\n- **Eastleigh**: J. Jeffries, T. Dobson-Ventura, O. Hawkins, M. Dickov, D. Rankine, B. Stone, A. Blair\n\nPrediction:\n\n**1-1 draw**. Wealdstone's draw habit and home fortress lean slightly over Eastleigh's unpredictable road form — it's a stalemate vibe. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 52.8,
-        "pd": 24.0,
-        "pa": 23.1,
+        "ph": 53.1,
+        "pd": 23.9,
+        "pa": 23.0,
         "xhg": 1.81,
         "xag": 1.38,
         "o25": 58.3,
-        "btts": 58.4,
+        "btts": 58.5,
         "c95": 47.8,
         "score": "1-1",
         "conf": 0.53
@@ -8634,9 +9068,9 @@ var FOOTYFIXTURES = {
       "home": "Wealdstone",
       "away": "Aldershot",
       "odds": {
-        "h": 1.82,
+        "h": 1.83,
         "d": 3.73,
-        "a": 3.55
+        "a": 3.57
       },
       "event_id": 588409,
       "round": 26,
@@ -8646,23 +9080,27 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.14,
-        "u15": 4.69,
+        "u15": 4.72,
         "o25": 1.52,
-        "u25": 2.34,
-        "o35": 2.32,
+        "u25": 2.33,
+        "o35": 2.31,
         "u35": 1.53
       },
       "venue": "St Georges Stadium",
+      "fmt": {
+        "h": "5-4-1",
+        "a": "3-5-2"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 50.0,
-        "pd": 24.4,
+        "ph": 49.9,
+        "pd": 24.5,
         "pa": 25.6,
-        "xhg": 1.82,
+        "xhg": 1.83,
         "xag": 1.47,
-        "o25": 60.8,
-        "btts": 61.7,
-        "c95": 50.4,
+        "o25": 60.6,
+        "btts": 61.6,
+        "c95": 49.7,
         "score": "1-1",
         "conf": 0.5
       }
@@ -8675,37 +9113,41 @@ var FOOTYFIXTURES = {
       "home": "AFC Fylde",
       "away": "Boreham Wood",
       "odds": {
-        "h": 3.71,
-        "d": 4.0,
-        "a": 1.71
+        "h": 4.06,
+        "d": 4.17,
+        "a": 1.65
       },
       "event_id": 588400,
       "round": 26,
       "btts": {
         "yes": 1.37,
-        "no": 2.74
+        "no": 2.78
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.36,
+        "u15": 6.51,
         "o25": 1.33,
-        "u25": 3.0,
-        "o35": 1.82,
-        "u35": 1.85
+        "u25": 3.04,
+        "o35": 1.83,
+        "u35": 1.86
       },
       "venue": "Mill Farm",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 24.5,
-        "pd": 22.8,
-        "pa": 52.8,
-        "xhg": 1.69,
-        "xag": 2.04,
-        "o25": 68.8,
-        "btts": 66.4,
-        "c95": 51.2,
+        "ph": 22.6,
+        "pd": 22.0,
+        "pa": 55.5,
+        "xhg": 1.66,
+        "xag": 2.06,
+        "o25": 69.6,
+        "btts": 66.9,
+        "c95": 50.1,
         "score": "1-1",
-        "conf": 0.53
+        "conf": 0.55
       },
       "api_h2h": {
         "n": 10,
@@ -8767,37 +9209,41 @@ var FOOTYFIXTURES = {
       "home": "Altrincham",
       "away": "Yeovil",
       "odds": {
-        "h": 2.12,
-        "d": 3.51,
-        "a": 2.84
+        "h": 2.1,
+        "d": 3.53,
+        "a": 2.93
       },
       "event_id": 588401,
       "round": 26,
       "btts": {
-        "yes": 1.51,
-        "no": 2.4
+        "yes": 1.54,
+        "no": 2.31
       },
       "ou": {
-        "o15": 1.17,
-        "u15": 4.34,
-        "o25": 1.59,
-        "u25": 2.2,
-        "o35": 2.42,
-        "u35": 1.48
+        "o15": 1.18,
+        "u15": 4.24,
+        "o25": 1.62,
+        "u25": 2.15,
+        "o35": 2.48,
+        "u35": 1.46
       },
       "venue": "Moss Lane",
+      "fmt": {
+        "h": "3-4-3",
+        "a": "3-4-3"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 41.6,
-        "pd": 25.5,
-        "pa": 32.9,
-        "xhg": 1.7,
+        "ph": 43.3,
+        "pd": 25.7,
+        "pa": 31.0,
+        "xhg": 1.69,
         "xag": 1.48,
-        "o25": 57.8,
-        "btts": 61.4,
-        "c95": 54.0,
+        "o25": 57.2,
+        "btts": 60.0,
+        "c95": 53.9,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.43
       }
     },
     {
@@ -8809,8 +9255,8 @@ var FOOTYFIXTURES = {
       "away": "Eastleigh",
       "odds": {
         "h": 1.96,
-        "d": 3.53,
-        "a": 3.24
+        "d": 3.54,
+        "a": 3.27
       },
       "event_id": 588402,
       "round": 26,
@@ -8822,21 +9268,25 @@ var FOOTYFIXTURES = {
         "o15": 1.19,
         "u15": 4.16,
         "o25": 1.63,
-        "u25": 2.13,
-        "o35": 2.58,
-        "u35": 1.43
+        "u25": 2.12,
+        "o35": 2.56,
+        "u35": 1.44
       },
       "venue": "York Street",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "3-5-2"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 46.3,
+        "ph": 46.5,
         "pd": 25.7,
-        "pa": 28.0,
+        "pa": 27.8,
         "xhg": 1.67,
-        "xag": 1.42,
-        "o25": 56.8,
-        "btts": 58.6,
-        "c95": 54.9,
+        "xag": 1.43,
+        "o25": 56.6,
+        "btts": 58.7,
+        "c95": 55.4,
         "score": "1-1",
         "conf": 0.46
       }
@@ -8850,8 +9300,8 @@ var FOOTYFIXTURES = {
       "away": "Solihull",
       "odds": {
         "h": 1.35,
-        "d": 4.68,
-        "a": 6.72
+        "d": 4.76,
+        "a": 6.71
       },
       "event_id": 588403,
       "round": 26,
@@ -8861,23 +9311,27 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.1,
-        "u15": 5.25,
-        "o25": 1.37,
+        "u15": 5.8,
+        "o25": 1.39,
         "u25": 2.67,
-        "o35": 1.93,
-        "u35": 1.69
+        "o35": 1.97,
+        "u35": 1.71
       },
       "venue": "Brunton Park",
+      "fmt": {
+        "h": "3-5-2",
+        "a": "3-4-1-2"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 67.3,
-        "pd": 19.3,
-        "pa": 13.3,
-        "xhg": 2.25,
-        "xag": 1.22,
-        "o25": 66.1,
-        "btts": 58.4,
-        "c95": 54.9,
+        "pd": 19.1,
+        "pa": 13.6,
+        "xhg": 2.23,
+        "xag": 1.24,
+        "o25": 65.8,
+        "btts": 58.3,
+        "c95": 54.7,
         "score": "2-1",
         "conf": 0.67
       },
@@ -8921,8 +9375,8 @@ var FOOTYFIXTURES = {
       "away": "Barrow",
       "odds": {
         "h": 1.95,
-        "d": 3.58,
-        "a": 3.23
+        "d": 3.59,
+        "a": 3.24
       },
       "event_id": 588405,
       "round": 26,
@@ -8932,21 +9386,25 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.16,
-        "u15": 4.5,
+        "u15": 4.49,
         "o25": 1.57,
-        "u25": 2.25,
+        "u25": 2.24,
         "o35": 2.43,
         "u35": 1.49
       },
       "venue": "The New Lawn",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 46.7,
-        "pd": 25.4,
-        "pa": 28.0,
-        "xhg": 1.84,
+        "ph": 46.6,
+        "pd": 25.3,
+        "pa": 28.1,
+        "xhg": 1.82,
         "xag": 1.27,
-        "o25": 58.9,
+        "o25": 58.8,
         "btts": 61.1,
         "c95": 59.8,
         "score": "1-1",
@@ -8961,37 +9419,41 @@ var FOOTYFIXTURES = {
       "home": "Halifax",
       "away": "Southend",
       "odds": {
-        "h": 2.52,
-        "d": 3.62,
-        "a": 2.33
+        "h": 2.58,
+        "d": 3.68,
+        "a": 2.29
       },
       "event_id": 588404,
       "round": 26,
       "btts": {
         "yes": 1.42,
-        "no": 2.5
+        "no": 2.59
       },
       "ou": {
-        "o15": 1.12,
-        "u15": 5.06,
-        "o25": 1.46,
-        "u25": 2.44,
-        "o35": 2.15,
+        "o15": 1.13,
+        "u15": 5.07,
+        "o25": 1.47,
+        "u25": 2.48,
+        "o35": 2.19,
         "u35": 1.6
       },
       "venue": "The Shay",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 35.2,
-        "pd": 25.7,
-        "pa": 39.1,
-        "xhg": 1.58,
-        "xag": 1.63,
-        "o25": 62.3,
-        "btts": 63.5,
+        "ph": 35.4,
+        "pd": 24.9,
+        "pa": 39.7,
+        "xhg": 1.54,
+        "xag": 1.68,
+        "o25": 62.7,
+        "btts": 64.2,
         "c95": 52.2,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.4
       }
     },
     {
@@ -9003,34 +9465,38 @@ var FOOTYFIXTURES = {
       "away": "Hartlepool",
       "odds": {
         "h": 2.58,
-        "d": 3.25,
-        "a": 2.48
+        "d": 3.26,
+        "a": 2.49
       },
       "event_id": 588406,
       "round": 26,
       "btts": {
-        "yes": 1.7,
-        "no": 2.01
+        "yes": 1.69,
+        "no": 2.02
       },
       "ou": {
-        "o15": 1.28,
-        "u15": 3.35,
-        "o25": 1.9,
-        "u25": 1.85,
-        "o35": 3.24,
-        "u35": 1.3
+        "o15": 1.27,
+        "u15": 3.42,
+        "o25": 1.87,
+        "u25": 1.86,
+        "o35": 3.17,
+        "u35": 1.31
       },
       "venue": "Hornchurch Stadium",
+      "fmt": {
+        "h": "4-4-2",
+        "a": "3-5-2"
+      },
       "ai_pred": {
         "res": "A",
         "ph": 35.4,
-        "pd": 28.1,
-        "pa": 36.5,
-        "xhg": 1.43,
-        "xag": 1.39,
-        "o25": 49.5,
-        "btts": 54.0,
-        "c95": 50.9,
+        "pd": 28.0,
+        "pa": 36.6,
+        "xhg": 1.36,
+        "xag": 1.48,
+        "o25": 50.3,
+        "btts": 54.6,
+        "c95": 50.7,
         "score": "1-1",
         "conf": 0.37
       },
@@ -9059,9 +9525,9 @@ var FOOTYFIXTURES = {
       "home": "Sutton",
       "away": "Harrogate",
       "odds": {
-        "h": 3.07,
+        "h": 3.08,
         "d": 3.34,
-        "a": 2.09
+        "a": 2.11
       },
       "event_id": 588407,
       "round": 26,
@@ -9078,13 +9544,17 @@ var FOOTYFIXTURES = {
         "u35": 1.31
       },
       "venue": "Borough Sports Ground",
+      "fmt": {
+        "h": "4-4-2",
+        "a": "3-4-2-1"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 29.5,
-        "pd": 27.2,
-        "pa": 43.3,
-        "xhg": 1.52,
-        "xag": 1.44,
+        "ph": 29.6,
+        "pd": 27.3,
+        "pa": 43.2,
+        "xhg": 1.49,
+        "xag": 1.48,
         "o25": 50.3,
         "btts": 54.5,
         "c95": 52.3,
@@ -9100,37 +9570,41 @@ var FOOTYFIXTURES = {
       "home": "Tamworth",
       "away": "Gateshead",
       "odds": {
-        "h": 1.6,
-        "d": 3.94,
-        "a": 4.58
+        "h": 1.63,
+        "d": 3.97,
+        "a": 4.42
       },
       "event_id": 588408,
       "round": 26,
       "btts": {
         "yes": 1.58,
-        "no": 2.2
+        "no": 2.19
       },
       "ou": {
         "o15": 1.15,
         "u15": 4.4,
         "o25": 1.51,
-        "u25": 2.26,
-        "o35": 2.27,
-        "u35": 1.51
+        "u25": 2.33,
+        "o35": 2.22,
+        "u35": 1.55
       },
       "venue": "The Lamb Ground",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 57.1,
-        "pd": 22.9,
-        "pa": 20.0,
-        "xhg": 2.1,
-        "xag": 1.26,
-        "o25": 60.2,
-        "btts": 58.3,
-        "c95": 51.5,
+        "ph": 56.2,
+        "pd": 23.1,
+        "pa": 20.7,
+        "xhg": 2.08,
+        "xag": 1.33,
+        "o25": 60.5,
+        "btts": 58.1,
+        "c95": 51.4,
         "score": "2-1",
-        "conf": 0.57
+        "conf": 0.56
       }
     },
     {
@@ -9141,37 +9615,41 @@ var FOOTYFIXTURES = {
       "home": "Woking",
       "away": "Scunthorpe",
       "odds": {
-        "h": 1.96,
-        "d": 3.7,
-        "a": 3.08
+        "h": 1.91,
+        "d": 3.67,
+        "a": 3.27
       },
       "event_id": 588410,
       "round": 26,
       "btts": {
-        "yes": 1.4,
-        "no": 2.55
+        "yes": 1.42,
+        "no": 2.56
       },
       "ou": {
         "o15": 1.11,
         "u15": 5.32,
         "o25": 1.43,
-        "u25": 2.55,
+        "u25": 2.54,
         "o35": 2.06,
         "u35": 1.65
       },
       "venue": "Kingfield Stadium",
+      "fmt": {
+        "h": "3-4-1-2",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 45.8,
-        "pd": 24.3,
-        "pa": 29.9,
-        "xhg": 2.03,
-        "xag": 1.42,
-        "o25": 64.1,
-        "btts": 64.3,
-        "c95": 53.3,
+        "ph": 47.5,
+        "pd": 24.7,
+        "pa": 27.8,
+        "xhg": 2.01,
+        "xag": 1.44,
+        "o25": 64.0,
+        "btts": 64.1,
+        "c95": 53.5,
         "score": "1-1",
-        "conf": 0.46
+        "conf": 0.48
       }
     },
     {
@@ -9182,9 +9660,9 @@ var FOOTYFIXTURES = {
       "home": "Worthing",
       "away": "Kidderminster",
       "odds": {
-        "h": 1.88,
-        "d": 3.55,
-        "a": 3.47
+        "h": 1.87,
+        "d": 3.6,
+        "a": 3.55
       },
       "event_id": 588411,
       "round": 26,
@@ -9193,26 +9671,30 @@ var FOOTYFIXTURES = {
         "no": 2.23
       },
       "ou": {
-        "o15": 1.18,
-        "u15": 4.0,
-        "o25": 1.59,
-        "u25": 2.12,
-        "o35": 2.45,
-        "u35": 1.43
+        "o15": 1.19,
+        "u15": 3.95,
+        "o25": 1.61,
+        "u25": 2.13,
+        "o35": 2.5,
+        "u35": 1.42
       },
       "venue": "Bibby Financial Services Stadium",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-4-2"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 48.0,
-        "pd": 25.7,
-        "pa": 26.4,
-        "xhg": 1.8,
-        "xag": 1.35,
-        "o25": 56.7,
-        "btts": 58.2,
-        "c95": 55.6,
+        "ph": 48.9,
+        "pd": 25.4,
+        "pa": 25.7,
+        "xhg": 1.82,
+        "xag": 1.48,
+        "o25": 57.3,
+        "btts": 59.0,
+        "c95": 57.2,
         "score": "1-1",
-        "conf": 0.48
+        "conf": 0.49
       },
       "api_h2h": {
         "n": 1,
@@ -9575,6 +10057,65 @@ var FOOTYFIXTURES = {
       }
     },
     {
+      "div": "EC",
+      "league": "National League",
+      "date": "12/01/2027",
+      "time": "19:45",
+      "home": "Harrogate",
+      "away": "Yeovil",
+      "odds": null,
+      "event_id": 656612,
+      "round": 20,
+      "venue": "EnviroVent Stadium",
+      "api_h2h": {
+        "n": 2,
+        "w": 2,
+        "d": 0,
+        "l": 0,
+        "m": [
+          [
+            "11/02/2020",
+            1,
+            3,
+            0,
+            "W"
+          ],
+          [
+            "12/10/2019",
+            0,
+            1,
+            2,
+            "W"
+          ]
+        ],
+        "ag": 3.0
+      }
+    },
+    {
+      "div": "EC",
+      "league": "National League",
+      "date": "12/01/2027",
+      "time": "19:45",
+      "home": "Kidderminster",
+      "away": "Scunthorpe",
+      "odds": null,
+      "event_id": 656613,
+      "round": 21,
+      "venue": "Aggborough"
+    },
+    {
+      "div": "EC",
+      "league": "National League",
+      "date": "12/01/2027",
+      "time": "19:45",
+      "home": "Woking",
+      "away": "Forest Green",
+      "odds": null,
+      "event_id": 655455,
+      "round": 17,
+      "venue": "Kingfield Stadium"
+    },
+    {
       "div": "E0",
       "league": "Premier League",
       "date": "29/12/2026",
@@ -9582,22 +10123,22 @@ var FOOTYFIXTURES = {
       "home": "Hull",
       "away": "Leeds",
       "odds": {
-        "h": 4.38,
-        "d": 3.51,
-        "a": 1.82
+        "h": 4.29,
+        "d": 3.5,
+        "a": 1.85
       },
       "event_id": 209710,
       "round": 18,
       "btts": {
         "yes": 1.9,
-        "no": 1.83
+        "no": 1.84
       },
       "ou": {
-        "o15": 1.32,
-        "u15": 3.16,
+        "o15": 1.33,
+        "u15": 3.17,
         "o25": 2.04,
         "u25": 1.74,
-        "o35": 3.55,
+        "o35": 3.58,
         "u35": 1.27
       },
       "venue": "MKM Stadium",
@@ -9629,16 +10170,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Hull host Leeds in a Boxing Day slugfest** where both sides are running on fumes — this one has 1-1 written all over it. 🏟️\n\nHull come in hot off a shock 2-0 over Spurs but injuries are piling up fast. Leeds just bounced back with a 3-0 demolition of Fulham after two straight defeats, though they've got bodies on the shelf too. The H2H leans Leeds ever so slightly, but nothing separates these teams right now.\n\nKey storylines:\n\n- **M. Cho** and the Hull attack trying to press an overcommitted Leeds midfield in transition\n- **N. Elvedi** and **J. Justin** holding the line as Leeds' backline faces a 5-at-the-back Hull setup designed to frustrate\n- Injury depth crushing both benches — Hull missing key defenders, Leeds without **E. Ampadu**'s composure in the middle\n\nExpected lineups:\n\n- **Hull City**: K. Tzolakis, S. Ajayi, N. Mendy, J. Egan, L. Herrington, P. McNair, R. Slater, L. Gourna-Douath, M. Belloumi, M. Crooks, M. Cho\n- **Leeds United**: J. Trafford, T. Muharemović, N. Elvedi, J. Justin, M. Bard, A. Tanaka, J. Bogle, S. Longstaff, D. Calvert-Lewin, N. Okafor, L. Nmecha\n\nPrediction:\n\n**1-1 draw** — Leeds edges the xG but Hull's shape at home keeps it tight. Coin flip feels too generous; lean Leeds to nick it, but nothing landing clean either way.",
       "ai_pred": {
         "res": "A",
-        "ph": 21.3,
-        "pd": 26.8,
-        "pa": 51.9,
-        "xhg": 1.28,
+        "ph": 21.9,
+        "pd": 26.9,
+        "pa": 51.1,
+        "xhg": 1.29,
         "xag": 1.51,
-        "o25": 46.2,
-        "btts": 49.7,
+        "o25": 46.4,
+        "btts": 49.8,
         "c95": 49.1,
         "score": "1-1",
-        "conf": 0.52
+        "conf": 0.51
       }
     },
     {
@@ -9649,22 +10190,22 @@ var FOOTYFIXTURES = {
       "home": "Tottenham",
       "away": "Brighton",
       "odds": {
-        "h": 2.77,
-        "d": 3.36,
-        "a": 2.47
+        "h": 2.81,
+        "d": 3.35,
+        "a": 2.46
       },
       "event_id": 209714,
       "round": 18,
       "btts": {
-        "yes": 1.61,
-        "no": 2.2
+        "yes": 1.62,
+        "no": 2.21
       },
       "ou": {
         "o15": 1.23,
-        "u15": 3.87,
-        "o25": 1.76,
+        "u15": 3.86,
+        "o25": 1.77,
         "u25": 1.99,
-        "o35": 2.81,
+        "o35": 2.86,
         "u35": 1.39
       },
       "venue": "Tottenham Hotspur Stadium",
@@ -9689,14 +10230,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Boxing Day hangover meets Brighton's hot streak** — Spurs are sputtering (1W from five), while **Brighton are absolutely flying** with three straight wins and double-digit goals in their last two. 🔥\n\nTottenham's form is shaky at best; they've dropped points to Liverpool and got hammered by Hull. Meanwhile, the Seagulls are cruising, smashing Fulham and Ipswich for four apiece. Brighton have the momentum and the edge in this one, though Spurs own the head-to-head record 11–6 historically.\n\nKey storylines:\n\n- **Tottenham's injury crisis** deepens with Mudryk, Odobert, and Sávio all out; they're stretched thin in attack\n- **Brighton's clinical form** — four goals in back-to-back games shows ruthless efficiency in the box\n- **Van de Ven and Kudus** will carry the load for Spurs, but expect Brighton's press to test them early\n\nExpected lineups:\n\n- **Tottenham Hotspur**: Kinský, van de Ven, van Hecke, Porro, Robertson, Kudus, Tonali, Solanke, Maddison, Tel, Marmoush\n- **Brighton & Hove Albion**: Verbruggen, Vušković, Kadıoğlu, De Cuyper, Struijk, Groß, Andrés, Kostoulas, Gómez, Azeez, Rutter\n\nPrediction:\n\n**Brighton draw 1-1** at the Tottenham Hotspur Stadium. Spurs' defensive solidity just about holds up at home, but Brighton's form and expected-goals edge mean they're the slight favorite to nick something here.",
       "ai_pred": {
         "res": "A",
-        "ph": 34.1,
-        "pd": 27.9,
-        "pa": 38.0,
+        "ph": 33.9,
+        "pd": 28.0,
+        "pa": 38.1,
         "xhg": 1.22,
         "xag": 1.5,
-        "o25": 53.1,
-        "btts": 57.5,
-        "c95": 53.1,
+        "o25": 52.8,
+        "btts": 57.3,
+        "c95": 53.2,
         "score": "1-1",
         "conf": 0.38
       }
@@ -9709,23 +10250,23 @@ var FOOTYFIXTURES = {
       "home": "Everton",
       "away": "Man City",
       "odds": {
-        "h": 4.92,
-        "d": 4.16,
-        "a": 1.61
+        "h": 5.01,
+        "d": 4.23,
+        "a": 1.6
       },
       "event_id": 209708,
       "round": 18,
       "btts": {
-        "yes": 1.63,
-        "no": 2.17
+        "yes": 1.62,
+        "no": 2.2
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.44,
-        "o25": 1.58,
-        "u25": 2.27,
-        "o35": 2.42,
-        "u35": 1.5
+        "u15": 4.68,
+        "o25": 1.57,
+        "u25": 2.32,
+        "o35": 2.41,
+        "u35": 1.53
       },
       "venue": "Hill Dickinson Stadium",
       "inj": {
@@ -9738,19 +10279,24 @@ var FOOTYFIXTURES = {
         "h": "4-2-3-1",
         "a": "4-2-3-1"
       },
+      "funfacts": [
+        "Thierno Barry is Everton's top scorer with 7 goals. Erling Haaland has scored 15 times for Manchester City.",
+        "A year ago, Everton were number 9 in the table with 24 points. Now they are number 14 with 18 points.",
+        "Everton's last home win against Manchester City was in 2017."
+      ],
       "ai_preview": "**City are favorites to feast on a struggling Everton side, but the Toffees' home turf could play spoiler.** This is a classic mismatch of form — **Manchester City** riding high with three wins in five, while **Everton** are in freefall with just one win in their last five. 🔵\n\nEverton's defense will be tested hard without **Nørgaard**, and the midfield reshuffled. City's attacking depth — especially with **Haaland** and **Doku** — should overwhelm. But Boxing Day slogs can be cagey, and home sides never go down easy.\n\nKey storylines:\n\n- **Haaland** vs an Everton backline stretched thin by injury and form\n- **Doku** looking to terrorize **Mykolenko** down the left flank\n- Everton's midfield creativity hinges on **Dewsbury-Hall** and **Barry** holding the fort without **Garner**\n\nExpected lineups:\n\n- **Everton**: Pickford, Mykolenko, Branthwaite, Tarkowski, O'Brien, Dewsbury-Hall, Röhl, Barry, Armstrong, George, Johnson\n- **Manchester City**: Donnarumma, Gvardiol, Guéhi, Khusanov, Nunes, Anderson, Fernández, Doku, Cherki, Ndiaye, Haaland\n\nPrediction:\n\n**1-1 draw** — City dominate but Everton nick a scrappy equalizer to keep it honest. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 19.2,
-        "pd": 22.6,
-        "pa": 58.1,
+        "ph": 18.9,
+        "pd": 22.3,
+        "pa": 58.8,
         "xhg": 1.15,
         "xag": 1.69,
-        "o25": 58.3,
-        "btts": 56.9,
+        "o25": 59.3,
+        "btts": 57.3,
         "c95": 51.6,
         "score": "1-1",
-        "conf": 0.58
+        "conf": 0.59
       }
     },
     {
@@ -9761,19 +10307,19 @@ var FOOTYFIXTURES = {
       "home": "Coventry",
       "away": "Brentford",
       "odds": {
-        "h": 4.05,
-        "d": 3.96,
-        "a": 1.77
+        "h": 4.08,
+        "d": 3.98,
+        "a": 1.76
       },
       "event_id": 209706,
       "round": 18,
       "btts": {
-        "yes": 1.55,
-        "no": 2.29
+        "yes": 1.56,
+        "no": 2.3
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.56,
+        "u15": 4.57,
         "o25": 1.57,
         "u25": 2.3,
         "o35": 2.4,
@@ -9798,11 +10344,11 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Coventry's desperate to avoid another home hammering, but Brentford's solid draw-heavy form makes this a cagey affair.** 🎯 The Sky Blues got absolutely battered by Villa last time out, while the Bees are limping through December with draws and a shock loss to Newcastle at home.\n\nCoventry need to tighten up defensively — they've conceded 10 in their last three matches. Brentford, meanwhile, have drawn three of their last five, which suggests neither team's really clicking right now. Missing **Awoniyi** up front is a dent for the hosts, while Brentford are without key defenders **Hickey** and **Milambo**.\n\nKey storylines:\n\n- **Coventry's back line** vs Brentford's front three — can the hosts stop the bleeding after getting torn apart by Villa?\n- **Brentford's injury list** is longer than a shopping list, particularly in defense with **van den Berg** and **Ajer** carrying the load.\n- Both sides have dropped points recently; this screams **coin flip energy**.\n\nExpected lineups:\n\n- **Coventry City**: Rushworth, Pinnock, van Ewijk, Mfuni, Thomas, Sakamoto, Torp, Hamer, Gboho, Cherif\n- **Brentford**: Kelleher, Lewis-Potter, van den Berg, Ajer, Kayode, Janelt, Sangare, Anthony, Damsgaard, Ouattara, Thiago\n\nPrediction:\n\n**1-1 draw.** Brentford edge it on balance, but expect a stalemate that frustrates both benches.",
       "ai_pred": {
         "res": "A",
-        "ph": 23.2,
-        "pd": 23.7,
-        "pa": 53.1,
-        "xhg": 1.68,
-        "xag": 1.51,
+        "ph": 23.0,
+        "pd": 23.6,
+        "pa": 53.4,
+        "xhg": 1.69,
+        "xag": 1.52,
         "o25": 59.5,
         "btts": 59.7,
         "c95": 46.8,
@@ -9869,22 +10415,22 @@ var FOOTYFIXTURES = {
       "home": "Crystal Palace",
       "away": "Bournemouth",
       "odds": {
-        "h": 3.37,
-        "d": 3.68,
-        "a": 2.02
+        "h": 3.42,
+        "d": 3.7,
+        "a": 2.0
       },
       "event_id": 209707,
       "round": 18,
       "btts": {
-        "yes": 1.56,
-        "no": 2.27
+        "yes": 1.55,
+        "no": 2.32
       },
       "ou": {
-        "o15": 1.18,
+        "o15": 1.19,
         "u15": 4.28,
-        "o25": 1.62,
-        "u25": 2.19,
-        "o35": 2.5,
+        "o25": 1.63,
+        "u25": 2.2,
+        "o35": 2.53,
         "u35": 1.47
       },
       "venue": "Selhurst Park",
@@ -9908,13 +10454,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Palace host Bournemouth in a midweek scrap that screams \"who wants it less?\"** Both teams are limping into this one, but the Cherries' horror run makes them the likelier candidate to drop points. 🔴\n\nPalace have steadied the ship with 2 wins and 3 draws, though injuries are piling up in defense. Bournemouth, meanwhile, have won just once in five and got steamrolled by Liverpool—they're fragile right now.\n\nKey storylines:\n\n- **Crystal Palace's backline is stretched thin** with Chilwell, Riad, and Doucouré all out; Henderson and Richards will have to marshal the chaos\n- **Bournemouth's attack is misfiring** — Evanilson and Rayan need to click, but form suggests they won't find much space\n- **This reeks of a stalemate** — both teams settling for a point feels very on-brand for a Boxing Day+1 fixture 🎭\n\nExpected lineups:\n\n- **Crystal Palace**: Henderson, Disasi, A. Wharton, Kamada, McNeil, Nketiah\n- **Bournemouth**: Petrović, Silva, Hill, Adams, Scott, Evanilson\n\nPrediction:\n\n**1-1 draw** — Bournemouth edge this as the team with slightly more to prove, but neither side has the firepower or stability to nick a win.",
       "ai_pred": {
         "res": "A",
-        "ph": 27.9,
-        "pd": 25.6,
-        "pa": 46.5,
+        "ph": 27.4,
+        "pd": 25.5,
+        "pa": 47.1,
         "xhg": 1.53,
         "xag": 1.51,
-        "o25": 57.6,
-        "btts": 59.2,
+        "o25": 57.5,
+        "btts": 59.8,
         "c95": 50.3,
         "score": "1-1",
         "conf": 0.47
@@ -9928,14 +10474,14 @@ var FOOTYFIXTURES = {
       "home": "Fulham",
       "away": "Arsenal",
       "odds": {
-        "h": 6.31,
+        "h": 6.37,
         "d": 4.41,
         "a": 1.47
       },
       "event_id": 209709,
       "round": 18,
       "btts": {
-        "yes": 1.82,
+        "yes": 1.85,
         "no": 1.88
       },
       "ou": {
@@ -9943,10 +10489,11 @@ var FOOTYFIXTURES = {
         "u15": 3.89,
         "o25": 1.71,
         "u25": 2.07,
-        "o35": 2.68,
+        "o35": 2.7,
         "u35": 1.4
       },
       "venue": "Craven Cottage",
+      "derby": true,
       "inj": {
         "h": 4,
         "a": 1,
@@ -9965,13 +10512,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Fulham's on a rough patch, and Arsenal's here to pile on.** The Whites have won zero of their last five while the Gunners roll in with momentum — this looks like a classic mismatch on paper. 🔴\n\nFulham's defensive woes are real (three losses in five, including a 4-0 hammering at home), but Arsenal have been shaky too with draws mixed into their recent form. **A. Iwobi** and the Fulham midfield will need to stay compact, while Arsenal's attack — even without **B. Saka** — should carve space if given room.\n\nKey storylines:\n\n- **Arsenal's away-day consistency** against a Fulham side bleeding goals at Craven Cottage\n- **Fulham's injury crisis** with **B. Lecomte**, **J. King**, **O. Bobb**, and **R. Sessegnon** all sidelined\n- **D. Rice** and **B. Guimarães** controlling the midfield battle against **S. Berge** and **A. Iwobi**\n\nExpected lineups:\n\n- **Fulham**: B. Leno, A. Robinson, D. Affengruber, C. Bassey, T. Castagne, S. Berge, A. Iwobi, R. Muniz, S. Charles, G. García, M. Zepa\n- **Arsenal**: D. Raya, P. Hincapié, G. Magalhães, E. Konsa, B. White, D. Rice, B. Guimarães, C. Tzolis, M. Ødegaard, N. Madueke, K. Havertz\n\nPrediction:\n\n**1-1 draw** — both teams find the net but neither breaks through convincingly.",
       "ai_pred": {
         "res": "A",
-        "ph": 14.9,
+        "ph": 14.8,
         "pd": 21.3,
-        "pa": 63.8,
+        "pa": 63.9,
         "xhg": 0.97,
         "xag": 1.65,
         "o25": 54.4,
-        "btts": 50.8,
+        "btts": 50.4,
         "c95": 48.2,
         "score": "1-1",
         "conf": 0.64
@@ -9986,32 +10533,31 @@ var FOOTYFIXTURES = {
       "away": "Sunderland",
       "odds": {
         "h": 1.56,
-        "d": 4.31,
-        "a": 5.26
+        "d": 4.3,
+        "a": 5.29
       },
       "event_id": 209712,
       "round": 18,
       "btts": {
         "yes": 1.71,
-        "no": 2.02
+        "no": 2.03
       },
       "ou": {
-        "o15": 1.2,
-        "u15": 4.11,
+        "o15": 1.19,
+        "u15": 4.15,
         "o25": 1.64,
         "u25": 2.18,
         "o35": 2.58,
-        "u35": 1.44
+        "u35": 1.45
       },
       "venue": "Old Trafford",
       "inj": {
-        "h": 7,
+        "h": 6,
         "a": 7,
-        "hw": 3.39,
+        "hw": 2.38,
         "ko_h": [
           "L. Yoro",
-          "L. Martínez",
-          "M. Cunha"
+          "L. Martínez"
         ],
         "aw": 3.4,
         "as": 1,
@@ -10028,14 +10574,14 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Old Trafford hosts a Boxing Day scrap with serious injury lists on both sides** — this could get scrappy. 🏟️\n\nManchester United's picked up 2W 1D in their last five but lost to Arsenal and Crystal Palace; Sunderland comes in hot off a 2-0 at Everton but can't string wins together. Both teams are missing key pieces, which usually means tighter, grittier affairs.\n\nKey storylines:\n\n- **Manchester United's attack** leans on **Rashford** and **Zirkzee** with **Mbeumo** threading chances, but depth is thin with **Šeško** sidelined\n- **Sunderland's** resolve tested by a stack of injuries including **Browne**, **Brobbey**, and **Xhaka** — survival-mode football inbound\n- **H2H history** screams **United dominance** (25 wins in 36), but home-turf advantage on Boxing Day always has chaos potential 📌\n\nExpected lineups:\n\n- **Manchester United**: S. Lammens, H. Maguire, D. Dalot, N. Mazraoui, B. Fernandes, Y. Tielemans, M. Rashford, J. Zirkzee\n- **Sunderland**: R. Roefs, R. Mandava, L. O'Nien, K. Danso, J. Ahoka, N. Sadiki, W. Isidor, T. Tuterov\n\nPrediction:\n\n**1-1 draw**. United edge it on xG and pedigree but Sunderland's defensive shape holds up just enough to nick a point away.",
       "ai_pred": {
         "res": "H",
-        "ph": 60.0,
-        "pd": 22.0,
-        "pa": 18.0,
+        "ph": 60.3,
+        "pd": 21.9,
+        "pa": 17.8,
         "xhg": 1.71,
         "xag": 1.24,
         "o25": 57.0,
-        "btts": 54.4,
-        "c95": 47.9,
+        "btts": 54.5,
+        "c95": 47.8,
         "score": "1-1",
         "conf": 0.6
       },
@@ -10101,30 +10647,27 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 2.09,
         "d": 3.5,
-        "a": 3.32
+        "a": 3.35
       },
       "event_id": 209713,
       "round": 18,
       "btts": {
-        "yes": 1.64,
+        "yes": 1.65,
         "no": 2.13
       },
       "ou": {
-        "o15": 1.23,
+        "o15": 1.24,
         "u15": 3.78,
         "o25": 1.78,
         "u25": 1.97,
-        "o35": 2.85,
-        "u35": 1.38
+        "o35": 2.89,
+        "u35": 1.37
       },
       "venue": "St James' Park",
       "inj": {
-        "h": 3,
+        "h": 2,
         "a": 4,
-        "hw": 1.22,
-        "ko_h": [
-          "M. Thiaw"
-        ],
+        "hw": 0.37,
         "aw": 1.9,
         "ko_a": [
           "J. McAtee",
@@ -10138,13 +10681,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Newcastle's red-hot form meets Forest's stubborn resilience** — but expect a cagey affair at St James' Park with both sides nursing injury concerns. 🔴⚪\n\nNewcastle are flying off a **4-1 away demolition of Brentford**, while Forest are stuck in neutral, mixing draws with that brutal Manchester United loss. The hosts dominate the head-to-head record badly, but Forest won't roll over — they're just missing too many bodies to fully capitalize.\n\nKey storylines:\n\n- **Newcastle's attack vs Forest's patched defence** — the hosts have found rhythm in open play, but Forest's backline shuffle with key defenders out could keep things tight\n- **Forest's midfield balance** — without C. Wood up top and J. McAtee unavailable, they'll lean hard on I. Jesus and A. Kalimuendo to create chaos\n- **Home advantage in winter form** — Newcastle at St James' in December usually spells trouble for visitors, though injury load on both sides levels the playing field\n\nExpected lineups:\n\n- **Newcastle United**: L. Horníček, A. Dedić, D. Burn, M. Thiaw, L. Hall, L. Miley, N. González, H. Barnes, J. Ramsey, J. Murphy, W. Osula\n- **Nottingham Forest**: M. Sels, Jair, Murillo, N. Williams, N. Milenković, M. Gibbs-White, X. Schlager, D. Muñoz, L. Delap, I. Jesus, A. Kalimuendo\n\nPrediction:\n\n**Newcastle United 1–1 Nottingham Forest**. Forest's defensive resolve keeps this scrappy; Newcastle's precision wavers just enough to split the points. ⚽",
       "ai_pred": {
         "res": "H",
-        "ph": 44.9,
-        "pd": 26.8,
-        "pa": 28.3,
+        "ph": 45.0,
+        "pd": 26.9,
+        "pa": 28.1,
         "xhg": 1.61,
         "xag": 1.25,
         "o25": 52.6,
-        "btts": 56.4,
+        "btts": 56.3,
         "c95": 50.8,
         "score": "1-1",
         "conf": 0.45
@@ -10159,22 +10702,22 @@ var FOOTYFIXTURES = {
       "away": "Liverpool",
       "odds": {
         "h": 2.53,
-        "d": 3.84,
+        "d": 3.83,
         "a": 2.46
       },
       "event_id": 209705,
       "round": 18,
       "btts": {
-        "yes": 1.37,
-        "no": 2.91
+        "yes": 1.38,
+        "no": 2.92
       },
       "ou": {
-        "o15": 1.12,
-        "u15": 5.47,
-        "o25": 1.43,
-        "u25": 2.76,
+        "o15": 1.11,
+        "u15": 5.63,
+        "o25": 1.42,
+        "u25": 2.75,
         "o35": 2.06,
-        "u35": 1.75
+        "u35": 1.74
       },
       "venue": "Villa Park",
       "inj": {
@@ -10200,11 +10743,11 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "A",
         "ph": 37.2,
-        "pd": 24.5,
-        "pa": 38.3,
+        "pd": 24.6,
+        "pa": 38.2,
         "xhg": 1.49,
         "xag": 1.49,
-        "o25": 65.4,
+        "o25": 65.5,
         "btts": 67.0,
         "c95": 53.4,
         "score": "1-1",
@@ -10219,23 +10762,23 @@ var FOOTYFIXTURES = {
       "home": "Ipswich",
       "away": "Chelsea",
       "odds": {
-        "h": 5.04,
-        "d": 4.39,
-        "a": 1.57
+        "h": 4.96,
+        "d": 4.31,
+        "a": 1.59
       },
       "event_id": 209711,
       "round": 18,
       "btts": {
-        "yes": 1.58,
-        "no": 2.23
+        "yes": 1.61,
+        "no": 2.2
       },
       "ou": {
-        "o15": 1.15,
-        "u15": 4.74,
-        "o25": 1.53,
-        "u25": 2.39,
-        "o35": 2.33,
-        "u35": 1.56
+        "o15": 1.16,
+        "u15": 4.72,
+        "o25": 1.54,
+        "u25": 2.37,
+        "o35": 2.34,
+        "u35": 1.55
       },
       "venue": "Portman Road Stadium",
       "inj": {
@@ -10258,16 +10801,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Chelsea rock up to Portman Road as heavy favorites, but Ipswich's stubborn defense and Chelsea's shaky away form could make this scrappier than the odds suggest.** 🔵\n\nIpswich are in freefall — just one draw in five and hammered 4-0 at Brighton last time out. Chelsea's bouncing back from a loss to Aston Villa, though, and their away record is dodgy enough that a draw wouldn't shock anyone.\n\nKey storylines:\n\n- **Chelsea's injury crisis in defense** — Colwill suspended, Anselmino, Hato, and Gittens all out; backline is stretched thin\n- **Ipswich's attacking void** — Furlong and Palacios sidelined, so their width and creativity take a hit\n- **Cole Palmer's creative load** intensifies with Chelsea's injuries; he'll need to unlock the midfield quickly\n\nExpected lineups:\n\n- **Ipswich Town**: C. Walton, L. Davis, D. O'Shea, I. Diop, J. Greaves, A. Ouattara, S. Lukić, D. Maeda, J. Enciso, A. F. Issahaku, Emersonn\n- **Chelsea**: E. Martínez, J. Acheampong, P. Chavarría, M. Palestra, M. Gusto, M. Rogers, M. Caicedo, D. Welbeck, P. Neto, C. Palmer, R. Lavia\n\nPrediction:\n\n**1-1.** Chelsea edge it on chances, but Ipswich's defensive grit and Chelsea's patchy depth make a stalemate live. 🤝",
       "ai_pred": {
         "res": "A",
-        "ph": 18.6,
-        "pd": 21.4,
-        "pa": 60.0,
-        "xhg": 1.55,
+        "ph": 19.0,
+        "pd": 21.8,
+        "pa": 59.2,
+        "xhg": 1.56,
         "xag": 1.64,
-        "o25": 61.0,
-        "btts": 58.7,
+        "o25": 60.6,
+        "btts": 58.0,
         "c95": 46.5,
         "score": "1-1",
-        "conf": 0.6
+        "conf": 0.59
       },
       "api_h2h": {
         "n": 14,
@@ -10330,8 +10873,8 @@ var FOOTYFIXTURES = {
       "away": "Everton",
       "odds": {
         "h": 1.86,
-        "d": 3.47,
-        "a": 4.2
+        "d": 3.46,
+        "a": 4.19
       },
       "event_id": 209720,
       "round": 19,
@@ -10365,16 +10908,16 @@ var FOOTYFIXTURES = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 50.7,
+        "ph": 50.5,
         "pd": 27.1,
-        "pa": 22.3,
+        "pa": 22.4,
         "xhg": 1.69,
         "xag": 1.05,
-        "o25": 46.3,
-        "btts": 49.6,
+        "o25": 46.2,
+        "btts": 49.8,
         "c95": 48.4,
         "score": "1-1",
-        "conf": 0.51
+        "conf": 0.5
       }
     },
     {
@@ -10387,32 +10930,49 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.67,
         "d": 4.12,
-        "a": 4.46
+        "a": 4.47
       },
       "event_id": 209718,
       "round": 19,
       "btts": {
         "yes": 1.52,
-        "no": 2.26
+        "no": 2.31
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 4.87,
+        "o15": 1.15,
+        "u15": 4.86,
         "o25": 1.51,
-        "u25": 2.43,
+        "u25": 2.44,
         "o35": 2.27,
         "u35": 1.58
       },
       "venue": "American Express Stadium",
+      "inj": {
+        "h": 4,
+        "a": 6,
+        "hw": 1.74,
+        "ko_h": [
+          "L. Dunk"
+        ],
+        "aw": 2.38,
+        "ko_a": [
+          "L. Yoro",
+          "L. Martínez"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 56.5,
-        "pd": 22.9,
-        "pa": 20.7,
+        "ph": 56.2,
+        "pd": 22.8,
+        "pa": 21.0,
         "xhg": 2.03,
         "xag": 1.11,
-        "o25": 60.9,
-        "btts": 59.4,
+        "o25": 61.6,
+        "btts": 59.9,
         "c95": 48.4,
         "score": "1-1",
         "conf": 0.56
@@ -10427,8 +10987,8 @@ var FOOTYFIXTURES = {
       "away": "Ipswich",
       "odds": {
         "h": 1.18,
-        "d": 7.21,
-        "a": 13.05
+        "d": 7.23,
+        "a": 13.0
       },
       "event_id": 209715,
       "round": 19,
@@ -10445,15 +11005,28 @@ var FOOTYFIXTURES = {
         "u35": 1.72
       },
       "venue": "Emirates Stadium",
+      "inj": {
+        "h": 1,
+        "a": 3,
+        "hw": 0.65,
+        "aw": 1.26,
+        "ko_a": [
+          "D. Furlong"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 79.8,
         "pd": 13.0,
-        "pa": 7.1,
+        "pa": 7.2,
         "xhg": 2.05,
-        "xag": 0.92,
-        "o25": 64.6,
-        "btts": 46.8,
+        "xag": 0.93,
+        "o25": 65.5,
+        "btts": 46.3,
         "c95": 45.6,
         "score": "2-0",
         "conf": 0.8
@@ -10518,9 +11091,9 @@ var FOOTYFIXTURES = {
       "home": "Brentford",
       "away": "Crystal Palace",
       "odds": {
-        "h": 1.61,
-        "d": 4.18,
-        "a": 4.84
+        "h": 1.62,
+        "d": 4.17,
+        "a": 4.83
       },
       "event_id": 209717,
       "round": 19,
@@ -10530,22 +11103,39 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.15,
-        "u15": 4.59,
+        "u15": 4.6,
         "o25": 1.55,
         "u25": 2.34,
         "o35": 2.33,
         "u35": 1.55
       },
       "venue": "Brentford Community Stadium",
+      "inj": {
+        "h": 7,
+        "a": 7,
+        "hw": 2.05,
+        "ko_h": [
+          "A. Hickey",
+          "N. Collins"
+        ],
+        "aw": 2.28,
+        "ko_a": [
+          "J. Mateta"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "3-4-2-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 58.3,
+        "ph": 58.0,
         "pd": 22.5,
-        "pa": 19.2,
+        "pa": 19.5,
         "xhg": 1.76,
         "xag": 1.28,
-        "o25": 59.6,
-        "btts": 57.6,
+        "o25": 60.0,
+        "btts": 58.1,
         "c95": 47.9,
         "score": "1-1",
         "conf": 0.58
@@ -10561,7 +11151,7 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.25,
         "d": 6.39,
-        "a": 9.32
+        "a": 9.31
       },
       "event_id": 209721,
       "round": 19,
@@ -10572,21 +11162,37 @@ var FOOTYFIXTURES = {
       "ou": {
         "o15": 1.1,
         "u15": 5.95,
-        "o25": 1.37,
+        "o25": 1.36,
         "u25": 2.9,
         "o35": 1.89,
         "u35": 1.83
       },
       "venue": "Anfield",
+      "inj": {
+        "h": 5,
+        "a": 4,
+        "hw": 2.22,
+        "hs": 1,
+        "ko_h": [
+          "M. Kerkez",
+          "R. Gravenberch"
+        ],
+        "aw": 1.81,
+        "as": 1
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 74.7,
-        "pd": 15.2,
-        "pa": 10.2,
+        "ph": 75.2,
+        "pd": 14.7,
+        "pa": 10.1,
         "xhg": 2.04,
         "xag": 1.23,
-        "o25": 67.3,
-        "btts": 55.6,
+        "o25": 67.8,
+        "btts": 55.7,
         "c95": 54.3,
         "score": "1-1",
         "conf": 0.75
@@ -10652,14 +11258,14 @@ var FOOTYFIXTURES = {
       "away": "Fulham",
       "odds": {
         "h": 1.91,
-        "d": 3.46,
+        "d": 3.47,
         "a": 3.98
       },
       "event_id": 209723,
       "round": 19,
       "btts": {
-        "yes": 1.78,
-        "no": 1.86
+        "yes": 1.79,
+        "no": 1.88
       },
       "ou": {
         "o15": 1.3,
@@ -10670,15 +11276,34 @@ var FOOTYFIXTURES = {
         "u35": 1.27
       },
       "venue": "City Ground",
+      "inj": {
+        "h": 4,
+        "a": 4,
+        "hw": 1.9,
+        "ko_h": [
+          "J. McAtee",
+          "N. Domínguez"
+        ],
+        "aw": 2.62,
+        "ko_a": [
+          "J. King",
+          "O. Bobb",
+          "R. Sessegnon"
+        ]
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 49.3,
+        "ph": 49.2,
         "pd": 27.1,
         "pa": 23.6,
         "xhg": 1.54,
         "xag": 1.11,
         "o25": 47.2,
-        "btts": 50.7,
+        "btts": 51.0,
         "c95": 49.5,
         "score": "1-1",
         "conf": 0.49
@@ -10692,9 +11317,9 @@ var FOOTYFIXTURES = {
       "home": "Sunderland",
       "away": "Hull",
       "odds": {
-        "h": 2.07,
-        "d": 3.26,
-        "a": 3.67
+        "h": 2.06,
+        "d": 3.25,
+        "a": 3.69
       },
       "event_id": 209724,
       "round": 19,
@@ -10705,24 +11330,45 @@ var FOOTYFIXTURES = {
       "ou": {
         "o15": 1.35,
         "u15": 2.74,
-        "o25": 2.18,
+        "o25": 2.17,
         "u25": 1.63,
-        "o35": 3.64,
+        "o35": 3.65,
         "u35": 1.21
       },
       "venue": "Stadium of Light",
+      "inj": {
+        "h": 7,
+        "a": 9,
+        "hw": 3.4,
+        "hs": 1,
+        "ko_h": [
+          "B. Brobbey",
+          "G. Xhaka",
+          "N. Angulo"
+        ],
+        "aw": 3.29,
+        "as": 2,
+        "ko_a": [
+          "L. Coyle",
+          "O. McBurnie"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "5-4-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 45.6,
-        "pd": 28.8,
-        "pa": 25.5,
+        "ph": 45.5,
+        "pd": 29.0,
+        "pa": 25.6,
         "xhg": 1.45,
         "xag": 1.23,
-        "o25": 43.4,
-        "btts": 48.9,
+        "o25": 43.3,
+        "btts": 49.0,
         "c95": 51.3,
         "score": "1-1",
-        "conf": 0.46
+        "conf": 0.45
       }
     },
     {
@@ -10741,14 +11387,32 @@ var FOOTYFIXTURES = {
       "round": 19,
       "ou": {
         "o25": 1.61,
-        "u25": 2.29
+        "u25": 2.28
       },
       "venue": "Vitality Stadium",
+      "inj": {
+        "h": 4,
+        "a": 4,
+        "hw": 1.23,
+        "hs": 1,
+        "ko_h": [
+          "A. Truffert"
+        ],
+        "aw": 1.69,
+        "as": 1,
+        "ko_a": [
+          "V. Lindelöf"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 42.8,
-        "pd": 25.8,
-        "pa": 31.4,
+        "ph": 42.7,
+        "pd": 25.9,
+        "pa": 31.5,
         "xhg": 1.66,
         "xag": 1.36,
         "o25": 58.5,
@@ -10773,13 +11437,13 @@ var FOOTYFIXTURES = {
       "event_id": 209719,
       "round": 19,
       "btts": {
-        "yes": 1.51,
-        "no": 2.34
+        "yes": 1.52,
+        "no": 2.37
       },
       "ou": {
         "o15": 1.15,
         "u15": 4.49,
-        "o25": 1.55,
+        "o25": 1.54,
         "u25": 2.35,
         "o35": 2.3,
         "u35": 1.54
@@ -10787,13 +11451,13 @@ var FOOTYFIXTURES = {
       "venue": "Stamford Bridge",
       "ai_pred": {
         "res": "H",
-        "ph": 51.5,
-        "pd": 24.2,
+        "ph": 51.6,
+        "pd": 24.1,
         "pa": 24.3,
         "xhg": 1.84,
         "xag": 1.32,
         "o25": 60.4,
-        "btts": 60.6,
+        "btts": 60.7,
         "c95": 52.0,
         "score": "1-1",
         "conf": 0.52
@@ -10808,20 +11472,20 @@ var FOOTYFIXTURES = {
       "away": "Tottenham",
       "odds": {
         "h": 1.6,
-        "d": 4.35,
+        "d": 4.36,
         "a": 4.72
       },
       "event_id": 209722,
       "round": 19,
       "btts": {
         "yes": 1.52,
-        "no": 2.36
+        "no": 2.37
       },
       "ou": {
         "o15": 1.13,
         "u15": 5.23,
         "o25": 1.46,
-        "u25": 2.59,
+        "u25": 2.58,
         "o35": 2.16,
         "u35": 1.64
       },
@@ -10830,12 +11494,12 @@ var FOOTYFIXTURES = {
         "res": "H",
         "ph": 58.6,
         "pd": 21.5,
-        "pa": 19.8,
+        "pa": 19.9,
         "xhg": 1.99,
         "xag": 0.97,
-        "o25": 63.5,
-        "btts": 59.5,
-        "c95": 54.2,
+        "o25": 63.4,
+        "btts": 60.2,
+        "c95": 54.1,
         "score": "1-1",
         "conf": 0.59
       }
@@ -11014,80 +11678,23 @@ var FOOTYFIXTURES = {
     {
       "div": "P1",
       "league": "Primeira Liga",
-      "date": "28/12/2026",
-      "time": "20:45",
-      "home": "Porto",
-      "away": "Nacional",
-      "odds": {
-        "h": 1.09,
-        "d": 9.88,
-        "a": 22.1
-      },
-      "event_id": 215612,
-      "round": 16,
-      "btts": {
-        "yes": 2.36,
-        "no": 1.53
-      },
-      "ou": {
-        "o15": 1.09,
-        "u15": 6.58,
-        "o25": 1.34,
-        "u25": 3.04,
-        "o35": 1.89,
-        "u35": 1.83
-      },
-      "venue": "Estádio do Dragão",
-      "inj": {
-        "h": 1,
-        "a": 1,
-        "hw": 0.23,
-        "aw": 0.38
-      },
-      "fmt": {
-        "h": "4-3-3",
-        "a": "4-1-4-1"
-      },
-      "funfacts": [
-        "Nacional haven't won any of their last 3 games against Porto.",
-        "When playing at home, Porto have not lost to Nacional in their last 11 encounters.",
-        "Porto's home record this season: 7-0-0."
-      ],
-      "ai_preview": "**Porto rolls into this one as heavy favorites at home**, and honestly, the numbers back that up — this is about as lopsided as Liga Portugal gets on paper. 🔵\n\nPorto are absolutely cooking with **4W 1D** in their last five, while Nacional are solid but step into the Dragão on the back of a **brutal 0-4 hammering from Benfica**. The head-to-head tells the whole story: Porto have won 25 of the last 31 meetings.\n\nKey storylines:\n\n- **Porto's attacking depth** keeps firing even without S. Giménez — Pepê, B. Sainz, and S. Aghehowa form a potent front three\n- **Nacional's backline under pressure** as they face a team that's averaging over 3 goals per game lately\n- **D. Costa** at left-back anchoring Porto's defense in what should be a one-sided affair\n\nExpected lineups:\n\n- **FC Porto**: D. Costa, Z. Sanusi, J. Bednarek, J. Kiwior, A. Costa, P. Rosario, G. Veiga, V. Froholdt, B. Sainz, S. Aghehowa, Pepê\n- **CD Nacional**: R. B. Marin, W. Kokolo, F. Gonçalves, Zé Vitor, Wesley Gasolina, C. Labidi, Matheus Dias, M. Song, M. Baeza, M. Jensen, A. K. Njoya\n\nPrediction:\n\n**Porto 2-0 Nacional.** Porto's the clear lean here — Nacional need to weather the storm.",
-      "ai_pred": {
-        "res": "H",
-        "ph": 86.2,
-        "pd": 9.5,
-        "pa": 4.3,
-        "xhg": 2.08,
-        "xag": 0.67,
-        "o25": 69.0,
-        "btts": 40.0,
-        "c95": 53.1,
-        "score": "2-0",
-        "conf": 0.86
-      }
-    },
-    {
-      "div": "P1",
-      "league": "Primeira Liga",
       "date": "29/12/2026",
       "time": "18:45",
       "home": "Casa Pia",
       "away": "Famalicao",
       "odds": {
-        "h": 2.89,
-        "d": 3.25,
-        "a": 2.39
+        "h": 2.85,
+        "d": 3.23,
+        "a": 2.43
       },
       "event_id": 215610,
       "round": 16,
       "btts": {
         "yes": 1.78,
-        "no": 1.91
+        "no": 1.92
       },
       "ou": {
-        "o15": 1.31,
+        "o15": 1.32,
         "u15": 3.1,
         "o25": 2.01,
         "u25": 1.71,
@@ -11113,16 +11720,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Famalicão rolls into Rio Maior looking to snap Casa Pia's recent stall** — the visitors have momentum (2W in their last 5), while the hosts are stuck in neutral with three draws. 🔵\n\nCasa Pia's draw habit is real: they've picked up points without wins, but that fragility showed in a home loss to CD Nacional. Famalicão, meanwhile, proved they can scrap with anyone (drew 2-2 with Moreirense, beat Viseu 3-1), though their H2H edge vs Casa Pia (4 wins in 8) gives them psychological stock here.\n\nKey storylines:\n\n- **Famalicão's attack** will test Casa Pia's backline, especially with both sides favoring the 4-2-3-1 and wide threat from **G. Dias** and **P. Santos**\n- **Casa Pia's defensive solidity** (three draws across tough opposition) could frustrate Famalicão's rhythm if they sit deep\n- **F. v. Breemen's absence** for Famalicão (ankle) is a tactical wrinkle on the wing, forcing adjustments\n\nExpected lineups:\n\n- **Casa Pia**: P. Sequeira, P. Rosas, Kaly, David Sousa, A. Geraldes, S. Pérez, S. Clúa, B. Pauwels\n- **Famalicão**: L. Carević, P. Bondo, V. Rofino, L. Realpe, R. Pinheiro, T. Van De Looi, G. Dias, P. Santos\n\nPrediction:\n\n**1-1 draw**. Famalicão edge the quality but Casa Pia's defensive shape and home resilience keep this tight — classic Liga Portugal slugfest. ⚽",
       "ai_pred": {
         "res": "A",
-        "ph": 32.0,
-        "pd": 28.7,
-        "pa": 39.3,
-        "xhg": 1.11,
-        "xag": 1.34,
+        "ph": 32.7,
+        "pd": 28.9,
+        "pa": 38.4,
+        "xhg": 1.1,
+        "xag": 1.35,
         "o25": 45.9,
-        "btts": 51.6,
+        "btts": 51.7,
         "c95": 53.2,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.38
       }
     },
     {
@@ -11133,23 +11740,23 @@ var FOOTYFIXTURES = {
       "home": "Benfica",
       "away": "Sp Lisbon",
       "odds": {
-        "h": 1.66,
-        "d": 4.03,
-        "a": 4.45
+        "h": 1.6,
+        "d": 4.15,
+        "a": 4.78
       },
       "event_id": 213437,
       "round": 16,
       "btts": {
         "yes": 1.51,
-        "no": 2.37
+        "no": 2.38
       },
       "ou": {
-        "o15": 1.14,
-        "u15": 4.97,
-        "o25": 1.49,
-        "u25": 2.43,
-        "o35": 2.23,
-        "u35": 1.58
+        "o15": 1.13,
+        "u15": 5.13,
+        "o25": 1.48,
+        "u25": 2.48,
+        "o35": 2.2,
+        "u35": 1.6
       },
       "venue": "Estádio da Luz",
       "derby": true,
@@ -11166,19 +11773,24 @@ var FOOTYFIXTURES = {
         "h": "4-2-3-1",
         "a": "4-3-3"
       },
+      "funfacts": [
+        "SL Benfica's home record this season: 6-1-0.",
+        "Vangelis Pavlidis is SL Benfica's top scorer with 18 goals. Luis Suarez has scored 9 times for Sporting CP.",
+        "Tomas Araujo has more yellow cards (5) than any other player at SL Benfica. Maxi Araujo has collected 5 for Sporting CP."
+      ],
       "ai_preview": "**Benfica host Sporting in a Lisbon derby that couldn't come at a better time — the Eagles are red-hot, Sporting steady, and the Estádio da Luz is usually a fortress.** 🔴\n\nBenfica's on a flawless five-game run with 16 goals, while Sporting sit four wins from five with their own firepower. The H2H says Benfica edge the rivalry record, but derbies are always unpredictable.\n\nKey storylines:\n\n- **Benfica's attacking depth** tested without **J. Durán** — **V. Pavlidis**, **A. Schjelderup**, and **C. Echeverri** will carry the load\n- **Sporting's midfield control** hinges on **E. Felicíssimo** and **S. Altimira** disrupting Benfica's rhythm\n- Derby intensity at a packed Luz could favor the home side's energy and familiarity\n\nExpected lineups:\n\n- **Benfica**: A. Trubin, S. Dahl, T. Araújo, A. Circati, A. Bah, J. Palhinha, C. Lenglet, A. Schjelderup, C. Echeverri, G. Prestianni, V. Pavlidis\n- **Sporting CP**: Kaique, M. Araújo, G. Inácio, Quaresma, I. Fresneda, E. Felicíssimo, S. Altimira, S. Andersen, L. Guilherme, L. J. Suárez, G. Catamo\n\nPrediction:\n\n**1-1 draw.** Both teams are clicking offensively but tighter defensively in a grudge match — edge to Benfica's home comfort, but Sporting's solidity keeps it level.",
       "ai_pred": {
         "res": "H",
-        "ph": 55.3,
-        "pd": 23.3,
-        "pa": 21.4,
-        "xhg": 1.71,
+        "ph": 58.1,
+        "pd": 22.4,
+        "pa": 19.5,
+        "xhg": 1.7,
         "xag": 1.27,
-        "o25": 61.7,
-        "btts": 60.7,
+        "o25": 62.3,
+        "btts": 60.8,
         "c95": 47.1,
         "score": "1-1",
-        "conf": 0.55
+        "conf": 0.58
       }
     },
     {
@@ -11191,20 +11803,20 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 2.52,
         "d": 3.31,
-        "a": 2.61
+        "a": 2.62
       },
       "event_id": 215611,
       "round": 16,
       "btts": {
-        "yes": 1.62,
-        "no": 2.09
+        "yes": 1.63,
+        "no": 2.11
       },
       "ou": {
-        "o15": 1.23,
+        "o15": 1.24,
         "u15": 3.57,
-        "o25": 1.8,
+        "o25": 1.81,
         "u25": 1.89,
-        "o35": 2.91,
+        "o35": 2.93,
         "u35": 1.34
       },
       "venue": "Estadio Antonio Coimbra da Mota",
@@ -11230,12 +11842,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 36.7,
-        "pd": 27.9,
-        "pa": 35.4,
-        "xhg": 1.3,
+        "pd": 28.0,
+        "pa": 35.3,
+        "xhg": 1.29,
         "xag": 1.5,
-        "o25": 51.3,
-        "btts": 56.2,
+        "o25": 51.2,
+        "btts": 56.3,
         "c95": 48.5,
         "score": "1-1",
         "conf": 0.37
@@ -11280,34 +11892,47 @@ var FOOTYFIXTURES = {
       "away": "Santa Clara",
       "odds": {
         "h": 1.27,
-        "d": 5.26,
-        "a": 9.45
+        "d": 5.3,
+        "a": 9.49
       },
       "event_id": 213441,
       "round": 17,
       "btts": {
-        "yes": 2.04,
+        "yes": 2.05,
         "no": 1.65
       },
       "ou": {
         "o15": 1.16,
         "u15": 3.93,
         "o25": 1.58,
-        "u25": 2.14,
-        "o35": 2.37,
+        "u25": 2.15,
+        "o35": 2.38,
         "u35": 1.43
       },
       "venue": "Estádio José Alvalade",
+      "inj": {
+        "h": 0,
+        "a": 1,
+        "hw": 0.0,
+        "aw": 0.8,
+        "ko_a": [
+          "L. Soares"
+        ]
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 72.9,
-        "pd": 17.5,
+        "ph": 72.8,
+        "pd": 17.4,
         "pa": 9.7,
         "xhg": 1.82,
         "xag": 0.83,
-        "o25": 57.3,
-        "btts": 45.0,
-        "c95": 50.0,
+        "o25": 57.2,
+        "btts": 45.1,
+        "c95": 50.1,
         "score": "1-0",
         "conf": 0.73
       }
@@ -11320,34 +11945,34 @@ var FOOTYFIXTURES = {
       "home": "Moreirense",
       "away": "Academico Viseu",
       "odds": {
-        "h": 2.56,
+        "h": 2.55,
         "d": 3.16,
         "a": 2.67
       },
       "event_id": 215614,
       "round": 16,
       "btts": {
-        "yes": 1.74,
-        "no": 1.92
+        "yes": 1.76,
+        "no": 1.9
       },
       "ou": {
-        "o15": 1.29,
-        "u15": 3.05,
-        "o25": 1.96,
+        "o15": 1.31,
+        "u15": 3.09,
+        "o25": 1.98,
         "u25": 1.71,
-        "o35": 3.31,
+        "o35": 3.44,
         "u35": 1.25
       },
       "venue": "Parque de Jogos Comendador Joaquim de Almeida Freitas",
       "ai_pred": {
         "res": "H",
-        "ph": 36.4,
-        "pd": 29.3,
-        "pa": 34.3,
+        "ph": 36.2,
+        "pd": 29.2,
+        "pa": 34.6,
         "xhg": 1.09,
         "xag": 1.48,
-        "o25": 46.7,
-        "btts": 52.3,
+        "o25": 46.4,
+        "btts": 51.8,
         "c95": 41.3,
         "score": "1-1",
         "conf": 0.36
@@ -11399,34 +12024,34 @@ var FOOTYFIXTURES = {
       "away": "Rio Ave",
       "odds": {
         "h": 1.53,
-        "d": 4.01,
-        "a": 5.46
+        "d": 4.04,
+        "a": 5.38
       },
       "event_id": 213438,
       "round": 16,
       "btts": {
         "yes": 1.77,
-        "no": 1.88
+        "no": 1.86
       },
       "ou": {
         "o15": 1.22,
-        "u15": 3.73,
+        "u15": 3.7,
         "o25": 1.72,
-        "u25": 1.99,
-        "o35": 2.79,
-        "u35": 1.37
+        "u25": 1.98,
+        "o35": 2.78,
+        "u35": 1.36
       },
       "venue": "Estádio Dom Afonso Henriques",
       "ai_pred": {
         "res": "H",
-        "ph": 60.3,
-        "pd": 22.9,
-        "pa": 16.8,
-        "xhg": 1.75,
-        "xag": 0.85,
-        "o25": 53.7,
+        "ph": 60.1,
+        "pd": 22.8,
+        "pa": 17.1,
+        "xhg": 1.74,
+        "xag": 0.86,
+        "o25": 53.3,
         "btts": 51.0,
-        "c95": 52.6,
+        "c95": 52.7,
         "score": "1-0",
         "conf": 0.6
       }
@@ -11438,10 +12063,39 @@ var FOOTYFIXTURES = {
       "time": "20:15",
       "home": "Estoril",
       "away": "Maritimo",
-      "odds": null,
+      "odds": {
+        "h": 2.02,
+        "d": 3.33,
+        "a": 3.42
+      },
       "event_id": 656540,
       "round": 11,
-      "venue": "Estadio Antonio Coimbra da Mota"
+      "btts": {
+        "yes": 1.66,
+        "no": 1.98
+      },
+      "ou": {
+        "o15": 1.24,
+        "u15": 3.24,
+        "o25": 1.84,
+        "u25": 1.79,
+        "o35": 2.91,
+        "u35": 1.3
+      },
+      "venue": "Estadio Antonio Coimbra da Mota",
+      "ai_pred": {
+        "res": "H",
+        "ph": 45.6,
+        "pd": 27.6,
+        "pa": 26.8,
+        "xhg": 1.3,
+        "xag": 1.5,
+        "o25": 49.5,
+        "btts": 54.5,
+        "c95": 43.2,
+        "score": "1-1",
+        "conf": 0.46
+      }
     },
     {
       "div": "P1",
@@ -11621,23 +12275,23 @@ var FOOTYFIXTURES = {
       "home": "Aberdeen",
       "away": "Motherwell",
       "odds": {
-        "h": 2.15,
+        "h": 2.16,
         "d": 3.5,
-        "a": 3.0
+        "a": 2.99
       },
       "event_id": 211225,
       "round": 21,
       "btts": {
         "yes": 1.57,
-        "no": 2.21
+        "no": 2.23
       },
       "ou": {
         "o15": 1.2,
-        "u15": 3.93,
+        "u15": 3.95,
         "o25": 1.67,
         "u25": 2.07,
-        "o35": 2.64,
-        "u35": 1.4
+        "o35": 2.65,
+        "u35": 1.41
       },
       "venue": "Pittodrie Stadium",
       "inj": {
@@ -11657,13 +12311,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Aberdeen hosts Motherwell in a classic Scottish scrap where both sides are limping through December.** Neither team's exactly flying — it's the kind of midweek fixture where grinding out a point feels like a mini-win. 🏴󠁧󠁢󠁳󠁣󠁴󠁿\n\nAberdeen's won just once in five and shipped three goals to Celtic at home last time out. Motherwell's been equally wobbly but did hammer Dundee 2-0 recently, so there's a spark in there somewhere. The H2H leans heavily Aberdeen's way (25 wins to 20), but that's decades of history — this year? Anyone's game.\n\nKey storylines:\n\n- **K. Nisbet and L. Smith** up top for Aberdeen will need to stay sharp without **C. Ronan** controlling play in midfield\n- **O. Priestman and R. Charles-Cook** form Motherwell's creative spine, but missing **D. Williams** at the back is a real blow\n- Both squads are injury-ravaged; this screams a low-block, counter-heavy affair\n\nExpected lineups:\n\n- **Aberdeen**: M. Müller, N. Devlin, J. Milne, G. Molloy, A. Briedl, A. Palaversa, B. Lyons, H. Mahou, K. Nisbet, L. Smith\n- **Motherwell**: A. Paulsen, T. Sparrow, J. Girdwood-Reich, M. Moormann, L. Fadinger, O. Priestman, R. Charles-Cook, J. Kanga, T. Maswanhise, S. Palmer-Houlden\n\nPrediction:\n\n**1-1 draw** — Aberdeen edges it on paper but won't break through; classic stalemate energy.",
       "ai_pred": {
         "res": "H",
-        "ph": 42.9,
+        "ph": 42.7,
         "pd": 26.4,
-        "pa": 30.8,
+        "pa": 30.9,
         "xhg": 1.33,
         "xag": 1.52,
-        "o25": 55.4,
-        "btts": 58.2,
+        "o25": 55.3,
+        "btts": 58.4,
         "c95": 54.9,
         "score": "1-1",
         "conf": 0.43
@@ -11677,7 +12331,7 @@ var FOOTYFIXTURES = {
       "home": "Dundee United",
       "away": "Celtic",
       "odds": {
-        "h": 5.36,
+        "h": 5.37,
         "d": 4.71,
         "a": 1.46
       },
@@ -11685,13 +12339,13 @@ var FOOTYFIXTURES = {
       "round": 21,
       "btts": {
         "yes": 1.44,
-        "no": 2.53
+        "no": 2.56
       },
       "ou": {
         "o15": 1.08,
-        "u15": 6.3,
+        "u15": 6.32,
         "o25": 1.33,
-        "u25": 3.01,
+        "u25": 3.0,
         "o35": 1.84,
         "u35": 1.85
       },
@@ -11718,8 +12372,8 @@ var FOOTYFIXTURES = {
         "xhg": 1.26,
         "xag": 2.09,
         "o25": 69.0,
-        "btts": 63.3,
-        "c95": 65.7,
+        "btts": 63.6,
+        "c95": 65.8,
         "score": "1-2",
         "conf": 0.63
       }
@@ -11732,23 +12386,23 @@ var FOOTYFIXTURES = {
       "home": "Hibernian",
       "away": "St Mirren",
       "odds": {
-        "h": 1.63,
+        "h": 1.64,
         "d": 3.95,
         "a": 4.6
       },
       "event_id": 211227,
       "round": 21,
       "btts": {
-        "yes": 1.63,
-        "no": 2.08
+        "yes": 1.65,
+        "no": 2.09
       },
       "ou": {
-        "o15": 1.17,
-        "u15": 4.25,
-        "o25": 1.6,
-        "u25": 2.17,
-        "o35": 2.47,
-        "u35": 1.46
+        "o15": 1.19,
+        "u15": 4.17,
+        "o25": 1.62,
+        "u25": 2.15,
+        "o35": 2.53,
+        "u35": 1.45
       },
       "venue": "Easter Road",
       "inj": {
@@ -11768,16 +12422,16 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Hibernian are slight favorites at home, but form says this could get messy.** Both sides are patchy heading into the Boxing Day fixture, and St. Mirren's recent defensive solidity on the road makes this a cagey affair waiting to happen. 🔒\n\nHibernian's been leaky (1W in 5), though they've got the H2H edge over St. Mirren historically. The visitors are marginally steadier (2W in 5) and arrive with a defensive setup that could frustrate a Hibs side already missing key bodies in the rearguard.\n\nKey storylines:\n\n- **Hibernian's injury pile**: A. Šuto, F. Passlack, K. Megwa, and R. Bushiri all out — that's serious depth gone from both flanks and defense\n- **St. Mirren's 5-at-the-back gambit**: defensive shape vs. Hibs' attacking intent; C. Ramsay, A. Gogić, and M. Fraser hold the line\n- **Head-to-head dominance**: Hibernian 27 wins to St. Mirren's 12 in the last 58 — but form trumps history\n\nExpected lineups:\n\n- **Hibernian**: R. Sallinger, M. Ivezić, J. Kerr, J. Obita, A. Williams, M. C. Chaiwa, J. McGrath, R. Matondo, J. Mulligan, O. Elding, M. Boyle\n- **St. Mirren**: J. Chapman, A. Gogić, M. Fraser, R. King, D. John, C. Ramsay, K. Phillips, F. Taylor, P. Nsio, I. Kabia, E. Sule\n\nPrediction:\n\n**1-1 draw**. Hibernian edge the chances but lack the clinical touch; St. Mirren nick a point on the counter. 📺",
       "ai_pred": {
         "res": "H",
-        "ph": 56.6,
+        "ph": 56.4,
         "pd": 23.4,
         "pa": 20.1,
         "xhg": 1.82,
         "xag": 1.14,
-        "o25": 57.5,
-        "btts": 56.1,
+        "o25": 57.0,
+        "btts": 55.8,
         "c95": 55.6,
         "score": "1-1",
-        "conf": 0.57
+        "conf": 0.56
       }
     },
     {
@@ -11796,11 +12450,11 @@ var FOOTYFIXTURES = {
       "round": 21,
       "btts": {
         "yes": 1.53,
-        "no": 2.25
+        "no": 2.29
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.18,
+        "u15": 4.17,
         "o25": 1.61,
         "u25": 2.16,
         "o35": 2.48,
@@ -11830,7 +12484,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.52,
         "xag": 1.62,
         "o25": 57.4,
-        "btts": 59.5,
+        "btts": 59.9,
         "c95": 56.0,
         "score": "1-1",
         "conf": 0.45
@@ -11845,20 +12499,20 @@ var FOOTYFIXTURES = {
       "away": "Dundee",
       "odds": {
         "h": 1.12,
-        "d": 8.38,
-        "a": 14.64
+        "d": 8.41,
+        "a": 14.98
       },
       "event_id": 211229,
       "round": 21,
       "btts": {
-        "yes": 1.92,
-        "no": 1.77
+        "yes": 1.91,
+        "no": 1.78
       },
       "ou": {
         "o15": 1.07,
-        "u15": 6.82,
+        "u15": 6.83,
         "o25": 1.29,
-        "u25": 3.24,
+        "u25": 3.25,
         "o35": 1.76,
         "u35": 1.94
       },
@@ -11876,13 +12530,13 @@ var FOOTYFIXTURES = {
       "ai_preview": "**Rangers are absolutely rolling, and Dundee are limping in with half their squad in the treatment room.** This feels like a mismatch waiting to happen. 🔴\n\nRangers haven't dropped points in five — they're **hammering teams** with scorelines like 4-1, 4-1, 2-1. Dundee, meanwhile, are inconsistent at best, losing to Kilmarnock and Motherwell recently. The injury list tells you everything: Dundee are missing five players including key bodies like B. Wales and F. Robertson.\n\nKey storylines:\n\n- **Rangers' attacking form** shows no sign of stopping — B. Bouanani and M. Kim have been orchestrating a clinic in midfield\n- **Dundee's depleted backline** (R. Astley, J. Wright, D. Wright) faces a Rangers side that's scored 10 goals in their last three outings\n- **Head-to-head history** screams Rangers dominance: 16 wins in the last 23 matchups\n\nExpected lineups:\n\n- **Rangers**: I. Pandur, J. Penrice, O. Makhanya, N. Raskin, E. Fernandez, D. Gassama, B. Bouanani, M. Kim, D. Sterling, K. Kelsy, R. D. Naderi\n- **Dundee FC**: O. Goodman, I. Samuels, R. Astley, J. Wright, D. Wright, C. Reilly, E. Hamilton, R. Finnigan, C. Jones, A. Hay, J. Westley\n\nPrediction:\n\n**Rangers 2–0 Dundee FC.** Rangers' momentum and Dundee's injuries point to a comfortable home win. ✅",
       "ai_pred": {
         "res": "H",
-        "ph": 82.6,
+        "ph": 82.8,
         "pd": 11.0,
-        "pa": 6.3,
+        "pa": 6.2,
         "xhg": 2.58,
         "xag": 0.91,
-        "o25": 71.2,
-        "btts": 48.6,
+        "o25": 71.3,
+        "btts": 48.8,
         "c95": 55.8,
         "score": "2-0",
         "conf": 0.83
@@ -11897,22 +12551,22 @@ var FOOTYFIXTURES = {
       "away": "Hearts",
       "odds": {
         "h": 4.86,
-        "d": 4.23,
+        "d": 4.24,
         "a": 1.55
       },
       "event_id": 211230,
       "round": 21,
       "btts": {
-        "yes": 1.55,
-        "no": 2.23
+        "yes": 1.56,
+        "no": 2.22
       },
       "ou": {
         "o15": 1.13,
         "u15": 4.9,
         "o25": 1.47,
         "u25": 2.44,
-        "o35": 2.18,
-        "u35": 1.59
+        "o35": 2.2,
+        "u35": 1.58
       },
       "venue": "McDiarmid Park",
       "inj": {
@@ -11930,11 +12584,11 @@ var FOOTYFIXTURES = {
         "res": "A",
         "ph": 18.9,
         "pd": 21.7,
-        "pa": 59.3,
+        "pa": 59.4,
         "xhg": 1.59,
         "xag": 1.6,
         "o25": 62.3,
-        "btts": 59.1,
+        "btts": 58.9,
         "c95": 58.4,
         "score": "1-1",
         "conf": 0.59
@@ -11948,34 +12602,44 @@ var FOOTYFIXTURES = {
       "home": "Dundee",
       "away": "Dundee United",
       "odds": {
-        "h": 2.43,
+        "h": 2.48,
         "d": 3.59,
         "a": 2.25
       },
       "event_id": 211231,
       "round": 22,
       "btts": {
-        "yes": 1.49,
-        "no": 2.19
+        "yes": 1.51,
+        "no": 2.29
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.15,
+        "u15": 4.16,
         "o25": 1.59,
-        "u25": 2.18,
-        "o35": 2.45,
+        "u25": 2.19,
+        "o35": 2.46,
         "u35": 1.45
       },
       "venue": "Dens Park",
+      "inj": {
+        "h": 5,
+        "a": 2,
+        "hw": 1.93,
+        "aw": 0.95
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "4-3-3"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 36.2,
-        "pd": 24.6,
-        "pa": 39.1,
+        "ph": 35.8,
+        "pd": 24.7,
+        "pa": 39.5,
         "xhg": 1.49,
         "xag": 1.61,
-        "o25": 58.1,
-        "btts": 59.5,
+        "o25": 58.0,
+        "btts": 60.2,
         "c95": 57.1,
         "score": "1-1",
         "conf": 0.39
@@ -12008,10 +12672,28 @@ var FOOTYFIXTURES = {
         "u35": 1.34
       },
       "venue": "Falkirk Stadium",
+      "inj": {
+        "h": 6,
+        "a": 4,
+        "hw": 2.73,
+        "ko_h": [
+          "B. Spencer",
+          "L. Henderson"
+        ],
+        "aw": 2.05,
+        "ko_a": [
+          "A. Šuto",
+          "F. Passlack"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 33.0,
-        "pd": 27.0,
+        "ph": 33.1,
+        "pd": 26.9,
         "pa": 40.0,
         "xhg": 1.62,
         "xag": 1.36,
@@ -12030,7 +12712,7 @@ var FOOTYFIXTURES = {
       "home": "Hearts",
       "away": "Kilmarnock",
       "odds": {
-        "h": 1.36,
+        "h": 1.35,
         "d": 4.98,
         "a": 6.41
       },
@@ -12042,22 +12724,32 @@ var FOOTYFIXTURES = {
       },
       "ou": {
         "o15": 1.09,
-        "u15": 5.2,
-        "o25": 1.35,
-        "u25": 2.63,
-        "o35": 1.88,
-        "u35": 1.7
+        "u15": 5.4,
+        "o25": 1.36,
+        "u25": 2.67,
+        "o35": 1.9,
+        "u35": 1.71
       },
       "venue": "Tynecastle Park",
+      "inj": {
+        "h": 4,
+        "a": 1,
+        "hw": 1.38,
+        "aw": 0.38
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "4-4-2"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 67.3,
-        "pd": 18.4,
-        "pa": 14.3,
-        "xhg": 2.22,
+        "ph": 67.5,
+        "pd": 18.3,
+        "pa": 14.2,
+        "xhg": 2.23,
         "xag": 1.16,
         "o25": 66.0,
-        "btts": 57.6,
+        "btts": 58.2,
         "c95": 56.3,
         "score": "2-1",
         "conf": 0.67
@@ -12082,23 +12774,37 @@ var FOOTYFIXTURES = {
         "no": 2.2
       },
       "ou": {
-        "o15": 1.16,
-        "u15": 3.9,
-        "o25": 1.6,
-        "u25": 2.12,
-        "o35": 2.4,
-        "u35": 1.43
+        "o15": 1.17,
+        "u15": 4.03,
+        "o25": 1.61,
+        "u25": 2.13,
+        "o35": 2.42,
+        "u35": 1.44
       },
       "venue": "Fir Park",
+      "inj": {
+        "h": 3,
+        "a": 2,
+        "hw": 1.59,
+        "ko_h": [
+          "I. Said",
+          "S. O'Donnell"
+        ],
+        "aw": 0.38
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 50.4,
-        "pd": 24.9,
-        "pa": 24.7,
+        "pd": 25.0,
+        "pa": 24.6,
         "xhg": 1.6,
         "xag": 1.39,
-        "o25": 57.0,
-        "btts": 58.1,
+        "o25": 56.9,
+        "btts": 58.3,
         "c95": 55.0,
         "score": "1-1",
         "conf": 0.5
@@ -12120,29 +12826,29 @@ var FOOTYFIXTURES = {
       "round": 22,
       "btts": {
         "yes": 1.44,
-        "no": 2.49
+        "no": 2.5
       },
       "ou": {
         "o15": 1.13,
         "u15": 4.96,
         "o25": 1.47,
-        "u25": 2.46,
+        "u25": 2.47,
         "o35": 2.17,
         "u35": 1.6
       },
       "venue": "Ibrox",
       "ai_pred": {
         "res": "H",
-        "ph": 49.0,
-        "pd": 24.1,
-        "pa": 26.9,
+        "ph": 49.6,
+        "pd": 24.0,
+        "pa": 26.4,
         "xhg": 1.77,
         "xag": 1.59,
-        "o25": 62.6,
+        "o25": 62.7,
         "btts": 63.3,
         "c95": 60.1,
         "score": "1-1",
-        "conf": 0.49
+        "conf": 0.5
       }
     },
     {
@@ -12153,23 +12859,23 @@ var FOOTYFIXTURES = {
       "home": "St Mirren",
       "away": "Aberdeen",
       "odds": {
-        "h": 2.32,
-        "d": 3.47,
-        "a": 2.67
+        "h": 2.3,
+        "d": 3.44,
+        "a": 2.65
       },
       "event_id": 211236,
       "round": 22,
       "btts": {
-        "yes": 1.55,
-        "no": 2.17
+        "yes": 1.56,
+        "no": 2.2
       },
       "ou": {
         "o15": 1.19,
-        "u15": 3.89,
+        "u15": 3.86,
         "o25": 1.66,
-        "u25": 2.05,
-        "o35": 2.59,
-        "u35": 1.4
+        "u25": 2.04,
+        "o35": 2.58,
+        "u35": 1.39
       },
       "venue": "St. Mirren Park",
       "ai_pred": {
@@ -12179,8 +12885,8 @@ var FOOTYFIXTURES = {
         "pa": 34.2,
         "xhg": 1.56,
         "xag": 1.32,
-        "o25": 55.2,
-        "btts": 58.1,
+        "o25": 55.1,
+        "btts": 58.3,
         "c95": 57.3,
         "score": "1-1",
         "conf": 0.39
@@ -12310,6 +13016,18 @@ var FOOTYFIXTURES = {
       "venue": "Tannadice Park"
     },
     {
+      "div": "SC0",
+      "league": "Scottish Premiership",
+      "date": "12/01/2027",
+      "time": "19:45",
+      "home": "Dundee United",
+      "away": "Hearts",
+      "odds": null,
+      "event_id": 655365,
+      "round": 12,
+      "venue": "Tannadice Park"
+    },
+    {
       "div": "I1",
       "league": "Serie A",
       "date": "02/01/2027",
@@ -12332,22 +13050,35 @@ var FOOTYFIXTURES = {
         "u15": 2.51,
         "o25": 2.45,
         "u25": 1.5,
-        "o35": 4.56,
+        "o35": 4.52,
         "u35": 1.16
       },
       "venue": "Unipol Domus",
+      "inj": {
+        "h": 4,
+        "a": 1,
+        "hw": 1.1,
+        "aw": 0.91,
+        "ko_a": [
+          "L. Colombo"
+        ]
+      },
+      "fmt": {
+        "h": "3-5-2",
+        "a": "3-4-2-1"
+      },
       "ai_pred": {
         "res": "H",
-        "ph": 34.5,
-        "pd": 31.7,
-        "pa": 33.9,
+        "ph": 34.7,
+        "pd": 31.6,
+        "pa": 33.7,
         "xhg": 1.27,
         "xag": 1.23,
         "o25": 38.4,
         "btts": 46.7,
         "c95": 48.3,
         "score": "1-1",
-        "conf": 0.34
+        "conf": 0.35
       }
     },
     {
@@ -12358,15 +13089,15 @@ var FOOTYFIXTURES = {
       "home": "Fiorentina",
       "away": "Lazio",
       "odds": {
-        "h": 3.31,
+        "h": 3.32,
         "d": 3.73,
         "a": 2.0
       },
       "event_id": 210221,
       "round": 17,
       "btts": {
-        "yes": 1.5,
-        "no": 2.3
+        "yes": 1.51,
+        "no": 2.33
       },
       "ou": {
         "o15": 1.17,
@@ -12377,15 +13108,32 @@ var FOOTYFIXTURES = {
         "u35": 1.5
       },
       "venue": "Stadio Artemio Franchi",
+      "inj": {
+        "h": 5,
+        "a": 3,
+        "hw": 1.91,
+        "hs": 1,
+        "ko_h": [
+          "M. Pongračić"
+        ],
+        "aw": 1.36,
+        "ko_a": [
+          "F. Dele-Bashiru"
+        ]
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-3-3"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 28.4,
+        "ph": 28.2,
         "pd": 25.1,
-        "pa": 46.5,
+        "pa": 46.8,
         "xhg": 1.44,
         "xag": 1.49,
-        "o25": 58.4,
-        "btts": 60.2,
+        "o25": 58.5,
+        "btts": 60.3,
         "c95": 46.9,
         "score": "1-1",
         "conf": 0.47
@@ -12418,16 +13166,30 @@ var FOOTYFIXTURES = {
         "u35": 1.29
       },
       "venue": "Stadio Olimpico Grande Torino",
+      "inj": {
+        "h": 4,
+        "a": 2,
+        "hw": 1.31,
+        "ko_h": [
+          "A. Ismajli"
+        ],
+        "aw": 0.74,
+        "as": 1
+      },
+      "fmt": {
+        "h": "3-5-2",
+        "a": "3-5-2"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 41.6,
-        "pd": 28.5,
-        "pa": 29.9,
+        "pd": 28.6,
+        "pa": 29.8,
         "xhg": 1.31,
         "xag": 1.53,
         "o25": 48.2,
-        "btts": 53.4,
-        "c95": 48.9,
+        "btts": 53.5,
+        "c95": 48.8,
         "score": "1-1",
         "conf": 0.42
       }
@@ -12442,23 +13204,37 @@ var FOOTYFIXTURES = {
       "odds": {
         "h": 1.41,
         "d": 5.35,
-        "a": 5.71
+        "a": 5.7
       },
       "event_id": 210217,
       "round": 17,
       "btts": {
-        "yes": 1.34,
-        "no": 2.99
+        "yes": 1.33,
+        "no": 3.04
       },
       "ou": {
         "o15": 1.04,
-        "u15": 8.77,
+        "u15": 8.76,
         "o25": 1.2,
         "u25": 4.07,
         "o35": 1.55,
         "u35": 2.31
       },
       "venue": "Stadio Olimpico",
+      "inj": {
+        "h": 4,
+        "a": 2,
+        "hw": 2.58,
+        "ko_h": [
+          "G. Mancini",
+          "Wesley"
+        ],
+        "aw": 0.35
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "4-2-3-1"
+      },
       "ai_pred": {
         "res": "H",
         "ph": 66.2,
@@ -12466,7 +13242,7 @@ var FOOTYFIXTURES = {
         "pa": 16.4,
         "xhg": 2.05,
         "xag": 1.35,
-        "o25": 76.5,
+        "o25": 76.6,
         "btts": 68.3,
         "c95": 56.5,
         "score": "1-1",
@@ -12532,34 +13308,52 @@ var FOOTYFIXTURES = {
       "home": "Monza",
       "away": "Milan",
       "odds": {
-        "h": 4.61,
-        "d": 3.77,
-        "a": 1.71
+        "h": 4.63,
+        "d": 3.79,
+        "a": 1.7
       },
       "event_id": 210223,
       "round": 17,
       "btts": {
         "yes": 1.71,
-        "no": 2.0
+        "no": 2.01
       },
       "ou": {
-        "o15": 1.23,
-        "u15": 3.79,
-        "o25": 1.75,
-        "u25": 2.0,
-        "o35": 2.84,
+        "o15": 1.22,
+        "u15": 3.81,
+        "o25": 1.74,
+        "u25": 2.01,
+        "o35": 2.82,
         "u35": 1.38
       },
       "venue": "U-Power Stadium",
+      "inj": {
+        "h": 4,
+        "a": 7,
+        "hw": 1.7,
+        "ko_h": [
+          "S. Birindelli"
+        ],
+        "aw": 3.26,
+        "ko_a": [
+          "A. Rabiot",
+          "A. Saelemaekers",
+          "P. Estupiñán"
+        ]
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "3-4-2-1"
+      },
       "ai_pred": {
         "res": "A",
-        "ph": 20.3,
-        "pd": 24.9,
-        "pa": 54.8,
+        "ph": 20.2,
+        "pd": 24.7,
+        "pa": 55.1,
         "xhg": 1.34,
         "xag": 1.53,
-        "o25": 53.4,
-        "btts": 54.1,
+        "o25": 53.6,
+        "btts": 54.2,
         "c95": 41.0,
         "score": "1-1",
         "conf": 0.55
@@ -12574,20 +13368,20 @@ var FOOTYFIXTURES = {
       "away": "Sassuolo",
       "odds": {
         "h": 1.22,
-        "d": 6.83,
-        "a": 10.26
+        "d": 6.84,
+        "a": 10.19
       },
       "event_id": 210222,
       "round": 17,
       "btts": {
         "yes": 1.69,
-        "no": 2.03
+        "no": 2.04
       },
       "ou": {
         "o15": 1.07,
-        "u15": 6.72,
+        "u15": 6.76,
         "o25": 1.29,
-        "u25": 3.23,
+        "u25": 3.25,
         "o35": 1.79,
         "u35": 1.93
       },
@@ -12595,12 +13389,12 @@ var FOOTYFIXTURES = {
       "ai_pred": {
         "res": "H",
         "ph": 77.0,
-        "pd": 13.9,
-        "pa": 9.1,
+        "pd": 13.7,
+        "pa": 9.2,
         "xhg": 2.4,
         "xag": 1.03,
-        "o25": 71.1,
-        "btts": 54.6,
+        "o25": 71.2,
+        "btts": 54.9,
         "c95": 53.1,
         "score": "2-1",
         "conf": 0.77
@@ -12614,9 +13408,9 @@ var FOOTYFIXTURES = {
       "home": "Como",
       "away": "Lecce",
       "odds": {
-        "h": 1.27,
-        "d": 5.84,
-        "a": 9.46
+        "h": 1.26,
+        "d": 5.9,
+        "a": 9.41
       },
       "event_id": 210220,
       "round": 17,
@@ -12625,23 +13419,23 @@ var FOOTYFIXTURES = {
         "no": 1.8
       },
       "ou": {
-        "o15": 1.12,
-        "u15": 4.82,
-        "o25": 1.45,
-        "u25": 2.47,
-        "o35": 2.17,
+        "o15": 1.13,
+        "u15": 4.89,
+        "o25": 1.46,
+        "u25": 2.5,
+        "o35": 2.18,
         "u35": 1.62
       },
       "venue": "Stadio Giuseppe Sinigaglia",
       "ai_pred": {
         "res": "H",
-        "ph": 73.9,
-        "pd": 16.1,
-        "pa": 10.0,
+        "ph": 74.2,
+        "pd": 15.8,
+        "pa": 9.9,
         "xhg": 2.16,
         "xag": 0.71,
-        "o25": 62.5,
-        "btts": 48.7,
+        "o25": 62.7,
+        "btts": 49.2,
         "c95": 49.4,
         "score": "2-0",
         "conf": 0.74
@@ -12662,14 +13456,14 @@ var FOOTYFIXTURES = {
       "event_id": 210226,
       "round": 17,
       "btts": {
-        "yes": 1.52,
-        "no": 2.29
+        "yes": 1.51,
+        "no": 2.31
       },
       "ou": {
         "o15": 1.17,
-        "u15": 4.31,
+        "u15": 4.29,
         "o25": 1.6,
-        "u25": 2.21,
+        "u25": 2.2,
         "o35": 2.44,
         "u35": 1.47
       },
@@ -12682,7 +13476,7 @@ var FOOTYFIXTURES = {
         "xhg": 1.22,
         "xag": 1.81,
         "o25": 57.9,
-        "btts": 59.9,
+        "btts": 60.1,
         "c95": 50.3,
         "score": "1-1",
         "conf": 0.45
@@ -12696,37 +13490,37 @@ var FOOTYFIXTURES = {
       "home": "Parma",
       "away": "Napoli",
       "odds": {
-        "h": 7.24,
-        "d": 4.79,
-        "a": 1.38
+        "h": 7.22,
+        "d": 4.77,
+        "a": 1.39
       },
       "event_id": 210224,
       "round": 17,
       "btts": {
-        "yes": 1.84,
-        "no": 1.84
+        "yes": 1.83,
+        "no": 1.86
       },
       "ou": {
         "o15": 1.18,
-        "u15": 4.32,
+        "u15": 4.29,
         "o25": 1.61,
-        "u25": 2.22,
+        "u25": 2.21,
         "o35": 2.49,
         "u35": 1.47
       },
       "venue": "Ennio Tardini",
       "ai_pred": {
         "res": "A",
-        "ph": 12.9,
-        "pd": 19.5,
-        "pa": 67.6,
+        "ph": 13.0,
+        "pd": 19.6,
+        "pa": 67.4,
         "xhg": 0.99,
         "xag": 1.71,
         "o25": 57.6,
-        "btts": 49.9,
+        "btts": 50.3,
         "c95": 53.5,
         "score": "1-1",
-        "conf": 0.68
+        "conf": 0.67
       }
     },
     {
@@ -12737,37 +13531,37 @@ var FOOTYFIXTURES = {
       "home": "Bologna",
       "away": "Juventus",
       "odds": {
-        "h": 3.77,
-        "d": 3.29,
+        "h": 3.79,
+        "d": 3.3,
         "a": 2.0
       },
       "event_id": 210218,
       "round": 17,
       "btts": {
-        "yes": 1.85,
+        "yes": 1.86,
         "no": 1.77
       },
       "ou": {
         "o15": 1.34,
-        "u15": 2.93,
+        "u15": 2.92,
         "o25": 2.11,
-        "u25": 1.67,
-        "o35": 3.65,
+        "u25": 1.66,
+        "o35": 3.63,
         "u35": 1.22
       },
       "venue": "Renato Dall'Ara",
       "ai_pred": {
         "res": "A",
-        "ph": 25.9,
-        "pd": 28.6,
-        "pa": 45.5,
+        "ph": 24.7,
+        "pd": 28.4,
+        "pa": 46.9,
         "xhg": 1.15,
         "xag": 1.55,
-        "o25": 44.3,
-        "btts": 49.7,
+        "o25": 44.4,
+        "btts": 49.2,
         "c95": 50.5,
         "score": "1-1",
-        "conf": 0.45
+        "conf": 0.47
       }
     },
     {
@@ -12777,9 +13571,17 @@ var FOOTYFIXTURES = {
       "time": "17:30",
       "home": "Genoa",
       "away": "Monza",
-      "odds": null,
+      "odds": {
+        "h": 2.28,
+        "d": 3.25,
+        "a": 3.04
+      },
       "event_id": 210230,
       "round": 18,
+      "ou": {
+        "o25": 2.04,
+        "u25": 1.73
+      },
       "venue": "Luigi Ferraris"
     },
     {
@@ -12789,9 +13591,19 @@ var FOOTYFIXTURES = {
       "time": "17:30",
       "home": "Venezia",
       "away": "Roma",
-      "odds": null,
+      "odds": {
+        "h": 5.61,
+        "d": 4.43,
+        "a": 1.49
+      },
       "event_id": 210236,
       "round": 18,
+      "ou": {
+        "o25": 1.56,
+        "u25": 2.4,
+        "o35": 2.32,
+        "u35": 1.54
+      },
       "venue": "Stadio Pierluigi Penzo"
     },
     {
@@ -12801,9 +13613,17 @@ var FOOTYFIXTURES = {
       "time": "19:45",
       "home": "Milan",
       "away": "Fiorentina",
-      "odds": null,
+      "odds": {
+        "h": 1.76,
+        "d": 3.8,
+        "a": 4.14
+      },
       "event_id": 210227,
       "round": 18,
+      "ou": {
+        "o25": 1.72,
+        "u25": 2.05
+      },
       "venue": "San Siro/Giuseppe Meazza"
     },
     {
