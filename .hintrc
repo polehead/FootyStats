@@ -1,7 +1,5 @@
 {
-  "extends": [
-    "development"
-  ],
+  "extends": ["development"],
   "hints": {
     "compat-api/html": [
       "default",
@@ -19,11 +17,19 @@
     "compat-api/css": [
       "default",
       {
-        "ignore": [
-          "width: anchor-size(width)",
-          "position-visibility"
-        ]
+        "ignore": ["width: anchor-size(width)", "position-visibility"]
       }
     ]
-  }
+  },
+  "browserslist": [
+    "defaults",
+    "not ie 11",
+    "not and_ff <= 153",
+    "not chrome <= 120",
+    "not firefox <= 154",
+    "not ios_saf <= 26.6",
+    "not opera <= 131",
+    "not safari <= 26.6",
+    "not samsung <= 30"
+  ]
 }

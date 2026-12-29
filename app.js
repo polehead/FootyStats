@@ -12008,113 +12008,153 @@ const FootyTextScale = (function () {
         "</div>";
     }
 
-    var secChips = [];
-    if (fix.btts && (fix.btts.yes || fix.btts.no)) {
-      var bttsStr = [];
-      if (fix.btts.yes)
-        bttsStr.push(
-          "Y <strong>" + esc(decimalToFractional(fix.btts.yes)) + "</strong>",
-        );
-      if (fix.btts.no)
-        bttsStr.push(
-          "N <strong>" + esc(decimalToFractional(fix.btts.no)) + "</strong>",
-        );
-      var bttsEdgeHtml = "";
+    var hasBttsOdds = Boolean(fix.btts && (fix.btts.yes || fix.btts.no));
+    var hasOuOdds = Boolean(fix.ou && (fix.ou.o25 || fix.ou.u25));
+    var hasOddsRows = hasBttsOdds || hasOuOdds;
+    var secRows = [];
+
+    if (hasBttsOdds) {
+      var bttsYesHtml = fix.btts.yes
+        ? '<span class="fso-val" role="cell">' +
+          esc(decimalToFractional(fix.btts.yes)) +
+          "</span>"
+        : '<span class="fso-dash" role="cell">\u2014</span>';
+      var bttsNoHtml = fix.btts.no
+        ? '<span class="fso-val" role="cell">' +
+          esc(decimalToFractional(fix.btts.no)) +
+          "</span>"
+        : '<span class="fso-dash" role="cell">\u2014</span>';
+      var bttsEdgeHtml = '<span class="fso-dash" role="cell">\u2014</span>';
       var eBY = outrightPred.edgeBttsYes;
       var eBN = outrightPred.edgeBttsNo;
       if (eBY != null && eBN != null) {
         if (eBY >= 3.0 && eBY >= eBN) {
           bttsEdgeHtml =
-            ' <span class="fixture-sec-edge" title="Model BTTS Yes value edge vs overround-stripped bookmaker odds">+' +
+            '<span class="fso-edge" role="cell"><span class="fixture-sec-edge" title="Model BTTS Yes value edge vs overround-stripped bookmaker odds">+' +
             eBY.toFixed(1) +
-            "% Y</span>";
+            "% Y</span></span>";
         } else if (eBN >= 3.0 && eBN > eBY) {
           bttsEdgeHtml =
-            ' <span class="fixture-sec-edge" title="Model BTTS No value edge vs overround-stripped bookmaker odds">+' +
+            '<span class="fso-edge" role="cell"><span class="fixture-sec-edge" title="Model BTTS No value edge vs overround-stripped bookmaker odds">+' +
             eBN.toFixed(1) +
-            "% N</span>";
+            "% N</span></span>";
         }
       }
-      secChips.push(
-        '<span class="fixture-sec-chip" title="Both Teams to Score odds (fractional) &amp; model value edge">BTTS ' +
-          bttsStr.join(" / ") +
+      secRows.push(
+        '<div class="fixture-sec-row" role="row" title="Both Teams to Score odds (fractional) &amp; model value edge">' +
+          '<span class="fso-market" role="rowheader">BTTS</span>' +
+          bttsYesHtml +
+          bttsNoHtml +
           bttsEdgeHtml +
-          "</span>",
+          "</div>",
       );
     }
-    if (fix.ou && (fix.ou.o25 || fix.ou.u25)) {
-      var ouStr = [];
-      if (fix.ou.o25)
-        ouStr.push(
-          "O2.5 <strong>" + esc(decimalToFractional(fix.ou.o25)) + "</strong>",
-        );
-      if (fix.ou.u25)
-        ouStr.push(
-          "U2.5 <strong>" + esc(decimalToFractional(fix.ou.u25)) + "</strong>",
-        );
-      var ouEdgeHtml = "";
+
+    if (hasOuOdds) {
+      var ouOverHtml = fix.ou.o25
+        ? '<span class="fso-val" role="cell">' +
+          esc(decimalToFractional(fix.ou.o25)) +
+          "</span>"
+        : '<span class="fso-dash" role="cell">\u2014</span>';
+      var ouUnderHtml = fix.ou.u25
+        ? '<span class="fso-val" role="cell">' +
+          esc(decimalToFractional(fix.ou.u25)) +
+          "</span>"
+        : '<span class="fso-dash" role="cell">\u2014</span>';
+      var ouEdgeHtml = '<span class="fso-dash" role="cell">\u2014</span>';
       var eO25 = outrightPred.edgeO25;
       var eU25 = outrightPred.edgeU25;
       if (eO25 != null && eU25 != null) {
         if (eO25 >= 3.0 && eO25 >= eU25) {
           ouEdgeHtml =
-            ' <span class="fixture-sec-edge" title="Model Over 2.5 value edge vs overround-stripped bookmaker odds">+' +
+            '<span class="fso-edge" role="cell"><span class="fixture-sec-edge" title="Model Over 2.5 value edge vs overround-stripped bookmaker odds">+' +
             eO25.toFixed(1) +
-            "% O</span>";
+            "% O</span></span>";
         } else if (eU25 >= 3.0 && eU25 > eO25) {
           ouEdgeHtml =
-            ' <span class="fixture-sec-edge" title="Model Under 2.5 value edge vs overround-stripped bookmaker odds">+' +
+            '<span class="fso-edge" role="cell"><span class="fixture-sec-edge" title="Model Under 2.5 value edge vs overround-stripped bookmaker odds">+' +
             eU25.toFixed(1) +
-            "% U</span>";
+            "% U</span></span>";
         }
       }
-      secChips.push(
-        '<span class="fixture-sec-chip" title="Over / Under 2.5 Goals odds (fractional) &amp; model value edge">' +
-          ouStr.join(" / ") +
+      secRows.push(
+        '<div class="fixture-sec-row" role="row" title="Over / Under 2.5 Goals odds (fractional) &amp; model value edge">' +
+          '<span class="fso-market" role="rowheader">2.5 goals</span>' +
+          ouOverHtml +
+          ouUnderHtml +
           ouEdgeHtml +
-          "</span>",
-      );
-    }
-    if (
-      (outrightPred.dcProb != null && outrightPred.dcProb >= 75) ||
-      (outrightPred.dnbProb != null && outrightPred.dnbProb >= 70)
-    ) {
-      var safeParts = [];
-      if (outrightPred.dcProb != null && outrightPred.dcProb >= 75) {
-        safeParts.push(
-          esc(outrightPred.dcPick) +
-            " <strong>" +
-            Math.round(outrightPred.dcProb) +
-            "%</strong>",
-        );
-      }
-      if (outrightPred.dnbProb != null && outrightPred.dnbProb >= 70) {
-        safeParts.push(
-          (outrightPred.dnbPick === "DNB1" ? "DNB 1" : "DNB 2") +
-            " <strong>" +
-            Math.round(outrightPred.dnbProb) +
-            "%</strong>",
-        );
-      }
-      secChips.push(
-        '<span class="fixture-sec-chip" title="Calibrated Double Chance (1X/X2) &amp; Draw No Bet (DNB) safe probability">' +
-          safeParts.join(" · ") +
-          "</span>",
+          "</div>",
       );
     }
 
-    var signalsStripHtml = "";
-    if (meterCellsHtml || secChips.length) {
-      signalsStripHtml =
-        '<div class="fixture-signals-strip">' +
-        (meterCellsHtml
-          ? '<div class="fixture-meters-grid">' + meterCellsHtml + "</div>"
-          : "") +
-        (secChips.length
-          ? '<div class="fixture-secondary-odds">' +
-            secChips.join("") +
-            "</div>"
-          : "") +
+    if (outrightPred.dcProb != null && outrightPred.dcProb >= 75) {
+      secRows.push(
+        '<div class="fixture-sec-row" role="row" title="Calibrated Double Chance (' +
+          esc(outrightPred.dcPick) +
+          ') safe probability">' +
+          '<span class="fso-market" role="rowheader">' +
+          esc(outrightPred.dcPick) +
+          "</span>" +
+          '<span class="fso-val" role="cell">' +
+          Math.round(outrightPred.dcProb) +
+          "%</span>" +
+          (hasOddsRows
+            ? '<span class="fso-dash" role="cell">\u2014</span>' +
+              '<span class="fso-dash" role="cell">\u2014</span>'
+            : "") +
+          "</div>",
+      );
+    }
+
+    if (outrightPred.dnbProb != null && outrightPred.dnbProb >= 70) {
+      var dnbLabel = outrightPred.dnbPick === "DNB1" ? "DNB 1" : "DNB 2";
+      secRows.push(
+        '<div class="fixture-sec-row" role="row" title="Calibrated Draw No Bet (' +
+          dnbLabel +
+          ') safe probability">' +
+          '<span class="fso-market" role="rowheader">' +
+          dnbLabel +
+          "</span>" +
+          '<span class="fso-val" role="cell">' +
+          Math.round(outrightPred.dnbProb) +
+          "%</span>" +
+          (hasOddsRows
+            ? '<span class="fso-dash" role="cell">\u2014</span>' +
+              '<span class="fso-dash" role="cell">\u2014</span>'
+            : "") +
+          "</div>",
+      );
+    }
+
+    var signalsStripHtml = meterCellsHtml
+      ? '<div class="fixture-signals-strip">' +
+        '<div class="fixture-meters-grid">' +
+        meterCellsHtml +
+        "</div>" +
+        "</div>"
+      : "";
+
+    var secondaryOddsHtml = "";
+    if (secRows.length) {
+      var secHeadHtml = hasOddsRows
+        ? '<div class="fixture-sec-row is-head" role="row">' +
+          '<span class="fso-market" role="columnheader">Market</span>' +
+          '<span class="fso-col" role="columnheader">Yes / Over</span>' +
+          '<span class="fso-col" role="columnheader">No / Under</span>' +
+          '<span class="fso-col" role="columnheader">Edge</span>' +
+          "</div>"
+        : '<div class="fixture-sec-row is-head" role="row">' +
+          '<span class="fso-market" role="columnheader">Safe Market</span>' +
+          '<span class="fso-col" role="columnheader">Model</span>' +
+          "</div>";
+      secondaryOddsHtml =
+        '<div class="fixture-secondary-odds">' +
+        '<div class="fixture-sec-table' +
+        (hasOddsRows ? "" : " is-safe-only") +
+        '" role="table" aria-label="Secondary markets">' +
+        secHeadHtml +
+        secRows.join("") +
+        "</div>" +
         "</div>";
     }
 
@@ -12328,6 +12368,7 @@ const FootyTextScale = (function () {
       drawStripHtml +
       marketBlockHtml +
       signalsStripHtml +
+      secondaryOddsHtml +
       intelHtml +
       "</article>"
     );
