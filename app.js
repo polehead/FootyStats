@@ -3133,10 +3133,7 @@ const FootyTextScale = (function () {
     }
 
     // ── Calibrated Self-Learning Over/Under 2.5 Goals (7th Market: Dixon-Coles + Per-League o25Bias + Tier 3 ML) ──
-    var pO25 = applyLogitBias(
-      dixonColesO25(lambda, mu, rho),
-      lp.o25Bias || 0,
-    );
+    var pO25 = applyLogitBias(dixonColesO25(lambda, mu, rho), lp.o25Bias || 0);
     var mo25Params = mkCfg.o25 && mkCfg.o25.params ? mkCfg.o25.params : null;
     if (
       mlVec &&
@@ -3606,10 +3603,12 @@ const FootyTextScale = (function () {
       edge = pred.edgeU25 != null ? pred.edgeU25 : null;
     } else if (pick === "1X") {
       prob = pred.prob1X != null ? pred.prob1X : 68;
-      fairOdds = pred.fairOdds1X || (prob > 0 ? +(100 / prob).toFixed(2) : null);
+      fairOdds =
+        pred.fairOdds1X || (prob > 0 ? +(100 / prob).toFixed(2) : null);
     } else if (pick === "X2") {
       prob = pred.probX2 != null ? pred.probX2 : 55;
-      fairOdds = pred.fairOddsX2 || (prob > 0 ? +(100 / prob).toFixed(2) : null);
+      fairOdds =
+        pred.fairOddsX2 || (prob > 0 ? +(100 / prob).toFixed(2) : null);
     } else if (pick === "DNB1") {
       prob = pred.probDnbH != null ? pred.probDnbH : 55;
       fairOdds =
@@ -4354,7 +4353,10 @@ const FootyTextScale = (function () {
       const dom = [];
       list.forEach((name) => {
         const meta = getCupCompMeta(name);
-        (meta.group === "europe" ? euro : dom).push({ name, order: meta.order });
+        (meta.group === "europe" ? euro : dom).push({
+          name,
+          order: meta.order,
+        });
       });
       euro.sort((a, b) => a.order - b.order);
       dom.sort((a, b) => a.order - b.order);
@@ -8062,8 +8064,7 @@ const FootyTextScale = (function () {
       // 2b. Over / Under 2.5 Goals (self-learned O2.5 >= 60% or U2.5 >= 58%)
       if (pred.probO25 != null && pred.probO25 >= 60) {
         var o25Leg = buildCouponLegFromItem(item, "O25");
-        var oEdge =
-          pred.edgeO25 != null && pred.edgeO25 > 0 ? pred.edgeO25 : 0;
+        var oEdge = pred.edgeO25 != null && pred.edgeO25 > 0 ? pred.edgeO25 : 0;
         buckets.o25.push({
           cat: "o25",
           badge: "OVER 2.5",
@@ -8079,8 +8080,7 @@ const FootyTextScale = (function () {
         });
       } else if (pred.probU25 != null && pred.probU25 >= 58) {
         var u25Leg = buildCouponLegFromItem(item, "U25");
-        var uEdge =
-          pred.edgeU25 != null && pred.edgeU25 > 0 ? pred.edgeU25 : 0;
+        var uEdge = pred.edgeU25 != null && pred.edgeU25 > 0 ? pred.edgeU25 : 0;
         buckets.o25.push({
           cat: "o25",
           badge: "UNDER 2.5",
@@ -8216,13 +8216,20 @@ const FootyTextScale = (function () {
       }
     });
 
-    ["value", "confidence", "o25", "safe", "btts", "ht", "corners", "draw"].forEach(
-      function (key) {
-        buckets[key].sort(function (a, b) {
-          return b.score - a.score;
-        });
-      },
-    );
+    [
+      "value",
+      "confidence",
+      "o25",
+      "safe",
+      "btts",
+      "ht",
+      "corners",
+      "draw",
+    ].forEach(function (key) {
+      buckets[key].sort(function (a, b) {
+        return b.score - a.score;
+      });
+    });
 
     // Build balanced cross-market "All Standouts" blend (deduplicated per matchId+pick)
     var seenKeys = new Set();
@@ -8506,11 +8513,15 @@ const FootyTextScale = (function () {
     });
     var hpGroupsHtml = Array.from(hpByCountry.values())
       .sort(function (a, b) {
-        return a.countryRank - b.countryRank || a.country.localeCompare(b.country);
+        return (
+          a.countryRank - b.countryRank || a.country.localeCompare(b.country)
+        );
       })
       .map(function (grp) {
         grp.leagues.sort(function (a, b) {
-          return a.tier - b.tier || a.rank - b.rank || a.name.localeCompare(b.name);
+          return (
+            a.tier - b.tier || a.rank - b.rank || a.name.localeCompare(b.name)
+          );
         });
         return (
           '<optgroup label="' +
@@ -11634,30 +11645,34 @@ const FootyTextScale = (function () {
       leadPick = "X";
     }
 
+    var aiPred = fix && fix.ai_pred ? fix.ai_pred : null;
     var tiles = [
       {
         pick: "1",
-        code: "1 · HOME",
+        code: "Home",
         shortLabel: "Home Win",
         prob: outrightPred.probH,
+        aiProb: aiPred && aiPred.ph != null ? Math.round(aiPred.ph) : null,
         odds: outrightPred.oddsH,
         fair: outrightPred.fairOddsH,
         edge: outrightPred.edgeH,
       },
       {
         pick: "X",
-        code: "X · DRAW",
+        code: "Draw",
         shortLabel: "Draw",
         prob: outrightPred.probD,
+        aiProb: aiPred && aiPred.pd != null ? Math.round(aiPred.pd) : null,
         odds: outrightPred.oddsD,
         fair: outrightPred.fairOddsD,
         edge: outrightPred.edgeD,
       },
       {
         pick: "2",
-        code: "2 · AWAY",
+        code: "Away",
         shortLabel: "Away Win",
         prob: outrightPred.probA,
+        aiProb: aiPred && aiPred.pa != null ? Math.round(aiPred.pa) : null,
         odds: outrightPred.oddsA,
         fair: outrightPred.fairOddsA,
         edge: outrightPred.edgeA,
@@ -11666,6 +11681,54 @@ const FootyTextScale = (function () {
 
     var drawSig = outrightPred.drawSignal;
     var isStrongDraw = Boolean(drawSig && drawSig.level === "strong");
+
+    var modelPickName =
+      leadPick === "1" ? home : leadPick === "2" ? away : "Draw";
+    var modelXgStr =
+      outrightPred.lambda != null && outrightPred.mu != null
+        ? outrightPred.lambda.toFixed(2) + "\u2013" + outrightPred.mu.toFixed(2)
+        : "\u2014";
+    var modelO25Str =
+      outrightPred.probO25 != null
+        ? Math.round(outrightPred.probO25) + "%"
+        : "\u2014";
+    var modelBttsStr =
+      outrightPred.probBtts != null
+        ? Math.round(outrightPred.probBtts) + "%"
+        : "\u2014";
+    var modelBannerTitle =
+      (outrightPred.usedSelfLearning
+        ? "Self-Learning Model " + outrightPred.modelVersion
+        : "Dixon-Coles Physics Model") +
+      " \u00b7 1X2: " +
+      outrightPred.probH +
+      "% / " +
+      outrightPred.probD +
+      "% / " +
+      outrightPred.probA +
+      "% \u00b7 xG " +
+      modelXgStr;
+    var modelBannerHtml =
+      '<div class="fixture-model-banner" title="' +
+      esc(modelBannerTitle) +
+      '">' +
+      '<div class="fmb-left">' +
+      '<span class="fmb-kicker">Model pick</span>' +
+      '<strong class="fmb-pick">' +
+      esc(modelPickName) +
+      "</strong>" +
+      "</div>" +
+      '<div class="fmb-right">' +
+      '<div class="fmb-stat-line">xG <strong>' +
+      modelXgStr +
+      "</strong></div>" +
+      '<div class="fmb-stat-line">O2.5 <strong>' +
+      modelO25Str +
+      "</strong> \u00b7 BTTS <strong>" +
+      modelBttsStr +
+      "</strong></div>" +
+      "</div>" +
+      "</div>";
 
     var marketTilesHtml = tiles
       .map(function (t) {
@@ -11677,13 +11740,17 @@ const FootyTextScale = (function () {
         var edgeHtml = hasEdge
           ? '<span class="fmt-edge" title="Model value edge vs bookmaker implied probability">+' +
             t.edge.toFixed(1) +
-            "%</span>"
+            "% edge</span>"
           : "";
-        var barWidth = Math.max(4, Math.min(100, Math.round(t.prob || 0)));
+        var aiValHtml =
+          t.aiProb != null
+            ? '<strong class="fmt-kv-val">' + t.aiProb + "%</strong>"
+            : '<span class="fmt-kv-val is-muted">\u2014</span>';
         return (
           '<button type="button" class="fixture-coupon-chip fixture-market-tile' +
           (isActive ? " active" : "") +
           (isLead ? " model-lead" : "") +
+          (hasEdge ? " has-edge" : "") +
           (isDrawHighlight ? " draw-signal-tile" : "") +
           '" data-action="quick-coupon" data-mid="' +
           esc(matchId) +
@@ -11705,29 +11772,35 @@ const FootyTextScale = (function () {
           (t.odds || "") +
           '" data-fair="' +
           t.fair +
+          '" data-edge="' +
+          (t.edge != null ? t.edge : "") +
+          '" data-cup="' +
+          (isCup ? "1" : "0") +
           '" title="' +
           t.shortLabel +
           " \u00b7 Model " +
           t.prob +
           "%" +
+          (t.aiProb != null ? " \u00b7 AI " + t.aiProb + "%" : "") +
           (t.odds ? " \u00b7 Market " + fracOdds : "") +
           ' (click to add/remove from Hot Picks)">' +
           '<span class="fmt-top"><span class="fmt-code">' +
           t.code +
-          "</span>" +
-          edgeHtml +
-          "</span>" +
+          '</span><span class="fmt-check" aria-hidden="true">&#10003;</span></span>' +
           '<span class="fmt-odds' +
           (t.odds ? "" : " is-empty") +
           '">' +
           esc(fracOdds) +
           "</span>" +
-          '<span class="fmt-prob-row"><span>Model <strong>' +
+          '<span class="fmt-kv"><span class="fmt-kv-label">Model</span><strong class="fmt-kv-val fmt-model-val">' +
           t.prob +
-          '%</strong></span><span class="fmt-check" aria-hidden="true">&#10003;</span></span>' +
-          '<span class="fmt-bar" aria-hidden="true"><span class="fmt-bar-fill" style="width:' +
-          barWidth +
-          '%"></span></span>' +
+          "%</strong></span>" +
+          '<span class="fmt-kv"><span class="fmt-kv-label">AI</span>' +
+          aiValHtml +
+          "</span>" +
+          '<span class="fmt-edge-slot">' +
+          edgeHtml +
+          "</span>" +
           "</button>"
         );
       })
@@ -11769,22 +11842,22 @@ const FootyTextScale = (function () {
     }
 
     var marketBlockHtml =
-      '<div class="fixture-market-block" data-fixture-id="' +
+      '<section class="fixture-market-block" data-fixture-id="' +
       esc(matchId) +
       '">' +
       '<div class="fixture-market-kicker">' +
       "<span>" +
-      (isCup ? "1X2 (90m) &amp; Cup Model" : "1X2 Market &amp; Model") +
+      (isCup ? "Match result (90m) \u00b7 Cup" : "Match result (1X2)") +
       "</span>" +
-      '<span class="fixture-market-hint">Click tile to add to Hot Picks</span>' +
+      '<span class="fixture-market-hint">Click to add to Hot Picks</span>' +
       "</div>" +
       '<div class="fixture-market-grid">' +
       marketTilesHtml +
       "</div>" +
       cupSafeguardBarHtml +
-      "</div>";
+      "</section>";
 
-    // Compact Triple Probability Meters (1H Goal + 1H O1.5 + 10+ Corners) & Secondary Markets (BTTS / O2.5)
+    // Compact 5-Column Goals & Corners KPI Strip
     var meterCellsHtml = "";
     if (htGoalPct !== null) {
       var htColor =
@@ -11807,22 +11880,15 @@ const FootyTextScale = (function () {
           ? "Self-Learning " + outrightPred.modelVersion
           : "Online Physics");
       meterCellsHtml +=
-        '<div class="fixture-meter-cell" title="' +
+        '<div class="fixture-meter-cell" style="--meter-accent:' +
+        htColor +
+        '" title="' +
         esc(ht05Title) +
         '">' +
-        '<div class="fixture-meter-top">' +
-        '<span class="fixture-meter-label">1H Goal</span>' +
-        '<span class="fixture-meter-pct" style="color:' +
-        htColor +
-        '">' +
+        '<strong class="fixture-meter-pct">' +
         htGoalPct +
-        "%</span>" +
-        "</div>" +
-        '<div class="fixture-meter-track"><div class="fixture-meter-fill" style="width:' +
-        htGoalPct +
-        "%;background:" +
-        htColor +
-        '"></div></div>' +
+        "%</strong>" +
+        '<span class="fixture-meter-label">1H goal</span>' +
         "</div>";
     }
 
@@ -11860,22 +11926,15 @@ const FootyTextScale = (function () {
         o15Parts.push("H2H: " + h2hBreakdown.join(" + "));
       }
       meterCellsHtml +=
-        '<div class="fixture-meter-cell" title="' +
+        '<div class="fixture-meter-cell" style="--meter-accent:' +
+        htO15Color +
+        '" title="' +
         esc(o15Parts.join(" \u00b7 ")) +
         '">' +
-        '<div class="fixture-meter-top">' +
+        '<strong class="fixture-meter-pct">' +
+        htO15Pct +
+        "%</strong>" +
         '<span class="fixture-meter-label">1H O1.5</span>' +
-        '<span class="fixture-meter-pct" style="color:' +
-        htO15Color +
-        '">' +
-        htO15Pct +
-        "%</span>" +
-        "</div>" +
-        '<div class="fixture-meter-track"><div class="fixture-meter-fill" style="width:' +
-        htO15Pct +
-        "%;background:" +
-        htO15Color +
-        '"></div></div>' +
         "</div>";
     }
 
@@ -11910,22 +11969,15 @@ const FootyTextScale = (function () {
           ? "Self-Learning " + outrightPred.modelVersion
           : "Dixon-Coles Physics");
       meterCellsHtml +=
-        '<div class="fixture-meter-cell" title="' +
+        '<div class="fixture-meter-cell" style="--meter-accent:' +
+        bttsColor +
+        '" title="' +
         esc(bttsTitle) +
         '">' +
-        '<div class="fixture-meter-top">' +
+        '<strong class="fixture-meter-pct">' +
+        bttsPctM +
+        "%</strong>" +
         '<span class="fixture-meter-label">BTTS</span>' +
-        '<span class="fixture-meter-pct" style="color:' +
-        bttsColor +
-        '">' +
-        bttsPctM +
-        "%</span>" +
-        "</div>" +
-        '<div class="fixture-meter-track"><div class="fixture-meter-fill" style="width:' +
-        bttsPctM +
-        "%;background:" +
-        bttsColor +
-        '"></div></div>' +
         "</div>";
     }
 
@@ -11949,22 +12001,15 @@ const FootyTextScale = (function () {
         " \u00b7 Fair O2.5: " +
         decimalToFractional(outrightPred.fairOddsO25);
       meterCellsHtml +=
-        '<div class="fixture-meter-cell" title="' +
+        '<div class="fixture-meter-cell" style="--meter-accent:' +
+        o25Color +
+        '" title="' +
         esc(o25Title) +
         '">' +
-        '<div class="fixture-meter-top">' +
+        '<strong class="fixture-meter-pct">' +
+        o25PctM +
+        "%</strong>" +
         '<span class="fixture-meter-label">Over 2.5</span>' +
-        '<span class="fixture-meter-pct" style="color:' +
-        o25Color +
-        '">' +
-        o25PctM +
-        "%</span>" +
-        "</div>" +
-        '<div class="fixture-meter-track"><div class="fixture-meter-fill" style="width:' +
-        o25PctM +
-        "%;background:" +
-        o25Color +
-        '"></div></div>' +
         "</div>";
     }
 
@@ -11989,22 +12034,15 @@ const FootyTextScale = (function () {
           ? "Self-Learning " + outrightPred.modelVersion
           : "Online Physics");
       meterCellsHtml +=
-        '<div class="fixture-meter-cell" title="' +
+        '<div class="fixture-meter-cell" style="--meter-accent:' +
+        c10Color +
+        '" title="' +
         esc(c10Title) +
         '">' +
-        '<div class="fixture-meter-top">' +
-        '<span class="fixture-meter-label">10+ Corners</span>' +
-        '<span class="fixture-meter-pct" style="color:' +
-        c10Color +
-        '">' +
+        '<strong class="fixture-meter-pct">' +
         c10Pct +
-        "%</span>" +
-        "</div>" +
-        '<div class="fixture-meter-track"><div class="fixture-meter-fill" style="width:' +
-        c10Pct +
-        "%;background:" +
-        c10Color +
-        '"></div></div>' +
+        "%</strong>" +
+        '<span class="fixture-meter-label">10+ crn</span>' +
         "</div>";
     }
 
@@ -12127,11 +12165,12 @@ const FootyTextScale = (function () {
     }
 
     var signalsStripHtml = meterCellsHtml
-      ? '<div class="fixture-signals-strip">' +
+      ? '<section class="fixture-signals-strip">' +
+        '<div class="fixture-section-kicker"><span>Model Numbers</span></div>' +
         '<div class="fixture-meters-grid">' +
         meterCellsHtml +
         "</div>" +
-        "</div>"
+        "</section>"
       : "";
 
     var secondaryOddsHtml = "";
@@ -12148,14 +12187,15 @@ const FootyTextScale = (function () {
           '<span class="fso-col" role="columnheader">Model</span>' +
           "</div>";
       secondaryOddsHtml =
-        '<div class="fixture-secondary-odds">' +
+        '<section class="fixture-secondary-odds">' +
+        '<div class="fixture-section-kicker"><span>Markets</span></div>' +
         '<div class="fixture-sec-table' +
         (hasOddsRows ? "" : " is-safe-only") +
-        '" role="table" aria-label="Secondary markets">' +
+        '" role="table" aria-label="Other markets">' +
         secHeadHtml +
         secRows.join("") +
         "</div>" +
-        "</div>";
+        "</section>";
     }
 
     var intelHtml = renderFixtureIntelHtml(fix, home, away, h2h);
@@ -12258,42 +12298,27 @@ const FootyTextScale = (function () {
       }
     }
     var venueTitle = fix.venue ? String(fix.venue).trim() : "";
-    var homeBadgesHtml = homeRankHtml + homeInjHtml;
-    var awayBadgesHtml = awayRankHtml + awayInjHtml;
-    var hasBadgesRow = Boolean(homeBadgesHtml || awayBadgesHtml);
-    var hasStatsRow = Boolean(homeStats || awayStats);
-    var metaRowClasses = "fixture-meta-row";
-    if (isCup) metaRowClasses += " is-cup";
-    if (hasBadgesRow) metaRowClasses += " has-badges";
-    if (hasBadgesRow && hasStatsRow) metaRowClasses += " has-two-rows";
-    var fixtureMetaRowHtml =
-      hasBadgesRow || hasStatsRow
-        ? '<div class="' +
-          metaRowClasses +
-          '">' +
-          (hasBadgesRow
-            ? '<div class="fixture-meta-cell is-badges home">' +
-              homeBadgesHtml +
-              "</div>"
+    var homeMetaLineHtml =
+      homeRankHtml || homeInjHtml
+        ? '<div class="fixture-team-meta">' +
+          homeRankHtml +
+          (homeRankHtml && homeInjHtml
+            ? '<span class="fixture-team-meta-sep" aria-hidden="true">\u00b7</span>'
             : "") +
-          (hasStatsRow
-            ? '<div class="fixture-meta-cell is-stats home">' +
-              homeStats +
-              "</div>"
-            : "") +
-          '<span class="fixture-meta-divider" aria-hidden="true"></span>' +
-          (hasBadgesRow
-            ? '<div class="fixture-meta-cell is-badges away">' +
-              awayBadgesHtml +
-              "</div>"
-            : "") +
-          (hasStatsRow
-            ? '<div class="fixture-meta-cell is-stats away">' +
-              awayStats +
-              "</div>"
-            : "") +
+          homeInjHtml +
           "</div>"
-        : "";
+        : '<div class="fixture-team-meta is-empty" aria-hidden="true"></div>';
+    var awayMetaLineHtml =
+      awayRankHtml || awayInjHtml
+        ? '<div class="fixture-team-meta">' +
+          awayRankHtml +
+          (awayRankHtml && awayInjHtml
+            ? '<span class="fixture-team-meta-sep" aria-hidden="true">\u00b7</span>'
+            : "") +
+          awayInjHtml +
+          "</div>"
+        : '<div class="fixture-team-meta is-empty" aria-hidden="true"></div>';
+    var hasAnyStats = Boolean(homeStats || awayStats);
 
     var leagueChipHtml =
       showLeagueBadge && fix.league
@@ -12306,12 +12331,15 @@ const FootyTextScale = (function () {
           "</span></span>"
         : "";
 
+    var hc = getTeamColor(home);
+    var ac = getTeamColor(away);
+
     return (
       '<article class="fixture-card' +
       (isCup ? " is-cup" : "") +
       (isStrongDraw ? " is-strong-draw" : "") +
       '">' +
-      '<div class="fixture-header"' +
+      '<header class="fixture-header"' +
       (venueTitle ? ' title="Venue: ' + esc(venueTitle) + '"' : "") +
       ">" +
       renderKickoffBadgeHtml(fix.date, fix.time || "TBD", {
@@ -12324,48 +12352,44 @@ const FootyTextScale = (function () {
           metaTagsHtml +
           "</div>"
         : "") +
+      "</header>" +
+      '<section class="fixture-teams" aria-label="Teams">' +
+      '<div class="fixture-team home' +
+      (hc ? " has-club-color" : "") +
+      '"' +
+      (hc ? ' style="--club-color:' + hc + '"' : "") +
+      ">" +
+      '<div class="fixture-team-row">' +
+      getTeamBadgeHtml(home, "fixture-team-badge") +
+      '<span class="fixture-team-name">' +
+      esc(home) +
+      "</span>" +
+      homeMetaLineHtml +
+      (hasAnyStats
+        ? homeStats || '<span class="fixture-stats-hint is-empty">\u2014</span>'
+        : "") +
       "</div>" +
-      '<div class="fixture-teams">' +
-      '<div class="fixture-scoreboard-row">' +
-      (() => {
-        const hc = getTeamColor(home);
-        return (
-          '<div class="fixture-team home' +
-          (hc ? " has-club-color" : "") +
-          '"' +
-          (hc ? ' style="--club-color:' + hc + '"' : "") +
-          ">" +
-          '<div class="fixture-team-row">' +
-          getTeamBadgeHtml(home, "fixture-team-badge") +
-          '<span class="fixture-team-name">' +
-          esc(home) +
-          "</span>" +
-          "</div>" +
-          "</div>"
-        );
-      })() +
+      "</div>" +
       '<div class="fixture-vs" aria-hidden="true">VS</div>' +
-      (() => {
-        const ac = getTeamColor(away);
-        return (
-          '<div class="fixture-team away' +
-          (ac ? " has-club-color" : "") +
-          '"' +
-          (ac ? ' style="--club-color:' + ac + '"' : "") +
-          ">" +
-          '<div class="fixture-team-row">' +
-          getTeamBadgeHtml(away, "fixture-team-badge") +
-          '<span class="fixture-team-name">' +
-          esc(away) +
-          "</span>" +
-          "</div>" +
-          "</div>"
-        );
-      })() +
+      '<div class="fixture-team away' +
+      (ac ? " has-club-color" : "") +
+      '"' +
+      (ac ? ' style="--club-color:' + ac + '"' : "") +
+      ">" +
+      '<div class="fixture-team-row">' +
+      getTeamBadgeHtml(away, "fixture-team-badge") +
+      '<span class="fixture-team-name">' +
+      esc(away) +
+      "</span>" +
+      awayMetaLineHtml +
+      (hasAnyStats
+        ? awayStats || '<span class="fixture-stats-hint is-empty">\u2014</span>'
+        : "") +
       "</div>" +
-      fixtureMetaRowHtml +
       "</div>" +
+      "</section>" +
       drawStripHtml +
+      modelBannerHtml +
       marketBlockHtml +
       signalsStripHtml +
       secondaryOddsHtml +
@@ -12499,14 +12523,13 @@ const FootyTextScale = (function () {
             ? " \u00b7 " + Number(apiH2H.ag).toFixed(1) + " g/m"
             : "");
 
+        var apiCount = apiH2H.n || (apiH2H.m ? apiH2H.m.length : 0);
         return (
           '<details class="fixture-intel-details h2h-details api-h2h">' +
           '<summary class="fixture-intel-summary">' +
-          '<span class="fixture-intel-title">H2H</span>' +
-          '<span class="fixture-intel-pill cyan">' +
-          (apiH2H.n || (apiH2H.m ? apiH2H.m.length : 0)) +
-          "</span>" +
-          '<span class="fixture-intel-pill api-src" title="Historical H2H from Bzzoiro Sports Data API (all venues)">API</span>' +
+          '<span class="fixture-intel-title">H2H (' +
+          apiCount +
+          ')<span class="fixture-intel-pill api-src" title="Historical H2H from Bzzoiro Sports Data API (all venues)">API</span></span>' +
           '<span class="fixture-h2h-summary-stat">' +
           esc(summaryStat) +
           "</span>" +
@@ -12528,7 +12551,8 @@ const FootyTextScale = (function () {
 
       return (
         '<div class="fixture-h2h-empty">' +
-        "<span>H2H at Home</span><span>No previous meetings in database</span>" +
+        '<span class="fixture-intel-title">H2H at home</span>' +
+        '<span class="fixture-h2h-summary-stat">No previous meetings</span>' +
         "</div>"
       );
     }
@@ -12604,10 +12628,9 @@ const FootyTextScale = (function () {
     return (
       '<details class="fixture-intel-details h2h-details">' +
       '<summary class="fixture-intel-summary">' +
-      '<span class="fixture-intel-title">H2H at Home</span>' +
-      '<span class="fixture-intel-pill cyan">' +
+      '<span class="fixture-intel-title">H2H at home (' +
       h2h.length +
-      "</span>" +
+      ")</span>" +
       '<span class="fixture-h2h-summary-stat">' +
       htHits +
       "/" +
@@ -12632,104 +12655,11 @@ const FootyTextScale = (function () {
   }
 
   function renderFixtureIntelHtml(fix, home, away, h2h) {
-    const pred = fix && fix.ai_pred ? fix.ai_pred : null;
     const funfacts =
       fix && Array.isArray(fix.funfacts) && fix.funfacts.length
         ? fix.funfacts
         : null;
     const preview = fix && fix.ai_preview ? fix.ai_preview : null;
-
-    let predHtml = "";
-    if (pred) {
-      const resCode = pred.res || "";
-      const pickText =
-        resCode === "H"
-          ? esc(home)
-          : resCode === "A"
-            ? esc(away)
-            : resCode === "D"
-              ? "Draw"
-              : "";
-      const recLabels = {
-        winner: "Winner",
-        favorite: "Favourite",
-        over_25: "Over 2.5",
-        btts: "BTTS",
-      };
-      const recBadges = Array.isArray(pred.rec)
-        ? pred.rec
-            .map(
-              (r) =>
-                '<span class="fixture-ai-rec-pill">&#9733; ' +
-                esc(recLabels[r] || r) +
-                "</span>",
-            )
-            .join("")
-        : "";
-      const xgStr =
-        pred.xhg != null && pred.xag != null
-          ? Number(pred.xhg).toFixed(2) + "–" + Number(pred.xag).toFixed(2)
-          : null;
-
-      predHtml =
-        '<div class="fixture-ai-pred">' +
-        '<div class="fixture-ai-pred-top">' +
-        '<span class="fixture-ai-label"><span class="fixture-ai-spark" aria-hidden="true">&#10022;</span> AI Pick' +
-        (pickText
-          ? ': <strong class="fixture-ai-pick">' + pickText + "</strong>"
-          : "") +
-        "</span>" +
-        (recBadges
-          ? '<div class="fixture-ai-badges">' + recBadges + "</div>"
-          : "") +
-        "</div>" +
-        '<div class="fixture-ai-metrics">' +
-        (pred.ph != null
-          ? '<span class="fixture-ai-metric' +
-            (resCode === "H" ? " lead" : "") +
-            '">1 <strong>' +
-            Math.round(pred.ph) +
-            "%</strong></span>"
-          : "") +
-        (pred.pd != null
-          ? '<span class="fixture-ai-metric' +
-            (resCode === "D" ? " lead" : "") +
-            '">X <strong>' +
-            Math.round(pred.pd) +
-            "%</strong></span>"
-          : "") +
-        (pred.pa != null
-          ? '<span class="fixture-ai-metric' +
-            (resCode === "A" ? " lead" : "") +
-            '">2 <strong>' +
-            Math.round(pred.pa) +
-            "%</strong></span>"
-          : "") +
-        (xgStr
-          ? '<span class="fixture-ai-metric xg">xG <strong>' +
-            xgStr +
-            "</strong></span>"
-          : "") +
-        (pred.o25 != null
-          ? '<span class="fixture-ai-metric">O2.5 <strong>' +
-            Math.round(pred.o25) +
-            "%</strong></span>"
-          : "") +
-        (pred.btts != null
-          ? '<span class="fixture-ai-metric">BTTS <strong>' +
-            Math.round(pred.btts) +
-            "%</strong></span>"
-          : "") +
-        "</div>" +
-        "</div>";
-    } else {
-      predHtml =
-        '<div class="fixture-ai-pred fixture-ai-pred-tbd">' +
-        '<div class="fixture-ai-pred-top">' +
-        '<span class="fixture-ai-label"><span class="fixture-ai-spark" aria-hidden="true">&#10022;</span> AI Pick: <strong class="fixture-ai-pick fixture-ai-tbd">TBD</strong></span>' +
-        "</div>" +
-        "</div>";
-    }
 
     let accordionsHtml = "";
     if (typeof h2h !== "undefined") {
@@ -12746,8 +12676,9 @@ const FootyTextScale = (function () {
         '<details class="fixture-intel-details">' +
         '<summary class="fixture-intel-summary">' +
         '<span class="fixture-intel-title">Intel</span>' +
-        '<span class="fixture-intel-pill cyan">' +
+        '<span class="fixture-h2h-summary-stat">' +
         funfacts.length +
+        (funfacts.length === 1 ? " item" : " items") +
         "</span>" +
         "</summary>" +
         '<div class="fixture-intel-body">' +
@@ -12763,10 +12694,10 @@ const FootyTextScale = (function () {
       accordionsHtml +=
         '<details class="fixture-intel-details ai-preview">' +
         '<summary class="fixture-intel-summary">' +
-        '<span class="fixture-intel-title">Match Preview</span>' +
-        (teaser
-          ? '<span class="fixture-intel-pill purple">' + esc(teaser) + "</span>"
-          : "") +
+        '<span class="fixture-intel-title">Match preview</span>' +
+        '<span class="fixture-h2h-summary-stat">' +
+        esc(teaser || "Read preview") +
+        "</span>" +
         "</summary>" +
         '<div class="fixture-intel-body ai-preview-body">' +
         formatAiPreviewHtml(preview) +
@@ -12774,14 +12705,11 @@ const FootyTextScale = (function () {
         "</details>";
     }
 
-    return (
-      '<div class="fixture-intel-wrap">' +
-      predHtml +
-      (accordionsHtml
-        ? '<div class="fixture-intel-accordions">' + accordionsHtml + "</div>"
-        : "") +
-      "</div>"
-    );
+    return accordionsHtml
+      ? '<div class="fixture-intel-wrap"><div class="fixture-intel-accordions">' +
+          accordionsHtml +
+          "</div></div>"
+      : "";
   }
   function esc(s) {
     const d = document.createElement("div");

@@ -804,7 +804,7 @@ body::before {
     min-width: 220px;
     max-height: min(380px, 60dvh);
     overflow-y: auto;
-    position-visibility: anchors-visible;
+    position-visibility: anchor-visible;
     margin-top: 6px;
     padding: 6px;
     background: #0d1322;
@@ -2442,13 +2442,13 @@ dialog::backdrop {
 
 .fixtures-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 16px;
   margin-top: var(--space-xs);
-  align-items: start;
+  align-items: stretch;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 720px) {
   .fixtures-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -2463,11 +2463,11 @@ dialog::backdrop {
     rgba(12, 17, 30, 0.99) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 14px 15px;
+  border-radius: var(--radius-lg);
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   position: relative;
   overflow: hidden;
   box-shadow:
@@ -2508,18 +2508,16 @@ dialog::backdrop {
   opacity: 1;
 }
 
-/* ── Row 1: Meta Bar (Date, Time, Round, Derby) ─────────────────── */
+/* ── Row 1: Meta Bar (Calendar Kickoff Tile + League/Round/Cup Tags) ─── */
 .fixture-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px 8px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 8px;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: max(0.7rem, var(--fs-floor));
+  font-size: max(0.72rem, var(--fs-floor));
   color: var(--text-secondary);
 }
 
@@ -2544,11 +2542,13 @@ dialog::backdrop {
 
 .fixture-meta-tags {
   display: inline-flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 5px;
   max-width: 100%;
   min-width: 0;
+  margin-inline-start: auto;
 }
 
 .fixture-tag {
@@ -2556,14 +2556,14 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
   font-size: max(0.62rem, var(--fs-floor));
   font-weight: 700;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.45px;
   text-transform: uppercase;
   color: #8f9db5;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
+  border-radius: 5px;
   padding: 2px 6px;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .fixture-tag.derby {
@@ -2572,35 +2572,32 @@ dialog::backdrop {
   border-color: rgba(255, 106, 0, 0.34);
 }
 
-/* ── Row 2: Broadcast Symmetric Scoreboard Matchup Stage ────────── */
+/* ── Row 2: Unified Symmetric Teams Stage ────────────────────────── */
 .fixture-teams {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: rgba(7, 10, 18, 0.64);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  padding: 11px 10px 10px;
-}
-
-.fixture-scoreboard-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
   align-items: start;
-  column-gap: 8px;
+  text-align: center;
+  background: rgba(7, 10, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 16px 8px;
 }
 
 .fixture-team {
   min-inline-size: 0;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   text-align: center;
+  padding: 2px 6px;
 }
 
 .fixture-team-name {
   font-family: var(--font-metrics);
   font-weight: 700;
-  font-size: clamp(0.76rem, 3.5cqi, 0.9rem);
+  font-size: clamp(0.92rem, 4.2cqi, 1.08rem);
   color: #f3f7fc;
   letter-spacing: -0.015em;
   line-height: 1.2;
@@ -2615,77 +2612,41 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   align-self: center;
-  min-inline-size: 28px;
-  padding: 3px 6px;
-  border-radius: 5px;
-  background: rgba(15, 21, 36, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-metrics);
-  font-size: max(0.56rem, var(--fs-floor));
-  font-weight: 700;
-  color: #7c8aa3;
-  letter-spacing: 1px;
+  font-size: max(0.72rem, var(--fs-floor));
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
   line-height: 1;
   flex-shrink: 0;
 }
 
-.fixture-meta-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-  align-items: center;
-  row-gap: 5px;
-  column-gap: 10px;
-  padding-block-start: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.055);
-}
-
-.fixture-meta-divider {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: stretch;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.fixture-meta-row.has-two-rows .fixture-meta-divider {
-  grid-row: 1 / span 2;
-}
-
-.fixture-meta-cell {
-  display: flex;
+.fixture-team-meta {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 4px 5px;
-  min-inline-size: 0;
+  gap: 4px;
+  min-height: 20px;
   max-inline-size: 100%;
-  text-align: center;
 }
 
-.fixture-meta-cell.home {
-  grid-column: 1;
+.fixture-team-meta.is-empty {
+  min-height: 0;
 }
 
-.fixture-meta-cell.away {
-  grid-column: 3;
-}
-
-.fixture-meta-cell.is-badges {
-  grid-row: 1;
-}
-
-.fixture-meta-cell.is-stats {
-  grid-row: 2;
-}
-
-.fixture-meta-row:not(.has-badges) .fixture-meta-cell.is-stats {
-  grid-row: 1;
+.fixture-team-meta-sep {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: max(0.68rem, var(--fs-floor));
+  line-height: 1;
 }
 
 .fixture-stats-hint {
-  font-size: max(0.67rem, var(--fs-floor));
+  font-size: max(0.7rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  color: #7c8aa3;
+  color: var(--text-muted);
   line-height: 1.25;
   white-space: nowrap;
   max-inline-size: 100%;
@@ -2694,8 +2655,12 @@ dialog::backdrop {
 }
 
 .fixture-stats-hint strong {
-  color: #b8c5db;
+  color: var(--text-secondary);
   font-weight: 700;
+}
+
+.fixture-stats-hint.is-empty {
+  opacity: 0.45;
 }
 
 .fixture-rank-pill {
@@ -2703,15 +2668,15 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: max(0.6rem, var(--fs-floor));
+  font-size: max(0.66rem, var(--fs-floor));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.2px;
-  color: #b8c5db;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 3px;
-  padding: 1px 5px;
+  letter-spacing: 0.15px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 1px 6px;
   line-height: 1.25;
   flex-shrink: 0;
 }
@@ -2737,36 +2702,105 @@ dialog::backdrop {
 .fixture-inj-tag {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: max(0.59rem, var(--fs-floor));
+  font-size: max(0.68rem, var(--fs-floor));
   font-weight: 700;
-  color: #ff7b93;
-  background: rgba(255, 45, 85, 0.1);
-  border: 1px solid rgba(255, 45, 85, 0.24);
-  border-radius: 3px;
-  padding: 1px 4px;
-  line-height: 1.2;
+  color: #ff8a9e;
+  line-height: 1.25;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   17. Fixture Card — Unified 1X2 Action Matrix, Signal Strip & H2H
-   ═══════════════════════════════════════════════════════════════════ */
-.fixture-market-block {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.fixture-market-kicker {
+/* ── Row 3: Hero Model Pick Banner ───────────────────────────────── */
+.fixture-model-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(116, 42, 218, 0.94) 0%,
+    rgba(80, 26, 174, 0.96) 100%
+  );
+  border: 1px solid rgba(176, 38, 255, 0.44);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 18px rgba(102, 34, 204, 0.26);
+}
+
+.fmb-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.fmb-kicker {
   font-family: var(--font-metrics);
-  font-size: max(0.56rem, var(--fs-floor));
+  font-size: max(0.68rem, var(--fs-floor));
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.2;
+}
+
+.fmb-pick {
+  font-family: var(--font-metrics);
+  font-size: clamp(1rem, 4.4cqi, 1.15rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fmb-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: max(0.73rem, var(--fs-floor));
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+  flex-shrink: 0;
+}
+
+.fmb-stat-line {
+  white-space: nowrap;
+}
+
+.fmb-stat-line strong {
+  color: #ffffff;
   font-weight: 700;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   17. Fixture Card — 1X2 Action Matrix, 5-Col Strip & Other Markets
+   ═══════════════════════════════════════════════════════════════════ */
+.fixture-market-block,
+.fixture-signals-strip,
+.fixture-secondary-odds {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fixture-market-kicker,
+.fixture-section-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-metrics);
+  font-size: max(0.74rem, var(--fs-floor));
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--text-muted);
 }
 
@@ -2774,15 +2808,14 @@ dialog::backdrop {
   font-family: var(--font-body);
   font-size: max(0.66rem, var(--fs-floor));
   font-weight: 500;
-  letter-spacing: 0.1px;
-  text-transform: none;
   color: var(--text-muted);
+  opacity: 0.85;
 }
 
 .fixture-market-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
 }
 
 .fixture-market-tile {
@@ -2790,11 +2823,11 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 3px;
-  padding: 8px 9px 7px;
-  background: rgba(7, 10, 18, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  gap: 6px;
+  padding: 10px;
+  background: rgba(7, 10, 18, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
   cursor: pointer;
   text-align: left;
   color: var(--text-primary);
@@ -2807,8 +2840,8 @@ dialog::backdrop {
 }
 
 .fixture-market-tile:hover {
-  background: rgba(16, 24, 42, 0.95);
-  border-color: rgba(0, 180, 255, 0.45);
+  background: rgba(16, 24, 42, 0.92);
+  border-color: rgba(0, 180, 255, 0.48);
   transform: translateY(-1px);
 }
 
@@ -2818,12 +2851,16 @@ dialog::backdrop {
 }
 
 .fixture-market-tile.model-lead {
-  border-color: rgba(0, 240, 255, 0.2);
+  border-color: rgba(0, 240, 255, 0.4);
   background: linear-gradient(
     180deg,
-    rgba(0, 240, 255, 0.06) 0%,
-    rgba(7, 10, 18, 0.78) 100%
+    rgba(0, 240, 255, 0.07) 0%,
+    rgba(7, 10, 18, 0.64) 100%
   );
+}
+
+.fixture-market-tile.has-edge:not(.active) {
+  border-color: rgba(57, 255, 20, 0.5);
 }
 
 .fixture-market-tile.active {
@@ -2831,51 +2868,37 @@ dialog::backdrop {
   border-color: var(--neon-blue);
   box-shadow:
     inset 0 1px 0 rgba(0, 240, 255, 0.25),
-    0 0 0 1px rgba(0, 180, 255, 0.25);
+    0 0 0 1px rgba(0, 180, 255, 0.3);
 }
 
 .fmt-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2px 4px;
+  gap: 4px;
 }
 
 .fmt-code {
-  font-family: var(--font-metrics);
-  font-size: max(0.6rem, var(--fs-floor));
-  font-weight: 700;
-  letter-spacing: 0.55px;
-  color: #8493ad;
+  font-family: var(--font-body);
+  font-size: max(0.75rem, var(--fs-floor));
+  font-weight: 500;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
 .fixture-market-tile.active .fmt-code {
   color: var(--neon-cyan);
-}
-
-.fmt-edge {
-  font-family: var(--font-mono);
-  font-size: max(0.58rem, var(--fs-floor));
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #52ff88;
-  background: rgba(57, 255, 20, 0.1);
-  border: 1px solid rgba(57, 255, 20, 0.25);
-  border-radius: 3px;
-  padding: 0 3px;
-  line-height: 1.25;
-  white-space: nowrap;
+  font-weight: 600;
 }
 
 .fmt-odds {
   font-family: var(--font-mono);
-  font-size: 0.94rem;
+  font-size: clamp(0.96rem, 4.2cqi, 1.12rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #f6e076;
+  color: #f3f7fc;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .fmt-odds.is-empty {
@@ -2883,28 +2906,60 @@ dialog::backdrop {
   font-weight: 500;
 }
 
-.fmt-prob-row {
+.fmt-kv {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
+  gap: 4px;
   font-family: var(--font-mono);
-  font-size: max(0.65rem, var(--fs-floor));
+  font-size: max(0.72rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
-  color: #8d9cb5;
-  margin-top: 1px;
+  line-height: 1.2;
 }
 
-.fixture-market-tile.model-lead .fmt-prob-row strong {
+.fmt-kv-label {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.fmt-kv-val {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.fmt-kv-val.is-muted {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.fixture-market-tile.model-lead .fmt-model-val {
   color: var(--neon-cyan);
 }
 
-.fixture-market-tile.active .fmt-prob-row strong {
-  color: #e8f8ff;
+.fixture-market-tile.active .fmt-model-val {
+  color: #ffffff;
+}
+
+.fmt-edge-slot {
+  min-height: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.fmt-edge {
+  font-family: var(--font-mono);
+  font-size: max(0.68rem, var(--fs-floor));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--neon-green);
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .fmt-check {
   display: none;
-  font-size: max(0.66rem, var(--fs-floor));
+  font-size: max(0.72rem, var(--fs-floor));
   font-weight: 700;
   color: var(--neon-cyan);
 }
@@ -2913,131 +2968,70 @@ dialog::backdrop {
   display: inline;
 }
 
-.fmt-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.fmt-bar-fill {
-  height: 100%;
-  background: rgba(148, 163, 184, 0.45);
-  transition: width 0.4s var(--ease-out);
-}
-
-.fixture-market-tile.model-lead .fmt-bar-fill {
-  background: var(--neon-cyan);
-}
-
-.fixture-market-tile.active .fmt-bar-fill {
-  background: var(--neon-blue);
-}
-
-/* ── Compact Triple Signal Row + Secondary Fractional Markets ────── */
-.fixture-signals-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
+/* ── Compact 5-Column Goals & Corners KPI Strip ──────────────────── */
 .fixture-meters-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.fixture-meters-grid > .fixture-meter-cell:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
 }
 
 .fixture-meter-cell {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  background: rgba(7, 10, 18, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 5px;
-  padding: 7px 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: rgba(7, 10, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 3px solid var(--meter-accent, var(--neon-cyan));
+  border-radius: 10px;
+  padding: 9px 3px 7px;
   min-inline-size: 0;
-}
-
-.fixture-meter-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px;
-  min-inline-size: 0;
-}
-
-.fixture-meter-label {
-  font-family: var(--font-metrics);
-  font-size: max(0.54rem, var(--fs-floor));
-  font-weight: 700;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  color: #8493ad;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .fixture-meter-pct {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: clamp(0.84rem, 3.8cqi, 1rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
-  flex-shrink: 0;
+  color: #f3f7fc;
+  line-height: 1.1;
 }
 
-.fixture-meter-track {
-  height: 3px;
-  background: rgba(255, 255, 255, 0.07);
-  border-radius: 99px;
+.fixture-meter-label {
+  font-family: var(--font-body);
+  font-size: max(0.66rem, var(--fs-floor));
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.15;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
 }
 
-.fixture-meter-fill {
-  height: 100%;
-  border-radius: 99px;
-  transition: width 0.5s var(--ease-out);
-}
-
-/* ── Secondary Markets & Edge Section (Tabular) ────────────────── */
-.fixture-secondary-odds {
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
+/* ── Other Markets Section (Flat Hairline Table) ─────────────────── */
 .fixture-sec-table {
   display: flex;
   flex-direction: column;
-  background: rgba(7, 10, 18, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 6px;
-  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
 
 .fixture-sec-row {
   display: grid;
-  grid-template-columns: minmax(70px, 1.15fr) minmax(0, 1fr) minmax(0, 1fr) minmax(62px, 0.95fr);
+  grid-template-columns: minmax(68px, 1fr) minmax(54px, 0.82fr) minmax(54px, 0.82fr) minmax(58px, 0.85fr);
   align-items: center;
   gap: 6px;
-  padding: 6px 9px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-mono);
-  font-size: max(0.68rem, var(--fs-floor));
+  font-size: max(0.75rem, var(--fs-floor));
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
-}
-
-.fixture-sec-row:last-child {
-  border-bottom: 0;
 }
 
 .fixture-sec-table.is-safe-only .fixture-sec-row {
@@ -3045,21 +3039,19 @@ dialog::backdrop {
 }
 
 .fixture-sec-row.is-head {
-  background: rgba(255, 255, 255, 0.025);
-  padding: 5px 9px;
-  font-family: var(--font-metrics);
-  font-size: max(0.54rem, var(--fs-floor));
-  font-weight: 700;
-  letter-spacing: 0.65px;
-  text-transform: uppercase;
-  color: #8493ad;
+  background: transparent;
+  padding: 4px 0 8px;
+  font-family: var(--font-body);
+  font-size: max(0.72rem, var(--fs-floor));
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .fixture-sec-row .fso-market {
   text-align: left;
-  color: #8694ae;
+  color: var(--text-primary);
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3067,9 +3059,9 @@ dialog::backdrop {
 }
 
 .fixture-sec-row.is-head .fso-market {
-  font-family: var(--font-metrics);
-  font-weight: 700;
-  color: #8493ad;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .fixture-sec-row .fso-col {
@@ -3079,15 +3071,16 @@ dialog::backdrop {
 
 .fixture-sec-row .fso-val {
   text-align: right;
-  color: #e6eef9;
-  font-weight: 700;
+  color: var(--text-primary);
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .fixture-sec-row .fso-dash {
   text-align: right;
-  color: #5c6b84;
-  font-weight: 500;
+  color: var(--text-muted);
+  opacity: 0.7;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -3101,30 +3094,14 @@ dialog::backdrop {
 .fixture-sec-edge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 5px;
-  border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: max(0.6rem, var(--fs-floor));
+  font-size: max(0.73rem, var(--fs-floor));
   font-weight: 700;
-  letter-spacing: 0.2px;
   white-space: nowrap;
   color: var(--neon-green);
-  background: rgba(57, 255, 20, 0.12);
-  border: 1px solid rgba(57, 255, 20, 0.32);
 }
 
 /* ── H2H Table (inside collapsible drawer) ──────────────────────── */
-.fixture-h2h-summary-stat {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: max(0.62rem, var(--fs-floor));
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.2px;
-  text-transform: none;
-  color: #7e8da6;
-}
-
 .fixture-h2h-table-wrap {
   overflow-x: auto;
   margin-top: 6px;
@@ -3236,28 +3213,30 @@ dialog::backdrop {
 }
 
 .fixture-h2h-empty {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: max(0.66rem, var(--fs-floor));
+  font-family: var(--font-body);
+  font-size: max(0.78rem, var(--fs-floor));
   color: var(--text-muted);
-  padding: 5px 9px;
-  border: 1px dashed rgba(255, 255, 255, 0.07);
-  border-radius: 5px;
-  background: rgba(7, 10, 18, 0.4);
-  display: flex;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
 }
 
 /* Container-query adaptive card typography & density */
 @container fixture-card (max-width: 350px) {
   .fixture-teams {
-    padding: 9px 8px;
-    gap: 7px;
+    padding: 12px 6px;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
   }
 
-  .fixture-scoreboard-row {
-    column-gap: 6px;
+  .fixture-team {
+    padding: 2px 4px;
   }
 
   .fixture-team-row {
@@ -3265,114 +3244,120 @@ dialog::backdrop {
   }
 
   .fixture-team-name {
-    font-size: clamp(0.74rem, 3.6cqi, 0.84rem);
+    font-size: clamp(0.84rem, 4cqi, 0.98rem);
   }
 
   .fixture-vs {
-    min-inline-size: 26px;
-    padding: 3px 5px;
-    font-size: max(0.54rem, var(--fs-floor));
-  }
-
-  .fixture-meta-row {
-    column-gap: 8px;
-    padding-block-start: 7px;
+    font-size: max(0.64rem, var(--fs-floor));
   }
 
   .fixture-team-badge,
   .fixture-team-crest,
   .fixture-team-badge-fallback,
-  .fixture-team-crest-fallback {
-    width: 26px;
-    height: 26px;
-    font-size: 10px;
+  .fixture-team-crest-fallback,
+  .fixture-card .fixture-team.has-club-color .fixture-team-badge {
+    width: 40px;
+    height: 40px;
+    inline-size: 40px;
+    block-size: 40px;
+    font-size: 13px;
+  }
+
+  .fixture-model-banner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .fmb-pick {
+    font-size: 0.96rem;
+  }
+
+  .fmb-right {
+    font-size: max(0.68rem, var(--fs-floor));
+  }
+
+  .fixture-market-grid {
+    gap: 6px;
   }
 
   .fixture-market-tile {
-    padding: 7px 6px 6px;
+    padding: 8px 7px;
+    gap: 5px;
+    border-radius: 12px;
   }
 
   .fmt-odds {
-    font-size: 0.86rem;
+    font-size: 0.92rem;
+  }
+
+  .fmt-kv {
+    font-size: max(0.66rem, var(--fs-floor));
   }
 
   .fixture-meters-grid {
-    gap: 5px;
+    gap: 4px;
   }
 
   .fixture-meter-cell {
-    padding: 6px 6px;
-  }
-
-  .fixture-meter-label {
-    font-size: max(0.49rem, var(--fs-floor));
-    letter-spacing: 0.35px;
+    padding: 8px 2px 6px;
+    border-radius: 9px;
   }
 
   .fixture-meter-pct {
-    font-size: 0.76rem;
+    font-size: 0.84rem;
+  }
+
+  .fixture-meter-label {
+    font-size: 0.625rem;
   }
 
   .fixture-sec-row {
-    grid-template-columns: minmax(60px, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(56px, 0.9fr);
+    grid-template-columns: minmax(60px, 1fr) minmax(48px, 0.8fr) minmax(48px, 0.8fr) minmax(54px, 0.85fr);
     gap: 4px;
-    padding: 5px 7px;
-    font-size: max(0.64rem, var(--fs-floor));
+    padding: 7px 0;
+    font-size: max(0.68rem, var(--fs-floor));
   }
 
   .fixture-sec-row.is-head {
-    padding: 4px 7px;
-    font-size: max(0.49rem, var(--fs-floor));
-    letter-spacing: 0.35px;
+    padding: 4px 0 7px;
+    font-size: max(0.65rem, var(--fs-floor));
   }
 
   .fixture-sec-edge {
-    padding: 1px 4px;
-    font-size: max(0.56rem, var(--fs-floor));
+    font-size: max(0.66rem, var(--fs-floor));
   }
 }
 
 /* Safe media-query fallback for narrow screens */
 @media (max-width: 420px) {
   .fixture-card {
-    padding: 12px;
-    gap: 10px;
+    padding: 14px;
+    gap: 14px;
   }
 
   .fixture-teams {
-    padding: 9px 8px;
-    gap: 7px;
-  }
-
-  .fixture-scoreboard-row {
-    column-gap: 6px;
-  }
-
-  .fixture-team-name {
-    font-size: clamp(0.74rem, 3.6cqi, 0.84rem);
-  }
-
-  .fixture-vs {
-    min-inline-size: 26px;
-    padding: 3px 5px;
-    font-size: max(0.54rem, var(--fs-floor));
+    padding: 12px 6px;
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
   }
 
   .fixture-market-hint {
     display: none;
   }
 
-  .fixture-sec-row {
-    grid-template-columns: minmax(58px, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(54px, 0.9fr);
+  .fixture-meters-grid {
     gap: 4px;
-    padding: 5px 7px;
-    font-size: max(0.64rem, var(--fs-floor));
+  }
+
+  .fixture-sec-row {
+    grid-template-columns: minmax(58px, 1fr) minmax(48px, 0.8fr) minmax(48px, 0.8fr) minmax(52px, 0.85fr);
+    gap: 4px;
+    padding: 7px 0;
+    font-size: max(0.68rem, var(--fs-floor));
   }
 
   .fixture-sec-row.is-head {
-    padding: 4px 7px;
-    font-size: max(0.49rem, var(--fs-floor));
-    letter-spacing: 0.35px;
+    padding: 4px 0 7px;
+    font-size: max(0.65rem, var(--fs-floor));
   }
 }
 
@@ -4406,175 +4391,57 @@ dialog::backdrop {
   color: var(--neon-blue);
 }
 
-/* ── Fixture API Match Intel: Model Pick Strip & Unified Disclosures ─── */
+/* ── Fixture Footer Disclosures (H2H / Intel / Match Preview) ──────── */
 .fixture-intel-wrap {
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin-top: auto;
+  padding-top: 0;
+  border-top: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-}
-
-.fixture-ai-pred {
-  background: rgba(11, 16, 28, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 2px solid var(--neon-purple);
-  border-radius: 5px;
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.fixture-ai-pred-tbd {
-  background: rgba(9, 13, 24, 0.55);
-  border: 1px dashed rgba(255, 255, 255, 0.1);
-  border-left: 2px dashed rgba(176, 38, 255, 0.35);
-}
-
-.fixture-ai-pred-tbd .fixture-ai-label {
-  color: var(--text-muted);
-}
-
-.fixture-ai-pred-tbd .fixture-ai-spark {
-  opacity: 0.45;
-  text-shadow: none;
-}
-
-.fixture-ai-tbd {
-  color: #8b99b3;
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.9px;
-}
-
-.fixture-ai-pred-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.fixture-ai-label {
-  font-family: var(--font-metrics);
-  font-size: max(0.6rem, var(--fs-floor));
-  font-weight: 700;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-  color: #d6a4ff;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.fixture-ai-spark {
-  color: var(--neon-purple);
-  font-size: max(0.74rem, var(--fs-floor));
-}
-
-.fixture-ai-pick {
-  color: #f3f7fc;
-  font-family: var(--font-metrics);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1px;
-  text-transform: none;
-}
-
-.fixture-ai-badges {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.fixture-ai-rec-pill {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: max(0.6rem, var(--fs-floor));
-  font-weight: 700;
-  color: #52ff88;
-  background: rgba(57, 255, 20, 0.08);
-  border: 1px solid rgba(57, 255, 20, 0.26);
-  border-radius: 4px;
-  padding: 2px 6px;
-  line-height: 1.2;
-}
-
-.fixture-ai-metrics {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.fixture-ai-metric {
-  font-family: var(--font-mono);
-  font-size: max(0.65rem, var(--fs-floor));
-  color: #8493ad;
-  background: rgba(6, 8, 13, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 4px;
-  padding: 2px 6px;
-  font-variant-numeric: tabular-nums;
-}
-
-.fixture-ai-metric strong {
-  color: #edf2fa;
-  font-weight: 700;
-}
-
-.fixture-ai-metric.lead {
-  border-color: rgba(176, 38, 255, 0.42);
-  background: rgba(176, 38, 255, 0.13);
-}
-
-.fixture-ai-metric.lead strong {
-  color: #e4c2ff;
-}
-
-.fixture-ai-metric.xg strong {
-  color: var(--neon-cyan);
+  gap: 0;
 }
 
 /* Native Animated Disclosure Panels (<details> / ::details-content) */
 .fixture-intel-accordions {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .fixture-intel-details {
-  background: rgba(8, 12, 22, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 5px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
   transition: border-color 0.2s ease;
 }
 
 .fixture-intel-details[open] {
-  border-color: rgba(0, 240, 255, 0.24);
+  border-bottom-color: rgba(0, 240, 255, 0.28);
 }
 
 .fixture-intel-details.ai-preview[open] {
-  border-color: rgba(176, 38, 255, 0.32);
+  border-bottom-color: rgba(176, 38, 255, 0.36);
 }
 
 .fixture-intel-summary {
   list-style: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 14px;
   align-items: center;
-  gap: 6px;
-  padding: 6px 9px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 0;
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
-  color: #8c9bb5;
-  font-family: var(--font-metrics);
-  font-size: max(0.59rem, var(--fs-floor));
-  font-weight: 700;
-  letter-spacing: 0.85px;
-  text-transform: uppercase;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: max(0.8rem, var(--fs-floor));
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
   transition: color 0.18s ease;
 }
 
@@ -4583,21 +4450,22 @@ dialog::backdrop {
 }
 
 .fixture-intel-summary:hover {
-  color: var(--text-primary);
+  color: var(--neon-cyan);
 }
 
 .fixture-intel-summary:focus-visible {
   outline: 2px solid var(--neon-cyan);
   outline-offset: -2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-.fixture-intel-summary::before {
+.fixture-intel-summary::after {
   content: "";
-  inline-size: 0.85em;
-  block-size: 0.85em;
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  justify-self: end;
   flex-shrink: 0;
-  background-color: currentColor;
+  background-color: var(--text-muted);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E")
     no-repeat center / contain;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E")
@@ -4606,15 +4474,36 @@ dialog::backdrop {
 }
 
 .fixture-intel-details[open] > .fixture-intel-summary {
-  color: var(--text-primary);
+  color: var(--neon-cyan);
 }
 
-.fixture-intel-details[open] > .fixture-intel-summary::before {
+.fixture-intel-details[open] > .fixture-intel-summary::after {
   rotate: 0deg;
+  background-color: var(--neon-cyan);
 }
 
 .fixture-intel-title {
-  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.fixture-h2h-summary-stat {
+  margin-left: 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: max(0.74rem, var(--fs-floor));
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
 }
 
 .fixture-intel-pill {
@@ -4692,7 +4581,7 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fixture-intel-summary::before,
+  .fixture-intel-summary::after,
   .coupon-reason-summary::before {
     transition: rotate 0.2s ease;
   }
@@ -4707,8 +4596,8 @@ dialog::backdrop {
 }
 
 .fixture-intel-body {
-  padding: 2px 10px 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2px 2px 12px;
+  border-top: 0;
 }
 
 .fixture-funfacts-list {
@@ -7210,20 +7099,20 @@ dialog::backdrop {
 .fixture-team-badge,
 .fixture-team-crest {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 46px;
+  height: 46px;
   aspect-ratio: 1 / 1;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
 }
 
 .fixture-team-badge-fallback,
 .fixture-team-crest-fallback {
-  width: 30px;
-  height: 30px;
+  width: 46px;
+  height: 46px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 /* 3. Coupon Cards & Bet Builder */
@@ -7590,31 +7479,39 @@ dialog::backdrop {
 }
 
 .results-pulse-dot {
+  position: relative;
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--neon-cyan);
   box-shadow: 0 0 10px var(--neon-cyan);
+  flex-shrink: 0;
+}
+
+.results-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow:
+    0 0 12px var(--neon-cyan),
+    0 0 22px color-mix(in srgb, var(--neon-cyan) 55%, transparent);
+  pointer-events: none;
   -webkit-animation: neonPulse 2s infinite ease-in-out;
   animation: neonPulse 2s infinite ease-in-out;
-  flex-shrink: 0;
+  will-change: transform, opacity;
 }
 
 @keyframes neonPulse {
   0%,
   100% {
     transform: scale(1);
-    opacity: 1;
-    box-shadow:
-      0 0 8px var(--neon-cyan),
-      0 0 16px rgba(0, 240, 255, 0.4);
+    opacity: 0.25;
   }
   50% {
-    transform: scale(1.18);
-    opacity: 0.6;
-    box-shadow:
-      0 0 14px var(--neon-cyan),
-      0 0 26px rgba(0, 240, 255, 0.8);
+    transform: scale(1.65);
+    opacity: 0.75;
   }
 }
 
@@ -10772,7 +10669,7 @@ dialog::backdrop {
     max-inline-size: min(calc(100dvw - 24px), 420px);
     max-block-size: min(65dvh, 430px);
     overflow-y: auto;
-    position-visibility: anchors-visible;
+    position-visibility: anchor-visible;
     scrollbar-width: thin;
     box-shadow:
       0 18px 42px rgba(0, 0, 0, 0.56),
@@ -11553,9 +11450,9 @@ dialog::backdrop {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 10px;
-  margin-top: 8px;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
+  margin-top: 4px;
+  padding: 8px 11px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.025);
   font-family: var(--font-mono);
@@ -12548,24 +12445,37 @@ dialog::backdrop {
   opacity: 0.9;
 }
 
-/* Jump-to-team highlight pulse */
+/* Jump-to-team highlight pulse (GPU-composited pseudo-element halo) */
 @keyframes standoutJumpPulse {
   0% {
-    box-shadow: 0 0 0 0 var(--mode-accent-border);
+    opacity: 0;
+    transform: scale(0.992);
   }
   35% {
-    box-shadow:
-      0 0 0 4px var(--mode-accent-border),
-      0 0 24px var(--mode-accent-glow);
+    opacity: 1;
+    transform: scale(1);
   }
   100% {
-    box-shadow: 0 0 0 0 transparent;
+    opacity: 0;
+    transform: scale(1.006);
   }
 }
 
 .analytics-team-card.standout-jump-flash {
   border-color: var(--mode-accent) !important;
-  animation: standoutJumpPulse 1.4s var(--ease-out);
+}
+
+.analytics-team-card.standout-jump-flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 4px var(--mode-accent-border),
+    0 0 24px var(--mode-accent-glow);
+  animation: standoutJumpPulse 1.4s var(--ease-out) both;
+  will-change: transform, opacity;
 }
 
 @container (inline-size < 340px) {
@@ -13090,9 +13000,9 @@ dialog::backdrop {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 10px;
-  margin-top: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
+  margin-top: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
   background: linear-gradient(
     90deg,
     rgba(245, 158, 11, 0.14) 0%,
@@ -14629,11 +14539,26 @@ dialog::backdrop {
 
   :root[data-text-scale="xl"] .fixtures-grid,
   :root[data-text-scale="xxl"] .fixtures-grid,
-  :root[data-text-scale="xl"] .fixture-meters-grid,
-  :root[data-text-scale="xxl"] .fixture-meters-grid,
   :root[data-text-scale="xl"] .fixture-market-grid,
   :root[data-text-scale="xxl"] .fixture-market-grid {
     grid-template-columns: 1fr;
+  }
+
+  :root[data-text-scale="xl"] .fixture-meters-grid,
+  :root[data-text-scale="xxl"] .fixture-meters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-text-scale="xl"] .fixture-model-banner,
+  :root[data-text-scale="xxl"] .fixture-model-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  :root[data-text-scale="xl"] .fmb-right,
+  :root[data-text-scale="xxl"] .fmb-right {
+    align-items: flex-start;
+    text-align: left;
   }
 
   :root[data-text-scale="xl"] .stat-kpi-label,
@@ -14887,29 +14812,17 @@ html[data-theme="light"],
   box-shadow: none;
 }
 
-:root[data-theme="light"] .fixture-header,
-:root[data-theme="light"] .fixture-meta-row,
-:root[data-theme="light"] .fixture-signals-strip,
-:root[data-theme="light"] .fixture-secondary-odds,
-:root[data-theme="light"] .fixture-intel-wrap,
-:root[data-theme="light"] .fixture-intel-body {
-  border-color: #e7e3d8;
-}
-
-:root[data-theme="light"] .fixture-meta-divider {
-  background: #e7e3d8;
-}
-
 :root[data-theme="light"] .fixture-date-chip,
 :root[data-theme="light"] .fixture-stats-hint,
 :root[data-theme="light"] .fixture-market-kicker,
+:root[data-theme="light"] .fixture-section-kicker,
 :root[data-theme="light"] .fmt-code,
-:root[data-theme="light"] .fmt-prob-row,
+:root[data-theme="light"] .fmt-kv-label,
 :root[data-theme="light"] .fixture-meter-label,
 :root[data-theme="light"] .fixture-h2h-summary-stat,
 :root[data-theme="light"] .h2h-date,
 :root[data-theme="light"] .h2h-ht {
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 :root[data-theme="light"] .fixture-tag {
@@ -14933,20 +14846,20 @@ html[data-theme="light"],
 :root[data-theme="light"] .fixture-team-name,
 :root[data-theme="light"] .fixture-stats-hint strong,
 :root[data-theme="light"] .fmt-odds,
+:root[data-theme="light"] .fmt-kv-val,
+:root[data-theme="light"] .fixture-meter-pct,
+:root[data-theme="light"] .fixture-sec-row .fso-market,
 :root[data-theme="light"] .fixture-sec-row .fso-val,
 :root[data-theme="light"] .h2h-score {
   color: var(--text-primary);
 }
 
 :root[data-theme="light"] .fixture-vs {
-  background: #fbfaf7;
-  border-color: #d8d4c8;
-  color: var(--text-secondary);
-  box-shadow: none;
+  color: var(--text-muted);
 }
 
 :root[data-theme="light"] .fixture-rank-pill {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   background: #fbfaf7;
   border-color: #d8d4c8;
 }
@@ -14971,8 +14884,23 @@ html[data-theme="light"],
 
 :root[data-theme="light"] .fixture-inj-tag {
   color: #991b14;
-  background: #f8e6e4;
-  border-color: rgba(180, 35, 27, 0.24);
+}
+
+:root[data-theme="light"] .fixture-model-banner {
+  background: #5b45c2;
+  border-color: #4b36ab;
+  color: #fbfaf7;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .fmb-kicker,
+:root[data-theme="light"] .fmb-right {
+  color: rgba(251, 250, 247, 0.84);
+}
+
+:root[data-theme="light"] .fmb-pick,
+:root[data-theme="light"] .fmb-stat-line strong {
+  color: #ffffff;
 }
 
 :root[data-theme="light"] .fixture-market-tile {
@@ -14988,9 +14916,17 @@ html[data-theme="light"],
 }
 
 :root[data-theme="light"] .fixture-market-tile.model-lead {
-  background: #f2f0ea;
-  border-color: #a6a294;
+  background: #f7f6f1;
+  border-color: #0f766e;
   box-shadow: none;
+}
+
+:root[data-theme="light"] .fixture-market-tile.model-lead .fmt-model-val {
+  color: #0f766e;
+}
+
+:root[data-theme="light"] .fixture-market-tile.has-edge:not(.active) {
+  border-color: #1d7a3a;
 }
 
 :root[data-theme="light"] .fixture-market-tile.active {
@@ -14999,82 +14935,61 @@ html[data-theme="light"],
   box-shadow: inset 0 0 0 1px #2148c0;
 }
 
-:root[data-theme="light"] .fixture-market-tile.active .fmt-prob-row strong {
-  color: var(--neon-blue);
+:root[data-theme="light"] .fixture-market-tile.active .fmt-code,
+:root[data-theme="light"] .fixture-market-tile.active .fmt-model-val,
+:root[data-theme="light"] .fixture-market-tile.active .fmt-check {
+  color: #2148c0;
 }
 
-:root[data-theme="light"] .fmt-bar,
-:root[data-theme="light"] .fixture-meter-track {
-  background: #e7e3d8;
+:root[data-theme="light"] .fmt-edge,
+:root[data-theme="light"] .fixture-sec-edge {
+  color: #1d7a3a;
 }
 
 :root[data-theme="light"] .fixture-meter-cell {
   background: #f2f0ea;
   border-color: #e7e3d8;
-}
-
-:root[data-theme="light"] .fixture-sec-table {
-  background: #f2f0ea;
-  border-color: #e7e3d8;
+  border-bottom-color: var(--meter-accent, #0f766e);
 }
 
 :root[data-theme="light"] .fixture-sec-row {
   border-color: #e7e3d8;
 }
 
-:root[data-theme="light"] .fixture-sec-row.is-head {
-  background: rgba(20, 19, 15, 0.035);
-  color: var(--text-secondary);
-}
-
-:root[data-theme="light"] .fixture-sec-row .fso-market,
+:root[data-theme="light"] .fixture-sec-row.is-head,
 :root[data-theme="light"] .fixture-sec-row.is-head .fso-market {
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 :root[data-theme="light"] .fixture-sec-row .fso-dash {
   color: var(--text-muted);
 }
 
-:root[data-theme="light"] .fixture-ai-pred {
-  background: #ece9f8;
-  border-color: rgba(91, 69, 194, 0.2);
-}
-
-:root[data-theme="light"] .fixture-ai-pred-tbd {
-  background: #f2f0ea;
+:root[data-theme="light"] .fixture-intel-accordions,
+:root[data-theme="light"] .fixture-intel-details,
+:root[data-theme="light"] .fixture-h2h-empty {
   border-color: #e7e3d8;
 }
 
-:root[data-theme="light"] .fixture-ai-label,
-:root[data-theme="light"] .fixture-ai-pred-tbd .fixture-ai-label,
-:root[data-theme="light"] .fixture-ai-tbd {
-  color: var(--text-secondary);
+:root[data-theme="light"] .fixture-intel-details[open] {
+  border-bottom-color: #0f766e;
 }
 
-:root[data-theme="light"] .fixture-ai-pick,
-:root[data-theme="light"] .fixture-ai-metric strong,
-:root[data-theme="light"] .fixture-ai-metric.lead strong {
-  color: var(--text-primary);
-}
-
-:root[data-theme="light"] .fixture-ai-metric.lead strong {
-  color: var(--neon-purple);
-}
-
-:root[data-theme="light"] .fixture-ai-metric {
-  background: #fbfaf7;
-  border-color: #d8d4c8;
-  color: var(--text-secondary);
-}
-
-:root[data-theme="light"] .fixture-intel-details {
-  background: #f2f0ea;
-  border-color: #e7e3d8;
+:root[data-theme="light"] .fixture-intel-details.ai-preview[open] {
+  border-bottom-color: #5b45c2;
 }
 
 :root[data-theme="light"] .fixture-intel-summary {
   color: var(--text-primary);
+}
+
+:root[data-theme="light"] .fixture-intel-summary:hover,
+:root[data-theme="light"] .fixture-intel-details[open] > .fixture-intel-summary {
+  color: #0f766e;
+}
+
+:root[data-theme="light"] .fixture-intel-details[open] > .fixture-intel-summary::after {
+  background-color: #0f766e;
 }
 
 :root[data-theme="light"] .fixture-intel-pill.purple {
@@ -15104,11 +15019,15 @@ html[data-theme="light"],
 
 :root[data-theme="light"] .h2h-ht-nil,
 :root[data-theme="light"] .h2h-c10-sub,
-:root[data-theme="light"] .h2h-venue-pill.is-away,
-:root[data-theme="light"] .fixture-h2h-empty {
+:root[data-theme="light"] .h2h-venue-pill.is-away {
   background: #f2f0ea;
   border-color: #d8d4c8;
   color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .fixture-h2h-empty {
+  background: transparent;
+  color: var(--text-muted);
 }
 
 /* 24.4 Cup Fixtures — Subnav, Tier Pills, Safeguard & Completed Table */
@@ -18465,7 +18384,20 @@ html[data-theme="light"],
   border-radius: 2px 0 0 2px;
 }
 
-.fixture-team.has-club-color .fixture-team-badge,
+.fixture-team.has-club-color .fixture-team-badge {
+  width: 48px;
+  height: 48px;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--club-color) 15%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--club-color) 32%, transparent),
+    0 0 11px color-mix(in srgb, var(--club-color) 28%, transparent);
+  filter: none;
+}
+
 .result-team.has-club-color .result-team-logo,
 .spc-team.has-club-color .spc-team-crest {
   width: 36px;
@@ -18478,6 +18410,7 @@ html[data-theme="light"],
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--club-color) 32%, transparent),
     0 0 11px color-mix(in srgb, var(--club-color) 28%, transparent);
+  filter: none;
 }
 
 .analytics-team-card.has-club-color .atc-crest {
@@ -18489,6 +18422,7 @@ html[data-theme="light"],
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--club-color) 32%, transparent),
     0 0 10px color-mix(in srgb, var(--club-color) 26%, transparent);
+  filter: none;
 }
 
 :root[data-theme="light"] .fixture-team.has-club-color .fixture-team-badge,
@@ -18499,6 +18433,7 @@ html[data-theme="light"],
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--club-color) 28%, transparent),
     0 0 8px color-mix(in srgb, var(--club-color) 14%, transparent);
+  filter: none;
 }
 
 /* Dark-crest contrast recovery (Dark Mode only — Light Mode leaves dark crests natural) */
@@ -18519,6 +18454,7 @@ html[data-theme="light"],
   box-shadow:
     0 0 0 1.5px color-mix(in srgb, var(--club-color, #94a3b8) 52%, transparent),
     0 0 11px color-mix(in srgb, var(--club-color, #94a3b8) 30%, transparent);
+  filter: none;
 }
 
 @media (forced-colors: active) {
@@ -18707,6 +18643,7 @@ html[data-theme="light"],
 .fixture-card.is-cup .fixture-meta-tags {
   width: 100%;
   justify-content: flex-start;
+  margin-inline-start: 0;
 }
 
 /* Light Mode — Daylight Precision Terminal */
