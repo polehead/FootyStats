@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-30T02:33:35Z",
+  "updated": "2026-12-30T16:54:47Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -2934,9 +2934,12 @@ var FOOTYCUPS = {
       "venue": "Estadio El Mauli",
       "inj": {
         "h": 0,
-        "a": 2,
+        "a": 3,
         "hw": 0.0,
-        "aw": 0.49
+        "aw": 1.33,
+        "ko_a": [
+          "C. Soler"
+        ]
       },
       "fmt": {
         "h": "4-3-3",
@@ -3771,10 +3774,26 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Primeira Liga",
-      "odds": null,
+      "odds": {
+        "h": 3.2,
+        "d": 3.04,
+        "a": 2.19
+      },
       "event_id": 656542,
       "round": 5,
       "round_name": "Round 5",
+      "btts": {
+        "yes": 1.83,
+        "no": 1.82
+      },
+      "ou": {
+        "o15": 1.35,
+        "u15": 2.81,
+        "o25": 2.12,
+        "u25": 1.61,
+        "o35": 3.76,
+        "u35": 1.2
+      },
       "inj": {
         "h": 0,
         "a": 3,
@@ -3790,19 +3809,23 @@ var FOOTYCUPS = {
         "h": "3-5-2",
         "a": "4-2-3-1"
       },
+      "funfacts": [
+        "Felgueiras haven't lost in their last 6 games.",
+        "Felgueiras haven't lost in any of their last 5 home matches."
+      ],
       "ai_preview": "**New Year's Eve cup clash shapes up as a cagey affair** — Felgueiras bring form and home advantage, but Estrela's inconsistency makes this a toss-up. 🎯\n\nFelgueiras have been solid at home with 2W 3D in their last five, though that defensive resolve faces a test against a Estrela team that's all over the place: a 4-0 thrashing, a draw, then a Porto shocker. Neither side screams dominance, so expect a tight one.\n\nKey storylines:\n\n- **Felgueiras' home fortress** vs Estrela's shaky away record — the hosts will back themselves here\n- **Estrela missing key players** including A. Marcus, J. Encada and M. Scholze — depth will be stretched\n- **Low-event cup football** — both teams likely to prioritize solidity over flair on a holiday fixture\n\nExpected lineups:\n\n- **Felgueiras**: F. Scheibig, B. Ouacharaf, R. Rampa, F. Cruz, B. Jetour, F. França, R. Ribeiro, L. Duarte, T. Leite\n- **CF Estrela Amadora**: L. Linck, Luan Patrick, S. Leković, B. Schappo, L. Zvonarek, I. Stoica, L. Antonetti, K. Jansson, H. Poniewas, R. M. Muteba\n\nPrediction:\n\n**1-1 draw.** Both sides will soak up pressure and nick chances on the break — classic cup stalemate energy. 🏆",
       "ai_pred": {
-        "res": "H",
-        "ph": 37.9,
-        "pd": 25.5,
-        "pa": 36.7,
+        "res": "A",
+        "ph": 28.5,
+        "pd": 30.0,
+        "pa": 41.6,
         "xhg": 1.52,
         "xag": 1.48,
-        "o25": 56.8,
-        "btts": 58.1,
-        "c95": 49.5,
+        "o25": 44.3,
+        "btts": 50.7,
+        "c95": 49.3,
         "score": "1-1",
-        "conf": 0.38
+        "conf": 0.42
       }
     },
     {
@@ -3954,9 +3977,9 @@ var FOOTYCUPS = {
       "venue": "Estádio do Dragão",
       "inj": {
         "h": 1,
-        "a": 2,
+        "a": 1,
         "hw": 0.23,
-        "aw": 1.13,
+        "aw": 0.7,
         "ko_a": [
           "L. Barreiro"
         ]
@@ -4003,7 +4026,7 @@ var FOOTYCUPS = {
         "aw": 0.33
       },
       "fmt": {
-        "h": "4-3-3",
+        "h": "4-2-3-1",
         "a": "4-2-3-1"
       }
     },
