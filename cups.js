@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-29T17:02:27Z",
+  "updated": "2026-12-30T02:33:35Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -678,6 +678,534 @@ var FOOTYCUPS = {
       "event_id": 601150,
       "round": 7,
       "venue": "Lyse Arena"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Arsenal",
+      "away": "Sabah FK",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601063,
+      "round": 8,
+      "venue": "Emirates Stadium"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Ath Madrid",
+      "away": "Fenerbahce",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "La Liga",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 601038,
+      "round": 8,
+      "venue": "Riyadh Air Metropolitano"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Barcelona",
+      "away": "Como",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "La Liga",
+      "away_tier_label": "Serie A",
+      "odds": null,
+      "event_id": 601030,
+      "round": 8,
+      "venue": "Spotify Camp Nou"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Bayern Munich",
+      "away": "Betis",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Bundesliga",
+      "away_tier_label": "La Liga",
+      "odds": null,
+      "event_id": 601064,
+      "round": 8,
+      "venue": "Allianz Arena"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Club Brugge",
+      "away": "Bodø/Glimt",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Belgium First Division A",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601116,
+      "round": 8,
+      "venue": "Jan Breydel Stadium",
+      "api_h2h": {
+        "n": 2,
+        "w": 2,
+        "d": 0,
+        "l": 0,
+        "m": [
+          [
+            "14/12/2023",
+            1,
+            3,
+            1,
+            "W"
+          ],
+          [
+            "05/10/2023",
+            0,
+            0,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 2.5
+      }
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Dortmund",
+      "away": "AEK",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Bundesliga",
+      "away_tier_label": "Super League Greece",
+      "odds": null,
+      "event_id": 601074,
+      "round": 8,
+      "venue": "Signal Iduna Park"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Feyenoord",
+      "away": "RB Leipzig",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Eredivisie",
+      "away_tier_label": "Bundesliga",
+      "odds": null,
+      "event_id": 601136,
+      "round": 8,
+      "venue": "De Kuip"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "LASK",
+      "away": "Porto",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Primeira Liga",
+      "odds": null,
+      "event_id": 601130,
+      "round": 8,
+      "venue": "Raiffeisen Arena"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Liverpool",
+      "away": "Lens",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 601060,
+      "round": 8,
+      "venue": "Anfield"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Man City",
+      "away": "Sp Lisbon",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "Primeira Liga",
+      "odds": null,
+      "event_id": 601036,
+      "round": 8,
+      "venue": "Etihad Stadium",
+      "api_h2h": {
+        "n": 5,
+        "w": 2,
+        "d": 1,
+        "l": 2,
+        "m": [
+          [
+            "05/11/2024",
+            0,
+            4,
+            1,
+            "L"
+          ],
+          [
+            "09/03/2022",
+            1,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "15/02/2022",
+            0,
+            0,
+            5,
+            "W"
+          ],
+          [
+            "15/03/2012",
+            1,
+            3,
+            2,
+            "W"
+          ],
+          [
+            "08/03/2012",
+            0,
+            1,
+            0,
+            "L"
+          ]
+        ],
+        "ag": 3.2
+      }
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Napoli",
+      "away": "Viking FK",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601159,
+      "round": 8,
+      "venue": "Stadio Diego Armando Maradona"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "PSV Eindhoven",
+      "away": "Stuttgart",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "Eredivisie",
+      "away_tier_label": "Bundesliga",
+      "odds": null,
+      "event_id": 601148,
+      "round": 8,
+      "venue": "Philips Stadion"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Paris SG",
+      "away": "Galatasaray",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Ligue 1",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 601054,
+      "round": 8,
+      "venue": "Parc des Princes",
+      "api_h2h": {
+        "n": 4,
+        "w": 3,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "11/12/2019",
+            1,
+            5,
+            0,
+            "W"
+          ],
+          [
+            "01/10/2019",
+            0,
+            0,
+            1,
+            "W"
+          ],
+          [
+            "13/03/2001",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "06/12/2000",
+            0,
+            1,
+            0,
+            "L"
+          ]
+        ],
+        "ag": 2.25
+      }
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Roma",
+      "away": "Lille",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 601080,
+      "round": 8,
+      "venue": "Stadio Olimpico",
+      "api_h2h": {
+        "n": 1,
+        "w": 0,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "02/10/2025",
+            1,
+            0,
+            1,
+            "L"
+          ]
+        ],
+        "ag": 1.0
+      }
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "SK Slavia Praha",
+      "away": "Aston Villa",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 601112,
+      "round": 8,
+      "venue": "Fortuna Arena"
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Shakhtar Donetsk",
+      "away": "Real Madrid",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "La Liga",
+      "odds": null,
+      "event_id": 601085,
+      "round": 8,
+      "venue": "Stamford Bridge",
+      "api_h2h": {
+        "n": 8,
+        "w": 2,
+        "d": 1,
+        "l": 5,
+        "m": [
+          [
+            "11/10/2022",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "05/10/2022",
+            0,
+            2,
+            1,
+            "L"
+          ],
+          [
+            "03/11/2021",
+            0,
+            2,
+            1,
+            "L"
+          ],
+          [
+            "19/10/2021",
+            1,
+            0,
+            5,
+            "L"
+          ],
+          [
+            "01/12/2020",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "21/10/2020",
+            0,
+            2,
+            3,
+            "W"
+          ]
+        ],
+        "ag": 3.88
+      }
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "Villarreal",
+      "away": "Man United",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "La Liga",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 601091,
+      "round": 8,
+      "venue": "Estadio de la Ceramica",
+      "api_h2h": {
+        "n": 7,
+        "w": 0,
+        "d": 5,
+        "l": 2,
+        "m": [
+          [
+            "23/11/2021",
+            1,
+            0,
+            2,
+            "L"
+          ],
+          [
+            "29/09/2021",
+            0,
+            2,
+            1,
+            "L"
+          ],
+          [
+            "26/05/2021",
+            1,
+            1,
+            1,
+            "D"
+          ],
+          [
+            "25/11/2008",
+            1,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "17/09/2008",
+            0,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "22/11/2005",
+            0,
+            0,
+            0,
+            "D"
+          ]
+        ],
+        "ag": 1.0
+      }
+    },
+    {
+      "div": "UCL",
+      "league": "Champions League",
+      "is_cup": true,
+      "date": "27/01/2027",
+      "time": "20:00",
+      "home": "ŠK Slovan Bratislava",
+      "away": "Inter",
+      "home_tier": 2,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Serie A",
+      "odds": null,
+      "event_id": 601141,
+      "round": 8,
+      "venue": "Tehelne Pole Stadion"
     },
     {
       "div": "UEL",
@@ -2345,9 +2873,9 @@ var FOOTYCUPS = {
       "venue": "Estadio Cerro del Espino",
       "inj": {
         "h": 0,
-        "a": 5,
+        "a": 4,
         "hw": 0.0,
-        "aw": 3.95,
+        "aw": 3.04,
         "ko_a": [
           "A. Lookman",
           "A. Sørloth",
@@ -2357,6 +2885,18 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-2-3-1",
         "a": "4-4-2"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 4.3,
+        "pd": 9.3,
+        "pa": 86.4,
+        "xhg": 0.73,
+        "xag": 3.02,
+        "o25": 70.3,
+        "btts": 49.8,
+        "score": "0-3",
+        "conf": 0.86
       },
       "api_h2h": {
         "n": 1,
@@ -2391,7 +2931,17 @@ var FOOTYCUPS = {
       "event_id": 657436,
       "round": 5,
       "round_name": "Round of 16",
-      "venue": "Estadio El Mauli"
+      "venue": "Estadio El Mauli",
+      "inj": {
+        "h": 0,
+        "a": 2,
+        "hw": 0.0,
+        "aw": 0.49
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "SPC",
@@ -2410,6 +2960,24 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round of 16",
       "venue": "San Mamés",
+      "inj": {
+        "h": 7,
+        "a": 2,
+        "hw": 3.53,
+        "ko_h": [
+          "A. Laporte",
+          "G. Guruzeta",
+          "I. R. d. Galarreta"
+        ],
+        "aw": 0.87,
+        "ko_a": [
+          "Z. Eddahchouri"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-4-2"
+      },
       "api_h2h": {
         "n": 57,
         "w": 16,
@@ -2478,7 +3046,20 @@ var FOOTYCUPS = {
       "event_id": 657433,
       "round": 5,
       "round_name": "Round of 16",
-      "venue": "Nou Sardenya"
+      "venue": "Nou Sardenya",
+      "inj": {
+        "h": 0,
+        "a": 3,
+        "hw": 0.0,
+        "aw": 1.17,
+        "ko_a": [
+          "D. Huijsen"
+        ]
+      },
+      "fmt": {
+        "h": "3-4-3",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "SPC",
@@ -3212,9 +3793,9 @@ var FOOTYCUPS = {
       "ai_preview": "**New Year's Eve cup clash shapes up as a cagey affair** — Felgueiras bring form and home advantage, but Estrela's inconsistency makes this a toss-up. 🎯\n\nFelgueiras have been solid at home with 2W 3D in their last five, though that defensive resolve faces a test against a Estrela team that's all over the place: a 4-0 thrashing, a draw, then a Porto shocker. Neither side screams dominance, so expect a tight one.\n\nKey storylines:\n\n- **Felgueiras' home fortress** vs Estrela's shaky away record — the hosts will back themselves here\n- **Estrela missing key players** including A. Marcus, J. Encada and M. Scholze — depth will be stretched\n- **Low-event cup football** — both teams likely to prioritize solidity over flair on a holiday fixture\n\nExpected lineups:\n\n- **Felgueiras**: F. Scheibig, B. Ouacharaf, R. Rampa, F. Cruz, B. Jetour, F. França, R. Ribeiro, L. Duarte, T. Leite\n- **CF Estrela Amadora**: L. Linck, Luan Patrick, S. Leković, B. Schappo, L. Zvonarek, I. Stoica, L. Antonetti, K. Jansson, H. Poniewas, R. M. Muteba\n\nPrediction:\n\n**1-1 draw.** Both sides will soak up pressure and nick chances on the break — classic cup stalemate energy. 🏆",
       "ai_pred": {
         "res": "H",
-        "ph": 38.0,
+        "ph": 37.9,
         "pd": 25.5,
-        "pa": 36.5,
+        "pa": 36.7,
         "xhg": 1.52,
         "xag": 1.48,
         "o25": 56.8,
@@ -3383,6 +3964,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-3-3",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "H",
+        "ph": 46.7,
+        "pd": 25.3,
+        "pa": 28.0,
+        "xhg": 1.66,
+        "xag": 1.27,
+        "o25": 55.3,
+        "btts": 56.5,
+        "c95": 45.7,
+        "score": "1-1",
+        "conf": 0.47
       }
     },
     {
@@ -3401,7 +3995,17 @@ var FOOTYCUPS = {
       "event_id": 649789,
       "round": 28,
       "round_name": "Semifinals",
-      "venue": "Estádio José Alvalade"
+      "venue": "Estádio José Alvalade",
+      "inj": {
+        "h": 0,
+        "a": 1,
+        "hw": 0.0,
+        "aw": 0.33
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "TRC",
