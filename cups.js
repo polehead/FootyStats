@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-30T16:54:47Z",
+  "updated": "2026-12-31T01:02:47Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -1599,6 +1599,404 @@ var FOOTYCUPS = {
       "venue": "Roazhon Park"
     },
     {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "AC Sparta Praha",
+      "away": "Rennes",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Ligue 1",
+      "odds": null,
+      "event_id": 601178,
+      "round": 8,
+      "venue": "epet ARENA"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Benfica",
+      "away": "AZ Alkmaar",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Primeira Liga",
+      "away_tier_label": "Eredivisie",
+      "odds": null,
+      "event_id": 601189,
+      "round": 8,
+      "venue": "Estádio da Luz",
+      "api_h2h": {
+        "n": 2,
+        "w": 2,
+        "d": 0,
+        "l": 0,
+        "m": [
+          [
+            "10/04/2014",
+            1,
+            2,
+            0,
+            "W"
+          ],
+          [
+            "03/04/2014",
+            0,
+            0,
+            1,
+            "W"
+          ]
+        ],
+        "ag": 1.5
+      }
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Bournemouth",
+      "away": "Hapoel Be'er Sheva",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601200,
+      "round": 8,
+      "venue": "Vitality Stadium"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Celta",
+      "away": "Lillestrøm SK",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "La Liga",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601204,
+      "round": 8,
+      "venue": "Estadio Abanca Balaídos"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "FC Viktoria Plzeň",
+      "away": "Jagiellonia Białystok",
+      "home_tier": 3,
+      "away_tier": 3,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601219,
+      "round": 8,
+      "venue": "Stadion Mesta Plzne"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "GNK Dinamo Zagreb",
+      "away": "SK Sturm Graz",
+      "home_tier": 3,
+      "away_tier": 3,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601227,
+      "round": 8,
+      "venue": "Stadion Maksimir",
+      "api_h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "19/10/1999",
+            0,
+            1,
+            0,
+            "L"
+          ],
+          [
+            "29/09/1999",
+            1,
+            3,
+            0,
+            "W"
+          ]
+        ],
+        "ag": 2.0
+      }
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Hoffenheim",
+      "away": "Ferencváros TC",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Bundesliga",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601310,
+      "round": 8,
+      "venue": "PreZero Arena"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Juventus",
+      "away": "Sociedad",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "La Liga",
+      "odds": null,
+      "event_id": 601237,
+      "round": 8,
+      "venue": "Allianz Stadium",
+      "api_h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 1,
+        "l": 0,
+        "m": [
+          [
+            "05/11/2003",
+            0,
+            0,
+            0,
+            "D"
+          ],
+          [
+            "21/10/2003",
+            1,
+            4,
+            2,
+            "W"
+          ]
+        ],
+        "ag": 3.0
+      }
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Lyon",
+      "away": "Leverkusen",
+      "home_tier": 1,
+      "away_tier": 1,
+      "home_tier_label": "Ligue 1",
+      "away_tier_label": "Bundesliga",
+      "odds": null,
+      "event_id": 601269,
+      "round": 8,
+      "venue": "Groupama Stadium",
+      "api_h2h": {
+        "n": 2,
+        "w": 1,
+        "d": 0,
+        "l": 1,
+        "m": [
+          [
+            "31/10/2001",
+            0,
+            2,
+            4,
+            "W"
+          ],
+          [
+            "18/09/2001",
+            1,
+            0,
+            1,
+            "L"
+          ]
+        ],
+        "ag": 3.5
+      }
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Marseille",
+      "away": "Anderlecht",
+      "home_tier": 1,
+      "away_tier": 2,
+      "home_tier_label": "Ligue 1",
+      "away_tier_label": "Belgium First Division A",
+      "odds": null,
+      "event_id": 601274,
+      "round": 8,
+      "venue": "CEPAC Vélodrome"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Milan",
+      "away": "FC Ararat-Armenia",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Serie A",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601176,
+      "round": 8,
+      "venue": "San Siro/Giuseppe Meazza"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "NK Celje",
+      "away": "Nijmegen",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Eredivisie",
+      "odds": null,
+      "event_id": 601260,
+      "round": 8,
+      "venue": "Arena Z’dezele"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "OFI Crete",
+      "away": "Lech Poznań",
+      "home_tier": 2,
+      "away_tier": 3,
+      "home_tier_label": "Super League Greece",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601263,
+      "round": 8,
+      "venue": "Pagritio"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Omonia Nicosia",
+      "away": "Besiktas",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Super Lig",
+      "odds": null,
+      "event_id": 601280,
+      "round": 8,
+      "venue": "GSP Stadium"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Red Bull Salzburg",
+      "away": "Crystal Palace",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Premier League",
+      "odds": null,
+      "event_id": 601291,
+      "round": 8,
+      "venue": "Red Bull Arena"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "St. Gilloise",
+      "away": "Celtic",
+      "home_tier": 2,
+      "away_tier": 2,
+      "home_tier_label": "Belgium First Division A",
+      "away_tier_label": "Scottish Premiership",
+      "odds": null,
+      "event_id": 601294,
+      "round": 8,
+      "venue": "The King Power AT Den Dreef Stadium"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Sunderland",
+      "away": "Levski Sofia",
+      "home_tier": 1,
+      "away_tier": 3,
+      "home_tier_label": "Premier League",
+      "away_tier_label": "UEFA Club",
+      "odds": null,
+      "event_id": 601308,
+      "round": 8,
+      "venue": "Stadium of Light"
+    },
+    {
+      "div": "UEL",
+      "league": "Europa League",
+      "is_cup": true,
+      "date": "28/01/2027",
+      "time": "20:00",
+      "home": "Torreense",
+      "away": "Olympiakos",
+      "home_tier": 3,
+      "away_tier": 2,
+      "home_tier_label": "UEFA Club",
+      "away_tier_label": "Super League Greece",
+      "odds": null,
+      "event_id": 601313,
+      "round": 8,
+      "venue": "Estádio Dr. Magalhães Pessoa"
+    },
+    {
       "div": "ENC",
       "league": "FA Cup",
       "is_cup": true,
@@ -3081,6 +3479,21 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round of 16",
       "venue": "Estadio Municipal Castalia",
+      "inj": {
+        "h": 2,
+        "a": 5,
+        "hw": 0.73,
+        "aw": 3.2,
+        "ko_a": [
+          "Antony",
+          "P. Fornals",
+          "V. Gómez"
+        ]
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 10,
         "w": 3,
@@ -3150,6 +3563,20 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round of 16",
       "venue": "Heliodoro Rodríguez López",
+      "inj": {
+        "h": 2,
+        "a": 4,
+        "hw": 0.57,
+        "aw": 1.71,
+        "ko_a": [
+          "J. Á. Carmona",
+          "P. Fernández"
+        ]
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 20,
         "w": 6,
@@ -3219,6 +3646,24 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round of 16",
       "venue": "El Molinón",
+      "inj": {
+        "h": 5,
+        "a": 5,
+        "hw": 2.95,
+        "ko_h": [
+          "Á. Corredera",
+          "M. Rodriguez",
+          "P. Vázquez"
+        ],
+        "aw": 1.87,
+        "ko_a": [
+          "L. Yamal"
+        ]
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "4-3-3"
+      },
       "api_h2h": {
         "n": 68,
         "w": 12,
@@ -3287,7 +3732,23 @@ var FOOTYCUPS = {
       "event_id": 657432,
       "round": 5,
       "round_name": "Round of 16",
-      "venue": "Mestalla"
+      "venue": "Mestalla",
+      "inj": {
+        "h": 3,
+        "a": 4,
+        "hw": 1.36,
+        "ko_h": [
+          "J. Vázquez"
+        ],
+        "aw": 0.99,
+        "ko_a": [
+          "A. Guevara"
+        ]
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "3-5-2"
+      }
     },
     {
       "div": "ITC",
@@ -3776,22 +4237,22 @@ var FOOTYCUPS = {
       "away_tier_label": "Primeira Liga",
       "odds": {
         "h": 3.2,
-        "d": 3.04,
-        "a": 2.19
+        "d": 2.98,
+        "a": 2.23
       },
       "event_id": 656542,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 1.83,
-        "no": 1.82
+        "yes": 1.87,
+        "no": 1.81
       },
       "ou": {
-        "o15": 1.35,
+        "o15": 1.36,
         "u15": 2.81,
-        "o25": 2.12,
-        "u25": 1.61,
-        "o35": 3.76,
+        "o25": 2.16,
+        "u25": 1.6,
+        "o35": 3.87,
         "u35": 1.2
       },
       "inj": {
@@ -3817,15 +4278,15 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 28.5,
-        "pd": 30.0,
-        "pa": 41.6,
+        "pd": 30.6,
+        "pa": 40.9,
         "xhg": 1.52,
-        "xag": 1.48,
-        "o25": 44.3,
-        "btts": 50.7,
+        "xag": 1.49,
+        "o25": 43.3,
+        "btts": 50.2,
         "c95": 49.3,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.41
       }
     },
     {
@@ -3977,9 +4438,9 @@ var FOOTYCUPS = {
       "venue": "Estádio do Dragão",
       "inj": {
         "h": 1,
-        "a": 1,
+        "a": 2,
         "hw": 0.23,
-        "aw": 0.7,
+        "aw": 1.24,
         "ko_a": [
           "L. Barreiro"
         ]
