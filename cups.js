@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-31T01:02:47Z",
+  "updated": "2026-12-31T02:20:30Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -3286,15 +3286,15 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 4.3,
-        "pd": 9.3,
-        "pa": 86.4,
+        "ph": 4.2,
+        "pd": 9.2,
+        "pa": 86.6,
         "xhg": 0.73,
-        "xag": 3.02,
-        "o25": 70.3,
-        "btts": 49.8,
+        "xag": 3.04,
+        "o25": 70.5,
+        "btts": 49.7,
         "score": "0-3",
-        "conf": 0.86
+        "conf": 0.87
       },
       "api_h2h": {
         "n": 1,
@@ -3342,6 +3342,18 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-3-3",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 12.2,
+        "pd": 16.9,
+        "pa": 71.0,
+        "xhg": 1.05,
+        "xag": 2.42,
+        "o25": 65.5,
+        "btts": 57.0,
+        "score": "1-2",
+        "conf": 0.71
       }
     },
     {
@@ -3378,6 +3390,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-2-3-1",
         "a": "4-4-2"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 29.6,
+        "pd": 22.9,
+        "pa": 47.4,
+        "xhg": 1.5,
+        "xag": 1.86,
+        "o25": 63.7,
+        "btts": 62.0,
+        "c95": 56.1,
+        "score": "1-1",
+        "conf": 0.47
       },
       "api_h2h": {
         "n": 57,
@@ -3460,6 +3485,18 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "3-4-3",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 2.3,
+        "pd": 4.7,
+        "pa": 92.9,
+        "xhg": 0.81,
+        "xag": 3.95,
+        "o25": 83.0,
+        "btts": 53.4,
+        "score": "0-3",
+        "conf": 0.93
       }
     },
     {
@@ -4236,7 +4273,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier",
       "away_tier_label": "Primeira Liga",
       "odds": {
-        "h": 3.2,
+        "h": 3.22,
         "d": 2.98,
         "a": 2.23
       },
@@ -4245,14 +4282,14 @@ var FOOTYCUPS = {
       "round_name": "Round 5",
       "btts": {
         "yes": 1.87,
-        "no": 1.81
+        "no": 1.82
       },
       "ou": {
-        "o15": 1.36,
-        "u15": 2.81,
-        "o25": 2.16,
+        "o15": 1.37,
+        "u15": 2.82,
+        "o25": 2.17,
         "u25": 1.6,
-        "o35": 3.87,
+        "o35": 3.9,
         "u35": 1.2
       },
       "inj": {
@@ -4277,12 +4314,12 @@ var FOOTYCUPS = {
       "ai_preview": "**New Year's Eve cup clash shapes up as a cagey affair** — Felgueiras bring form and home advantage, but Estrela's inconsistency makes this a toss-up. 🎯\n\nFelgueiras have been solid at home with 2W 3D in their last five, though that defensive resolve faces a test against a Estrela team that's all over the place: a 4-0 thrashing, a draw, then a Porto shocker. Neither side screams dominance, so expect a tight one.\n\nKey storylines:\n\n- **Felgueiras' home fortress** vs Estrela's shaky away record — the hosts will back themselves here\n- **Estrela missing key players** including A. Marcus, J. Encada and M. Scholze — depth will be stretched\n- **Low-event cup football** — both teams likely to prioritize solidity over flair on a holiday fixture\n\nExpected lineups:\n\n- **Felgueiras**: F. Scheibig, B. Ouacharaf, R. Rampa, F. Cruz, B. Jetour, F. França, R. Ribeiro, L. Duarte, T. Leite\n- **CF Estrela Amadora**: L. Linck, Luan Patrick, S. Leković, B. Schappo, L. Zvonarek, I. Stoica, L. Antonetti, K. Jansson, H. Poniewas, R. M. Muteba\n\nPrediction:\n\n**1-1 draw.** Both sides will soak up pressure and nick chances on the break — classic cup stalemate energy. 🏆",
       "ai_pred": {
         "res": "A",
-        "ph": 28.5,
-        "pd": 30.6,
-        "pa": 40.9,
+        "ph": 28.4,
+        "pd": 30.7,
+        "pa": 41.0,
         "xhg": 1.52,
         "xag": 1.49,
-        "o25": 43.3,
+        "o25": 43.2,
         "btts": 50.2,
         "c95": 49.3,
         "score": "1-1",
@@ -4301,27 +4338,41 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Lower Tier",
-      "odds": null,
+      "odds": {
+        "h": 2.26,
+        "d": 3.81,
+        "a": 2.39
+      },
       "event_id": 656543,
       "round": 5,
       "round_name": "Round 5",
+      "btts": {
+        "yes": 1.42,
+        "no": 2.57
+      },
+      "ou": {
+        "o25": 1.46,
+        "u25": 2.46,
+        "o35": 2.26,
+        "u35": 1.54
+      },
       "venue": "Estádio de São Luís",
       "fmt": {
         "h": "4-2-3-1",
         "a": "4-3-3"
       },
       "ai_pred": {
-        "res": "A",
-        "ph": 27.4,
-        "pd": 24.5,
-        "pa": 48.1,
+        "res": "H",
+        "ph": 39.4,
+        "pd": 23.4,
+        "pa": 37.2,
         "xhg": 1.32,
         "xag": 1.73,
-        "o25": 57.7,
-        "btts": 57.9,
-        "c95": 55.9,
+        "o25": 62.5,
+        "btts": 63.8,
+        "c95": 55.7,
         "score": "1-1",
-        "conf": 0.48
+        "conf": 0.39
       },
       "api_h2h": {
         "n": 6,
@@ -4387,10 +4438,26 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Primeira Liga",
       "away_tier_label": "Primeira Liga",
-      "odds": null,
+      "odds": {
+        "h": 2.95,
+        "d": 3.4,
+        "a": 2.1
+      },
       "event_id": 656544,
       "round": 5,
       "round_name": "Round 5",
+      "btts": {
+        "yes": 1.72,
+        "no": 1.96
+      },
+      "ou": {
+        "o15": 1.24,
+        "u15": 3.48,
+        "o25": 1.88,
+        "u25": 1.79,
+        "o35": 3.43,
+        "u35": 1.25
+      },
       "venue": "Estádio Cidade de Barcelos",
       "inj": {
         "h": 0,
@@ -4407,16 +4474,16 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 24.4,
-        "pd": 25.4,
-        "pa": 50.2,
+        "ph": 30.6,
+        "pd": 26.5,
+        "pa": 42.9,
         "xhg": 1.16,
         "xag": 1.66,
-        "o25": 53.0,
-        "btts": 54.5,
+        "o25": 49.0,
+        "btts": 53.4,
         "c95": 44.6,
         "score": "1-1",
-        "conf": 0.5
+        "conf": 0.43
       }
     },
     {
@@ -4489,6 +4556,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-2-3-1",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "H",
+        "ph": 76.5,
+        "pd": 15.1,
+        "pa": 8.4,
+        "xhg": 2.46,
+        "xag": 0.83,
+        "o25": 62.3,
+        "btts": 51.3,
+        "c95": 52.6,
+        "score": "2-0",
+        "conf": 0.77
       }
     },
     {
