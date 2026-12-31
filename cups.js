@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-31T02:20:30Z",
+  "updated": "2026-12-31T17:03:48Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -3374,13 +3374,13 @@ var FOOTYCUPS = {
       "round_name": "Round of 16",
       "venue": "San Mamés",
       "inj": {
-        "h": 7,
+        "h": 8,
         "a": 2,
-        "hw": 3.53,
+        "hw": 4.34,
         "ko_h": [
+          "Á. Berenguer",
           "A. Laporte",
-          "G. Guruzeta",
-          "I. R. d. Galarreta"
+          "G. Guruzeta"
         ],
         "aw": 0.87,
         "ko_a": [
@@ -4264,72 +4264,6 @@ var FOOTYCUPS = {
       "div": "PTC",
       "league": "Taça de Portugal",
       "is_cup": true,
-      "date": "31/12/2026",
-      "time": "11:00",
-      "home": "Felgueiras",
-      "away": "Estrela",
-      "home_tier": 3,
-      "away_tier": 1,
-      "home_tier_label": "Lower Tier",
-      "away_tier_label": "Primeira Liga",
-      "odds": {
-        "h": 3.22,
-        "d": 2.98,
-        "a": 2.23
-      },
-      "event_id": 656542,
-      "round": 5,
-      "round_name": "Round 5",
-      "btts": {
-        "yes": 1.87,
-        "no": 1.82
-      },
-      "ou": {
-        "o15": 1.37,
-        "u15": 2.82,
-        "o25": 2.17,
-        "u25": 1.6,
-        "o35": 3.9,
-        "u35": 1.2
-      },
-      "inj": {
-        "h": 0,
-        "a": 3,
-        "hw": 0.0,
-        "aw": 2.14,
-        "ko_a": [
-          "A. Marcus",
-          "J. Encada",
-          "M. Scholze"
-        ]
-      },
-      "fmt": {
-        "h": "3-5-2",
-        "a": "4-2-3-1"
-      },
-      "funfacts": [
-        "Felgueiras haven't lost in their last 6 games.",
-        "Felgueiras haven't lost in any of their last 5 home matches."
-      ],
-      "ai_preview": "**New Year's Eve cup clash shapes up as a cagey affair** — Felgueiras bring form and home advantage, but Estrela's inconsistency makes this a toss-up. 🎯\n\nFelgueiras have been solid at home with 2W 3D in their last five, though that defensive resolve faces a test against a Estrela team that's all over the place: a 4-0 thrashing, a draw, then a Porto shocker. Neither side screams dominance, so expect a tight one.\n\nKey storylines:\n\n- **Felgueiras' home fortress** vs Estrela's shaky away record — the hosts will back themselves here\n- **Estrela missing key players** including A. Marcus, J. Encada and M. Scholze — depth will be stretched\n- **Low-event cup football** — both teams likely to prioritize solidity over flair on a holiday fixture\n\nExpected lineups:\n\n- **Felgueiras**: F. Scheibig, B. Ouacharaf, R. Rampa, F. Cruz, B. Jetour, F. França, R. Ribeiro, L. Duarte, T. Leite\n- **CF Estrela Amadora**: L. Linck, Luan Patrick, S. Leković, B. Schappo, L. Zvonarek, I. Stoica, L. Antonetti, K. Jansson, H. Poniewas, R. M. Muteba\n\nPrediction:\n\n**1-1 draw.** Both sides will soak up pressure and nick chances on the break — classic cup stalemate energy. 🏆",
-      "ai_pred": {
-        "res": "A",
-        "ph": 28.4,
-        "pd": 30.7,
-        "pa": 41.0,
-        "xhg": 1.52,
-        "xag": 1.49,
-        "o25": 43.2,
-        "btts": 50.2,
-        "c95": 49.3,
-        "score": "1-1",
-        "conf": 0.41
-      }
-    },
-    {
-      "div": "PTC",
-      "league": "Taça de Portugal",
-      "is_cup": true,
       "date": "03/01/2027",
       "time": "15:30",
       "home": "Farense",
@@ -4367,10 +4301,10 @@ var FOOTYCUPS = {
         "pd": 23.4,
         "pa": 37.2,
         "xhg": 1.32,
-        "xag": 1.73,
+        "xag": 1.72,
         "o25": 62.5,
         "btts": 63.8,
-        "c95": 55.7,
+        "c95": 55.9,
         "score": "1-1",
         "conf": 0.39
       },
@@ -4447,8 +4381,8 @@ var FOOTYCUPS = {
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 1.72,
-        "no": 1.96
+        "yes": 1.67,
+        "no": 1.93
       },
       "ou": {
         "o15": 1.24,
@@ -38931,6 +38865,28 @@ var FOOTYCUPS = {
       "ftag": 0,
       "ftr": "H",
       "hthg": 2,
+      "htag": 0,
+      "hc": 0,
+      "ac": 0,
+      "tc": 0,
+      "round_name": "Round 5"
+    },
+    {
+      "event_id": 656542,
+      "comp": "Taça de Portugal",
+      "div": "PTC",
+      "date": "31/12/2026",
+      "round": 5,
+      "home": "Felgueiras",
+      "away": "Estrela",
+      "home_tier": 3,
+      "away_tier": 1,
+      "home_tier_label": "Lower Tier",
+      "away_tier_label": "Primeira Liga",
+      "fthg": 2,
+      "ftag": 0,
+      "ftr": "H",
+      "hthg": 0,
       "htag": 0,
       "hc": 0,
       "ac": 0,
