@@ -12720,8 +12720,6 @@ const FootyTextScale = (function () {
 
 // ── PWA: Service Worker & Install/Update Management ────────────────
 (function () {
-  if (!("serviceWorker" in navigator)) return;
-
   var $updateBanner = document.getElementById("pwa-update-banner");
   var $updateBtn = document.getElementById("pwa-update-btn");
   var $updateDismiss = document.getElementById("pwa-update-dismiss");
@@ -12729,65 +12727,76 @@ const FootyTextScale = (function () {
   var $installBtn = document.getElementById("pwa-install-btn");
   var $installDismiss = document.getElementById("pwa-dismiss-btn");
 
-  var waitingSW = null;
+  if ("serviceWorker" in navigator) {
+    var waitingSW = null;
 
-  function showUpdateBanner() {
-    FootyDialogs.open($updateBanner);
-  }
-  function hideUpdateBanner() {
-    FootyDialogs.close($updateBanner);
-  }
-
-  // Watch a registration for a waiting SW
-  function trackRegistration(reg) {
-    if (reg.waiting) {
-      waitingSW = reg.waiting;
-      showUpdateBanner();
+    function showUpdateBanner() {
+      FootyDialogs.open($updateBanner);
     }
-    reg.addEventListener("updatefound", function () {
-      var newSW = reg.installing;
-      if (!newSW) return;
-      newSW.addEventListener("statechange", function () {
-        if (newSW.state === "installed" && navigator.serviceWorker.controller) {
-          waitingSW = newSW;
-          showUpdateBanner();
+    function hideUpdateBanner() {
+      FootyDialogs.close($updateBanner);
+    }
+
+    // Watch a registration for a waiting SW
+    function trackRegistration(reg) {
+      if (reg.waiting) {
+        waitingSW = reg.waiting;
+        showUpdateBanner();
+      }
+      reg.addEventListener("updatefound", function () {
+        var newSW = reg.installing;
+        if (!newSW) return;
+        newSW.addEventListener("statechange", function () {
+          if (
+            newSW.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+            waitingSW = newSW;
+            showUpdateBanner();
+          }
+        });
+      });
+    }
+
+    // Update banner: tell SW to skip waiting, then reload when it takes control
+    if ($updateBtn) {
+      $updateBtn.addEventListener("click", function () {
+        if (waitingSW) {
+          waitingSW.postMessage({ type: "SKIP_WAITING" });
         }
       });
+    }
+    if ($updateDismiss) {
+      $updateDismiss.addEventListener("click", hideUpdateBanner);
+    }
+
+    // When the active SW changes, reload to get the new version
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      window.location.reload();
+    });
+
+    // Register SW, track for updates, poll every 60s for long-lived sessions
+    window.addEventListener("load", function () {
+      navigator.serviceWorker
+        .register("./sw.js")
+        .then(function (reg) {
+          console.log("[FootyStats SW] Registered, scope:", reg.scope);
+          trackRegistration(reg);
+          setInterval(function () {
+            reg.update().catch(function () {
+              /* offline, ignore */
+            });
+          }, 60000);
+        })
+        .catch(function (err) {
+          console.warn("[FootyStats SW] Registration failed:", err);
+        });
     });
   }
 
-  // Update banner: tell SW to skip waiting, then reload when it takes control
-  $updateBtn.addEventListener("click", function () {
-    if (waitingSW) {
-      waitingSW.postMessage({ type: "SKIP_WAITING" });
-    }
-  });
-  $updateDismiss.addEventListener("click", hideUpdateBanner);
-
-  // When the active SW changes, reload to get the new version
-  navigator.serviceWorker.addEventListener("controllerchange", function () {
-    window.location.reload();
-  });
-
-  // Register SW, track for updates, poll every 60s for long-lived sessions
-  window.addEventListener("load", function () {
-    navigator.serviceWorker
-      .register("./sw.js")
-      .then(function (reg) {
-        console.log("[FootyStats SW] Registered, scope:", reg.scope);
-        trackRegistration(reg);
-        setInterval(function () {
-          reg.update().catch(function () {
-            /* offline, ignore */
-          });
-        }, 60000);
-      })
-      .catch(function (err) {
-        console.warn("[FootyStats SW] Registration failed:", err);
-      });
-  });
-
   // ── PWA Install Banner & A2HS Prompt Logic ────────────────────
+  if (!$installBanner) return;
+
   var deferredPrompt = null;
   var DISMISS_KEY = "pwa-install-dismissed";
 
@@ -12795,7 +12804,10 @@ const FootyTextScale = (function () {
     window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
 
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  var isIOS =
+    (/iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) &&
+    !window.MSStream;
 
   function isDismissedRecently() {
     try {
@@ -12820,18 +12832,18 @@ const FootyTextScale = (function () {
 
     if (!isStandalone && !isDismissedRecently()) {
       setTimeout(function () {
-        if (!isStandalone && !isDismissedRecently()) {
+        if (deferredPrompt && !isStandalone && !isDismissedRecently()) {
           FootyDialogs.open($installBanner);
         }
       }, 3000);
     }
   });
 
-  // Fallback for iOS Safari (beforeinstallprompt is unsupported on Apple WebKit)
+  // Fallback for iOS / iPadOS Safari (beforeinstallprompt is unsupported on Apple WebKit)
   if (isIOS && !isStandalone && !isDismissedRecently()) {
     var $sub = $installBanner.querySelector(".pwa-banner-sub");
     if ($sub) {
-      $sub.textContent = "Tap Share ⎋ then 'Add to Home Screen' ⊞";
+      $sub.textContent = "Tap Share then 'Add to Home Screen'";
     }
     if ($installBtn) {
       $installBtn.style.display = "none";
@@ -12843,25 +12855,47 @@ const FootyTextScale = (function () {
     }, 4000);
   }
 
-  // Install button click handler (Chromium)
-  $installBtn.addEventListener("click", function () {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function (choice) {
-      deferredPrompt = null;
-      FootyDialogs.close($installBanner);
-      if (choice && choice.outcome === "dismissed") {
-        markDismissed();
+  // Install button click handler (Chromium) — consume prompt immediately to prevent double-tap errors
+  if ($installBtn) {
+    $installBtn.addEventListener("click", function () {
+      var promptEvent = deferredPrompt;
+      if (!promptEvent) {
+        FootyDialogs.close($installBanner);
+        return;
       }
+      deferredPrompt = null;
+      $installBtn.disabled = true;
+
+      Promise.resolve()
+        .then(function () {
+          return promptEvent.prompt();
+        })
+        .then(function () {
+          return promptEvent.userChoice;
+        })
+        .then(function (choice) {
+          if (choice && choice.outcome === "dismissed") {
+            markDismissed();
+          }
+        })
+        .catch(function (err) {
+          console.warn("[FootyStats PWA] Install prompt failed:", err);
+        })
+        .finally(function () {
+          $installBtn.disabled = false;
+          FootyDialogs.close($installBanner);
+        });
     });
-  });
+  }
 
   // Dismiss button click handler
-  $installDismiss.addEventListener("click", function () {
-    FootyDialogs.close($installBanner);
-    deferredPrompt = null;
-    markDismissed();
-  });
+  if ($installDismiss) {
+    $installDismiss.addEventListener("click", function () {
+      FootyDialogs.close($installBanner);
+      deferredPrompt = null;
+      markDismissed();
+    });
+  }
 
   // When successfully installed, remove dialog and mark dismissed
   window.addEventListener("appinstalled", function () {
