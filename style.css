@@ -2587,6 +2587,9 @@ dialog::backdrop {
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 14px;
   padding: 16px 8px;
+  /* my styles */
+  border-bottom-color: var(--neon-blue-border);
+  border-top-color: var(--neon-blue-border);
 }
 
 .fixture-team {
@@ -3028,10 +3031,9 @@ dialog::backdrop {
 
 .fixture-sec-row {
   display: grid;
-  grid-template-columns: minmax(68px, 1fr) minmax(54px, 0.82fr) minmax(
-      54px,
-      0.82fr
-    ) minmax(58px, 0.85fr);
+  grid-template-columns:
+    minmax(68px, 1fr) minmax(54px, 0.82fr) minmax(54px, 0.82fr)
+    minmax(58px, 0.85fr);
   align-items: center;
   gap: 6px;
   padding: 8px 0;
@@ -3320,10 +3322,9 @@ dialog::backdrop {
   }
 
   .fixture-sec-row {
-    grid-template-columns: minmax(60px, 1fr) minmax(48px, 0.8fr) minmax(
-        48px,
-        0.8fr
-      ) minmax(54px, 0.85fr);
+    grid-template-columns:
+      minmax(60px, 1fr) minmax(48px, 0.8fr) minmax(48px, 0.8fr)
+      minmax(54px, 0.85fr);
     gap: 4px;
     padding: 7px 0;
     font-size: max(0.68rem, var(--fs-floor));
@@ -3360,10 +3361,9 @@ dialog::backdrop {
   }
 
   .fixture-sec-row {
-    grid-template-columns: minmax(58px, 1fr) minmax(48px, 0.8fr) minmax(
-        48px,
-        0.8fr
-      ) minmax(52px, 0.85fr);
+    grid-template-columns:
+      minmax(58px, 1fr) minmax(48px, 0.8fr) minmax(48px, 0.8fr)
+      minmax(52px, 0.85fr);
     gap: 4px;
     padding: 7px 0;
     font-size: max(0.68rem, var(--fs-floor));
@@ -18380,30 +18380,8 @@ html[data-theme="light"],
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   24b. Club Color Accents (Option C: 3px Accent Bar + Soft Crest Halo)
+   24b. Club Color Accents (Soft Crest Halo)
    ═══════════════════════════════════════════════════════════════════ */
-.fixture-team.home.has-club-color,
-.result-team.home.has-club-color,
-.spc-team.is-home.has-club-color {
-  border-left: 3px solid var(--club-color);
-  padding-left: 8px;
-  border-radius: 2px 0 0 2px;
-}
-
-.fixture-team.away.has-club-color,
-.result-team.away.has-club-color,
-.spc-team.is-away.has-club-color {
-  border-right: 3px solid var(--club-color);
-  padding-right: 8px;
-  border-radius: 0 2px 2px 0;
-}
-
-.analytics-team-card.has-club-color .atc-identity {
-  border-left: 3px solid var(--club-color);
-  padding-left: 9px;
-  border-radius: 2px 0 0 2px;
-}
-
 .fixture-team.has-club-color .fixture-team-badge {
   width: 48px;
   height: 48px;
