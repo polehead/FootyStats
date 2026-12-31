@@ -6306,6 +6306,9 @@ dialog::backdrop {
   border-radius: 7px;
   background: rgba(7, 10, 18, 0.64);
   border: 1px solid rgba(255, 255, 255, 0.06);
+  /* my styles */
+  border-bottom-color: var(--neon-blue-border);
+  border-top-color: var(--neon-blue-border);
 }
 
 .spc-team {
@@ -8390,6 +8393,9 @@ dialog::backdrop {
   border-radius: 6px;
   padding: 11px 10px 10px;
   column-gap: 10px;
+  /* my styles */
+  border-bottom-color: var(--neon-blue-border);
+  border-top-color: var(--neon-blue-border);
 }
 
 .result-team {
