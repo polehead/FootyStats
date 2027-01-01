@@ -6275,6 +6275,12 @@ dialog::backdrop {
   color: var(--neon-cyan);
 }
 
+.spc-cat-badge.is-blue {
+  background: var(--neon-blue-dim);
+  border: 1px solid var(--neon-blue-border);
+  color: var(--neon-blue);
+}
+
 .spc-cat-badge.is-orange,
 .spc-cat-badge.is-amber {
   background: rgba(255, 106, 0, 0.16);
@@ -16080,7 +16086,8 @@ html[data-theme="light"],
 :root[data-theme="light"] .cdc-flag.is-info,
 :root[data-theme="light"] .cdc-pick-tag,
 :root[data-theme="light"] .spc-cat-badge.is-strong,
-:root[data-theme="light"] .spc-cat-badge.is-cyan {
+:root[data-theme="light"] .spc-cat-badge.is-cyan,
+:root[data-theme="light"] .spc-cat-badge.is-blue {
   background: #e8ecf8;
   border-color: rgba(33, 72, 192, 0.28);
   color: #2148c0;
