@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2027-01-01T02:33:42Z",
+  "updated": "2027-01-01T17:13:33Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -2010,7 +2010,7 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "odds": {
         "h": 1.51,
-        "d": 4.34,
+        "d": 4.33,
         "a": 5.13
       },
       "event_id": 656707,
@@ -2019,8 +2019,8 @@ var FOOTYCUPS = {
       "ou": {
         "o25": 1.51,
         "u25": 2.43,
-        "o35": 2.25,
-        "u35": 1.57
+        "o35": 2.26,
+        "u35": 1.56
       },
       "venue": "King Power Stadium",
       "fmt": {
@@ -2078,8 +2078,8 @@ var FOOTYCUPS = {
       "home_tier_label": "Championship",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 1.78,
-        "d": 3.81,
+        "h": 1.77,
+        "d": 3.82,
         "a": 3.91
       },
       "event_id": 656700,
@@ -2123,26 +2123,26 @@ var FOOTYCUPS = {
       "home_tier_label": "Championship",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 2.85,
-        "d": 3.35,
-        "a": 2.3
+        "h": 2.88,
+        "d": 3.36,
+        "a": 2.27
       },
       "event_id": 656701,
       "round": 3,
       "round_name": "Round 3",
       "ou": {
-        "o25": 1.81,
+        "o25": 1.82,
         "u25": 1.92
       },
       "venue": "Molineux Stadium",
       "inj": {
         "h": 4,
-        "a": 1,
+        "a": 0,
         "hw": 1.34,
         "ko_h": [
           "L. Krejčí"
         ],
-        "aw": 0.07
+        "aw": 0.0
       },
       "fmt": {
         "h": "4-2-3-1",
@@ -2162,8 +2162,8 @@ var FOOTYCUPS = {
       "home_tier_label": "League One",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 14.1,
-        "d": 7.15,
+        "h": 13.98,
+        "d": 7.14,
         "a": 1.15
       },
       "event_id": 656716,
@@ -2177,13 +2177,13 @@ var FOOTYCUPS = {
       },
       "venue": "Valley Parade",
       "inj": {
-        "h": 4,
-        "a": 1,
-        "hw": 1.49,
+        "h": 3,
+        "a": 0,
+        "hw": 1.02,
         "ko_h": [
           "B. Pointon"
         ],
-        "aw": 0.65
+        "aw": 0.0
       },
       "fmt": {
         "h": "3-4-2-1",
@@ -2246,10 +2246,20 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "Championship",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 2.39,
+        "d": 3.46,
+        "a": 2.65
+      },
       "event_id": 656722,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.64,
+        "u25": 2.16,
+        "o35": 2.65,
+        "u35": 1.44
+      },
       "venue": "Toughsheet Community Stadium",
       "api_h2h": {
         "n": 9,
@@ -2315,10 +2325,18 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "League Two",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 5.69,
+        "d": 4.43,
+        "a": 1.47
+      },
       "event_id": 656714,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.66,
+        "u25": 2.12
+      },
       "venue": "Rodney Parade",
       "api_h2h": {
         "n": 1,
@@ -2349,10 +2367,18 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "League Two",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 6.23,
+        "d": 4.54,
+        "a": 1.4
+      },
       "event_id": 656704,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.65,
+        "u25": 2.14
+      },
       "venue": "Croud Meadow",
       "api_h2h": {
         "n": 2,
@@ -2390,10 +2416,18 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "Premier League",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 2.15,
+        "d": 3.35,
+        "a": 3.12
+      },
       "event_id": 656691,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.87,
+        "u25": 1.85
+      },
       "venue": "Stadium of Light"
     },
     {
@@ -2426,10 +2460,20 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "League One",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 4.78,
+        "d": 4.19,
+        "a": 1.56
+      },
       "event_id": 656711,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.54,
+        "u25": 2.37,
+        "o35": 2.31,
+        "u35": 1.56
+      },
       "venue": "Bloomfield Road"
     },
     {
@@ -2444,10 +2488,18 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "Championship",
       "away_tier_label": "League Two",
-      "odds": null,
+      "odds": {
+        "h": 1.38,
+        "d": 4.76,
+        "a": 6.8
+      },
       "event_id": 656718,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.63,
+        "u25": 2.16
+      },
       "venue": "The Valley"
     },
     {
@@ -2462,10 +2514,18 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
-      "odds": null,
+      "odds": {
+        "h": 3.32,
+        "d": 3.71,
+        "a": 1.94
+      },
       "event_id": 656726,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.61,
+        "u25": 2.2
+      },
       "venue": "Alexandra Stadium"
     },
     {
@@ -2498,10 +2558,18 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Premier League",
       "away_tier_label": "Premier League",
-      "odds": null,
+      "odds": {
+        "h": 4.03,
+        "d": 3.65,
+        "a": 1.8
+      },
       "event_id": 656721,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.78,
+        "u25": 1.96
+      },
       "venue": "Craven Cottage"
     },
     {
@@ -2516,10 +2584,20 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Premier League",
       "away_tier_label": "Premier League",
-      "odds": null,
+      "odds": {
+        "h": 3.99,
+        "d": 3.86,
+        "a": 1.72
+      },
       "event_id": 656694,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.52,
+        "u25": 2.4,
+        "o35": 2.27,
+        "u35": 1.54
+      },
       "venue": "Portman Road Stadium",
       "api_h2h": {
         "n": 7,
@@ -2585,10 +2663,18 @@ var FOOTYCUPS = {
       "away_tier": 4,
       "home_tier_label": "League One",
       "away_tier_label": "League Two",
-      "odds": null,
+      "odds": {
+        "h": 2.15,
+        "d": 3.55,
+        "a": 2.95
+      },
       "event_id": 656702,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.63,
+        "u25": 2.16
+      },
       "venue": "Matchroom Stadium",
       "api_h2h": {
         "n": 7,
@@ -2654,10 +2740,18 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "League One",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 2.52,
+        "d": 3.35,
+        "a": 2.55
+      },
       "event_id": 656703,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.81,
+        "u25": 1.91
+      },
       "venue": "Kenilworth Road",
       "api_h2h": {
         "n": 11,
@@ -2723,10 +2817,20 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "League One",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 2.62,
+        "d": 3.78,
+        "a": 2.28
+      },
       "event_id": 656715,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.43,
+        "u25": 2.75,
+        "o35": 2.12,
+        "u35": 1.65
+      },
       "venue": "Stadium MK",
       "api_h2h": {
         "n": 6,
@@ -2792,10 +2896,18 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "Championship",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 1.77,
+        "d": 3.6,
+        "a": 4.09
+      },
       "event_id": 656696,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.82,
+        "u25": 1.9
+      },
       "venue": "Bramall Lane",
       "api_h2h": {
         "n": 2,
@@ -3356,12 +3468,11 @@ var FOOTYCUPS = {
       "venue": "Estadio Cerro del Espino",
       "inj": {
         "h": 0,
-        "a": 4,
+        "a": 3,
         "hw": 0.0,
-        "aw": 3.04,
+        "aw": 2.25,
         "ko_a": [
           "A. Lookman",
-          "A. Sørloth",
           "A. Baena"
         ]
       },
@@ -3417,9 +3528,9 @@ var FOOTYCUPS = {
       "venue": "Estadio El Mauli",
       "inj": {
         "h": 0,
-        "a": 3,
+        "a": 2,
         "hw": 0.0,
-        "aw": 1.33,
+        "aw": 1.2,
         "ko_a": [
           "C. Soler"
         ]
@@ -4430,23 +4541,23 @@ var FOOTYCUPS = {
       "away_tier_label": "Lower Tier",
       "odds": {
         "h": 2.26,
-        "d": 3.81,
-        "a": 2.39
+        "d": 3.68,
+        "a": 2.4
       },
       "event_id": 656543,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 1.42,
-        "no": 2.57
+        "yes": 1.4,
+        "no": 2.34
       },
       "ou": {
-        "o15": 1.13,
-        "u15": 5.5,
-        "o25": 1.47,
-        "u25": 2.48,
-        "o35": 2.21,
-        "u35": 1.58
+        "o15": 1.14,
+        "u15": 5.25,
+        "o25": 1.49,
+        "u25": 2.44,
+        "o35": 2.24,
+        "u35": 1.56
       },
       "venue": "Estádio de São Luís",
       "fmt": {
@@ -4456,13 +4567,13 @@ var FOOTYCUPS = {
       "ai_preview": "**Cup chaos incoming** — Farense host Académica in a Taça toss-up where neither side can afford a slip. 🏆\n\nFarense are lurching hot and cold at home (mixed recent form), while Académica have steadied their ship with two wins in their last five. This H2H is basically a coin flip: 2–2–2 over six meetings.\n\nKey storylines:\n\n- **Farense's home woes** — they've conceded in their last two Algarve showings; Académica's attack (led by **A. Mané** and **R. Gomes**) could exploit that\n- **Académica's resilience** — unbeaten in their last three with draws mixed in; **C. Alves** in goal keeps them tight\n- **Cup magic over league logic** — Taça ties often go tight; expect tactical caution from both\n\nExpected lineups:\n\n- **SC Farense**: F. Buntić, D. Poloni, G. Silva, N. Zolotić, A. Pinto, C. Falcão, J. N'Duquidi, J. Resende, S. Singh, A. Candeias, J. Gastao\n- **Académica Coimbra**: C. Alves, H. Lopes, Ni, R. Teixeira, X. Grande, M. Paulo, H. Nunes, J. Sinisterra, A. Mané, A. Coundoul, R. Gomes\n\nPrediction:\n\n**1–1 draw** — Farense edge into next round on a narrow margin, but expect a tight, scrappy afternoon. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 39.4,
-        "pd": 23.4,
-        "pa": 37.2,
+        "ph": 39.1,
+        "pd": 24.0,
+        "pa": 36.8,
         "xhg": 1.32,
         "xag": 1.72,
-        "o25": 62.5,
-        "btts": 63.8,
+        "o25": 61.8,
+        "btts": 62.1,
         "c95": 55.9,
         "score": "1-1",
         "conf": 0.39
@@ -4532,24 +4643,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Primeira Liga",
       "away_tier_label": "Primeira Liga",
       "odds": {
-        "h": 3.06,
-        "d": 3.19,
-        "a": 2.09
+        "h": 2.96,
+        "d": 3.28,
+        "a": 2.13
       },
       "event_id": 656544,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
-        "yes": 1.67,
-        "no": 1.93
+        "yes": 1.7,
+        "no": 1.95
       },
       "ou": {
         "o15": 1.27,
-        "u15": 3.19,
-        "o25": 1.86,
-        "u25": 1.77,
-        "o35": 3.12,
-        "u35": 1.28
+        "u15": 3.3,
+        "o25": 1.87,
+        "u25": 1.79,
+        "o35": 3.2,
+        "u35": 1.29
       },
       "venue": "Estádio Cidade de Barcelos",
       "inj": {
@@ -4568,16 +4679,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Braga's cup credentials meet a Gil Vicente side itching for a scalp** — this Taça de Portugal clash has all the makings of a classic underdog trap. 🏆\n\nGil Vicente have stolen three points in their last two and won't shy away, but Braga's won three of their last five and have the pedigree to grind this out. That **H2H dominance (14-6 to Braga)** tells you everything about the quality gap, though cup football makes fools of us all.\n\nKey storylines:\n\n- **Braga's attack** have been clinical lately (scores of 2-0, 3-2, 4-2), but Gil Vicente's defense won't roll over\n- **H. Hernández and G. Martins** up front for the hosts will probe Braga's backline hard, especially if they can build early pressure\n- **Braga's injury woes** (missing Wind, Lagerbielke, and others) could open a crack in an otherwise strong XI — this is exactly when hosts smell blood\n\nExpected lineups:\n\n- **Gil Vicente**: Lucão, D. Moreira, J. Buatu, A. Espigares, R. Esgaio, Murilo, S. García, W. d. S. França, G. Martins, M. S. Kaba, H. Hernández\n- **Sporting Braga**: B. Fontes, D. Travassos, S. Barcia, A. Bajrami, V. Gómez, J. Moutinho, J. Gorby, Gabriel Silva, R. Horta, F. Navarro, P. Víctor\n\nPrediction:\n\n**1-1** — both sides will create chances (xG favors Braga slightly), but Cup football at a compact ground often settles into a grudge. Braga's missing depth could bite them here.",
       "ai_pred": {
         "res": "A",
-        "ph": 29.2,
-        "pd": 28.0,
-        "pa": 42.8,
+        "ph": 30.3,
+        "pd": 27.5,
+        "pa": 42.2,
         "xhg": 1.16,
         "xag": 1.65,
-        "o25": 49.0,
-        "btts": 53.7,
+        "o25": 49.1,
+        "btts": 53.5,
         "c95": 44.6,
         "score": "1-1",
-        "conf": 0.43
+        "conf": 0.42
       }
     },
     {
