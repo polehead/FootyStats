@@ -14864,6 +14864,9 @@ html[data-theme="light"],
   background: #f2f0ea;
   border-color: #e7e3d8;
   box-shadow: none;
+  /* my styles */
+  border-bottom-color: var(--scrollbar-thumb-light);
+  border-top-color: var(--scrollbar-thumb-light);
 }
 
 :root[data-theme="light"] .fixture-team-name,
@@ -15540,6 +15543,12 @@ html[data-theme="light"],
   color: var(--text-secondary);
 }
 
+:root[data-theme="light"] .result-scoreboard {
+  /* my styles */
+  border-bottom-color: var(--scrollbar-thumb-light);
+  border-top-color: var(--scrollbar-thumb-light);
+}
+
 :root[data-theme="light"] .result-score-block {
   background: #fbfaf7;
   border-color: #d8d4c8;
@@ -16022,6 +16031,12 @@ html[data-theme="light"],
 :root[data-theme="light"] .coupon-picker-row {
   background: #f2f0ea;
   border-color: #e7e3d8;
+}
+
+:root[data-theme="light"] .spc-matchup {
+  /* my styles */
+  border-bottom-color: var(--scrollbar-thumb-light);
+  border-top-color: var(--scrollbar-thumb-light);
 }
 
 :root[data-theme="light"] .cdc-vs,
