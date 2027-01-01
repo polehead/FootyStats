@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2026-12-31T17:03:48Z",
+  "updated": "2027-01-01T02:33:42Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -2008,11 +2008,25 @@ var FOOTYCUPS = {
       "away_tier": 3,
       "home_tier_label": "League One",
       "away_tier_label": "League One",
-      "odds": null,
+      "odds": {
+        "h": 1.51,
+        "d": 4.34,
+        "a": 5.13
+      },
       "event_id": 656707,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.51,
+        "u25": 2.43,
+        "o35": 2.25,
+        "u35": 1.57
+      },
       "venue": "King Power Stadium",
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "3-4-2-1"
+      },
       "api_h2h": {
         "n": 4,
         "w": 3,
@@ -2063,11 +2077,38 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "Championship",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 1.78,
+        "d": 3.81,
+        "a": 3.91
+      },
       "event_id": 656700,
       "round": 3,
       "round_name": "Round 3",
-      "venue": "St. Mary's Stadium"
+      "ou": {
+        "o25": 1.57,
+        "u25": 2.27
+      },
+      "venue": "St. Mary's Stadium",
+      "inj": {
+        "h": 3,
+        "a": 7,
+        "hw": 2.06,
+        "ko_h": [
+          "F. Downes",
+          "J. Bree"
+        ],
+        "aw": 3.45,
+        "ko_a": [
+          "C. Taylor",
+          "J. Coburn",
+          "Z. Sturge"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "ENC",
@@ -2081,11 +2122,32 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Championship",
       "away_tier_label": "Premier League",
-      "odds": null,
+      "odds": {
+        "h": 2.85,
+        "d": 3.35,
+        "a": 2.3
+      },
       "event_id": 656701,
       "round": 3,
       "round_name": "Round 3",
-      "venue": "Molineux Stadium"
+      "ou": {
+        "o25": 1.81,
+        "u25": 1.92
+      },
+      "venue": "Molineux Stadium",
+      "inj": {
+        "h": 4,
+        "a": 1,
+        "hw": 1.34,
+        "ko_h": [
+          "L. Krejčí"
+        ],
+        "aw": 0.07
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "ENC",
@@ -2099,11 +2161,34 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "League One",
       "away_tier_label": "Premier League",
-      "odds": null,
+      "odds": {
+        "h": 14.1,
+        "d": 7.15,
+        "a": 1.15
+      },
       "event_id": 656716,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.5,
+        "u25": 2.52,
+        "o35": 2.2,
+        "u35": 1.6
+      },
       "venue": "Valley Parade",
+      "inj": {
+        "h": 4,
+        "a": 1,
+        "hw": 1.49,
+        "ko_h": [
+          "B. Pointon"
+        ],
+        "aw": 0.65
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 5,
         "w": 1,
@@ -3287,11 +3372,11 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 4.2,
-        "pd": 9.2,
-        "pa": 86.6,
+        "pd": 9.1,
+        "pa": 86.7,
         "xhg": 0.73,
         "xag": 3.04,
-        "o25": 70.5,
+        "o25": 70.6,
         "btts": 49.7,
         "score": "0-3",
         "conf": 0.87
@@ -3350,8 +3435,8 @@ var FOOTYCUPS = {
         "pa": 71.0,
         "xhg": 1.05,
         "xag": 2.42,
-        "o25": 65.5,
-        "btts": 57.0,
+        "o25": 65.6,
+        "btts": 57.1,
         "score": "1-2",
         "conf": 0.71
       }
@@ -3393,14 +3478,14 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 29.6,
-        "pd": 22.9,
-        "pa": 47.4,
+        "ph": 29.7,
+        "pd": 23.0,
+        "pa": 47.3,
         "xhg": 1.5,
         "xag": 1.86,
-        "o25": 63.7,
+        "o25": 63.6,
         "btts": 62.0,
-        "c95": 56.1,
+        "c95": 56.2,
         "score": "1-1",
         "conf": 0.47
       },
@@ -3475,11 +3560,12 @@ var FOOTYCUPS = {
       "venue": "Nou Sardenya",
       "inj": {
         "h": 0,
-        "a": 3,
+        "a": 5,
         "hw": 0.0,
-        "aw": 1.17,
+        "aw": 2.53,
         "ko_a": [
-          "D. Huijsen"
+          "D. Huijsen",
+          "T. Courtois"
         ]
       },
       "fmt": {
@@ -3490,7 +3576,7 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 2.3,
         "pd": 4.7,
-        "pa": 92.9,
+        "pa": 93.0,
         "xhg": 0.81,
         "xag": 3.95,
         "o25": 83.0,
@@ -3530,6 +3616,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "3-4-2-1",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 16.4,
+        "pd": 18.2,
+        "pa": 65.3,
+        "xhg": 1.25,
+        "xag": 2.37,
+        "o25": 68.2,
+        "btts": 61.3,
+        "c95": 50.3,
+        "score": "1-2",
+        "conf": 0.65
       },
       "api_h2h": {
         "n": 10,
@@ -3613,6 +3712,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-4-2",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 6.8,
+        "pd": 12.4,
+        "pa": 80.8,
+        "xhg": 0.85,
+        "xag": 2.75,
+        "o25": 67.8,
+        "btts": 52.8,
+        "c95": 45.6,
+        "score": "0-2",
+        "conf": 0.81
       },
       "api_h2h": {
         "n": 20,
@@ -3701,6 +3813,19 @@ var FOOTYCUPS = {
         "h": "4-4-2",
         "a": "4-3-3"
       },
+      "ai_pred": {
+        "res": "A",
+        "ph": 1.3,
+        "pd": 3.1,
+        "pa": 95.6,
+        "xhg": 0.68,
+        "xag": 4.25,
+        "o25": 84.5,
+        "btts": 48.8,
+        "c95": 58.3,
+        "score": "0-4",
+        "conf": 0.96
+      },
       "api_h2h": {
         "n": 68,
         "w": 12,
@@ -3785,6 +3910,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-4-2",
         "a": "3-5-2"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 16.2,
+        "pd": 19.7,
+        "pa": 64.1,
+        "xhg": 1.13,
+        "xag": 2.18,
+        "o25": 62.7,
+        "btts": 57.7,
+        "c95": 51.3,
+        "score": "1-2",
+        "conf": 0.64
       }
     },
     {
@@ -3858,6 +3996,10 @@ var FOOTYCUPS = {
       "round": 6,
       "round_name": "Round of 32",
       "venue": "Stade des Costieres",
+      "fmt": {
+        "h": "3-4-3",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 11,
         "w": 3,
@@ -3925,7 +4067,21 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 657462,
       "round": 6,
-      "round_name": "Round of 32"
+      "round_name": "Round of 32",
+      "inj": {
+        "h": 0,
+        "a": 6,
+        "hw": 0.0,
+        "aw": 2.68,
+        "ko_a": [
+          "C. Mata",
+          "T. Morton"
+        ]
+      },
+      "fmt": {
+        "h": "5-3-2",
+        "a": "4-3-3"
+      }
     },
     {
       "div": "FRC",
@@ -4285,16 +4441,19 @@ var FOOTYCUPS = {
         "no": 2.57
       },
       "ou": {
-        "o25": 1.46,
-        "u25": 2.46,
-        "o35": 2.26,
-        "u35": 1.54
+        "o15": 1.13,
+        "u15": 5.5,
+        "o25": 1.47,
+        "u25": 2.48,
+        "o35": 2.21,
+        "u35": 1.58
       },
       "venue": "Estádio de São Luís",
       "fmt": {
         "h": "4-2-3-1",
         "a": "4-3-3"
       },
+      "ai_preview": "**Cup chaos incoming** — Farense host Académica in a Taça toss-up where neither side can afford a slip. 🏆\n\nFarense are lurching hot and cold at home (mixed recent form), while Académica have steadied their ship with two wins in their last five. This H2H is basically a coin flip: 2–2–2 over six meetings.\n\nKey storylines:\n\n- **Farense's home woes** — they've conceded in their last two Algarve showings; Académica's attack (led by **A. Mané** and **R. Gomes**) could exploit that\n- **Académica's resilience** — unbeaten in their last three with draws mixed in; **C. Alves** in goal keeps them tight\n- **Cup magic over league logic** — Taça ties often go tight; expect tactical caution from both\n\nExpected lineups:\n\n- **SC Farense**: F. Buntić, D. Poloni, G. Silva, N. Zolotić, A. Pinto, C. Falcão, J. N'Duquidi, J. Resende, S. Singh, A. Candeias, J. Gastao\n- **Académica Coimbra**: C. Alves, H. Lopes, Ni, R. Teixeira, X. Grande, M. Paulo, H. Nunes, J. Sinisterra, A. Mané, A. Coundoul, R. Gomes\n\nPrediction:\n\n**1–1 draw** — Farense edge into next round on a narrow margin, but expect a tight, scrappy afternoon. 🤝",
       "ai_pred": {
         "res": "H",
         "ph": 39.4,
@@ -4373,9 +4532,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Primeira Liga",
       "away_tier_label": "Primeira Liga",
       "odds": {
-        "h": 2.95,
-        "d": 3.4,
-        "a": 2.1
+        "h": 3.06,
+        "d": 3.19,
+        "a": 2.09
       },
       "event_id": 656544,
       "round": 5,
@@ -4385,12 +4544,12 @@ var FOOTYCUPS = {
         "no": 1.93
       },
       "ou": {
-        "o15": 1.24,
-        "u15": 3.48,
-        "o25": 1.88,
-        "u25": 1.79,
-        "o35": 3.43,
-        "u35": 1.25
+        "o15": 1.27,
+        "u15": 3.19,
+        "o25": 1.86,
+        "u25": 1.77,
+        "o35": 3.12,
+        "u35": 1.28
       },
       "venue": "Estádio Cidade de Barcelos",
       "inj": {
@@ -4406,15 +4565,16 @@ var FOOTYCUPS = {
         "h": "4-2-3-1",
         "a": "4-2-3-1"
       },
+      "ai_preview": "**Braga's cup credentials meet a Gil Vicente side itching for a scalp** — this Taça de Portugal clash has all the makings of a classic underdog trap. 🏆\n\nGil Vicente have stolen three points in their last two and won't shy away, but Braga's won three of their last five and have the pedigree to grind this out. That **H2H dominance (14-6 to Braga)** tells you everything about the quality gap, though cup football makes fools of us all.\n\nKey storylines:\n\n- **Braga's attack** have been clinical lately (scores of 2-0, 3-2, 4-2), but Gil Vicente's defense won't roll over\n- **H. Hernández and G. Martins** up front for the hosts will probe Braga's backline hard, especially if they can build early pressure\n- **Braga's injury woes** (missing Wind, Lagerbielke, and others) could open a crack in an otherwise strong XI — this is exactly when hosts smell blood\n\nExpected lineups:\n\n- **Gil Vicente**: Lucão, D. Moreira, J. Buatu, A. Espigares, R. Esgaio, Murilo, S. García, W. d. S. França, G. Martins, M. S. Kaba, H. Hernández\n- **Sporting Braga**: B. Fontes, D. Travassos, S. Barcia, A. Bajrami, V. Gómez, J. Moutinho, J. Gorby, Gabriel Silva, R. Horta, F. Navarro, P. Víctor\n\nPrediction:\n\n**1-1** — both sides will create chances (xG favors Braga slightly), but Cup football at a compact ground often settles into a grudge. Braga's missing depth could bite them here.",
       "ai_pred": {
         "res": "A",
-        "ph": 30.6,
-        "pd": 26.5,
-        "pa": 42.9,
+        "ph": 29.2,
+        "pd": 28.0,
+        "pa": 42.8,
         "xhg": 1.16,
-        "xag": 1.66,
+        "xag": 1.65,
         "o25": 49.0,
-        "btts": 53.4,
+        "btts": 53.7,
         "c95": 44.6,
         "score": "1-1",
         "conf": 0.43
