@@ -2652,11 +2652,19 @@ dialog::backdrop {
 }
 
 .fixture-stats-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   font-size: max(0.7rem, var(--fs-floor));
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   line-height: 1.25;
+  max-inline-size: 100%;
+}
+
+.fixture-stats-hint .fsh-line {
   white-space: nowrap;
   max-inline-size: 100%;
   overflow: hidden;

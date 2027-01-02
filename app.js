@@ -1112,17 +1112,27 @@ const FootyTextScale = (function () {
         aHtGoal: 0,
         hC10: 0,
         aC10: 0,
+        hCF: 0,
+        hCA: 0,
+        hCornerMatches: 0,
+        aCF: 0,
+        aCA: 0,
+        aCornerMatches: 0,
       };
     });
     for (let i = 0, len = D.m.length; i < len; i++) {
       const m = D.m[i];
       const h = teamName(m[M.HOME]);
       const a = teamName(m[M.AWAY]);
+      const lgName = D.l[m[M.LG]];
       const fthg = m[M.FTHG] || 0;
       const ftag = m[M.FTAG] || 0;
       const ftr = m[M.FTR];
       const htGoal = (m[M.HTHG] || 0) + (m[M.HTAG] || 0) > 0;
-      const c10Hit = m[M.C10] === 1 || (m[M.HC] || 0) + (m[M.AC] || 0) >= 10;
+      const trackedCorners = hasTrackedCorners(m, lgName);
+      const hc = m[M.HC] || 0;
+      const ac = m[M.AC] || 0;
+      const c10Hit = m[M.C10] === 1 || hc + ac >= 10;
       if (TEAM_STATS[h]) {
         const tsH = TEAM_STATS[h];
         tsH.total++;
@@ -1132,6 +1142,11 @@ const FootyTextScale = (function () {
         tsH.hGA += ftag;
         if (htGoal) tsH.hHtGoal++;
         if (c10Hit) tsH.hC10++;
+        if (trackedCorners) {
+          tsH.hCF += hc;
+          tsH.hCA += ac;
+          tsH.hCornerMatches++;
+        }
         if (ftr === "H") tsH.hW++;
         else if (ftr === "D") tsH.hD++;
         else if (ftr === "A") tsH.hL++;
@@ -1145,6 +1160,11 @@ const FootyTextScale = (function () {
         tsA.aGA += fthg;
         if (htGoal) tsA.aHtGoal++;
         if (c10Hit) tsA.aC10++;
+        if (trackedCorners) {
+          tsA.aCF += ac;
+          tsA.aCA += hc;
+          tsA.aCornerMatches++;
+        }
         if (ftr === "A") tsA.aW++;
         else if (ftr === "D") tsA.aD++;
         else if (ftr === "H") tsA.aL++;
@@ -11466,6 +11486,12 @@ const FootyTextScale = (function () {
           aL: 0,
           aGF: 0,
           aGA: 0,
+          hCF: 0,
+          hCA: 0,
+          hCornerMatches: 0,
+          aCF: 0,
+          aCA: 0,
+          aCornerMatches: 0,
         };
       }
       return map[name];
@@ -11484,6 +11510,16 @@ const FootyTextScale = (function () {
       a.awayMatches++;
       a.aGF += ag;
       a.aGA += hg;
+      var hc = r.hc != null ? Number(r.hc) : NaN;
+      var ac = r.ac != null ? Number(r.ac) : NaN;
+      if (!isNaN(hc) && !isNaN(ac) && hc + ac > 0) {
+        h.hCF += hc;
+        h.hCA += ac;
+        h.hCornerMatches++;
+        a.aCF += ac;
+        a.aCA += hc;
+        a.aCornerMatches++;
+      }
       if (hg > ag) {
         h.hW++;
         a.aL++;
@@ -11529,9 +11565,26 @@ const FootyTextScale = (function () {
     var l = useOverallCup ? st.hL + st.aL : isHome ? st.hL : st.aL;
     var gf = useOverallCup ? st.hGF + st.aGF : isHome ? st.hGF : st.aGF;
     var ga = useOverallCup ? st.hGA + st.aGA : isHome ? st.hGA : st.aGA;
+    var cMatches = useOverallCup
+      ? (st.hCornerMatches || 0) + (st.aCornerMatches || 0)
+      : isHome
+        ? st.hCornerMatches || 0
+        : st.aCornerMatches || 0;
+    var cf = useOverallCup
+      ? (st.hCF || 0) + (st.aCF || 0)
+      : isHome
+        ? st.hCF || 0
+        : st.aCF || 0;
+    var ca = useOverallCup
+      ? (st.hCA || 0) + (st.aCA || 0)
+      : isHome
+        ? st.hCA || 0
+        : st.aCA || 0;
     var winPct = Math.round((w / played) * 100);
     var avgGf = (gf / played).toFixed(2);
     var avgGa = (ga / played).toFixed(2);
+    var avgCf = cMatches > 0 ? (cf / cMatches).toFixed(1) : null;
+    var avgCa = cMatches > 0 ? (ca / cMatches).toFixed(1) : null;
     var venueLabel = isCupFallback
       ? useOverallCup
         ? "Cup (" + played + "m)"
@@ -11551,17 +11604,23 @@ const FootyTextScale = (function () {
       avgGf +
       " GF / " +
       avgGa +
-      " GA";
+      " GA" +
+      (avgCf !== null ? " \u00b7 Avg " + avgCf + " CF / " + avgCa + " CA" : "");
     return (
       '<span class="fixture-stats-hint' +
       (isCupFallback ? " is-cup-fallback" : "") +
       '" title="' +
       esc(titleAttr) +
-      '"><strong>' +
+      '">' +
+      '<span class="fsh-line"><strong>' +
       winPct +
       "%</strong> W \u00b7 " +
       avgGf +
-      " GF</span>"
+      " GF</span>" +
+      (avgCf !== null
+        ? '<span class="fsh-line"><strong>' + avgCf + "</strong> Corners</span>"
+        : "") +
+      "</span>"
     );
   }
 
