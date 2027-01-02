@@ -1,6 +1,6 @@
 var FOOTYCUPS = {
   "source": "bsd",
-  "updated": "2027-01-01T17:13:33Z",
+  "updated": "2027-01-02T02:31:47Z",
   "competitions": [
     "Champions League",
     "Europa League",
@@ -2010,22 +2010,41 @@ var FOOTYCUPS = {
       "away_tier_label": "League One",
       "odds": {
         "h": 1.51,
-        "d": 4.33,
-        "a": 5.13
+        "d": 4.25,
+        "a": 5.08
       },
       "event_id": 656707,
       "round": 3,
       "round_name": "Round 3",
+      "btts": {
+        "yes": 1.56,
+        "no": 2.12
+      },
       "ou": {
-        "o25": 1.51,
-        "u25": 2.43,
-        "o35": 2.26,
+        "o15": 1.13,
+        "u15": 4.55,
+        "o25": 1.48,
+        "u25": 2.37,
+        "o35": 2.2,
         "u35": 1.56
       },
       "venue": "King Power Stadium",
       "fmt": {
         "h": "3-4-2-1",
         "a": "3-4-2-1"
+      },
+      "ai_pred": {
+        "res": "H",
+        "ph": 60.5,
+        "pd": 21.5,
+        "pa": 18.0,
+        "xhg": 2.07,
+        "xag": 1.35,
+        "o25": 61.7,
+        "btts": 58.0,
+        "c95": 59.7,
+        "score": "1-1",
+        "conf": 0.61
       },
       "api_h2h": {
         "n": 4,
@@ -2078,16 +2097,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Championship",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 1.77,
-        "d": 3.82,
-        "a": 3.91
+        "h": 1.76,
+        "d": 3.81,
+        "a": 3.9
       },
       "event_id": 656700,
       "round": 3,
       "round_name": "Round 3",
+      "btts": {
+        "yes": 1.52,
+        "no": 2.2
+      },
       "ou": {
-        "o25": 1.57,
-        "u25": 2.27
+        "o15": 1.15,
+        "u15": 4.23,
+        "o25": 1.55,
+        "u25": 2.23,
+        "o35": 2.28,
+        "u35": 1.48
       },
       "venue": "St. Mary's Stadium",
       "inj": {
@@ -2108,6 +2135,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "4-2-3-1",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "H",
+        "ph": 52.3,
+        "pd": 24.1,
+        "pa": 23.6,
+        "xhg": 2.04,
+        "xag": 1.6,
+        "o25": 59.5,
+        "btts": 59.7,
+        "c95": 64.0,
+        "score": "1-1",
+        "conf": 0.52
       }
     },
     {
@@ -2123,30 +2163,48 @@ var FOOTYCUPS = {
       "home_tier_label": "Championship",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 2.88,
-        "d": 3.36,
+        "h": 2.86,
+        "d": 3.38,
         "a": 2.27
       },
       "event_id": 656701,
       "round": 3,
       "round_name": "Round 3",
+      "btts": {
+        "yes": 1.66,
+        "no": 2.01
+      },
       "ou": {
-        "o25": 1.82,
-        "u25": 1.92
+        "o15": 1.24,
+        "u15": 3.28,
+        "o25": 1.8,
+        "u25": 1.88,
+        "o35": 2.9,
+        "u35": 1.31
       },
       "venue": "Molineux Stadium",
       "inj": {
-        "h": 4,
+        "h": 2,
         "a": 0,
-        "hw": 1.34,
-        "ko_h": [
-          "L. Krejčí"
-        ],
+        "hw": 0.59,
         "aw": 0.0
       },
       "fmt": {
         "h": "4-2-3-1",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 32.2,
+        "pd": 27.2,
+        "pa": 40.6,
+        "xhg": 1.47,
+        "xag": 1.57,
+        "o25": 51.4,
+        "btts": 55.1,
+        "c95": 57.6,
+        "score": "1-1",
+        "conf": 0.41
       }
     },
     {
@@ -2162,18 +2220,24 @@ var FOOTYCUPS = {
       "home_tier_label": "League One",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 13.98,
-        "d": 7.14,
+        "h": 13.89,
+        "d": 7.1,
         "a": 1.15
       },
       "event_id": 656716,
       "round": 3,
       "round_name": "Round 3",
+      "btts": {
+        "yes": 2.19,
+        "no": 1.53
+      },
       "ou": {
-        "o25": 1.5,
-        "u25": 2.52,
-        "o35": 2.2,
-        "u35": 1.6
+        "o15": 1.12,
+        "u15": 4.35,
+        "o25": 1.44,
+        "u25": 2.36,
+        "o35": 2.16,
+        "u35": 1.58
       },
       "venue": "Valley Parade",
       "inj": {
@@ -2188,6 +2252,19 @@ var FOOTYCUPS = {
       "fmt": {
         "h": "3-4-2-1",
         "a": "4-2-3-1"
+      },
+      "ai_pred": {
+        "res": "A",
+        "ph": 6.7,
+        "pd": 13.0,
+        "pa": 80.3,
+        "xhg": 0.84,
+        "xag": 2.26,
+        "o25": 61.9,
+        "btts": 42.1,
+        "c95": 56.6,
+        "score": "0-2",
+        "conf": 0.8
       },
       "api_h2h": {
         "n": 5,
@@ -2247,9 +2324,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Championship",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 2.39,
+        "h": 2.36,
         "d": 3.46,
-        "a": 2.65
+        "a": 2.7
       },
       "event_id": 656722,
       "round": 3,
@@ -2261,6 +2338,16 @@ var FOOTYCUPS = {
         "u35": 1.44
       },
       "venue": "Toughsheet Community Stadium",
+      "inj": {
+        "h": 2,
+        "a": 7,
+        "hw": 0.85,
+        "aw": 2.04
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-3-3"
+      },
       "api_h2h": {
         "n": 9,
         "w": 2,
@@ -2326,7 +2413,7 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 5.69,
+        "h": 5.67,
         "d": 4.43,
         "a": 1.47
       },
@@ -2338,6 +2425,21 @@ var FOOTYCUPS = {
         "u25": 2.12
       },
       "venue": "Rodney Parade",
+      "inj": {
+        "h": 0,
+        "a": 8,
+        "hw": 0.0,
+        "aw": 3.66,
+        "ko_a": [
+          "G. Franco",
+          "J. Fulton",
+          "M. Stamenić"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-3-3"
+      },
       "api_h2h": {
         "n": 1,
         "w": 1,
@@ -2368,8 +2470,8 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 6.23,
-        "d": 4.54,
+        "h": 6.5,
+        "d": 4.59,
         "a": 1.4
       },
       "event_id": 656704,
@@ -2380,6 +2482,16 @@ var FOOTYCUPS = {
         "u25": 2.14
       },
       "venue": "Croud Meadow",
+      "inj": {
+        "h": 0,
+        "a": 2,
+        "hw": 0.0,
+        "aw": 0.59
+      },
+      "fmt": {
+        "h": "3-4-1-2",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 2,
         "w": 1,
@@ -2417,7 +2529,7 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 2.15,
+        "h": 2.16,
         "d": 3.35,
         "a": 3.12
       },
@@ -2428,7 +2540,21 @@ var FOOTYCUPS = {
         "o25": 1.87,
         "u25": 1.85
       },
-      "venue": "Stadium of Light"
+      "venue": "Stadium of Light",
+      "inj": {
+        "h": 5,
+        "a": 3,
+        "hw": 2.17,
+        "ko_h": [
+          "B. Brobbey",
+          "G. Xhaka"
+        ],
+        "aw": 0.84
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "ENC",
@@ -2446,7 +2572,11 @@ var FOOTYCUPS = {
       "event_id": 656709,
       "round": 3,
       "round_name": "Round 3",
-      "venue": "The Hive Stadium"
+      "venue": "The Hive Stadium",
+      "fmt": {
+        "h": "4-3-3",
+        "a": "3-4-2-1"
+      }
     },
     {
       "div": "ENC",
@@ -2461,20 +2591,35 @@ var FOOTYCUPS = {
       "home_tier_label": "League One",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 4.78,
-        "d": 4.19,
-        "a": 1.56
+        "h": 4.54,
+        "d": 4.09,
+        "a": 1.62
       },
       "event_id": 656711,
       "round": 3,
       "round_name": "Round 3",
       "ou": {
-        "o25": 1.54,
-        "u25": 2.37,
-        "o35": 2.31,
-        "u35": 1.56
+        "o25": 1.53,
+        "u25": 2.36,
+        "o35": 2.36,
+        "u35": 1.54
       },
-      "venue": "Bloomfield Road"
+      "venue": "Bloomfield Road",
+      "inj": {
+        "h": 0,
+        "a": 6,
+        "hw": 0.0,
+        "aw": 3.21,
+        "ko_a": [
+          "A. S. Mbengue",
+          "J. Dunne",
+          "K. Poku"
+        ]
+      },
+      "fmt": {
+        "h": "4-1-3-2",
+        "a": "4-4-2"
+      }
     },
     {
       "div": "ENC",
@@ -2500,7 +2645,17 @@ var FOOTYCUPS = {
         "o25": 1.63,
         "u25": 2.16
       },
-      "venue": "The Valley"
+      "venue": "The Valley",
+      "inj": {
+        "h": 6,
+        "a": 0,
+        "hw": 1.58,
+        "aw": 0.0
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-4-2"
+      }
     },
     {
       "div": "ENC",
@@ -2515,8 +2670,8 @@ var FOOTYCUPS = {
       "home_tier_label": "League Two",
       "away_tier_label": "League One",
       "odds": {
-        "h": 3.32,
-        "d": 3.71,
+        "h": 3.36,
+        "d": 3.68,
         "a": 1.94
       },
       "event_id": 656726,
@@ -2524,9 +2679,13 @@ var FOOTYCUPS = {
       "round_name": "Round 3",
       "ou": {
         "o25": 1.61,
-        "u25": 2.2
+        "u25": 2.19
       },
-      "venue": "Alexandra Stadium"
+      "venue": "Alexandra Stadium",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "3-4-2-1"
+      }
     },
     {
       "div": "ENC",
@@ -2544,7 +2703,11 @@ var FOOTYCUPS = {
       "event_id": 656717,
       "round": 3,
       "round_name": "Round 3",
-      "venue": "Alexandra Stadium"
+      "venue": "Alexandra Stadium",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "ENC",
@@ -2559,18 +2722,33 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 4.03,
-        "d": 3.65,
-        "a": 1.8
+        "h": 4.09,
+        "d": 3.67,
+        "a": 1.79
       },
       "event_id": 656721,
       "round": 3,
       "round_name": "Round 3",
       "ou": {
-        "o25": 1.78,
+        "o25": 1.77,
         "u25": 1.96
       },
-      "venue": "Craven Cottage"
+      "venue": "Craven Cottage",
+      "inj": {
+        "h": 4,
+        "a": 2,
+        "hw": 2.62,
+        "ko_h": [
+          "J. King",
+          "O. Bobb",
+          "R. Sessegnon"
+        ],
+        "aw": 0.73
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "ENC",
@@ -2585,20 +2763,30 @@ var FOOTYCUPS = {
       "home_tier_label": "Premier League",
       "away_tier_label": "Premier League",
       "odds": {
-        "h": 3.99,
-        "d": 3.86,
-        "a": 1.72
+        "h": 4.07,
+        "d": 3.9,
+        "a": 1.73
       },
       "event_id": 656694,
       "round": 3,
       "round_name": "Round 3",
       "ou": {
         "o25": 1.52,
-        "u25": 2.4,
-        "o35": 2.27,
+        "u25": 2.38,
+        "o35": 2.28,
         "u35": 1.54
       },
       "venue": "Portman Road Stadium",
+      "inj": {
+        "h": 0,
+        "a": 2,
+        "hw": 0.0,
+        "aw": 0.35
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 7,
         "w": 1,
@@ -2664,8 +2852,8 @@ var FOOTYCUPS = {
       "home_tier_label": "League One",
       "away_tier_label": "League Two",
       "odds": {
-        "h": 2.15,
-        "d": 3.55,
+        "h": 2.14,
+        "d": 3.56,
         "a": 2.95
       },
       "event_id": 656702,
@@ -2676,6 +2864,10 @@ var FOOTYCUPS = {
         "u25": 2.16
       },
       "venue": "Matchroom Stadium",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 7,
         "w": 3,
@@ -2741,9 +2933,9 @@ var FOOTYCUPS = {
       "home_tier_label": "League One",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 2.52,
-        "d": 3.35,
-        "a": 2.55
+        "h": 2.51,
+        "d": 3.34,
+        "a": 2.56
       },
       "event_id": 656703,
       "round": 3,
@@ -2753,6 +2945,20 @@ var FOOTYCUPS = {
         "u25": 1.91
       },
       "venue": "Kenilworth Road",
+      "inj": {
+        "h": 0,
+        "a": 7,
+        "hw": 0.0,
+        "aw": 3.01,
+        "ko_a": [
+          "C. Bishop",
+          "N. Schmid"
+        ]
+      },
+      "fmt": {
+        "h": "4-1-4-1",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 11,
         "w": 3,
@@ -2818,8 +3024,8 @@ var FOOTYCUPS = {
       "home_tier_label": "League One",
       "away_tier_label": "Championship",
       "odds": {
-        "h": 2.62,
-        "d": 3.78,
+        "h": 2.61,
+        "d": 3.76,
         "a": 2.28
       },
       "event_id": 656715,
@@ -2832,6 +3038,19 @@ var FOOTYCUPS = {
         "u35": 1.65
       },
       "venue": "Stadium MK",
+      "inj": {
+        "h": 0,
+        "a": 4,
+        "hw": 0.0,
+        "aw": 2.11,
+        "ko_a": [
+          "P. Ng"
+        ]
+      },
+      "fmt": {
+        "h": "3-1-4-2",
+        "a": "4-1-4-1"
+      },
       "api_h2h": {
         "n": 6,
         "w": 2,
@@ -2899,7 +3118,7 @@ var FOOTYCUPS = {
       "odds": {
         "h": 1.77,
         "d": 3.6,
-        "a": 4.09
+        "a": 4.08
       },
       "event_id": 656696,
       "round": 3,
@@ -2909,6 +3128,24 @@ var FOOTYCUPS = {
         "u25": 1.9
       },
       "venue": "Bramall Lane",
+      "inj": {
+        "h": 4,
+        "a": 2,
+        "hw": 1.49,
+        "ko_h": [
+          "F. Seriki",
+          "T. Chong"
+        ],
+        "aw": 1.38,
+        "ko_a": [
+          "C. McGrandles",
+          "D. Elerewe"
+        ]
+      },
+      "fmt": {
+        "h": "4-4-2",
+        "a": "3-4-2-1"
+      },
       "api_h2h": {
         "n": 2,
         "w": 1,
@@ -2945,11 +3182,32 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Premier League",
       "away_tier_label": "Premier League",
-      "odds": null,
+      "odds": {
+        "h": 3.13,
+        "d": 3.53,
+        "a": 2.08
+      },
       "event_id": 656697,
       "round": 3,
       "round_name": "Round 3",
-      "venue": "City Ground"
+      "ou": {
+        "o25": 1.67,
+        "u25": 2.1
+      },
+      "venue": "City Ground",
+      "inj": {
+        "h": 1,
+        "a": 5,
+        "hw": 0.57,
+        "aw": 1.88,
+        "ko_a": [
+          "V. van Dijk"
+        ]
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "ENC",
@@ -2963,11 +3221,37 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "Championship",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 1.74,
+        "d": 3.63,
+        "a": 4.14
+      },
       "event_id": 656692,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.83,
+        "u25": 1.89
+      },
       "venue": "Racecourse Ground",
+      "inj": {
+        "h": 5,
+        "a": 5,
+        "hw": 3.03,
+        "ko_h": [
+          "O. Rathbone",
+          "S. Smith"
+        ],
+        "aw": 1.98,
+        "ko_a": [
+          "M. Bola",
+          "O. Maamma"
+        ]
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 3,
         "w": 0,
@@ -3011,11 +3295,35 @@ var FOOTYCUPS = {
       "away_tier": 2,
       "home_tier_label": "Premier League",
       "away_tier_label": "Championship",
-      "odds": null,
+      "odds": {
+        "h": 1.17,
+        "d": 6.89,
+        "a": 12.62
+      },
       "event_id": 656699,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o25": 1.58,
+        "u25": 2.29,
+        "o35": 2.15,
+        "u35": 1.63
+      },
       "venue": "Villa Park",
+      "inj": {
+        "h": 2,
+        "a": 4,
+        "hw": 0.65,
+        "aw": 2.55,
+        "ko_a": [
+          "C. Pring",
+          "S. Twine"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-4-2"
+      },
       "api_h2h": {
         "n": 7,
         "w": 4,
@@ -3080,11 +3388,32 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "Premier League",
       "away_tier_label": "Premier League",
-      "odds": null,
+      "odds": {
+        "h": 1.54,
+        "d": 4.08,
+        "a": 5.56
+      },
       "event_id": 656695,
       "round": 3,
       "round_name": "Round 3",
-      "venue": "Elland Road"
+      "ou": {
+        "o25": 1.75,
+        "u25": 1.99
+      },
+      "venue": "Elland Road",
+      "inj": {
+        "h": 2,
+        "a": 4,
+        "hw": 0.98,
+        "ko_h": [
+          "B. Aaronson"
+        ],
+        "aw": 0.83
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "3-4-2-1"
+      }
     },
     {
       "div": "ENC",
@@ -3098,11 +3427,23 @@ var FOOTYCUPS = {
       "away_tier": 1,
       "home_tier_label": "League Two",
       "away_tier_label": "Premier League",
-      "odds": null,
+      "odds": {
+        "h": 20.72,
+        "d": 9.57,
+        "a": 1.09
+      },
       "event_id": 656713,
       "round": 3,
       "round_name": "Round 3",
+      "ou": {
+        "o35": 2.0,
+        "u35": 1.74
+      },
       "venue": "St James Park",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      },
       "api_h2h": {
         "n": 1,
         "w": 0,
@@ -3483,12 +3824,12 @@ var FOOTYCUPS = {
       "ai_pred": {
         "res": "A",
         "ph": 4.2,
-        "pd": 9.1,
-        "pa": 86.7,
+        "pd": 9.2,
+        "pa": 86.6,
         "xhg": 0.73,
-        "xag": 3.04,
-        "o25": 70.6,
-        "btts": 49.7,
+        "xag": 3.03,
+        "o25": 70.5,
+        "btts": 49.8,
         "score": "0-3",
         "conf": 0.87
       },
@@ -3541,12 +3882,12 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 12.2,
+        "ph": 12.3,
         "pd": 16.9,
-        "pa": 71.0,
+        "pa": 70.8,
         "xhg": 1.05,
-        "xag": 2.42,
-        "o25": 65.6,
+        "xag": 2.41,
+        "o25": 65.5,
         "btts": 57.1,
         "score": "1-2",
         "conf": 0.71
@@ -3591,12 +3932,12 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 29.7,
         "pd": 23.0,
-        "pa": 47.3,
+        "pa": 47.4,
         "xhg": 1.5,
         "xag": 1.86,
-        "o25": 63.6,
+        "o25": 63.7,
         "btts": 62.0,
-        "c95": 56.2,
+        "c95": 56.1,
         "score": "1-1",
         "conf": 0.47
       },
@@ -3685,13 +4026,13 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 2.3,
-        "pd": 4.7,
-        "pa": 93.0,
+        "ph": 2.4,
+        "pd": 4.8,
+        "pa": 92.9,
         "xhg": 0.81,
-        "xag": 3.95,
-        "o25": 83.0,
-        "btts": 53.4,
+        "xag": 3.94,
+        "o25": 82.9,
+        "btts": 53.5,
         "score": "0-3",
         "conf": 0.93
       }
@@ -3730,14 +4071,14 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 16.4,
-        "pd": 18.2,
-        "pa": 65.3,
-        "xhg": 1.25,
+        "ph": 16.6,
+        "pd": 18.3,
+        "pa": 65.1,
+        "xhg": 1.26,
         "xag": 2.37,
         "o25": 68.2,
-        "btts": 61.3,
-        "c95": 50.3,
+        "btts": 61.4,
+        "c95": 50.4,
         "score": "1-2",
         "conf": 0.65
       },
@@ -3826,13 +4167,13 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "A",
-        "ph": 6.8,
-        "pd": 12.4,
-        "pa": 80.8,
+        "ph": 6.9,
+        "pd": 12.5,
+        "pa": 80.7,
         "xhg": 0.85,
-        "xag": 2.75,
-        "o25": 67.8,
-        "btts": 52.8,
+        "xag": 2.74,
+        "o25": 67.7,
+        "btts": 52.9,
         "c95": 45.6,
         "score": "0-2",
         "conf": 0.81
@@ -3928,11 +4269,11 @@ var FOOTYCUPS = {
         "res": "A",
         "ph": 1.3,
         "pd": 3.1,
-        "pa": 95.6,
+        "pa": 95.5,
         "xhg": 0.68,
-        "xag": 4.25,
-        "o25": 84.5,
-        "btts": 48.8,
+        "xag": 4.24,
+        "o25": 84.4,
+        "btts": 48.9,
         "c95": 58.3,
         "score": "0-4",
         "conf": 0.96
@@ -4111,6 +4452,18 @@ var FOOTYCUPS = {
         "h": "3-4-3",
         "a": "4-2-3-1"
       },
+      "ai_pred": {
+        "res": "A",
+        "ph": 21.6,
+        "pd": 24.6,
+        "pa": 53.8,
+        "xhg": 1.1,
+        "xag": 1.73,
+        "o25": 53.3,
+        "btts": 54.0,
+        "score": "1-1",
+        "conf": 0.54
+      },
       "api_h2h": {
         "n": 11,
         "w": 3,
@@ -4209,7 +4562,17 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 657455,
       "round": 6,
-      "round_name": "Round of 32"
+      "round_name": "Round of 32",
+      "inj": {
+        "h": 0,
+        "a": 3,
+        "hw": 0.0,
+        "aw": 0.4
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "3-4-2-1"
+      }
     },
     {
       "div": "FRC",
@@ -4228,6 +4591,16 @@ var FOOTYCUPS = {
       "round": 6,
       "round_name": "Round of 32",
       "venue": "Stade Gabriel Montpied",
+      "inj": {
+        "h": 0,
+        "a": 5,
+        "hw": 0.0,
+        "aw": 1.65
+      },
+      "fmt": {
+        "h": "4-1-4-1",
+        "a": "3-1-4-2"
+      },
       "api_h2h": {
         "n": 9,
         "w": 1,
@@ -4295,7 +4668,11 @@ var FOOTYCUPS = {
       "odds": null,
       "event_id": 657452,
       "round": 6,
-      "round_name": "Round of 32"
+      "round_name": "Round of 32",
+      "fmt": {
+        "h": "5-4-1",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "FRC",
@@ -4313,7 +4690,20 @@ var FOOTYCUPS = {
       "event_id": 657460,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Stade de la Meinau"
+      "venue": "Stade de la Meinau",
+      "inj": {
+        "h": 3,
+        "a": 4,
+        "hw": 1.38,
+        "ko_h": [
+          "I. Doukouré"
+        ],
+        "aw": 1.5
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "FRC",
@@ -4331,7 +4721,17 @@ var FOOTYCUPS = {
       "event_id": 657458,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Stade Francis-Le Ble"
+      "venue": "Stade Francis-Le Ble",
+      "inj": {
+        "h": 1,
+        "a": 1,
+        "hw": 0.28,
+        "aw": 0.13
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-3-3"
+      }
     },
     {
       "div": "FRC",
@@ -4349,7 +4749,25 @@ var FOOTYCUPS = {
       "event_id": 657467,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Stade Bollaert-Delelis"
+      "venue": "Stade Bollaert-Delelis",
+      "inj": {
+        "h": 2,
+        "a": 5,
+        "hw": 0.82,
+        "ko_h": [
+          "O. Édouard"
+        ],
+        "aw": 2.75,
+        "ko_a": [
+          "D. Namaso",
+          "L. Sy",
+          "R. Faivre"
+        ]
+      },
+      "fmt": {
+        "h": "3-4-2-1",
+        "a": "3-4-2-1"
+      }
     },
     {
       "div": "FRC",
@@ -4367,7 +4785,17 @@ var FOOTYCUPS = {
       "event_id": 657451,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Decathlon Arena - Stade Pierre Mauroy"
+      "venue": "Decathlon Arena - Stade Pierre Mauroy",
+      "inj": {
+        "h": 2,
+        "a": 4,
+        "hw": 0.55,
+        "aw": 1.5
+      },
+      "fmt": {
+        "h": "4-3-3",
+        "a": "4-1-4-1"
+      }
     },
     {
       "div": "FRC",
@@ -4385,7 +4813,11 @@ var FOOTYCUPS = {
       "event_id": 657457,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Stade Leo Lagrange"
+      "venue": "Stade Leo Lagrange",
+      "fmt": {
+        "h": "3-4-1-2",
+        "a": "4-2-3-1"
+      }
     },
     {
       "div": "FRC",
@@ -4403,7 +4835,11 @@ var FOOTYCUPS = {
       "event_id": 657463,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Stade Auguste Delaune"
+      "venue": "Stade Auguste Delaune",
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "3-4-1-2"
+      }
     },
     {
       "div": "FRC",
@@ -4421,7 +4857,21 @@ var FOOTYCUPS = {
       "event_id": 657459,
       "round": 6,
       "round_name": "Round of 32",
-      "venue": "Stade du Roudourou"
+      "venue": "Stade du Roudourou",
+      "inj": {
+        "h": 0,
+        "a": 2,
+        "hw": 0.0,
+        "aw": 1.84,
+        "ko_a": [
+          "D. Doué",
+          "K. Kvaratskhelia"
+        ]
+      },
+      "fmt": {
+        "h": "4-2-3-1",
+        "a": "4-3-3"
+      }
     },
     {
       "div": "FRC",
@@ -4540,24 +4990,24 @@ var FOOTYCUPS = {
       "home_tier_label": "Lower Tier (Hist)",
       "away_tier_label": "Lower Tier",
       "odds": {
-        "h": 2.26,
-        "d": 3.68,
-        "a": 2.4
+        "h": 2.2,
+        "d": 3.56,
+        "a": 2.57
       },
       "event_id": 656543,
       "round": 5,
       "round_name": "Round 5",
       "btts": {
         "yes": 1.4,
-        "no": 2.34
+        "no": 2.43
       },
       "ou": {
         "o15": 1.14,
-        "u15": 5.25,
-        "o25": 1.49,
-        "u25": 2.44,
-        "o35": 2.24,
-        "u35": 1.56
+        "u15": 4.1,
+        "o25": 1.52,
+        "u25": 2.17,
+        "o35": 2.27,
+        "u35": 1.47
       },
       "venue": "Estádio de São Luís",
       "fmt": {
@@ -4567,16 +5017,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Cup chaos incoming** — Farense host Académica in a Taça toss-up where neither side can afford a slip. 🏆\n\nFarense are lurching hot and cold at home (mixed recent form), while Académica have steadied their ship with two wins in their last five. This H2H is basically a coin flip: 2–2–2 over six meetings.\n\nKey storylines:\n\n- **Farense's home woes** — they've conceded in their last two Algarve showings; Académica's attack (led by **A. Mané** and **R. Gomes**) could exploit that\n- **Académica's resilience** — unbeaten in their last three with draws mixed in; **C. Alves** in goal keeps them tight\n- **Cup magic over league logic** — Taça ties often go tight; expect tactical caution from both\n\nExpected lineups:\n\n- **SC Farense**: F. Buntić, D. Poloni, G. Silva, N. Zolotić, A. Pinto, C. Falcão, J. N'Duquidi, J. Resende, S. Singh, A. Candeias, J. Gastao\n- **Académica Coimbra**: C. Alves, H. Lopes, Ni, R. Teixeira, X. Grande, M. Paulo, H. Nunes, J. Sinisterra, A. Mané, A. Coundoul, R. Gomes\n\nPrediction:\n\n**1–1 draw** — Farense edge into next round on a narrow margin, but expect a tight, scrappy afternoon. 🤝",
       "ai_pred": {
         "res": "H",
-        "ph": 39.1,
-        "pd": 24.0,
-        "pa": 36.8,
+        "ph": 40.4,
+        "pd": 25.0,
+        "pa": 34.6,
         "xhg": 1.32,
         "xag": 1.72,
-        "o25": 61.8,
-        "btts": 62.1,
-        "c95": 55.9,
+        "o25": 58.7,
+        "btts": 62.9,
+        "c95": 55.8,
         "score": "1-1",
-        "conf": 0.39
+        "conf": 0.4
       },
       "api_h2h": {
         "n": 6,
@@ -4643,9 +5093,9 @@ var FOOTYCUPS = {
       "home_tier_label": "Primeira Liga",
       "away_tier_label": "Primeira Liga",
       "odds": {
-        "h": 2.96,
+        "h": 3.09,
         "d": 3.28,
-        "a": 2.13
+        "a": 2.12
       },
       "event_id": 656544,
       "round": 5,
@@ -4658,8 +5108,8 @@ var FOOTYCUPS = {
         "o15": 1.27,
         "u15": 3.3,
         "o25": 1.87,
-        "u25": 1.79,
-        "o35": 3.2,
+        "u25": 1.8,
+        "o35": 3.19,
         "u35": 1.29
       },
       "venue": "Estádio Cidade de Barcelos",
@@ -4679,16 +5129,16 @@ var FOOTYCUPS = {
       "ai_preview": "**Braga's cup credentials meet a Gil Vicente side itching for a scalp** — this Taça de Portugal clash has all the makings of a classic underdog trap. 🏆\n\nGil Vicente have stolen three points in their last two and won't shy away, but Braga's won three of their last five and have the pedigree to grind this out. That **H2H dominance (14-6 to Braga)** tells you everything about the quality gap, though cup football makes fools of us all.\n\nKey storylines:\n\n- **Braga's attack** have been clinical lately (scores of 2-0, 3-2, 4-2), but Gil Vicente's defense won't roll over\n- **H. Hernández and G. Martins** up front for the hosts will probe Braga's backline hard, especially if they can build early pressure\n- **Braga's injury woes** (missing Wind, Lagerbielke, and others) could open a crack in an otherwise strong XI — this is exactly when hosts smell blood\n\nExpected lineups:\n\n- **Gil Vicente**: Lucão, D. Moreira, J. Buatu, A. Espigares, R. Esgaio, Murilo, S. García, W. d. S. França, G. Martins, M. S. Kaba, H. Hernández\n- **Sporting Braga**: B. Fontes, D. Travassos, S. Barcia, A. Bajrami, V. Gómez, J. Moutinho, J. Gorby, Gabriel Silva, R. Horta, F. Navarro, P. Víctor\n\nPrediction:\n\n**1-1** — both sides will create chances (xG favors Braga slightly), but Cup football at a compact ground often settles into a grudge. Braga's missing depth could bite them here.",
       "ai_pred": {
         "res": "A",
-        "ph": 30.3,
-        "pd": 27.5,
-        "pa": 42.2,
+        "ph": 29.4,
+        "pd": 27.7,
+        "pa": 42.9,
         "xhg": 1.16,
         "xag": 1.65,
-        "o25": 49.1,
+        "o25": 49.2,
         "btts": 53.5,
         "c95": 44.6,
         "score": "1-1",
-        "conf": 0.42
+        "conf": 0.43
       }
     },
     {
@@ -4723,9 +5173,9 @@ var FOOTYCUPS = {
       },
       "ai_pred": {
         "res": "H",
-        "ph": 46.7,
+        "ph": 46.8,
         "pd": 25.3,
-        "pa": 28.0,
+        "pa": 27.9,
         "xhg": 1.66,
         "xag": 1.27,
         "o25": 55.3,
@@ -4770,7 +5220,7 @@ var FOOTYCUPS = {
         "xhg": 2.46,
         "xag": 0.83,
         "o25": 62.3,
-        "btts": 51.3,
+        "btts": 51.2,
         "c95": 52.6,
         "score": "2-0",
         "conf": 0.77
